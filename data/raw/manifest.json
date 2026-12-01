@@ -1,0 +1,35 @@
+{
+  "fetchedAt": "2026-12-01T14:59:19.511Z",
+  "topics": [
+    {
+      "topicId": "bigtech-to-phd",
+      "title": "大厂裸辞读博",
+      "count": 19,
+      "file": "data/raw/bigtech-to-phd.json"
+    },
+    {
+      "topicId": "civil-service-vs-private",
+      "title": "应届考公 vs 进私企",
+      "count": 20,
+      "file": "data/raw/civil-service-vs-private.json"
+    },
+    {
+      "topicId": "pivot-to-ai",
+      "title": "传统行业 / 零基础转行做 AI",
+      "count": 20,
+      "file": "data/raw/pivot-to-ai.json"
+    },
+    {
+      "topicId": "tier1-vs-hometown",
+      "title": "留一线（北上广深）vs 回老家",
+      "count": 20,
+      "file": "data/raw/tier1-vs-hometown.json"
+    },
+    {
+      "topicId": "study-abroad-vs-domestic",
+      "title": "出国留学 vs 国内读研 / 直接工作",
+      "count": 20,
+      "file": "data/raw/study-abroad-vs-domestic.json"
+    }
+  ]
+}
