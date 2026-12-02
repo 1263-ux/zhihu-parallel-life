@@ -137,6 +137,11 @@ export function normalizeStoryGraph(
     const rawChoices = Array.isArray(p.choices) ? p.choices : [];
     const makeChoice = (cRaw: unknown, cIdx: number): StoryChoice => {
       const c = (cRaw && typeof cRaw === "object" ? cRaw : {}) as Record<string, unknown>;
+      const moodRaw = String(c.roastMood ?? "");
+      const roastMood =
+        moodRaw === "eye-roll" || moodRaw === "sip-tea" || moodRaw === "sigh" || moodRaw === "soften"
+          ? moodRaw
+          : undefined;
       return {
         id: String(c.id ?? `p${idx + 1}-c${cIdx + 1}`),
         label: String(c.label ?? c.text ?? (cIdx === 0 ? "向前迈出这一步" : "稳守当下的筹码")),
@@ -145,6 +150,9 @@ export function normalizeStoryGraph(
         stampDelta: normalizeStampDelta(c.stampDelta ?? c.stamps ?? c.delta),
         citedEventIds: Array.isArray(c.citedEventIds) ? c.citedEventIds.map(String) : undefined,
         consequence: c.consequence ? String(c.consequence) : undefined,
+        kanshanRoast: typeof c.kanshanRoast === "string" && c.kanshanRoast ? c.kanshanRoast : undefined,
+        roastMood,
+        nextSceneTag: typeof c.nextSceneTag === "string" && c.nextSceneTag ? c.nextSceneTag : undefined,
       };
     };
 

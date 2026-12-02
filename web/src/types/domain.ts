@@ -13,6 +13,34 @@ export type StageName = "决定前" | "第1年" | "第2-3年" | "毕业/结局" 
 
 export type CardKind = "glimmer" | "crossroad" | "rainnight" | "reconcile";
 
+export type RoastMood = "eye-roll" | "sip-tea" | "sigh" | "soften";
+
+export type V5SceneTag =
+  | "night-desk"
+  | "pack-box"
+  | "lab-lamp"
+  | "rain-convenience"
+  | "train-sunset"
+  | "morning-window";
+
+export interface StrokeItemSchema {
+  id: string;
+  pass: 1 | 2 | 3 | number;
+  width: number;
+  opacity?: number;
+  color?: string;
+  poseOnly?: null | 0 | 1;
+  dSeeds: [string, string, string] | string[];
+  tipPoints: Array<[number, number]>;
+}
+
+export interface SceneStrokePack {
+  sceneTag: string;
+  viewBox: string;
+  washFile: string;
+  strokes: StrokeItemSchema[];
+}
+
 export interface VerifiedEvent {
   eventId: string;
   contentId: string;
@@ -44,6 +72,12 @@ export interface StoryChoice {
   stampDelta: StampValues;
   citedEventIds?: string[];
   consequence?: string;
+  /** v5: 22-42 char warm-snarky Liu Kanshan instant reaction */
+  kanshanRoast?: string;
+  /** v5: Liu Kanshan sticker mood */
+  roastMood?: RoastMood;
+  /** v5: Choice-routed human protagonist scene for next page & short film */
+  nextSceneTag?: V5SceneTag | string;
 }
 
 export interface StoryPage {
@@ -72,10 +106,19 @@ export interface StoryEnding {
   kanshanNote?: string;
 }
 
+export interface ParallelEcho {
+  title: string;
+  insight: string;
+  goEvent: VerifiedEvent;
+  stayEvent: VerifiedEvent;
+  kanshanGentleLine: string;
+}
+
 export interface StoryGraph {
   initialStamps: StampValues;
   pages: StoryPage[];
   endings: StoryEnding[];
+  parallelEcho?: ParallelEcho;
 }
 
 export interface SpectrumPoint {
@@ -97,8 +140,8 @@ export interface VoiceSpectrumData {
   medianVotes: number;
   maxVotes: number;
   minVotes: number;
-  whisperCount: number; // votes <= 15
-  survivorCount: number; // votes >= 100
+  whisperCount: number;
+  survivorCount: number;
   stanceCounts: {
     go: number;
     stay: number;
@@ -177,6 +220,10 @@ export interface StoryResponse {
   provider?: string;
   cached?: boolean;
   latencyMs?: number;
+  sourceMode?: "curated-pack" | "live-zhihu-search" | "closest-pack-fallback";
+  sourceNotice?: string;
+  userOpeningLine?: string;
+  parallelEcho?: ParallelEcho;
 }
 
 export interface ChoiceRecord {
@@ -184,10 +231,13 @@ export interface ChoiceRecord {
   pageTitle: string;
   stage: string;
   sceneTag: string;
+  nextSceneTag: string;
   choiceId: string;
   label: string;
   stance: Stance;
   consequence?: string;
+  kanshanRoast?: string;
+  roastMood?: RoastMood;
   primaryEvent: VerifiedEvent;
 }
 
@@ -234,6 +284,8 @@ export interface ReplayCardBeat {
   eventTitle: string;
   quote: string;
   authorName: string;
+  authorBadge?: string;
+  sourceUrl?: string;
   votes: number;
   sentiment: "positive" | "neutral" | "negative";
   stance: Stance;
@@ -245,11 +297,20 @@ export interface ReplayPayload {
   topicId: string;
   topicTitle: string;
   dilemma: string;
+  openingLine?: string;
   stageLabel: string;
   endingTitle: string;
   endingStance: Stance;
   closingQuote: string;
   kanshanReflection: string;
+  kanshanGentleLine?: string;
+  chosenSceneTags?: string[];
+  chosenQuotes?: Array<{
+    quote: string;
+    authorName: string;
+    votes: number;
+    stage: string;
+  }>;
   stamps: StampValues;
   spectrumStats: {
     total: number;

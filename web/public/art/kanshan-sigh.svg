@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" fill="none">
+  <!-- Liu Kanshan v5 Expression Sticker: sigh ("深深叹气 · 替你心累") -->
+  <defs>
+    <linearGradient id="bg3" x1="24" y1="20" x2="232" y2="236" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFDF8"/><stop offset="100%" stop-color="#F2ECE1"/>
+    </linearGradient>
+    <linearGradient id="fur3" x1="80" y1="60" x2="180" y2="215" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/><stop offset="75%" stop-color="#FAF6EE"/><stop offset="100%" stop-color="#E7DDD0"/>
+    </linearGradient>
+    <linearGradient id="scarf3" x1="78" y1="145" x2="178" y2="190" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#87A8BE"/><stop offset="100%" stop-color="#5B7B93"/>
+    </linearGradient>
+  </defs>
+  <circle cx="128" cy="128" r="114" fill="url(#bg3)" stroke="#D9CBB5" stroke-width="2.5"/>
+  <ellipse cx="128" cy="212" rx="56" ry="10" fill="#DFD3BE" fill-opacity="0.6"/>
+  <path d="M160 200 C190 202, 202 176, 192 152 C187 142, 179 147, 176 157 C172 170, 163 182, 150 189 Z" fill="url(#fur3)" stroke="#3B3128" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M86 156 C80 178, 83 198, 94 208 L162 208 C172 198, 174 178, 168 156 Z" fill="url(#fur3)" stroke="#3B3128" stroke-width="2.5" stroke-linejoin="round"/>
+  <!-- Slightly drooped empathetic ears -->
+  <path d="M82 98 L62 68 C78 58, 98 64, 108 78 Z" fill="url(#fur3)" stroke="#3B3128" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M174 98 L194 68 C178 58, 158 64, 148 78 Z" fill="url(#fur3)" stroke="#3B3128" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M75 117 C75 84, 98 70, 128 70 C158 70, 181 84, 181 117 C181 141, 160 155, 128 155 C96 155, 75 141, 75 117 Z" fill="url(#fur3)" stroke="#3B3128" stroke-width="2.6" stroke-linejoin="round"/>
+  <!-- Closed sighing eyes & soft brows -->
+  <path d="M95 104 Q105 99 114 105 M142 105 Q151 99 161 104" stroke="#3B3128" stroke-width="2" stroke-linecap="round"/>
+  <path d="M96 115 Q105 121 115 114 M141 114 Q151 121 160 115" stroke="#3B3128" stroke-width="2.5" stroke-linecap="round"/>
+  <ellipse cx="128" cy="123" rx="4.2" ry="3" fill="#3B3128"/>
+  <path d="M121 133 Q128 129 135 133" stroke="#3B3128" stroke-width="2.1" stroke-linecap="round"/>
+  <!-- Puff of sigh cloud -->
+  <path d="M145 134 C158 134, 166 128, 174 132 C181 129, 188 135, 184 142 C179 147, 168 145, 160 140" stroke="#8C7B6B" stroke-width="1.9" stroke-linecap="round" fill="#FFFDF8" fill-opacity="0.8"/>
+  <!-- Scarf & paws on cheeks -->
+  <path d="M84 146 C102 157, 154 157, 172 146 C176 154, 175 163, 168 167 C148 175, 108 175, 88 167 C81 163, 80 154, 84 146 Z" fill="url(#scarf3)" stroke="#3B3128" stroke-width="2.4" stroke-linejoin="round"/>
+  <ellipse cx="92" cy="138" rx="10" ry="13" transform="rotate(-18 92 138)" fill="url(#fur3)" stroke="#3B3128" stroke-width="2.2"/>
+</svg>

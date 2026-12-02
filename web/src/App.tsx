@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { OpeningSpread } from "./components/OpeningSpread";
+import { ScrapbookEnding } from "./components/ScrapbookEnding";
 import { StorySpread } from "./components/StorySpread";
-import { VoiceSpectrumEnding } from "./components/VoiceSpectrumEnding";
 import { getActiveCharacter } from "./config/character";
 import { FALLBACK_PACKS, FALLBACK_TOPICS_LIST } from "./data/fallbackPacks";
 import {
@@ -12,12 +12,17 @@ import {
   generateClosingReflection,
   generatePersonalizedStory,
 } from "./lib/api";
-import { ensureArtInventory, resolvePaperTextureFile } from "./lib/artRegistry";
+import {
+  ensureArtInventory,
+  resolvePaperTextureFile,
+  toCanonicalSceneTag,
+} from "./lib/artRegistry";
+import { isSoundMuted, setSoundMuted } from "./lib/soundEngine";
+import { enrichStoryForV5, ensureEventAuthorDisplay } from "./lib/v5Enricher";
 import "./styles/storybook.css";
 import type {
   AuthMeResponse,
   ChoiceRecord,
-  JudgeReport,
   Persona,
   ReplayPayload,
   StampValues,
@@ -83,7 +88,7 @@ function resolveReachedEnding(
       stance: targetStance,
       title: "平行终章 · 与选择温柔和解",
       narrative: "走过四页真实亲历者的欢喜与叹息，你对自己的筹码与代价有了更清晰的答案。",
-      sceneTag: "ending-morning",
+      sceneTag: "morning-window",
       citedEventIds: [],
       citedEvents: [],
     }
@@ -106,6 +111,17 @@ export const App: React.FC = () => {
     [useAltCharacter],
   );
 
+  const [soundMutedState, setSoundMutedState] = useState<boolean>(() =>
+    isSoundMuted(),
+  );
+  const handleToggleSound = useCallback(() => {
+    setSoundMutedState((prev) => {
+      const next = !prev;
+      setSoundMuted(next);
+      return next;
+    });
+  }, []);
+
   const [paperTexUrl, setPaperTexUrl] = useState<string | null>(() => {
     const f = resolvePaperTextureFile();
     return f ? `./${f}` : null;
@@ -121,29 +137,28 @@ export const App: React.FC = () => {
 
   // Journey state
   const [isStarting, setIsStarting] = useState(false);
-  const [dilemmaText, setDilemmaText] = useState("");
+  const [userOpeningLine, setUserOpeningLine] = useState("");
+  const [sourceNotice, setSourceNotice] = useState<string | undefined>(undefined);
   const [activePack, setActivePack] = useState<TopicPack>(
     FALLBACK_PACKS["bigtech-to-phd"],
   );
   const [storyGraph, setStoryGraph] = useState<StoryGraph>(
     FALLBACK_PACKS["bigtech-to-phd"].story,
   );
-  const [persona, setPersona] = useState<Persona>({
+  const [, setPersona] = useState<Persona>({
     stageLabel: "30岁 · 深夜工位与学术理想的叩问者",
     coreTension: "高薪消耗 vs 学术署名权",
     concernTags: ["年龄红线", "机会成本", "课题不确定性"],
     openingReflection: "",
-    initialStamps: { savings: 3, passion: 3, timeline: 3, fallback: 3 },
+    initialStamps: { savings: 68, passion: 66, timeline: 62, fallback: 65 },
   });
-  const [engineMode, setEngineMode] = useState<"llm" | "fallback">("fallback");
-  const [judgeReport, setJudgeReport] = useState<JudgeReport | null>(null);
 
   const [pageIndex, setPageIndex] = useState(0);
   const [stamps, setStamps] = useState<StampValues>({
-    savings: 3,
-    passion: 3,
-    timeline: 3,
-    fallback: 3,
+    savings: 68,
+    passion: 66,
+    timeline: 62,
+    fallback: 65,
   });
   const [lastDelta, setLastDelta] = useState<StampValues | null>(null);
   const [pulseTick, setPulseTick] = useState(0);
@@ -154,10 +169,9 @@ export const App: React.FC = () => {
     FALLBACK_PACKS["bigtech-to-phd"].story.endings[0],
   );
   const [closingReflection, setClosingReflection] = useState<string>("");
-  const [closingMode, setClosingMode] = useState<"llm" | "fallback">("fallback");
   const [studioOpen, setStudioOpen] = useState(false);
 
-  // Sync inventory, topics list, and optional auth status on mount
+  // Sync art/stroke inventory, topics list, and optional auth status on mount
   useEffect(() => {
     void ensureArtInventory().then(() => {
       const f = resolvePaperTextureFile();
@@ -197,31 +211,35 @@ export const App: React.FC = () => {
   }, []);
 
   const handleStartJourney = useCallback(
-    async (rawDilemma: string, preferredTopicId?: string) => {
+    async (rawOpeningLine: string, preferredTopicId?: string) => {
       setIsStarting(true);
       try {
-        const dilemmaRes = await analyzeDilemma(rawDilemma, preferredTopicId);
+        const dilemmaRes = await analyzeDilemma(rawOpeningLine, preferredTopicId);
         const pack = await fetchTopicPack(dilemmaRes.topicId);
         const storyRes = await generatePersonalizedStory(
           dilemmaRes.topicId,
-          rawDilemma,
+          rawOpeningLine,
           dilemmaRes.persona,
           pack,
         );
 
+        const enrichedStory = enrichStoryForV5(
+          storyRes.story,
+          pack,
+          storyRes.userOpeningLine || rawOpeningLine,
+          storyRes.parallelEcho,
+        );
+
         const initStamps = normalizeRuntimeStamps(
-          dilemmaRes.persona.initialStamps || storyRes.story.initialStamps,
+          dilemmaRes.persona.initialStamps || enrichedStory.initialStamps,
         );
 
         setSelectedTopicId(dilemmaRes.topicId);
-        setDilemmaText(rawDilemma);
+        setUserOpeningLine(storyRes.userOpeningLine || rawOpeningLine);
+        setSourceNotice(storyRes.sourceNotice);
         setActivePack(pack);
-        setStoryGraph(storyRes.story);
+        setStoryGraph(enrichedStory);
         setPersona(dilemmaRes.persona);
-        setEngineMode(
-          dilemmaRes.mode === "llm" || storyRes.mode === "llm" ? "llm" : "fallback",
-        );
-        setJudgeReport(storyRes.judge);
 
         setPageIndex(0);
         setStamps(initStamps);
@@ -240,6 +258,15 @@ export const App: React.FC = () => {
   const handleRecordFlip = useCallback((ids: string[]) => {
     setFlippedEventIds((prev) => Array.from(new Set([...prev, ...ids])));
   }, []);
+
+  const activePageSceneTag = useMemo(() => {
+    const currentPage = storyGraph.pages[pageIndex];
+    if (!currentPage) return "night-desk";
+    if (pageIndex > 0 && history[pageIndex - 1]?.nextSceneTag) {
+      return history[pageIndex - 1].nextSceneTag;
+    }
+    return toCanonicalSceneTag(currentPage.sceneTag);
+  }, [storyGraph.pages, pageIndex, history]);
 
   const handleChoose = useCallback(
     (choice: StoryChoice) => {
@@ -263,15 +290,22 @@ export const App: React.FC = () => {
         currentPage.citedEvents[0] ||
         activePack.events[0];
 
+      const chosenScene = toCanonicalSceneTag(
+        choice.nextSceneTag || currentPage.sceneTag,
+      );
+
       const record: ChoiceRecord = {
         pageIndex,
         pageTitle: currentPage.title,
         stage: currentPage.stage,
-        sceneTag: currentPage.sceneTag,
+        sceneTag: activePageSceneTag,
+        nextSceneTag: chosenScene,
         choiceId: choice.id,
         label: choice.label,
         stance: choice.stance,
         consequence: choice.consequence,
+        kanshanRoast: choice.kanshanRoast,
+        roastMood: choice.roastMood,
         primaryEvent: matchedEvent,
       };
 
@@ -287,15 +321,15 @@ export const App: React.FC = () => {
         const reached = resolveReachedEnding(storyGraph.endings, nextHistory);
         setEnding(reached);
         setClosingReflection(
-          reached.kanshanNote || activePack.spectrum.kanshanInsight,
+          storyGraph.parallelEcho?.kanshanGentleLine ||
+            reached.kanshanNote ||
+            activePack.spectrum.kanshanInsight,
         );
-        setClosingMode("fallback");
         setAct("ending");
 
-        // Refine closing reflection asynchronously via backend AI engine
         void generateClosingReflection({
           topicId: activePack.topic.id,
-          dilemmaText,
+          dilemmaText: userOpeningLine,
           choicesMade: nextHistory.map((h) => ({
             pageIndex: h.pageIndex,
             choiceId: h.choiceId,
@@ -308,12 +342,20 @@ export const App: React.FC = () => {
         }).then((res) => {
           if (res.closingReflection) {
             setClosingReflection(res.closingReflection);
-            setClosingMode(res.mode);
           }
         });
       }
     },
-    [storyGraph, pageIndex, stamps, activePack, history, dilemmaText, flippedEventIds],
+    [
+      storyGraph,
+      pageIndex,
+      stamps,
+      activePack,
+      activePageSceneTag,
+      history,
+      userOpeningLine,
+      flippedEventIds,
+    ],
   );
 
   const currentReplayPayload: ReplayPayload = useMemo(() => {
@@ -323,16 +365,30 @@ export const App: React.FC = () => {
       activePack.events[0]?.quote ||
       "以为换条路是上岸，其实是找到了自己愿意承担代价的节律。";
 
+    const gentle =
+      storyGraph.parallelEcho?.kanshanGentleLine ||
+      closingReflection ||
+      activePack.spectrum.kanshanInsight;
+
     return {
       v: 1,
       topicId: activePack.topic.id,
       topicTitle: activePack.topic.title,
-      dilemma: dilemmaText || activePack.topic.subtitle,
-      stageLabel: persona.stageLabel,
+      dilemma: userOpeningLine || activePack.topic.subtitle,
+      openingLine: userOpeningLine || activePack.topic.subtitle,
+      stageLabel: activePack.topic.title,
       endingTitle: ending.title,
       endingStance: ending.stance,
       closingQuote: bestQuote,
-      kanshanReflection: closingReflection || activePack.spectrum.kanshanInsight,
+      kanshanReflection: closingReflection || gentle,
+      kanshanGentleLine: gentle,
+      chosenSceneTags: history.map((h) => h.nextSceneTag),
+      chosenQuotes: history.map((h) => ({
+        quote: h.primaryEvent.quote,
+        authorName: ensureEventAuthorDisplay(h.primaryEvent),
+        votes: h.primaryEvent.votes,
+        stage: h.stage,
+      })),
       stamps,
       spectrumStats: {
         total: activePack.spectrum.totalEvents,
@@ -346,14 +402,24 @@ export const App: React.FC = () => {
         choiceLabel: h.label,
         eventTitle: h.primaryEvent.title,
         quote: h.primaryEvent.quote,
-        authorName: h.primaryEvent.authorName,
+        authorName: ensureEventAuthorDisplay(h.primaryEvent),
+        authorBadge: h.primaryEvent.authorBadge,
+        sourceUrl: h.primaryEvent.sourceUrl,
         votes: h.primaryEvent.votes,
         sentiment: h.primaryEvent.sentiment,
         stance: h.stance,
-        sceneTag: h.sceneTag,
+        sceneTag: h.nextSceneTag,
       })),
     };
-  }, [activePack, dilemmaText, persona, ending, closingReflection, stamps, history]);
+  }, [
+    activePack,
+    userOpeningLine,
+    ending,
+    storyGraph.parallelEcho,
+    closingReflection,
+    stamps,
+    history,
+  ]);
 
   return (
     <div className="storybook-root">
@@ -365,56 +431,51 @@ export const App: React.FC = () => {
       )}
 
       <div className="storybook-container">
-        {/* Global Top Bar */}
-        <header className="storybook-topbar">
-          <button
-            type="button"
-            onClick={handleResetToCover}
-            className="brand-pill"
-            data-testid="brand-home-btn"
-          >
-            <span className="brand-seal">平行</span>
-            <span>如果当初 · 知乎平行人生</span>
-          </button>
-
-          <div className="topbar-actions">
-            {act !== "opening" && act !== "replay-theater" && (
-              <button
-                type="button"
-                onClick={handleResetToCover}
-                className="ghost-pill-btn"
-              >
-                ← 回到绘本封面
-              </button>
-            )}
-
+        {/* Global Top Bar — completely hidden on Act 0 Zero-Chrome Cover */}
+        {act !== "opening" && (
+          <header className="storybook-topbar">
             <button
               type="button"
-              onClick={() => setUseAltCharacter((v) => !v)}
-              className="ghost-pill-btn"
-              data-testid="character-ip-toggle"
-              title={character.ipNotice}
+              onClick={handleResetToCover}
+              className="brand-pill"
+              data-testid="brand-home-btn"
             >
-              陪伴角色：{character.name}
+              <span className="brand-seal">平行</span>
+              <span>如果当初 · 知乎平行人生</span>
             </button>
 
-            {auth.enabled && (
-              auth.authenticated && auth.user ? (
-                <span className="ghost-pill-btn" style={{ cursor: "default" }}>
-                  知乎已连接 · {auth.user.fullname}
-                </span>
-              ) : (
-                <a
-                  href="./api/auth/zhihu/login"
+            <div className="topbar-actions">
+              {act !== "replay-theater" && (
+                <button
+                  type="button"
+                  onClick={handleResetToCover}
                   className="ghost-pill-btn"
-                  style={{ textDecoration: "none" }}
                 >
-                  知乎账号登录
-                </a>
-              )
-            )}
-          </div>
-        </header>
+                  ← 回到扉页
+                </button>
+              )}
+
+              <button
+                type="button"
+                onClick={handleToggleSound}
+                className="ghost-pill-btn"
+                data-testid="topbar-sound-toggle"
+              >
+                {soundMutedState ? "🔇 音效已静" : "🔔 纸笔轻音"}
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setUseAltCharacter((v) => !v)}
+                className="ghost-pill-btn"
+                data-testid="character-ip-toggle"
+                title={character.ipNotice}
+              >
+                陪伴角色：{character.name}
+              </button>
+            </div>
+          </header>
+        )}
 
         {/* Dedicated #replay=... Zero-Storage Theater View */}
         {act === "replay-theater" && theaterReplay && (
@@ -434,7 +495,7 @@ export const App: React.FC = () => {
           </div>
         )}
 
-        {/* Act 1: Opening Dilemma Hook */}
+        {/* Act 0: Zero-Chrome Minimalist Opening Spread */}
         {act === "opening" && (
           <OpeningSpread
             topics={topics}
@@ -443,47 +504,51 @@ export const App: React.FC = () => {
             onStartJourney={(text, prefId) => void handleStartJourney(text, prefId)}
             isStarting={isStarting}
             character={character}
+            onToggleCharacter={() => setUseAltCharacter((v) => !v)}
+            soundMuted={soundMutedState}
+            onToggleSound={handleToggleSound}
+            auth={auth}
           />
         )}
 
-        {/* Act 2: 4-Page Interactive Watercolor Picture Book */}
+        {/* Act 1: 4-Page Live-Sketched Picture Book + 0ms Kanshan Roast */}
         {act === "story" && storyGraph.pages[pageIndex] && (
           <StorySpread
             topicTitle={activePack.topic.title}
-            dilemmaText={dilemmaText}
-            persona={persona}
-            engineMode={engineMode}
-            judgeReport={judgeReport}
+            userOpeningLine={userOpeningLine}
+            sourceNotice={sourceNotice}
             page={storyGraph.pages[pageIndex]}
+            activeSceneTag={activePageSceneTag}
             totalPages={storyGraph.pages.length}
             stamps={stamps}
             lastDelta={lastDelta}
             pulseTick={pulseTick}
             history={history}
             character={character}
+            useAltCharacter={useAltCharacter}
             onChoose={handleChoose}
             onRecordFlip={handleRecordFlip}
           />
         )}
 
-        {/* Act 3: Honest Ending — Voice Spectrum */}
+        {/* Act 2: Open Double-Page `人生手账` (`ScrapbookEnding`) */}
         {act === "ending" && (
-          <VoiceSpectrumEnding
+          <ScrapbookEnding
             pack={activePack}
-            dilemmaText={dilemmaText}
+            userOpeningLine={userOpeningLine}
             ending={ending}
+            parallelEcho={storyGraph.parallelEcho}
             stamps={stamps}
             history={history}
-            flippedEventIds={flippedEventIds}
             closingReflection={closingReflection}
-            closingMode={closingMode}
             character={character}
+            useAltCharacter={useAltCharacter}
             onOpenVideoStudio={() => setStudioOpen(true)}
             onRestart={handleResetToCover}
           />
         )}
 
-        {/* Act 4: 16s Remotion Short Film + 3-Way Delivery Modal */}
+        {/* Act 3: Musical Choice-Stitched 16s Short Film Modal */}
         {studioOpen && (
           <VideoStudioModal
             replay={currentReplayPayload}

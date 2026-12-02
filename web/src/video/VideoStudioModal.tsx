@@ -46,7 +46,7 @@ function renderFallbackCanvasPostcard(replay: ReplayPayload): Promise<Blob> {
     ctx.fillText(`如果当初 · 知乎平行人生｜${replay.topicTitle}`, 120, 168);
 
     ctx.fillStyle = "#3B3128";
-    ctx.font = "bold 58px serif";
+    ctx.font = "bold 56px serif";
     ctx.fillText(replay.endingTitle, 120, 265);
 
     const wrap = (text: string, x: number, y: number, maxWidth: number, lineHeight: number) => {
@@ -71,7 +71,7 @@ function renderFallbackCanvasPostcard(replay: ReplayPayload): Promise<Blob> {
 
     ctx.fillStyle = "#6D5E50";
     ctx.font = "32px serif";
-    let curY = wrap(`你的纠结：“${replay.dilemma}”`, 120, 360, 840, 50);
+    let curY = wrap(`扉页原话：“${replay.openingLine || replay.dilemma}”`, 120, 360, 840, 50);
 
     curY += 36;
     ctx.fillStyle = "#FAF6EE";
@@ -86,14 +86,14 @@ function renderFallbackCanvasPostcard(replay: ReplayPayload): Promise<Blob> {
     curY += 410;
     ctx.fillStyle = "#3B3128";
     ctx.font = "bold 32px serif";
-    ctx.fillText("刘看山 · 只评判证据，不评判选择：", 120, curY);
+    ctx.fillText("刘看山 · 留在手账末页的话：", 120, curY);
     ctx.font = "30px sans-serif";
     ctx.fillStyle = "#574739";
-    wrap(replay.kanshanReflection, 120, curY + 58, 840, 48);
+    wrap(replay.kanshanGentleLine || replay.kanshanReflection, 120, curY + 58, 840, 48);
 
-    ctx.fillStyle = "#8E7E6E";
-    ctx.font = "26px sans-serif";
-    ctx.fillText("100% 真实知乎问答逐字校验 · 零存储回放明信片", 120, 1790);
+    ctx.fillStyle = "#3B3128";
+    ctx.font = "bold 34px serif";
+    ctx.fillText("“这不是别人的故事，也是我们的故事。”", 120, 1710);
 
     canvas.toBlob((blob) => {
       if (blob) resolve(blob);
@@ -132,12 +132,14 @@ export const VideoStudioCore: React.FC<VideoStudioCoreProps> = ({
     checked: boolean;
     canRender: boolean;
     container: WebRendererContainer;
+    muted: boolean;
     note: string;
   }>({
     checked: false,
     canRender: true,
     container: "mp4",
-    note: "正在检测 WebCodecs 编码器…",
+    muted: false,
+    note: "正在检测 H.264 + AAC 音频编码器…",
   });
 
   const [videoState, setVideoState] = useState<{
@@ -168,34 +170,56 @@ export const VideoStudioCore: React.FC<VideoStudioCoreProps> = ({
     let cancelled = false;
     (async () => {
       try {
-        const mp4Check = await canRenderMediaOnWeb({
+        // 1. Primary: MP4 with H.264 video + AAC audio (muted: false)
+        const mp4AudioCheck = await canRenderMediaOnWeb({
+          container: "mp4",
+          width: VIDEO_WIDTH,
+          height: VIDEO_HEIGHT,
+          muted: false,
+        });
+        if (!cancelled && mp4AudioCheck.canRender) {
+          setRenderSupport({
+            checked: true,
+            canRender: true,
+            container: "mp4",
+            muted: false,
+            note: `已就绪 · MP4 (${mp4AudioCheck.resolvedVideoCodec ?? "h264"} + ${mp4AudioCheck.resolvedAudioCodec ?? "aac"} 配乐)`,
+          });
+          return;
+        }
+
+        // 2. Secondary: WebM with audio
+        const webmAudioCheck = await canRenderMediaOnWeb({
+          container: "webm",
+          width: VIDEO_WIDTH,
+          height: VIDEO_HEIGHT,
+          muted: false,
+        });
+        if (!cancelled && webmAudioCheck.canRender) {
+          setRenderSupport({
+            checked: true,
+            canRender: true,
+            container: "webm",
+            muted: false,
+            note: `已就绪 · WebM (${webmAudioCheck.resolvedVideoCodec ?? "vp8"} + 配乐)`,
+          });
+          return;
+        }
+
+        // 3. Fallback: muted MP4/WebM if audio encoder unavailable
+        const mp4Muted = await canRenderMediaOnWeb({
           container: "mp4",
           width: VIDEO_WIDTH,
           height: VIDEO_HEIGHT,
           muted: true,
         });
-        if (!cancelled && mp4Check.canRender) {
+        if (!cancelled && mp4Muted.canRender) {
           setRenderSupport({
             checked: true,
             canRender: true,
             container: "mp4",
-            note: `已就绪 · MP4 (${mp4Check.resolvedVideoCodec ?? "h264"}) 540×960 30fps`,
-          });
-          return;
-        }
-
-        const webmCheck = await canRenderMediaOnWeb({
-          container: "webm",
-          width: VIDEO_WIDTH,
-          height: VIDEO_HEIGHT,
-          muted: true,
-        });
-        if (!cancelled && webmCheck.canRender) {
-          setRenderSupport({
-            checked: true,
-            canRender: true,
-            container: "webm",
-            note: `已就绪 · WebM (${webmCheck.resolvedVideoCodec ?? "vp8"}) 540×960 30fps`,
+            muted: true,
+            note: "已就绪 · MP4 540×960",
           });
           return;
         }
@@ -205,9 +229,10 @@ export const VideoStudioCore: React.FC<VideoStudioCoreProps> = ({
             checked: true,
             canRender: false,
             container: "mp4",
+            muted: false,
             note:
-              mp4Check.issues[0]?.message ||
-              "当前浏览器环境未开启 WebCodecs，请使用回放分享链接或导出高清明信片",
+              mp4AudioCheck.issues[0]?.message ||
+              "当前浏览器未开启 WebCodecs，请复制回放链接或导出高清明信片",
           });
         }
       } catch {
@@ -216,7 +241,8 @@ export const VideoStudioCore: React.FC<VideoStudioCoreProps> = ({
             checked: true,
             canRender: false,
             container: "mp4",
-            note: "WebCodecs 不可用，推荐复制回放链接或导出高清明信片",
+            muted: false,
+            note: "WebCodecs 不可用，推荐复制回放链接或保存明信片",
           });
         }
       }
@@ -253,7 +279,7 @@ export const VideoStudioCore: React.FC<VideoStudioCoreProps> = ({
       progress: 1,
       blobUrl: null,
       filename,
-      detail: "正在启动 WebCodecs 逐帧合成…",
+      detail: "正在合成手绘笔迹与温暖配乐音轨…",
     });
 
     try {
@@ -269,13 +295,13 @@ export const VideoStudioCore: React.FC<VideoStudioCoreProps> = ({
         },
         inputProps: videoProps,
         container,
-        muted: true,
+        muted: renderSupport.muted,
         onProgress: (p) => {
           const pct = Math.max(1, Math.min(99, Math.round((p.progress ?? 0) * 100)));
           setVideoState((prev) => ({
             ...prev,
             progress: pct,
-            detail: `已编码 ${p.encodedFrames}/${DURATION} 帧 (${pct}%)`,
+            detail: `已合成 ${p.encodedFrames}/${DURATION} 帧 (${pct}%)`,
           }));
         },
       });
@@ -297,7 +323,7 @@ export const VideoStudioCore: React.FC<VideoStudioCoreProps> = ({
       setVideoState((prev) => ({
         ...prev,
         phase: "error",
-        detail: `导出受限：${(err as Error).message}（可使用上方回放链接或下方明信片保底）`,
+        detail: `导出受限：${(err as Error).message}（可使用上方回放链接或下方明信片）`,
       }));
     }
   };
@@ -308,7 +334,7 @@ export const VideoStudioCore: React.FC<VideoStudioCoreProps> = ({
     setPostcardState({
       phase: "rendering",
       blobUrl: null,
-      detail: "正在冲印高清竖版水彩明信片…",
+      detail: "正在冲印高清竖版手账明信片…",
     });
 
     try {
@@ -376,13 +402,13 @@ export const VideoStudioCore: React.FC<VideoStudioCoreProps> = ({
               fontWeight: 700,
             }}
           >
-            {isStandaloneTheater ? "零存储回放剧场 · #replay" : "第四幕 · 16 秒专属水彩短片装订室"}
+            {isStandaloneTheater ? "零存储配乐回放剧场 · #replay" : "16 秒专属配乐平行短片放映室"}
           </span>
           <h2
             style={{
               margin: "6px 0 0",
               fontFamily: "var(--font-serif)",
-              fontSize: 23,
+              fontSize: 22,
               color: "#3B3128",
             }}
           >
@@ -408,13 +434,13 @@ export const VideoStudioCore: React.FC<VideoStudioCoreProps> = ({
               className="ghost-pill-btn"
               data-testid="close-video-studio-btn"
             >
-              ✕ 返回绘本终章
+              ✕ 返回人生手账
             </button>
           )}
         </div>
       </div>
 
-      {/* Main Split: Left Remotion Player | Right 3-Way Delivery */}
+      {/* Main Split */}
       <div
         style={{
           display: "grid",
@@ -455,13 +481,13 @@ export const VideoStudioCore: React.FC<VideoStudioCoreProps> = ({
             />
           </div>
           <div style={{ fontSize: 12, color: "#8E7E6E", textAlign: "center" }}>
-            16.0 秒 · 30fps · 9:16 竖屏水彩合成（画面与导出文件 100% 一致）
+            已按你刚才选出的 4 幕分支实时拼接手绘描摹与原创配乐
           </div>
         </div>
 
         {/* Right: 3-Way Delivery Cards */}
         <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
-          {/* Delivery 1: Zero-Storage URL Hash Replay Link */}
+          {/* Delivery 1 */}
           <div
             style={{
               padding: "16px 18px",
@@ -491,11 +517,11 @@ export const VideoStudioCore: React.FC<VideoStudioCoreProps> = ({
                   fontWeight: 700,
                 }}
               >
-                全端秒开 · 零数据库依赖
+                全端秒开 · 带配乐回放
               </span>
             </div>
             <div style={{ fontSize: 12.5, color: "#6D5E50", marginBottom: 10 }}>
-              你的抉择轨迹、真实知乎金句与四维印章已压缩进 URL Hash，发给朋友点开即可直接播放这支短片。
+              你的开页原话、4 幕镜头组合与真实知乎金句已编码进 URL Hash，发给朋友点开即可播放。
             </div>
             <div
               style={{
@@ -537,7 +563,7 @@ export const VideoStudioCore: React.FC<VideoStudioCoreProps> = ({
             </div>
           </div>
 
-          {/* Delivery 2: In-Browser Video Export (@remotion/web-renderer V2) */}
+          {/* Delivery 2 */}
           <div
             style={{
               padding: "16px 18px",
@@ -557,26 +583,29 @@ export const VideoStudioCore: React.FC<VideoStudioCoreProps> = ({
               }}
             >
               <strong style={{ fontFamily: "var(--font-serif)", fontSize: 16 }}>
-                ② 浏览器端直出视频文件（WebCodecs V2）
+                ② 浏览器直出带配乐 MP4（H.264 + AAC）
               </strong>
               <span style={{ fontSize: 11.5, color: "#6D5E50" }}>{renderSupport.note}</span>
             </div>
             <div style={{ fontSize: 12.5, color: "#6D5E50", marginBottom: 12 }}>
-              无需服务端 FFmpeg，直接在浏览器本地合成 540×960 竖屏短片并下载保存。
+              在浏览器本地逐帧渲染 4 幕实时描摹画面并混音编码温暖木吉他/钢片琴配乐。
             </div>
 
             <div style={{ display: "flex", gap: 10, alignItems: "center", flexWrap: "wrap" }}>
               <button
                 type="button"
                 onClick={() => void handleExportVideo()}
-                disabled={videoState.phase === "rendering" || (renderSupport.checked && !renderSupport.canRender)}
+                disabled={
+                  videoState.phase === "rendering" ||
+                  (renderSupport.checked && !renderSupport.canRender)
+                }
                 className="primary-cta-btn"
                 data-testid="export-video-btn"
                 style={{ padding: "9px 20px", fontSize: 13.5 }}
               >
                 {videoState.phase === "rendering"
-                  ? `正在合成视频 ${videoState.progress}%…`
-                  : "⬇ 导出 16s 短片视频"}
+                  ? `正在合成配乐短片 ${videoState.progress}%…`
+                  : "⬇ 导出 16s 配乐短片 (.mp4)"}
               </button>
               {videoState.blobUrl && (
                 <a
@@ -640,7 +669,7 @@ export const VideoStudioCore: React.FC<VideoStudioCoreProps> = ({
             )}
           </div>
 
-          {/* Delivery 3: 100% Guaranteed Postcard PNG Export */}
+          {/* Delivery 3 */}
           <div
             style={{
               padding: "16px 18px",
@@ -658,12 +687,9 @@ export const VideoStudioCore: React.FC<VideoStudioCoreProps> = ({
               }}
             >
               <strong style={{ fontFamily: "var(--font-serif)", fontSize: 16 }}>
-                ③ 一键冲印高清明信片（100% 兼容保底）
+                ③ 一键冲印高清手账明信片（100% 兼容保底）
               </strong>
               <span style={{ fontSize: 11.5, color: "#466248" }}>1080×1920 PNG</span>
-            </div>
-            <div style={{ fontSize: 12.5, color: "#6D5E50", marginBottom: 10 }}>
-              定格终章水彩插画、触动你的真实知乎原话与刘看山寄语，生成可收藏竖版明信片。
             </div>
             <div style={{ display: "flex", gap: 12, alignItems: "center", flexWrap: "wrap" }}>
               <button

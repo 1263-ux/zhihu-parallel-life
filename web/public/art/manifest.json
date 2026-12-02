@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "4.0.0",
+  "schemaVersion": "5.0.0",
   "styleAnchor": "docs/assets/art-direction-watercolor.jpg",
   "rendererParityRule": "All watercolor washes, wet-edge rings, and cotton paper grain are baked into raster .jpg/.png pixels. Zero SVG feTurbulence or feDisplacementMap filters are used at runtime, ensuring 100% pixel parity between browser DOM and @remotion/web-renderer (renderMediaOnWeb).",
   "palette": {
@@ -25,7 +25,13 @@
     "file": "liukanshan-placeholder.svg",
     "path": "art/liukanshan-placeholder.svg",
     "postContestFallbackFile": "companion-fox-generic.svg",
-    "postContestFallbackPath": "art/companion-fox-generic.svg"
+    "postContestFallbackPath": "art/companion-fox-generic.svg",
+    "stickers": {
+      "eye-roll": "art/kanshan-eye-roll.svg",
+      "sip-tea": "art/kanshan-sip-tea.svg",
+      "sigh": "art/kanshan-sigh.svg",
+      "soften": "art/kanshan-soften.svg"
+    }
   },
   "flowLoops": [
     "cover-ginkgo",
@@ -150,7 +156,11 @@
         "study-abroad-vs-domestic",
         "bigtech-to-phd"
       ],
-      "cardKind": "crossroad"
+      "cardKind": "crossroad",
+      "washFile": "train-sunset.wash.jpg",
+      "washPath": "art/train-sunset.wash.jpg",
+      "strokesFile": "train-sunset.strokes.json",
+      "strokesPath": "art/train-sunset.strokes.json"
     },
     "crossroad-mist": {
       "tag": "crossroad-mist",
@@ -271,6 +281,267 @@
         "civil-service-vs-private"
       ],
       "cardKind": "reconcile"
+    },
+    "night-desk": {
+      "tag": "night-desk",
+      "title": "凌晨双屏工位与热茶",
+      "file": "night-desk.jpg",
+      "path": "art/night-desk.jpg",
+      "fallbackStill": "art/night-desk.jpg",
+      "washFile": "night-desk.wash.jpg",
+      "washPath": "art/night-desk.wash.jpg",
+      "strokesFile": "night-desk.strokes.json",
+      "strokesPath": "art/night-desk.strokes.json",
+      "hasFlowLoop": false,
+      "flowVideoPath": null,
+      "width": 1280,
+      "height": 720,
+      "dominantTint": "#56718E",
+      "secondaryTint": "#F2BC60",
+      "paperHex": "#FAF6EE",
+      "inkHex": "#3B3128",
+      "cardVariant": "rainnight",
+      "cardKind": "rainnight",
+      "kenBurns": {
+        "fromScale": 1.0,
+        "toScale": 1.05,
+        "panX": -8,
+        "panY": -4
+      },
+      "mood": "alive-sketchbook",
+      "usedInTopics": [
+        "bigtech-to-phd",
+        "tier1-vs-hometown",
+        "civil-service-vs-private"
+      ]
+    },
+    "pack-box": {
+      "tag": "pack-box",
+      "title": "抱纸箱走出写字楼闸机",
+      "file": "pack-box.jpg",
+      "path": "art/pack-box.jpg",
+      "fallbackStill": "art/pack-box.jpg",
+      "washFile": "pack-box.wash.jpg",
+      "washPath": "art/pack-box.wash.jpg",
+      "strokesFile": "pack-box.strokes.json",
+      "strokesPath": "art/pack-box.strokes.json",
+      "hasFlowLoop": false,
+      "flowVideoPath": null,
+      "width": 1280,
+      "height": 720,
+      "dominantTint": "#E9AE48",
+      "secondaryTint": "#647F9B",
+      "paperHex": "#FAF6EE",
+      "inkHex": "#3B3128",
+      "cardVariant": "crossroad",
+      "cardKind": "crossroad",
+      "kenBurns": {
+        "fromScale": 1.0,
+        "toScale": 1.05,
+        "panX": -8,
+        "panY": -4
+      },
+      "mood": "alive-sketchbook",
+      "usedInTopics": [
+        "bigtech-to-phd",
+        "tier1-vs-hometown",
+        "civil-service-vs-private"
+      ]
+    },
+    "lab-lamp": {
+      "tag": "lab-lamp",
+      "title": "深夜绿罩台灯与书卷",
+      "file": "lab-lamp.jpg",
+      "path": "art/lab-lamp.jpg",
+      "fallbackStill": "art/lab-lamp.jpg",
+      "washFile": "lab-lamp.wash.jpg",
+      "washPath": "art/lab-lamp.wash.jpg",
+      "strokesFile": "lab-lamp.strokes.json",
+      "strokesPath": "art/lab-lamp.strokes.json",
+      "hasFlowLoop": false,
+      "flowVideoPath": null,
+      "width": 1280,
+      "height": 720,
+      "dominantTint": "#6E9175",
+      "secondaryTint": "#F2BC5E",
+      "paperHex": "#FAF6EE",
+      "inkHex": "#3B3128",
+      "cardVariant": "glimmer",
+      "cardKind": "glimmer",
+      "kenBurns": {
+        "fromScale": 1.0,
+        "toScale": 1.05,
+        "panX": -8,
+        "panY": -4
+      },
+      "mood": "alive-sketchbook",
+      "usedInTopics": [
+        "bigtech-to-phd",
+        "tier1-vs-hometown",
+        "civil-service-vs-private"
+      ]
+    },
+    "rain-convenience": {
+      "tag": "rain-convenience",
+      "title": "雨夜便利店的一碗热汤",
+      "file": "rain-convenience.jpg",
+      "path": "art/rain-convenience.jpg",
+      "fallbackStill": "art/rain-convenience.jpg",
+      "washFile": "rain-convenience.wash.jpg",
+      "washPath": "art/rain-convenience.wash.jpg",
+      "strokesFile": "rain-convenience.strokes.json",
+      "strokesPath": "art/rain-convenience.strokes.json",
+      "hasFlowLoop": false,
+      "flowVideoPath": null,
+      "width": 1280,
+      "height": 720,
+      "dominantTint": "#F2B857",
+      "secondaryTint": "#4B6682",
+      "paperHex": "#FAF6EE",
+      "inkHex": "#3B3128",
+      "cardVariant": "rainnight",
+      "cardKind": "rainnight",
+      "kenBurns": {
+        "fromScale": 1.0,
+        "toScale": 1.05,
+        "panX": -8,
+        "panY": -4
+      },
+      "mood": "alive-sketchbook",
+      "usedInTopics": [
+        "bigtech-to-phd",
+        "tier1-vs-hometown",
+        "civil-service-vs-private"
+      ]
+    },
+    "morning-window": {
+      "tag": "morning-window",
+      "title": "推开清晨木窗见银杏与阳光",
+      "file": "morning-window.jpg",
+      "path": "art/morning-window.jpg",
+      "fallbackStill": "art/morning-window.jpg",
+      "washFile": "morning-window.wash.jpg",
+      "washPath": "art/morning-window.wash.jpg",
+      "strokesFile": "morning-window.strokes.json",
+      "strokesPath": "art/morning-window.strokes.json",
+      "hasFlowLoop": false,
+      "flowVideoPath": null,
+      "width": 1280,
+      "height": 720,
+      "dominantTint": "#EEC06B",
+      "secondaryTint": "#B5D4E6",
+      "paperHex": "#FAF6EE",
+      "inkHex": "#3B3128",
+      "cardVariant": "reconcile",
+      "cardKind": "reconcile",
+      "kenBurns": {
+        "fromScale": 1.0,
+        "toScale": 1.05,
+        "panX": -8,
+        "panY": -4
+      },
+      "mood": "alive-sketchbook",
+      "usedInTopics": [
+        "bigtech-to-phd",
+        "tier1-vs-hometown",
+        "civil-service-vs-private"
+      ]
+    }
+  },
+  "aliveSketchScenes": {
+    "night-desk": {
+      "sceneTag": "night-desk",
+      "title": "凌晨双屏工位与热茶",
+      "viewBox": "0 0 640 480",
+      "washFile": "night-desk.wash.jpg",
+      "washPath": "art/night-desk.wash.jpg",
+      "strokesFile": "night-desk.strokes.json",
+      "strokesPath": "art/night-desk.strokes.json",
+      "fallbackStill": "art/night-desk.jpg",
+      "strokeCount": 36,
+      "dominantTint": "#56718E",
+      "secondaryTint": "#F2BC60",
+      "cardKind": "rainnight"
+    },
+    "pack-box": {
+      "sceneTag": "pack-box",
+      "title": "抱纸箱走出写字楼闸机",
+      "viewBox": "0 0 640 480",
+      "washFile": "pack-box.wash.jpg",
+      "washPath": "art/pack-box.wash.jpg",
+      "strokesFile": "pack-box.strokes.json",
+      "strokesPath": "art/pack-box.strokes.json",
+      "fallbackStill": "art/pack-box.jpg",
+      "strokeCount": 28,
+      "dominantTint": "#E9AE48",
+      "secondaryTint": "#647F9B",
+      "cardKind": "crossroad"
+    },
+    "lab-lamp": {
+      "sceneTag": "lab-lamp",
+      "title": "深夜绿罩台灯与书卷",
+      "viewBox": "0 0 640 480",
+      "washFile": "lab-lamp.wash.jpg",
+      "washPath": "art/lab-lamp.wash.jpg",
+      "strokesFile": "lab-lamp.strokes.json",
+      "strokesPath": "art/lab-lamp.strokes.json",
+      "fallbackStill": "art/lab-lamp.jpg",
+      "strokeCount": 26,
+      "dominantTint": "#6E9175",
+      "secondaryTint": "#F2BC5E",
+      "cardKind": "glimmer"
+    },
+    "rain-convenience": {
+      "sceneTag": "rain-convenience",
+      "title": "雨夜便利店的一碗热汤",
+      "viewBox": "0 0 640 480",
+      "washFile": "rain-convenience.wash.jpg",
+      "washPath": "art/rain-convenience.wash.jpg",
+      "strokesFile": "rain-convenience.strokes.json",
+      "strokesPath": "art/rain-convenience.strokes.json",
+      "fallbackStill": "art/rain-convenience.jpg",
+      "strokeCount": 26,
+      "dominantTint": "#F2B857",
+      "secondaryTint": "#4B6682",
+      "cardKind": "rainnight"
+    },
+    "train-sunset": {
+      "sceneTag": "train-sunset",
+      "title": "暮色高铁靠窗听歌与远山",
+      "viewBox": "0 0 640 480",
+      "washFile": "train-sunset.wash.jpg",
+      "washPath": "art/train-sunset.wash.jpg",
+      "strokesFile": "train-sunset.strokes.json",
+      "strokesPath": "art/train-sunset.strokes.json",
+      "fallbackStill": "art/train-sunset.jpg",
+      "strokeCount": 26,
+      "dominantTint": "#E39D6E",
+      "secondaryTint": "#6B86A0",
+      "cardKind": "crossroad"
+    },
+    "morning-window": {
+      "sceneTag": "morning-window",
+      "title": "推开清晨木窗见银杏与阳光",
+      "viewBox": "0 0 640 480",
+      "washFile": "morning-window.wash.jpg",
+      "washPath": "art/morning-window.wash.jpg",
+      "strokesFile": "morning-window.strokes.json",
+      "strokesPath": "art/morning-window.strokes.json",
+      "fallbackStill": "art/morning-window.jpg",
+      "strokeCount": 26,
+      "dominantTint": "#EEC06B",
+      "secondaryTint": "#B5D4E6",
+      "cardKind": "reconcile"
+    }
+  },
+  "audio": {
+    "bgmWarmSketchbook": {
+      "file": "bgm-warm-sketchbook.wav",
+      "path": "art/bgm-warm-sketchbook.wav",
+      "durationSeconds": 16.0,
+      "sampleRate": 22050,
+      "channels": 1,
+      "license": "CC0-1.0 Original Procedural Synthesis"
     }
   }
 }

@@ -1,10 +1,10 @@
-# 《如果当初 · 知乎平行人生》产品与技术完整设计方案（v4 收敛定稿）
+# 《如果当初 · 知乎平行人生》产品与技术完整设计方案（v4/v5 终极定稿）
 
 > **赛事**：知乎黑客松 S3｜湾区共创季（提交截止 `2026-12-07 10:00`）  
 > **赛道**：**02 · AI × 陪伴与交互**（互动叙事 × 真实社区声音陪伴 × 刘看山官方 IP）  
-> **核心原则**：**先把一个旗舰议题打磨到极致，再把它沉淀为可复制、可验证的议题包流水线。**  
+> **核心原则**：**先把一个旗舰议题打磨到极致，再把它沉淀为可复制、可验证的议题包流水线；用「零壳层活页手稿 × 落笔成画 × 殊途同归手账 × 带配乐短片」打穿体验峰值。**  
 > **视觉定调**：**风格 A · 暖棉纸水彩手绘绘本**（定调锚点：[art-direction-watercolor.jpg](file:///home/chenfeng/projects/active/zhihu-parallel-life/docs/assets/art-direction-watercolor.jpg)）  
-> **关联文档**：[FLOW_V3_KIT.md](file:///home/chenfeng/projects/active/zhihu-parallel-life/docs/FLOW_V3_KIT.md) · [PORTABILITY_AND_RECIPE.md](file:///home/chenfeng/projects/active/zhihu-parallel-life/docs/PORTABILITY_AND_RECIPE.md) · [manifest.json](file:///home/chenfeng/projects/active/zhihu-parallel-life/assets-pack/manifest.json)
+> **关联文档**：[API_CONTRACT_V5.md](file:///home/chenfeng/projects/active/zhihu-parallel-life/docs/API_CONTRACT_V5.md) · [TEAM_PLAN_V5.md](file:///home/chenfeng/projects/active/zhihu-parallel-life/docs/TEAM_PLAN_V5.md) · [FLOW_V3_KIT.md](file:///home/chenfeng/projects/active/zhihu-parallel-life/docs/FLOW_V3_KIT.md) · [PORTABILITY_AND_RECIPE.md](file:///home/chenfeng/projects/active/zhihu-parallel-life/docs/PORTABILITY_AND_RECIPE.md) · [manifest.json](file:///home/chenfeng/projects/active/zhihu-parallel-life/assets-pack/manifest.json)
 
 ---
 
@@ -159,3 +159,25 @@ zhihu-parallel-life/
 | **V4** | 知乎 AI Works 部署包全链路验证 | `aiworks-bundle.zip` 不含 `node_modules` 与任何密钥，解压启动后 `/` 与 `/api/topics` 返回 HTTP 200 | 12/02–12/03 |
 | **V5** | 在线 AI 闭环延迟与限流降级 | 纠结输入 → 首页出现 `<=5s`；无 Key / 429 / 超时 `<=1s` 无缝降级至本地议题包 | 12/02–12/03 |
 | **V6** | 陌生用户冷启动试玩与最终提报 | **12/04 23:59 前完成官方报名**；**12/05 10:00** 首版上线攒人气；**12/06** 完成 3 人盲测；**12/07 10:00 前** 锁定最终提交 | 12/04–12/07 |
+
+---
+
+## 7. v5 终极打磨升级：零壳层活页手稿 × 落笔成画 × 殊途同归手账 × 带配乐成片
+
+基于实机试玩反馈与 `@remotion/web-renderer@4.0.548` 编译源码实测，v5 在冻结 v4 稳定性底座之上完成了五项决定性体验跃迁（冻结契约见 [API_CONTRACT_V5.md](file:///home/chenfeng/projects/active/zhihu-parallel-life/docs/API_CONTRACT_V5.md)，双人零冲突协作手册见 [TEAM_PLAN_V5.md](file:///home/chenfeng/projects/active/zhihu-parallel-life/docs/TEAM_PLAN_V5.md)）：
+
+1. **Act 0 · 零壳层极简开页（对标 *Florence* / *Paper by FiftyThree*）**：
+   - 封面态彻底隐藏全局导航栏与全部工程徽章（`G0–G3` 门禁账本、议题切换、IP 角色切换与 OAuth 全部收纳入右下角极淡的 **`创作手记 · ⓘ`** 扉页印记抽屉，评委一键可查，读者零干扰）；
+   - 整张 `#FAF6EE` 暖棉纸中央仅呈现 **1 幅无边框主角实景描摹速写（`night-desk`）** + **1 条铅笔底线输入框（`写下你此刻最想写的一句话`）** + 3 行无框轻声示例。
+2. **Act 1 · 钢笔实景描摹（`<AliveSketchScene />` + `<PenNibCursor />`）与看山秒级吐槽**：
+   - 精选打磨 **6 幕有人物温度的动作原画**（`night-desk` 凌晨双屏揉眼、`pack-box` 抱纸箱出闸机、`lab-lamp` 绿罩台灯啃书卷、`rain-convenience` 雨夜便利店捧热汤、`train-sunset` 高铁靠窗听歌、`morning-window` 清晨推窗见银杏）；
+   - 每幕由有序单笔中心线 `<tag>.strokes.json`（含精确弧长采样 `tipPoints`、`pass` 1/2/3 分层笔顺、3 组 `±0.9px` 手绘微颤种子与 `poseOnly: 0|1` 双姿态动作）叠加无黑线羽化湿水彩 `<tag>.wash.jpg`（`62–75KB`）构成：`0–1.25s` 可见钢笔尖沿墨线实时作画 → `0.45–1.55s` 湿水彩晕染 → `1.55s+` 进入 `5fps` 手稿呼吸与双姿态微表演；
+   - 点击任意分支选项瞬间（`0ms`），弹出刘看山 **「嘴硬心软」四态表情贴纸**（`kanshan-{eye-roll,sip-tea,sigh,soften}.svg`）与 `kanshanRoast` 气泡（只调侃处境拉扯，绝不嘲讽人），并通过 `choice.nextSceneTag` 让不同选择拼出 $2^4 = 16$ 种不同动画分镜。
+3. **Act 2 · 摊开式双页《人生手账》与「殊途 · 同归」平行折页**：
+   - 以玩家开场写下的那句话作为手账题名，双页贴有本局走过的 **4 张和纸胶带拍立得手账卡**，点击任意卡片触发 **3D `rotateY(180deg)` 翻背**，查看真实知乎答主昵称（匿名保留 `知乎用户`）、认证、赞数、100% 逐字原话与干净原链；
+   - 手账末尾附 **1 处可掀开的「殊途 · 同归（`ParallelEcho`）」半透明折页**，并置两位做了截然相反选择的真实知乎答主却高度共鸣的深夜感悟，由卸下毒舌的刘看山写下最后一句温柔托底。
+4. **Act 3 · 带原创温暖配乐的分支短片直出（H.264 + AAC `.mp4`）**：
+   - 离线合成 **16.0s 原创 CC0 治愈配乐 `bgm-warm-sketchbook.wav`**（`Fmaj7–Em7–Dm7–Cmaj9` 毛毡钢琴 + 尼龙弦木吉他分解和弦，`22050Hz` 16-bit PCM）；
+   - 利用 `@remotion/web-renderer` 内置 `@mediabunny/aac-encoder`，按玩家本局选出的 4 个 `nextSceneTag` 实时拼装专属动画与原话字幕，浏览器端侧一键导出 **同时包含 `avc1` 视频轨与 `mp4a` AAC 音乐轨** 的竖屏 `.mp4`，首尾呼应 *“这不是别人的故事，也是我们的故事”*。
+5. **题库外「任意一句话 → 实时知乎检索」双轨实证引擎（Track B 并行合流）**：
+   - 命中 3 个精修议题时走满配剧本；当评委输入题库外冷门纠结时，服务端通过 `GET /api/v1/content/zhihu_search` 实时检索并经确定性子串校验提取真实知乎原话动态装订成书（无密钥或限流时 `<15ms` 优雅降级），稳守 **40% AI 场景价值** 与 **100% 零幻觉底线**。

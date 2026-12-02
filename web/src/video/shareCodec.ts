@@ -30,35 +30,37 @@ type CompactCardTuple = [
   number, // 6: votes
   string, // 7: sentiment (p|n|u)
   string, // 8: stance (g|s|m)
-  string, // 9: sceneTag
+  string, // 9: sceneTag (chosen nextSceneTag!)
 ];
 
-type CompactReplayTuple = [
+type CompactReplayTupleV2 = [
   1,
   string, // 1: topicId
   string, // 2: topicTitle
-  string, // 3: dilemma
+  string, // 3: openingLine / dilemma
   string, // 4: stageLabel
   string, // 5: endingTitle
   string, // 6: endingStance
   string, // 7: closingQuote
-  string, // 8: kanshanReflection
+  string, // 8: kanshanGentleLine / kanshanReflection
   [number, number, number, number], // 9: stamps
   [number, number, number, number], // 10: spectrum [total, median, max, whisper]
   CompactCardTuple[], // 11: cards
 ];
 
 export function encodeReplayHash(payload: ReplayPayload): string {
-  const tuple: CompactReplayTuple = [
+  const opening = payload.openingLine || payload.dilemma;
+  const gentle = payload.kanshanGentleLine || payload.kanshanReflection;
+  const tuple: CompactReplayTupleV2 = [
     1,
     payload.topicId,
     payload.topicTitle,
-    payload.dilemma.slice(0, 90),
+    opening.slice(0, 96),
     payload.stageLabel.slice(0, 48),
     payload.endingTitle.slice(0, 48),
     payload.endingStance,
     payload.closingQuote.slice(0, 110),
-    payload.kanshanReflection.slice(0, 140),
+    gentle.slice(0, 140),
     [
       payload.stamps.savings,
       payload.stamps.passion,
@@ -77,7 +79,7 @@ export function encodeReplayHash(payload: ReplayPayload): string {
       c.choiceLabel.slice(0, 44),
       c.eventTitle.slice(0, 28),
       c.quote.slice(0, 96),
-      c.authorName.slice(0, 20),
+      (c.authorName || "知乎用户").slice(0, 20),
       c.votes,
       c.sentiment === "positive" ? "p" : c.sentiment === "negative" ? "n" : "u",
       c.stance === "go" ? "g" : c.stance === "stay" ? "s" : "m",
@@ -100,7 +102,7 @@ export function decodeReplayHash(hashOrToken: string): ReplayPayload | null {
 
     const bytes = fromBase64Url(token);
     const json = new TextDecoder().decode(bytes);
-    const parsed = JSON.parse(json) as CompactReplayTuple;
+    const parsed = JSON.parse(json) as CompactReplayTupleV2;
     if (!Array.isArray(parsed) || parsed[0] !== 1) return null;
 
     const toStance = (s: string): Stance =>
@@ -112,32 +114,44 @@ export function decodeReplayHash(hashOrToken: string): ReplayPayload | null {
       choiceLabel: String(t[2] ?? ""),
       eventTitle: String(t[3] ?? ""),
       quote: String(t[4] ?? ""),
-      authorName: String(t[5] ?? "知乎答主"),
+      authorName: String(t[5] || "知乎用户"),
       votes: Number(t[6] ?? 0),
       sentiment: t[7] === "p" ? "positive" : t[7] === "n" ? "negative" : "neutral",
       stance: toStance(String(t[8] ?? "m")),
-      sceneTag: String(t[9] ?? "cover-ginkgo"),
+      sceneTag: String(t[9] ?? "night-desk"),
     }));
+
+    const openingLine = String(parsed[3] ?? "");
+    const kanshanLine = String(parsed[8] ?? "");
 
     return {
       v: 1,
       topicId: String(parsed[1] ?? "bigtech-to-phd"),
       topicTitle: String(parsed[2] ?? "大厂裸辞读博"),
-      dilemma: String(parsed[3] ?? ""),
+      dilemma: openingLine,
+      openingLine,
       stageLabel: String(parsed[4] ?? ""),
       endingTitle: String(parsed[5] ?? "平行终章"),
       endingStance: toStance(String(parsed[6] ?? "mixed")),
       closingQuote: String(parsed[7] ?? ""),
-      kanshanReflection: String(parsed[8] ?? ""),
+      kanshanReflection: kanshanLine,
+      kanshanGentleLine: kanshanLine,
+      chosenSceneTags: cards.map((c) => c.sceneTag),
+      chosenQuotes: cards.map((c) => ({
+        quote: c.quote,
+        authorName: c.authorName,
+        votes: c.votes,
+        stage: c.stage,
+      })),
       stamps: {
-        savings: Number(parsed[9]?.[0] ?? 3),
-        passion: Number(parsed[9]?.[1] ?? 3),
-        timeline: Number(parsed[9]?.[2] ?? 3),
-        fallback: Number(parsed[9]?.[3] ?? 3),
+        savings: Number(parsed[9]?.[0] ?? 68),
+        passion: Number(parsed[9]?.[1] ?? 66),
+        timeline: Number(parsed[9]?.[2] ?? 62),
+        fallback: Number(parsed[9]?.[3] ?? 65),
       },
       spectrumStats: {
-        total: Number(parsed[10]?.[0] ?? 12),
-        medianVotes: Number(parsed[10]?.[1] ?? 12),
+        total: Number(parsed[10]?.[0] ?? 16),
+        medianVotes: Number(parsed[10]?.[1] ?? 14),
         maxVotes: Number(parsed[10]?.[2] ?? 813),
         whisperCount: Number(parsed[10]?.[3] ?? 8),
       },

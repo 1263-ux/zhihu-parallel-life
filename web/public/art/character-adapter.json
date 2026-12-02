@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.0.0",
+  "schemaVersion": "2.0.0",
   "activeProfile": "hackathon-liukanshan",
   "profiles": {
     "hackathon-liukanshan": {
@@ -24,6 +24,12 @@
         "scope": "知乎黑客松 S3 参赛期间限定使用",
         "commercialUseAllowed": false,
         "mustSwapBeforeCommercial": true
+      },
+      "roastStickers": {
+        "eye-roll": "art/kanshan-eye-roll.svg",
+        "sip-tea": "art/kanshan-sip-tea.svg",
+        "sigh": "art/kanshan-sigh.svg",
+        "soften": "art/kanshan-soften.svg"
       }
     },
     "post-contest-open": {
@@ -39,6 +45,12 @@
         "scope": "开源与赛后通用部署",
         "commercialUseAllowed": true,
         "mustSwapBeforeCommercial": false
+      },
+      "roastStickers": {
+        "eye-roll": "art/companion-fox-generic.svg",
+        "sip-tea": "art/companion-fox-generic.svg",
+        "sigh": "art/companion-fox-generic.svg",
+        "soften": "art/companion-fox-generic.svg"
       }
     }
   }

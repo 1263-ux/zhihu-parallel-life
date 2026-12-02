@@ -1,0 +1,82 @@
+name: CI · Gates, Engine & Web Build
+
+on:
+  push:
+    branches: ["main", "feat/**", "fix/**"]
+  pull_request:
+    branches: ["main"]
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Validate Packs (G0-G3), Server Suite (V5), Secret Scan & Web Build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22 LTS
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: web/package-lock.json
+
+      - name: Security & Forbidden-Artifact Scan
+        run: |
+          python3 - <<'PY'
+          import os, re, subprocess, sys
+
+          tracked = subprocess.check_output(["git", "ls-files"], text=True).splitlines()
+          bad_path_patterns = [
+              re.compile(r"(^|/)node_modules(/|$)"),
+              re.compile(r"(^|/)dist(/|$)"),
+              re.compile(r"(^|/)\.env($|\.(?!example$))"),
+              re.compile(r"\.tsbuildinfo$"),
+              re.compile(r"^deploy/staging(/|$)"),
+              re.compile(r"\.zip$"),
+          ]
+          bad_paths = [p for p in tracked if any(r.search(p) for r in bad_path_patterns)]
+          if bad_paths:
+              print("Forbidden tracked files detected:", bad_paths)
+              sys.exit(1)
+
+          secret_patterns = [
+              re.compile(r"sk-[A-Za-z0-9]{20,}"),
+              re.compile(r"ZHIHU_ACCESS_SECRET[ \t]*=[ \t]*['\"]?[A-Za-z0-9_\-]{12,}"),
+              re.compile(r"LLM_API_KEY[ \t]*=[ \t]*['\"]?[A-Za-z0-9_\-]{12,}"),
+              re.compile(r"ZHIHU_CLIENT_SECRET[ \t]*=[ \t]*['\"]?[A-Za-z0-9_\-]{12,}"),
+              re.compile(r"ZHIHU_OAUTH_APP_KEY[ \t]*=[ \t]*['\"]?[A-Za-z0-9_\-]{12,}"),
+          ]
+          binary_exts = (".jpg", ".jpeg", ".png", ".webp", ".gif", ".ico", ".mp4", ".webm", ".wav", ".mp3", ".ogg", ".woff", ".woff2")
+          hits = []
+          for p in tracked:
+              if p.lower().endswith(binary_exts) or not os.path.isfile(p):
+                  continue
+              with open(p, "r", encoding="utf-8", errors="ignore") as f:
+                  text = f.read()
+              for pat in secret_patterns:
+                  if pat.search(text):
+                      hits.append((p, pat.pattern))
+          if hits:
+              print("Potential hardcoded secrets detected in:", [h[0] for h in hits])
+              sys.exit(2)
+          print(f"Security scan PASS across {len(tracked)} tracked files (0 secrets, 0 forbidden artifacts).")
+          PY
+
+      - name: Validate Topic Packs (G0-G3 Deterministic Gates)
+        run: node scripts/validate-pack.mjs
+
+      - name: Run Backend Engine, Independent Judge & OAuth Suite (V5)
+        run: node server/test.mjs
+
+      - name: Install & Build Frontend Picture Book + Remotion Studio (web/)
+        working-directory: web
+        run: |
+          npm ci
+          npm run build

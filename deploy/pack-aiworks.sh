@@ -176,16 +176,18 @@ fi
 mkdir -p "${STAGE_DIR}/web/dist/topics"
 cp -R "${STAGE_DIR}/topics/." "${STAGE_DIR}/web/dist/topics/"
 
-# Bundle raster watercolor art into web/dist/art if not already copied into web/dist/art
+# Bundle raster watercolor art, stroke rigs, stickers & BGM audio into web/dist/art
 if [[ -d "${ROOT_DIR}/assets-pack" ]]; then
   mkdir -p "${STAGE_DIR}/web/dist/art"
-  for f in "${ROOT_DIR}/assets-pack"/*.{jpg,png,svg,json}; do
+  shopt -s nullglob
+  for f in "${ROOT_DIR}/assets-pack"/*.{jpg,png,svg,json,wav,mp3,ogg,m4a}; do
     [[ -f "$f" ]] || continue
     base="$(basename "$f")"
     if [[ ! -f "${STAGE_DIR}/web/dist/art/${base}" ]]; then
       cp "$f" "${STAGE_DIR}/web/dist/art/${base}"
     fi
   done
+  shopt -u nullglob
 fi
 
 # Bundle compressed Flow MP4 loops if present in media/flow

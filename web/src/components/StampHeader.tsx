@@ -93,19 +93,27 @@ export const StampHeader: React.FC<StampHeaderProps> = ({
             }}
             title={`${meta.label}（${meta.subtitle}）：${score}`}
           >
-            <div>
-              <div style={{ display: "flex", alignItems: "center", gap: 5 }}>
+            <div style={{ minWidth: 0 }}>
+              <div
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  gap: 5,
+                  whiteSpace: "nowrap",
+                }}
+              >
                 <span
                   style={{
                     fontFamily: "var(--font-serif)",
                     fontWeight: 700,
                     fontSize: 14,
                     color: "#3B3128",
+                    whiteSpace: "nowrap",
                   }}
                 >
                   {meta.label}
                 </span>
-                <span style={{ fontSize: 11.5, color: "#6D5E50" }}>
+                <span style={{ fontSize: 11.5, color: "#6D5E50", whiteSpace: "nowrap" }}>
                   · {describeTier(clamped)}
                 </span>
                 {changed && (
@@ -114,13 +122,21 @@ export const StampHeader: React.FC<StampHeaderProps> = ({
                       fontSize: 11,
                       fontWeight: 700,
                       color: delta > 0 ? "#9C6514" : "#557184",
+                      whiteSpace: "nowrap",
                     }}
                   >
                     {delta > 0 ? `+${delta}` : delta}
                   </span>
                 )}
               </div>
-              <div style={{ fontSize: 11, color: "#8E7E6E", marginTop: 2 }}>
+              <div
+                style={{
+                  fontSize: 11,
+                  color: "#8E7E6E",
+                  marginTop: 2,
+                  whiteSpace: "nowrap",
+                }}
+              >
                 {meta.subtitle} · {score}
               </div>
             </div>

@@ -65,3 +65,18 @@ kill "${SERVER_PID}"
 | `ZHIHU_CLIENT_SECRET` | 可选 | 知乎黑客松 OAuth `app_key`（兼容 `ZHIHU_OAUTH_APP_KEY`） |
 | `ZHIHU_REDIRECT_URI` | 可选 | 知乎赛事后台登记的完整 HTTPS 回调地址 `/api/auth/zhihu/callback` |
 | `SESSION_SECRET` | 可选 | 无状态 `HttpOnly` 会话 Cookie 签名密钥 |
+
+---
+
+## 4. GitHub 双人 + Agent 零冲突协作工具 (v5)
+
+- **GitHub Actions 自动门禁 (`.github/workflows/ci.yml`)**：每次 `push` / `pull_request` 自动运行密钥与违禁产物扫描、`node scripts/validate-pack.mjs`（G0–G3 逐字门禁）、`node server/test.mjs`（V5 路由与独立裁判单测）以及 `cd web && npm ci && npm run build`。
+- **一键创建 Track B1–B4 & Track A1–A4 协作 Issues (`deploy/publish-v5-issues.sh`)**：
+  - 本地安全预览（默认 `--dry-run`，零远端请求）：
+    ```bash
+    bash deploy/publish-v5-issues.sh --dry-run
+    ```
+  - 确认无误后推送至远端 GitHub Issues（需已登录 `gh auth status`）：
+    ```bash
+    bash deploy/publish-v5-issues.sh --apply
+    ```

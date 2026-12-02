@@ -41,12 +41,12 @@ function syncWorkspaceAssetsToPublic(): void {
     fs.copyFileSync(anchorArt, coverArt);
   }
 
-  // 2. Sync raster illustrations & manifest from atelier's assets-pack/
+  // 2. Sync raster illustrations, stroke rigs, audio & manifest from atelier's assets-pack/
   const assetsPackDir = path.join(REPO_ROOT, "assets-pack");
   copyDirRecursive(
     assetsPackDir,
     artDir,
-    new Set([".jpg", ".jpeg", ".png", ".webp", ".svg", ".json"]),
+    new Set([".jpg", ".jpeg", ".png", ".webp", ".svg", ".json", ".wav", ".mp3", ".ogg", ".m4a"]),
   );
 
   // 3. Sync optional Google Flow MP4 loops from media/flow/
