@@ -1,0 +1,98 @@
+{
+  "topicId": "tier1-vs-hometown",
+  "tier": "light",
+  "playable": true,
+  "validatedAt": "2026-12-01T17:15:01.970Z",
+  "overallPass": true,
+  "passedAll": true,
+  "gates": {
+    "G0": {
+      "pass": true,
+      "passed": true,
+      "corpusCount": 37,
+      "minRequired": 20,
+      "distinctSources": 32,
+      "distinctQuestions": 32,
+      "lowVoteLe20Count": 28,
+      "highVoteGe50Count": 6,
+      "minVotes": 0,
+      "medianVotes": 3,
+      "maxVotes": 217,
+      "details": []
+    },
+    "G1": {
+      "pass": true,
+      "rawExtractedTotal": 70,
+      "rawGatePassed": 70,
+      "rawGatePassRate": 1,
+      "shippedEventsCount": 56,
+      "shippedVerbatimRate": 1,
+      "shippedLiteralSubstringRate": 1,
+      "stagesCovered": 4,
+      "stageCounts": {
+        "决定前": 17,
+        "第1年": 25,
+        "第2-3年": 3,
+        "毕业/结局": 0,
+        "之后": 11
+      },
+      "stanceCounts": {
+        "go": 14,
+        "stay": 38,
+        "mixed": 4
+      },
+      "stanceRatios": {
+        "go": 0.25,
+        "stay": 0.679,
+        "mixed": 0.071
+      },
+      "details": [],
+      "passed": true,
+      "verifiedEvents": 56,
+      "passRate": 1,
+      "goRatio": 0.25,
+      "stayRatio": 0.679
+    },
+    "G2": {
+      "pass": true,
+      "pageCount": 4,
+      "choicesPerPage": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "trajectoriesSimulated": 16,
+      "reachableEndingsCount": 3,
+      "reachablePathsByEnding": {
+        "ending-go": 5,
+        "ending-mixed": 6,
+        "ending-stay": 5
+      },
+      "allCitedEventsExist": true,
+      "citesBothHighAndLowVotes": true,
+      "judgeZeroFabricatedQuotes": true,
+      "judgeZeroPreachyVerdicts": true,
+      "spectrumValid": true,
+      "assetsValid": true,
+      "judgeViolations": [],
+      "details": [],
+      "passed": true,
+      "pages": 4,
+      "reachableEndings": 3,
+      "judgeViolationsCount": 0
+    },
+    "G3": {
+      "pass": true,
+      "allUrlsValidZhihu": true,
+      "zeroUtmParams": true,
+      "zeroAuthorImpersonation": true,
+      "zeroSecrets": true,
+      "zeroFakePopulationStats": true,
+      "violations": [],
+      "passed": true,
+      "cleanUrls": true,
+      "nonImpersonation": true
+    }
+  }
+}

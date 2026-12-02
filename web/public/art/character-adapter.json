@@ -1,0 +1,45 @@
+{
+  "schemaVersion": "1.0.0",
+  "activeProfile": "hackathon-liukanshan",
+  "profiles": {
+    "hackathon-liukanshan": {
+      "id": "liukanshan",
+      "displayName": "刘看山",
+      "roleTitle": "声音光谱观察员",
+      "credo": "只评判证据，不评判选择。",
+      "avatarPath": "art/liukanshan-placeholder.svg",
+      "officialDropInSlots": {
+        "turnaroundSource": "看山三视图.zip (飞书 S3 开发者手册附件)",
+        "motionSource": "刘看山动态.zip (飞书 S3 开发者手册附件)",
+        "expressions": {
+          "idle": "art/liukanshan-placeholder.svg",
+          "curious": "art/liukanshan-placeholder.svg",
+          "gentle": "art/liukanshan-placeholder.svg",
+          "spectrum": "art/liukanshan-placeholder.svg"
+        }
+      },
+      "themeAccentHex": "#6E8CA0",
+      "license": {
+        "owner": "知乎 (Zhihu Inc.)",
+        "scope": "知乎黑客松 S3 参赛期间限定使用",
+        "commercialUseAllowed": false,
+        "mustSwapBeforeCommercial": true
+      }
+    },
+    "post-contest-open": {
+      "id": "paper-kite",
+      "displayName": "纸鸢向导",
+      "roleTitle": "平行书签观察员",
+      "credo": "只呈现样本，不替你做决定。",
+      "avatarPath": "art/companion-fox-generic.svg",
+      "officialDropInSlots": null,
+      "themeAccentHex": "#D9A441",
+      "license": {
+        "owner": "Project Authors (MIT / CC-BY-4.0)",
+        "scope": "开源与赛后通用部署",
+        "commercialUseAllowed": true,
+        "mustSwapBeforeCommercial": false
+      }
+    }
+  }
+}

@@ -1,0 +1,673 @@
+{
+  "version": "1.0.0",
+  "generatedAt": "2026-12-01T17:15:02.014Z",
+  "topics": [
+    {
+      "id": "bigtech-to-phd",
+      "tier": "flagship",
+      "playable": true,
+      "title": "大厂裸辞读博",
+      "subtitle": "放弃年薪与职级，重返象牙塔的 4–6 年真实账本",
+      "tags": [
+        "职场突围",
+        "大龄读博",
+        "沉没成本",
+        "学术理想"
+      ],
+      "stances": {
+        "go": "出发读博派 · 趁青壮年追逐学术与人生自主",
+        "stay": "留守深耕派 · 正视延毕降薪守住现金流与赛道",
+        "mixed": "清醒折中派 · 算清底气与退出机制再决定启程"
+      },
+      "coverScene": "cover-ginkgo",
+      "sceneTags": [
+        "cover-ginkgo",
+        "office-rain",
+        "campus-dusk",
+        "library-lamp",
+        "crossroad-mist",
+        "ending-morning"
+      ],
+      "sampleDilemmas": [
+        "30岁在大厂做算法天天熬夜迭代，手里攒了点钱，要不要裸辞去读博换条赛道？",
+        "工作四年拿到了985博士录取，舍不得现在的年薪又怕以后后悔，该怎么选？",
+        "想逃离互联网内卷去高校当老师，大龄辞职读博真的是避风港吗？"
+      ],
+      "eventCount": 88,
+      "corpusCount": 47,
+      "scorecard": {
+        "topicId": "bigtech-to-phd",
+        "tier": "flagship",
+        "overallPass": true,
+        "passedAll": true,
+        "gates": {
+          "G0": {
+            "pass": true,
+            "passed": true,
+            "corpusCount": 47,
+            "minRequired": 30,
+            "distinctSources": 41,
+            "distinctQuestions": 41,
+            "lowVoteLe20Count": 26,
+            "highVoteGe50Count": 16,
+            "minVotes": 0,
+            "medianVotes": 19,
+            "maxVotes": 1460,
+            "details": []
+          },
+          "G1": {
+            "pass": true,
+            "rawExtractedTotal": 114,
+            "rawGatePassed": 110,
+            "rawGatePassRate": 0.9649,
+            "shippedEventsCount": 88,
+            "shippedVerbatimRate": 1,
+            "shippedLiteralSubstringRate": 1,
+            "stagesCovered": 5,
+            "stageCounts": {
+              "决定前": 48,
+              "第1年": 12,
+              "第2-3年": 7,
+              "毕业/结局": 6,
+              "之后": 15
+            },
+            "stanceCounts": {
+              "go": 23,
+              "stay": 48,
+              "mixed": 17
+            },
+            "stanceRatios": {
+              "go": 0.261,
+              "stay": 0.545,
+              "mixed": 0.193
+            },
+            "details": [],
+            "passed": true,
+            "verifiedEvents": 88,
+            "passRate": 1,
+            "goRatio": 0.261,
+            "stayRatio": 0.545
+          },
+          "G2": {
+            "pass": true,
+            "pageCount": 4,
+            "choicesPerPage": [
+              2,
+              2,
+              2,
+              2
+            ],
+            "trajectoriesSimulated": 16,
+            "reachableEndingsCount": 3,
+            "reachablePathsByEnding": {
+              "ending-go": 5,
+              "ending-mixed": 6,
+              "ending-stay": 5
+            },
+            "allCitedEventsExist": true,
+            "citesBothHighAndLowVotes": true,
+            "judgeZeroFabricatedQuotes": true,
+            "judgeZeroPreachyVerdicts": true,
+            "spectrumValid": true,
+            "assetsValid": true,
+            "judgeViolations": [],
+            "details": [],
+            "passed": true,
+            "pages": 4,
+            "reachableEndings": 3,
+            "judgeViolationsCount": 0
+          },
+          "G3": {
+            "pass": true,
+            "allUrlsValidZhihu": true,
+            "zeroUtmParams": true,
+            "zeroAuthorImpersonation": true,
+            "zeroSecrets": true,
+            "zeroFakePopulationStats": true,
+            "violations": [],
+            "passed": true,
+            "cleanUrls": true,
+            "nonImpersonation": true
+          }
+        },
+        "corpusCount": 47,
+        "eventCount": 88,
+        "rawGatePassRate": 0.9649,
+        "shippedVerbatimRate": 1,
+        "stanceRatios": {
+          "go": 0.261,
+          "stay": 0.545,
+          "mixed": 0.193
+        },
+        "medianVotes": 19,
+        "maxVotes": 1460
+      }
+    },
+    {
+      "id": "tier1-vs-hometown",
+      "tier": "light",
+      "playable": true,
+      "title": "留一线（北上广深）vs 回老家",
+      "subtitle": "机会密度与生活成本的拉锯战，转身或留下的人三年后怎么样了？",
+      "tags": [
+        "城市选择",
+        "逃离北上广",
+        "返乡定居",
+        "生活成本"
+      ],
+      "stances": {
+        "go": "转身返乡派 · 告别高房价换取生活从容度",
+        "stay": "留守一线派 · 珍惜透明规则与高密度机会",
+        "mixed": "双城折中派 · 一线攒筹码再向省会软着陆"
+      },
+      "coverScene": "train-sunset",
+      "sceneTags": [
+        "train-sunset",
+        "office-rain",
+        "hometown-evening",
+        "crossroad-mist",
+        "ending-morning"
+      ],
+      "sampleDilemmas": [
+        "在深圳工作五年还是攒不够首付，回省会老家能全款买房但薪资腰斩，该走吗？",
+        "北漂每天通勤两小时身体吃不消，可老家几乎没有对口岗位，留还是回？",
+        "30岁站在结婚定居的节点，留在一线拼上限还是回老家换松弛感？"
+      ],
+      "eventCount": 56,
+      "corpusCount": 37,
+      "scorecard": {
+        "topicId": "tier1-vs-hometown",
+        "tier": "light",
+        "overallPass": true,
+        "passedAll": true,
+        "gates": {
+          "G0": {
+            "pass": true,
+            "passed": true,
+            "corpusCount": 37,
+            "minRequired": 20,
+            "distinctSources": 32,
+            "distinctQuestions": 32,
+            "lowVoteLe20Count": 28,
+            "highVoteGe50Count": 6,
+            "minVotes": 0,
+            "medianVotes": 3,
+            "maxVotes": 217,
+            "details": []
+          },
+          "G1": {
+            "pass": true,
+            "rawExtractedTotal": 70,
+            "rawGatePassed": 70,
+            "rawGatePassRate": 1,
+            "shippedEventsCount": 56,
+            "shippedVerbatimRate": 1,
+            "shippedLiteralSubstringRate": 1,
+            "stagesCovered": 4,
+            "stageCounts": {
+              "决定前": 17,
+              "第1年": 25,
+              "第2-3年": 3,
+              "毕业/结局": 0,
+              "之后": 11
+            },
+            "stanceCounts": {
+              "go": 14,
+              "stay": 38,
+              "mixed": 4
+            },
+            "stanceRatios": {
+              "go": 0.25,
+              "stay": 0.679,
+              "mixed": 0.071
+            },
+            "details": [],
+            "passed": true,
+            "verifiedEvents": 56,
+            "passRate": 1,
+            "goRatio": 0.25,
+            "stayRatio": 0.679
+          },
+          "G2": {
+            "pass": true,
+            "pageCount": 4,
+            "choicesPerPage": [
+              2,
+              2,
+              2,
+              2
+            ],
+            "trajectoriesSimulated": 16,
+            "reachableEndingsCount": 3,
+            "reachablePathsByEnding": {
+              "ending-go": 5,
+              "ending-mixed": 6,
+              "ending-stay": 5
+            },
+            "allCitedEventsExist": true,
+            "citesBothHighAndLowVotes": true,
+            "judgeZeroFabricatedQuotes": true,
+            "judgeZeroPreachyVerdicts": true,
+            "spectrumValid": true,
+            "assetsValid": true,
+            "judgeViolations": [],
+            "details": [],
+            "passed": true,
+            "pages": 4,
+            "reachableEndings": 3,
+            "judgeViolationsCount": 0
+          },
+          "G3": {
+            "pass": true,
+            "allUrlsValidZhihu": true,
+            "zeroUtmParams": true,
+            "zeroAuthorImpersonation": true,
+            "zeroSecrets": true,
+            "zeroFakePopulationStats": true,
+            "violations": [],
+            "passed": true,
+            "cleanUrls": true,
+            "nonImpersonation": true
+          }
+        },
+        "corpusCount": 37,
+        "eventCount": 56,
+        "rawGatePassRate": 1,
+        "shippedVerbatimRate": 1,
+        "stanceRatios": {
+          "go": 0.25,
+          "stay": 0.679,
+          "mixed": 0.071
+        },
+        "medianVotes": 3,
+        "maxVotes": 217
+      }
+    },
+    {
+      "id": "civil-service-vs-private",
+      "tier": "light",
+      "playable": true,
+      "title": "应届考公 vs 进私企",
+      "subtitle": "体制内的确定性与市场化的高弹性，三年后谁更从容？",
+      "tags": [
+        "应届择业",
+        "考公上岸",
+        "互联网私企",
+        "职业稳定性"
+      ],
+      "stances": {
+        "go": "奔赴体制派 · 锁定应届窗口与长期确定性底座",
+        "stay": "闯荡市场派 · 趁年轻在私企大厂攒高薪与硬本领",
+        "mixed": "两手准备派 · 拒绝全职裸考赌博保住双向选择"
+      },
+      "coverScene": "cover-ginkgo",
+      "sceneTags": [
+        "cover-ginkgo",
+        "library-lamp",
+        "office-rain",
+        "crossroad-mist",
+        "ending-morning"
+      ],
+      "sampleDilemmas": [
+        "应届生手里捏着30万互联网offer，父母却坚持让我趁应届身份考公，怎么选？",
+        "放弃高薪技术岗去市直机关拿稳当工资，三年后会羡慕留在外面的同学吗？",
+        "全职备考还是先去私企上班边干边考？怕错过应届红利又怕脱产陪跑。"
+      ],
+      "eventCount": 48,
+      "corpusCount": 39,
+      "scorecard": {
+        "topicId": "civil-service-vs-private",
+        "tier": "light",
+        "overallPass": true,
+        "passedAll": true,
+        "gates": {
+          "G0": {
+            "pass": true,
+            "passed": true,
+            "corpusCount": 39,
+            "minRequired": 20,
+            "distinctSources": 36,
+            "distinctQuestions": 36,
+            "lowVoteLe20Count": 32,
+            "highVoteGe50Count": 7,
+            "minVotes": 0,
+            "medianVotes": 3,
+            "maxVotes": 3527,
+            "details": []
+          },
+          "G1": {
+            "pass": true,
+            "rawExtractedTotal": 75,
+            "rawGatePassed": 75,
+            "rawGatePassRate": 1,
+            "shippedEventsCount": 48,
+            "shippedVerbatimRate": 1,
+            "shippedLiteralSubstringRate": 1,
+            "stagesCovered": 5,
+            "stageCounts": {
+              "决定前": 24,
+              "第1年": 6,
+              "第2-3年": 4,
+              "毕业/结局": 4,
+              "之后": 10
+            },
+            "stanceCounts": {
+              "go": 12,
+              "stay": 32,
+              "mixed": 4
+            },
+            "stanceRatios": {
+              "go": 0.25,
+              "stay": 0.667,
+              "mixed": 0.083
+            },
+            "details": [],
+            "passed": true,
+            "verifiedEvents": 48,
+            "passRate": 1,
+            "goRatio": 0.25,
+            "stayRatio": 0.667
+          },
+          "G2": {
+            "pass": true,
+            "pageCount": 4,
+            "choicesPerPage": [
+              2,
+              2,
+              2,
+              2
+            ],
+            "trajectoriesSimulated": 16,
+            "reachableEndingsCount": 3,
+            "reachablePathsByEnding": {
+              "ending-go": 5,
+              "ending-mixed": 6,
+              "ending-stay": 5
+            },
+            "allCitedEventsExist": true,
+            "citesBothHighAndLowVotes": true,
+            "judgeZeroFabricatedQuotes": true,
+            "judgeZeroPreachyVerdicts": true,
+            "spectrumValid": true,
+            "assetsValid": true,
+            "judgeViolations": [],
+            "details": [],
+            "passed": true,
+            "pages": 4,
+            "reachableEndings": 3,
+            "judgeViolationsCount": 0
+          },
+          "G3": {
+            "pass": true,
+            "allUrlsValidZhihu": true,
+            "zeroUtmParams": true,
+            "zeroAuthorImpersonation": true,
+            "zeroSecrets": true,
+            "zeroFakePopulationStats": true,
+            "violations": [],
+            "passed": true,
+            "cleanUrls": true,
+            "nonImpersonation": true
+          }
+        },
+        "corpusCount": 39,
+        "eventCount": 48,
+        "rawGatePassRate": 1,
+        "shippedVerbatimRate": 1,
+        "stanceRatios": {
+          "go": 0.25,
+          "stay": 0.667,
+          "mixed": 0.083
+        },
+        "medianVotes": 3,
+        "maxVotes": 3527
+      }
+    },
+    {
+      "id": "pivot-to-ai",
+      "tier": "showcase",
+      "playable": false,
+      "title": "传统行业 / 零基础转行做 AI",
+      "subtitle": "风口红利还是焦虑收割？普通人转 AI 的真实落地路径",
+      "tags": [
+        "跨界转行",
+        "人工智能",
+        "大模型",
+        "职业转型"
+      ],
+      "stances": {
+        "go": "躬身入局派 · 切入AI工程与行业落地完成转型",
+        "stay": "守正赋能派 · 把AI当作深耕原行业的放大器",
+        "mixed": "渐进试水派 · 边在岗做AI项目验证反馈再跨界"
+      },
+      "coverScene": "campus-dusk",
+      "sceneTags": [
+        "campus-dusk",
+        "library-lamp",
+        "office-rain",
+        "ending-morning"
+      ],
+      "sampleDilemmas": [
+        "传统工科工作三年，现在自学大模型应用转行AI还来得及吗？",
+        "零基础报班转AI是真有机会，还是培训机构的焦虑收割？"
+      ],
+      "eventCount": 0,
+      "corpusCount": 29,
+      "scorecard": {
+        "topicId": "pivot-to-ai",
+        "tier": "showcase",
+        "overallPass": true,
+        "passedAll": true,
+        "gates": {
+          "G0": {
+            "pass": true,
+            "passed": true,
+            "corpusCount": 29,
+            "minRequired": 20,
+            "distinctSources": 27,
+            "distinctQuestions": 27,
+            "lowVoteLe20Count": 24,
+            "highVoteGe50Count": 3,
+            "minVotes": 0,
+            "medianVotes": 1,
+            "maxVotes": 1551,
+            "details": []
+          },
+          "G1": {
+            "pass": null,
+            "rawExtractedTotal": 0,
+            "rawGatePassed": 0,
+            "rawGatePassRate": null,
+            "shippedEventsCount": 0,
+            "shippedVerbatimRate": null,
+            "shippedLiteralSubstringRate": null,
+            "stagesCovered": 0,
+            "stageCounts": {},
+            "stanceCounts": {
+              "go": 0,
+              "stay": 0,
+              "mixed": 0
+            },
+            "stanceRatios": {
+              "go": 0,
+              "stay": 0,
+              "mixed": 0
+            },
+            "details": [],
+            "passed": null,
+            "verifiedEvents": 0,
+            "passRate": null,
+            "goRatio": 0,
+            "stayRatio": 0
+          },
+          "G2": {
+            "pass": null,
+            "pageCount": 0,
+            "choicesPerPage": [],
+            "trajectoriesSimulated": 0,
+            "reachableEndingsCount": 0,
+            "reachablePathsByEnding": {},
+            "allCitedEventsExist": false,
+            "citesBothHighAndLowVotes": false,
+            "judgeZeroFabricatedQuotes": false,
+            "judgeZeroPreachyVerdicts": false,
+            "spectrumValid": false,
+            "assetsValid": false,
+            "judgeViolations": [],
+            "details": [],
+            "passed": null,
+            "pages": 0,
+            "reachableEndings": 0,
+            "judgeViolationsCount": 0
+          },
+          "G3": {
+            "pass": true,
+            "allUrlsValidZhihu": true,
+            "zeroUtmParams": true,
+            "zeroAuthorImpersonation": true,
+            "zeroSecrets": true,
+            "zeroFakePopulationStats": true,
+            "violations": [],
+            "passed": true,
+            "cleanUrls": true,
+            "nonImpersonation": true
+          }
+        },
+        "corpusCount": 29,
+        "eventCount": 0,
+        "rawGatePassRate": null,
+        "shippedVerbatimRate": null,
+        "stanceRatios": {
+          "go": 0,
+          "stay": 0,
+          "mixed": 0
+        },
+        "medianVotes": 1,
+        "maxVotes": 1551
+      }
+    },
+    {
+      "id": "study-abroad-vs-domestic",
+      "tier": "showcase",
+      "playable": false,
+      "title": "出国留学 vs 国内读研 / 直接工作",
+      "subtitle": "几十万投入换来的视野、身份与回国求职真实落差",
+      "tags": [
+        "出国留学",
+        "国内读研",
+        "海归求职",
+        "教育投资"
+      ],
+      "stances": {
+        "go": "远航开眼派 · 把留学视为人生体验与全球视野投资",
+        "stay": "本土深耕派 · 省下高额学费在国内积累实战履历",
+        "mixed": "精算匹配派 · 依预算量力而行不动家庭底线资金"
+      },
+      "coverScene": "train-sunset",
+      "sceneTags": [
+        "train-sunset",
+        "campus-dusk",
+        "crossroad-mist",
+        "ending-morning"
+      ],
+      "sampleDilemmas": [
+        "普通中产家庭掏空60万送我出国读一年制硕士，回国能回本吗？",
+        "二战考研、申请海外硕士还是直接秋招工作，哪条路更不后悔？"
+      ],
+      "eventCount": 0,
+      "corpusCount": 30,
+      "scorecard": {
+        "topicId": "study-abroad-vs-domestic",
+        "tier": "showcase",
+        "overallPass": true,
+        "passedAll": true,
+        "gates": {
+          "G0": {
+            "pass": true,
+            "passed": true,
+            "corpusCount": 30,
+            "minRequired": 20,
+            "distinctSources": 29,
+            "distinctQuestions": 29,
+            "lowVoteLe20Count": 20,
+            "highVoteGe50Count": 8,
+            "minVotes": 0,
+            "medianVotes": 8,
+            "maxVotes": 2936,
+            "details": []
+          },
+          "G1": {
+            "pass": null,
+            "rawExtractedTotal": 0,
+            "rawGatePassed": 0,
+            "rawGatePassRate": null,
+            "shippedEventsCount": 0,
+            "shippedVerbatimRate": null,
+            "shippedLiteralSubstringRate": null,
+            "stagesCovered": 0,
+            "stageCounts": {},
+            "stanceCounts": {
+              "go": 0,
+              "stay": 0,
+              "mixed": 0
+            },
+            "stanceRatios": {
+              "go": 0,
+              "stay": 0,
+              "mixed": 0
+            },
+            "details": [],
+            "passed": null,
+            "verifiedEvents": 0,
+            "passRate": null,
+            "goRatio": 0,
+            "stayRatio": 0
+          },
+          "G2": {
+            "pass": null,
+            "pageCount": 0,
+            "choicesPerPage": [],
+            "trajectoriesSimulated": 0,
+            "reachableEndingsCount": 0,
+            "reachablePathsByEnding": {},
+            "allCitedEventsExist": false,
+            "citesBothHighAndLowVotes": false,
+            "judgeZeroFabricatedQuotes": false,
+            "judgeZeroPreachyVerdicts": false,
+            "spectrumValid": false,
+            "assetsValid": false,
+            "judgeViolations": [],
+            "details": [],
+            "passed": null,
+            "pages": 0,
+            "reachableEndings": 0,
+            "judgeViolationsCount": 0
+          },
+          "G3": {
+            "pass": true,
+            "allUrlsValidZhihu": true,
+            "zeroUtmParams": true,
+            "zeroAuthorImpersonation": true,
+            "zeroSecrets": true,
+            "zeroFakePopulationStats": true,
+            "violations": [],
+            "passed": true,
+            "cleanUrls": true,
+            "nonImpersonation": true
+          }
+        },
+        "corpusCount": 30,
+        "eventCount": 0,
+        "rawGatePassRate": null,
+        "shippedVerbatimRate": null,
+        "stanceRatios": {
+          "go": 0,
+          "stay": 0,
+          "mixed": 0
+        },
+        "medianVotes": 8,
+        "maxVotes": 2936
+      }
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" fill="none">
+  <!-- Style A Watercolor Companion Placeholder (Contest Mode: Liu Kanshan Scarf Motif) -->
+  <!-- Drop-in replacement slot for official Feishu 看山三视图.zip / 刘看山动态.zip -->
+  <defs>
+    <linearGradient id="paperBg" x1="24" y1="20" x2="232" y2="236" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFDF8"/>
+      <stop offset="100%" stop-color="#F5EFE2"/>
+    </linearGradient>
+    <linearGradient id="scarfWash" x1="78" y1="142" x2="178" y2="188" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#87A8BE"/>
+      <stop offset="55%" stop-color="#6E8FA6"/>
+      <stop offset="100%" stop-color="#5B7B93"/>
+    </linearGradient>
+    <linearGradient id="furShadow" x1="90" y1="70" x2="175" y2="215" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="72%" stop-color="#FBF8F1"/>
+      <stop offset="100%" stop-color="#EAE2D3"/>
+    </linearGradient>
+    <radialGradient id="cheek" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#E59A82" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#E59A82" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Warm cotton paper medallion -->
+  <circle cx="128" cy="128" r="114" fill="url(#paperBg)" stroke="#D9CBB5" stroke-width="2.5"/>
+  <circle cx="128" cy="128" r="106" fill="none" stroke="#E8DEC9" stroke-width="1.2" stroke-dasharray="5 4"/>
+
+  <!-- Soft ground shadow -->
+  <ellipse cx="128" cy="212" rx="58" ry="11" fill="#DFD3BE" fill-opacity="0.65"/>
+
+  <!-- Fluffy tail -->
+  <path d="M162 198 C196 196, 208 164, 196 138 C191 128, 183 132, 180 142 C176 156, 166 172, 152 182 Z"
+        fill="url(#furShadow)" stroke="#4B3E35" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Seated body -->
+  <path d="M88 154 C82 176, 84 198, 95 208 L161 208 C171 198, 173 176, 166 154 Z"
+        fill="url(#furShadow)" stroke="#4B3E35" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Front paws -->
+  <path d="M108 176 L108 208 M146 176 L146 208" stroke="#4B3E35" stroke-width="2.2" stroke-linecap="round"/>
+
+  <!-- Arctic fox ears -->
+  <path d="M84 94 L74 52 C88 50, 104 60, 110 76 Z"
+        fill="url(#furShadow)" stroke="#4B3E35" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M84 86 L79 60 C88 60, 97 66, 102 76 Z" fill="#EBD5C7" fill-opacity="0.65"/>
+
+  <path d="M172 94 L182 52 C168 50, 152 60, 146 76 Z"
+        fill="url(#furShadow)" stroke="#4B3E35" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M172 86 L177 60 C168 60, 159 66, 154 76 Z" fill="#EBD5C7" fill-opacity="0.65"/>
+
+  <!-- Head -->
+  <path d="M76 114 C76 82, 98 68, 128 68 C158 68, 180 82, 180 114 C180 138, 160 152, 128 152 C96 152, 76 138, 76 114 Z"
+        fill="url(#furShadow)" stroke="#4B3E35" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Cheeks -->
+  <circle cx="96" cy="124" r="13" fill="url(#cheek)"/>
+  <circle cx="160" cy="124" r="13" fill="url(#cheek)"/>
+
+  <!-- Calm observant eyes & nose -->
+  <circle cx="106" cy="112" r="3.6" fill="#3B3128"/>
+  <circle cx="107.2" cy="110.8" r="1.1" fill="#FFFDF8"/>
+  <circle cx="150" cy="112" r="3.6" fill="#3B3128"/>
+  <circle cx="151.2" cy="110.8" r="1.1" fill="#FFFDF8"/>
+
+  <ellipse cx="128" cy="121" rx="4.5" ry="3.2" fill="#3B3128"/>
+  <path d="M121 128 Q128 133 135 128" stroke="#4B3E35" stroke-width="2.1" stroke-linecap="round" fill="none"/>
+
+  <!-- Signature Dusty-Blue Knitted Scarf -->
+  <path d="M84 143 C102 154, 154 154, 172 143 C176 151, 175 161, 168 165 C148 173, 108 173, 88 165 C81 161, 80 151, 84 143 Z"
+        fill="url(#scarfWash)" stroke="#4B3E35" stroke-width="2.4" stroke-linejoin="round"/>
+  <path d="M136 164 L148 196 L166 192 L156 161 Z"
+        fill="url(#scarfWash)" stroke="#4B3E35" stroke-width="2.3" stroke-linejoin="round"/>
+  <path d="M149 196 L151 203 M155 195 L157 202 M161 193 L163 200" stroke="#4B3E35" stroke-width="1.8" stroke-linecap="round"/>
+</svg>

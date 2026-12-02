@@ -1,0 +1,276 @@
+{
+  "schemaVersion": "4.0.0",
+  "styleAnchor": "docs/assets/art-direction-watercolor.jpg",
+  "rendererParityRule": "All watercolor washes, wet-edge rings, and cotton paper grain are baked into raster .jpg/.png pixels. Zero SVG feTurbulence or feDisplacementMap filters are used at runtime, ensuring 100% pixel parity between browser DOM and @remotion/web-renderer (renderMediaOnWeb).",
+  "palette": {
+    "cottonPaper": "#FAF6EE",
+    "warmInk": "#3B3128",
+    "pencilOutline": "#4B3E35",
+    "honeyAmber": "#D9A441",
+    "dustyBlue": "#6E8CA0",
+    "terracotta": "#C87A63",
+    "sageOlive": "#859A7C"
+  },
+  "paperTexture": {
+    "file": "paper-texture.png",
+    "path": "art/paper-texture.png",
+    "width": 512,
+    "height": 512,
+    "seamless": true,
+    "baseHex": "#FAF6EE"
+  },
+  "character": {
+    "adapterFile": "character-adapter.json",
+    "activeProfile": "hackathon-liukanshan",
+    "file": "liukanshan-placeholder.svg",
+    "path": "art/liukanshan-placeholder.svg",
+    "postContestFallbackFile": "companion-fox-generic.svg",
+    "postContestFallbackPath": "art/companion-fox-generic.svg"
+  },
+  "flowLoops": [
+    "cover-ginkgo",
+    "office-rain",
+    "ending-morning"
+  ],
+  "scenes": {
+    "cover-ginkgo": {
+      "tag": "cover-ginkgo",
+      "title": "银杏大道与黄昏楼宇",
+      "file": "cover-ginkgo.jpg",
+      "path": "art/cover-ginkgo.jpg",
+      "fallbackStill": "art/cover-ginkgo.jpg",
+      "hasFlowLoop": true,
+      "flowVideoPath": "flow/cover-ginkgo.mp4",
+      "width": 1280,
+      "height": 720,
+      "dominantTint": "#E8A84C",
+      "secondaryTint": "#587391",
+      "paperHex": "#FAF6EE",
+      "inkHex": "#4B3E35",
+      "cardVariant": "crossroad",
+      "kenBurns": {
+        "fromScale": 1.0,
+        "toScale": 1.07,
+        "panX": -14,
+        "panY": -8
+      },
+      "mood": "warm-awakening",
+      "usedInTopics": [
+        "bigtech-to-phd",
+        "tier1-vs-hometown",
+        "civil-service-vs-private",
+        "pivot-to-ai",
+        "study-abroad-vs-domestic"
+      ],
+      "cardKind": "crossroad"
+    },
+    "office-rain": {
+      "tag": "office-rain",
+      "title": "深夜雨窗与暖色台灯",
+      "file": "office-rain.jpg",
+      "path": "art/office-rain.jpg",
+      "fallbackStill": "art/office-rain.jpg",
+      "hasFlowLoop": true,
+      "flowVideoPath": "flow/office-rain.mp4",
+      "width": 1280,
+      "height": 720,
+      "dominantTint": "#56708E",
+      "secondaryTint": "#F0B45A",
+      "paperHex": "#FAF6EE",
+      "inkHex": "#4B3E35",
+      "cardVariant": "rain",
+      "kenBurns": {
+        "fromScale": 1.06,
+        "toScale": 1.0,
+        "panX": 10,
+        "panY": -6
+      },
+      "mood": "reflective-night",
+      "usedInTopics": [
+        "bigtech-to-phd",
+        "tier1-vs-hometown",
+        "civil-service-vs-private",
+        "pivot-to-ai"
+      ],
+      "cardKind": "rainnight"
+    },
+    "campus-dusk": {
+      "tag": "campus-dusk",
+      "title": "暮色校园与红砖钟楼",
+      "file": "campus-dusk.jpg",
+      "path": "art/campus-dusk.jpg",
+      "fallbackStill": "art/campus-dusk.jpg",
+      "hasFlowLoop": false,
+      "flowVideoPath": null,
+      "width": 1280,
+      "height": 720,
+      "dominantTint": "#C67B61",
+      "secondaryTint": "#E7B37E",
+      "paperHex": "#FAF6EE",
+      "inkHex": "#4B3E35",
+      "cardVariant": "glow",
+      "kenBurns": {
+        "fromScale": 1.0,
+        "toScale": 1.06,
+        "panX": 12,
+        "panY": -6
+      },
+      "mood": "nostalgic-dusk",
+      "usedInTopics": [
+        "bigtech-to-phd",
+        "study-abroad-vs-domestic",
+        "civil-service-vs-private"
+      ],
+      "cardKind": "glimmer"
+    },
+    "train-sunset": {
+      "tag": "train-sunset",
+      "title": "落日归途列车车窗",
+      "file": "train-sunset.jpg",
+      "path": "art/train-sunset.jpg",
+      "fallbackStill": "art/train-sunset.jpg",
+      "hasFlowLoop": false,
+      "flowVideoPath": null,
+      "width": 1280,
+      "height": 720,
+      "dominantTint": "#DF9A6C",
+      "secondaryTint": "#6B86A0",
+      "paperHex": "#FAF6EE",
+      "inkHex": "#4B3E35",
+      "cardVariant": "crossroad",
+      "kenBurns": {
+        "fromScale": 1.05,
+        "toScale": 1.0,
+        "panX": -16,
+        "panY": 0
+      },
+      "mood": "journey-horizon",
+      "usedInTopics": [
+        "tier1-vs-hometown",
+        "study-abroad-vs-domestic",
+        "bigtech-to-phd"
+      ],
+      "cardKind": "crossroad"
+    },
+    "crossroad-mist": {
+      "tag": "crossroad-mist",
+      "title": "薄雾岔路与暖黄街灯",
+      "file": "crossroad-mist.jpg",
+      "path": "art/crossroad-mist.jpg",
+      "fallbackStill": "art/crossroad-mist.jpg",
+      "hasFlowLoop": false,
+      "flowVideoPath": null,
+      "width": 1280,
+      "height": 720,
+      "dominantTint": "#8498AA",
+      "secondaryTint": "#F3BE63",
+      "paperHex": "#FAF6EE",
+      "inkHex": "#4B3E35",
+      "cardVariant": "crossroad",
+      "kenBurns": {
+        "fromScale": 1.0,
+        "toScale": 1.08,
+        "panX": 0,
+        "panY": -10
+      },
+      "mood": "liminal-choice",
+      "usedInTopics": [
+        "bigtech-to-phd",
+        "tier1-vs-hometown",
+        "civil-service-vs-private",
+        "pivot-to-ai",
+        "study-abroad-vs-domestic"
+      ],
+      "cardKind": "crossroad"
+    },
+    "ending-morning": {
+      "tag": "ending-morning",
+      "title": "晨光木桌与翻开的绘本",
+      "file": "ending-morning.jpg",
+      "path": "art/ending-morning.jpg",
+      "fallbackStill": "art/ending-morning.jpg",
+      "hasFlowLoop": true,
+      "flowVideoPath": "flow/ending-morning.mp4",
+      "width": 1280,
+      "height": 720,
+      "dominantTint": "#EEC06B",
+      "secondaryTint": "#B5D3E6",
+      "paperHex": "#FAF6EE",
+      "inkHex": "#4B3E35",
+      "cardVariant": "reconcile",
+      "kenBurns": {
+        "fromScale": 1.06,
+        "toScale": 1.0,
+        "panX": -8,
+        "panY": 6
+      },
+      "mood": "serene-morning",
+      "usedInTopics": [
+        "bigtech-to-phd",
+        "tier1-vs-hometown",
+        "civil-service-vs-private",
+        "pivot-to-ai",
+        "study-abroad-vs-domestic"
+      ],
+      "cardKind": "reconcile"
+    },
+    "library-lamp": {
+      "tag": "library-lamp",
+      "title": "静夜书房与绿罩台灯",
+      "file": "library-lamp.jpg",
+      "path": "art/library-lamp.jpg",
+      "fallbackStill": "art/library-lamp.jpg",
+      "hasFlowLoop": false,
+      "flowVideoPath": null,
+      "width": 1280,
+      "height": 720,
+      "dominantTint": "#719176",
+      "secondaryTint": "#F2BC60",
+      "paperHex": "#FAF6EE",
+      "inkHex": "#4B3E35",
+      "cardVariant": "glow",
+      "kenBurns": {
+        "fromScale": 1.0,
+        "toScale": 1.06,
+        "panX": 8,
+        "panY": -6
+      },
+      "mood": "deep-focus",
+      "usedInTopics": [
+        "bigtech-to-phd",
+        "civil-service-vs-private",
+        "pivot-to-ai",
+        "study-abroad-vs-domestic"
+      ],
+      "cardKind": "glimmer"
+    },
+    "hometown-evening": {
+      "tag": "hometown-evening",
+      "title": "故乡石桥与河畔灯火",
+      "file": "hometown-evening.jpg",
+      "path": "art/hometown-evening.jpg",
+      "fallbackStill": "art/hometown-evening.jpg",
+      "hasFlowLoop": false,
+      "flowVideoPath": null,
+      "width": 1280,
+      "height": 720,
+      "dominantTint": "#C57960",
+      "secondaryTint": "#7693AA",
+      "paperHex": "#FAF6EE",
+      "inkHex": "#4B3E35",
+      "cardVariant": "reconcile",
+      "kenBurns": {
+        "fromScale": 1.05,
+        "toScale": 1.0,
+        "panX": -10,
+        "panY": -4
+      },
+      "mood": "gentle-belonging",
+      "usedInTopics": [
+        "tier1-vs-hometown",
+        "civil-service-vs-private"
+      ],
+      "cardKind": "reconcile"
+    }
+  }
+}

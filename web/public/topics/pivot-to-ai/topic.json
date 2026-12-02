@@ -1,0 +1,45 @@
+{
+  "id": "pivot-to-ai",
+  "tier": "showcase",
+  "playable": false,
+  "title": "传统行业 / 零基础转行做 AI",
+  "subtitle": "风口红利还是焦虑收割？普通人转 AI 的真实落地路径",
+  "tags": [
+    "跨界转行",
+    "人工智能",
+    "大模型",
+    "职业转型"
+  ],
+  "keywords": [
+    "转行",
+    "AI",
+    "人工智能",
+    "大模型",
+    "零基础",
+    "传统行业",
+    "算法",
+    "应用开发"
+  ],
+  "sampleDilemmas": [
+    "传统工科工作三年，现在自学大模型应用转行AI还来得及吗？",
+    "零基础报班转AI是真有机会，还是培训机构的焦虑收割？"
+  ],
+  "stances": {
+    "go": "躬身入局派 · 切入AI工程与行业落地完成转型",
+    "stay": "守正赋能派 · 把AI当作深耕原行业的放大器",
+    "mixed": "渐进试水派 · 边在岗做AI项目验证反馈再跨界"
+  },
+  "initialStamps": {
+    "savings": 3,
+    "passion": 4,
+    "timeline": 3,
+    "fallback": 3
+  },
+  "coverScene": "campus-dusk",
+  "sceneTags": [
+    "campus-dusk",
+    "library-lamp",
+    "office-rain",
+    "ending-morning"
+  ]
+}

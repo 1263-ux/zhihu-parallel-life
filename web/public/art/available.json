@@ -1,0 +1,27 @@
+{
+  "syncedAt": "2026-12-01T17:17:01.674Z",
+  "artFiles": [
+    "campus-dusk.jpg",
+    "character-adapter.json",
+    "companion-fox-generic.svg",
+    "cover-ginkgo.jpg",
+    "crossroad-mist.jpg",
+    "ending-morning.jpg",
+    "flow-prompts.json",
+    "hometown-evening.jpg",
+    "library-lamp.jpg",
+    "liukanshan-placeholder.svg",
+    "manifest.json",
+    "office-rain.jpg",
+    "paper-texture.png",
+    "train-sunset.jpg"
+  ],
+  "flowFiles": [],
+  "topicDirs": [
+    "bigtech-to-phd",
+    "civil-service-vs-private",
+    "pivot-to-ai",
+    "study-abroad-vs-domestic",
+    "tier1-vs-hometown"
+  ]
+}

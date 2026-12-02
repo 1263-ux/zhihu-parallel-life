@@ -1,0 +1,15 @@
+{
+  "name": "zhihu-parallel-life-server",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Stateless multi-provider AI narrative engine, independent judge, and static host for Zhihu Parallel Life",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "start": "NODE_USE_ENV_PROXY=1 node index.mjs",
+    "dev": "NODE_USE_ENV_PROXY=1 node --watch index.mjs",
+    "test": "node test.mjs"
+  }
+}

@@ -1,0 +1,168 @@
+{
+  "topicId": "civil-service-vs-private",
+  "paperTexture": "art/paper-texture.png",
+  "characterAsset": "art/liukanshan-placeholder.svg",
+  "cover": "cover-ginkgo",
+  "pages": [
+    "library-lamp",
+    "office-rain",
+    "crossroad-mist",
+    "ending-morning"
+  ],
+  "endings": {
+    "ending-go": "ending-morning",
+    "ending-mixed": "cover-ginkgo",
+    "ending-stay": "ending-morning"
+  },
+  "flowClips": {
+    "cover-ginkgo": "/flow/cover-ginkgo.mp4",
+    "office-rain": "/flow/office-rain.mp4",
+    "ending-morning": "/flow/ending-morning.mp4"
+  },
+  "coverBinding": {
+    "sceneTag": "cover-ginkgo",
+    "path": "art/cover-ginkgo.jpg",
+    "stillPath": "art/cover-ginkgo.jpg",
+    "flowVideoPath": "flow/cover-ginkgo.mp4",
+    "flowClipPath": "flow/cover-ginkgo.mp4",
+    "dominantTint": "#E8A84C",
+    "paletteTint": "#D9A441",
+    "alt": "暖白棉纸上的金色银杏微风与翻开的绘本"
+  },
+  "pageBindings": [
+    {
+      "pageId": "page-1",
+      "pageIndex": 0,
+      "sceneTag": "library-lamp",
+      "path": "art/library-lamp.jpg",
+      "stillPath": "art/library-lamp.jpg",
+      "flowVideoPath": null,
+      "dominantTint": "#B98B6E",
+      "paletteTint": "#B98B6E",
+      "alt": "深夜自习室与图书馆一盏安静的绿罩台灯"
+    },
+    {
+      "pageId": "page-2",
+      "pageIndex": 1,
+      "sceneTag": "office-rain",
+      "path": "art/office-rain.jpg",
+      "stillPath": "art/office-rain.jpg",
+      "flowVideoPath": "flow/office-rain.mp4",
+      "flowClipPath": "flow/office-rain.mp4",
+      "dominantTint": "#56708E",
+      "paletteTint": "#6E8CA0",
+      "alt": "深夜写字楼玻璃窗上的雨丝与城市灯火散景"
+    },
+    {
+      "pageId": "page-3",
+      "pageIndex": 2,
+      "sceneTag": "crossroad-mist",
+      "path": "art/crossroad-mist.jpg",
+      "stillPath": "art/crossroad-mist.jpg",
+      "flowVideoPath": null,
+      "dominantTint": "#8AA1B4",
+      "paletteTint": "#8AA1B4",
+      "alt": "薄雾十字路口亮起的一盏暖黄街灯"
+    },
+    {
+      "pageId": "page-4",
+      "pageIndex": 3,
+      "sceneTag": "ending-morning",
+      "path": "art/ending-morning.jpg",
+      "stillPath": "art/ending-morning.jpg",
+      "flowVideoPath": "flow/ending-morning.mp4",
+      "flowClipPath": "flow/ending-morning.mp4",
+      "dominantTint": "#D9A441",
+      "paletteTint": "#D9A441",
+      "alt": "清晨阳光洒在木桌与合上的水彩笔记本上"
+    }
+  ],
+  "endingBindings": [
+    {
+      "endingId": "ending-go",
+      "stance": "go",
+      "sceneTag": "ending-morning",
+      "path": "art/ending-morning.jpg",
+      "stillPath": "art/ending-morning.jpg",
+      "flowVideoPath": "flow/ending-morning.mp4",
+      "flowClipPath": "flow/ending-morning.mp4",
+      "dominantTint": "#D9A441",
+      "paletteTint": "#D9A441",
+      "alt": "清晨阳光洒在木桌与合上的水彩笔记本上"
+    },
+    {
+      "endingId": "ending-mixed",
+      "stance": "mixed",
+      "sceneTag": "cover-ginkgo",
+      "path": "art/cover-ginkgo.jpg",
+      "stillPath": "art/cover-ginkgo.jpg",
+      "flowVideoPath": "flow/cover-ginkgo.mp4",
+      "flowClipPath": "flow/cover-ginkgo.mp4",
+      "dominantTint": "#E8A84C",
+      "paletteTint": "#D9A441",
+      "alt": "暖白棉纸上的金色银杏微风与翻开的绘本"
+    },
+    {
+      "endingId": "ending-stay",
+      "stance": "stay",
+      "sceneTag": "ending-morning",
+      "path": "art/ending-morning.jpg",
+      "stillPath": "art/ending-morning.jpg",
+      "flowVideoPath": "flow/ending-morning.mp4",
+      "flowClipPath": "flow/ending-morning.mp4",
+      "dominantTint": "#D9A441",
+      "paletteTint": "#D9A441",
+      "alt": "清晨阳光洒在木桌与合上的水彩笔记本上"
+    }
+  ],
+  "scenes": {
+    "cover-ginkgo": {
+      "sceneTag": "cover-ginkgo",
+      "path": "art/cover-ginkgo.jpg",
+      "stillPath": "art/cover-ginkgo.jpg",
+      "flowVideoPath": "flow/cover-ginkgo.mp4",
+      "flowClipPath": "flow/cover-ginkgo.mp4",
+      "dominantTint": "#E8A84C",
+      "paletteTint": "#D9A441",
+      "alt": "暖白棉纸上的金色银杏微风与翻开的绘本"
+    },
+    "library-lamp": {
+      "sceneTag": "library-lamp",
+      "path": "art/library-lamp.jpg",
+      "stillPath": "art/library-lamp.jpg",
+      "flowVideoPath": null,
+      "dominantTint": "#B98B6E",
+      "paletteTint": "#B98B6E",
+      "alt": "深夜自习室与图书馆一盏安静的绿罩台灯"
+    },
+    "office-rain": {
+      "sceneTag": "office-rain",
+      "path": "art/office-rain.jpg",
+      "stillPath": "art/office-rain.jpg",
+      "flowVideoPath": "flow/office-rain.mp4",
+      "flowClipPath": "flow/office-rain.mp4",
+      "dominantTint": "#56708E",
+      "paletteTint": "#6E8CA0",
+      "alt": "深夜写字楼玻璃窗上的雨丝与城市灯火散景"
+    },
+    "crossroad-mist": {
+      "sceneTag": "crossroad-mist",
+      "path": "art/crossroad-mist.jpg",
+      "stillPath": "art/crossroad-mist.jpg",
+      "flowVideoPath": null,
+      "dominantTint": "#8AA1B4",
+      "paletteTint": "#8AA1B4",
+      "alt": "薄雾十字路口亮起的一盏暖黄街灯"
+    },
+    "ending-morning": {
+      "sceneTag": "ending-morning",
+      "path": "art/ending-morning.jpg",
+      "stillPath": "art/ending-morning.jpg",
+      "flowVideoPath": "flow/ending-morning.mp4",
+      "flowClipPath": "flow/ending-morning.mp4",
+      "dominantTint": "#D9A441",
+      "paletteTint": "#D9A441",
+      "alt": "清晨阳光洒在木桌与合上的水彩笔记本上"
+    }
+  }
+}

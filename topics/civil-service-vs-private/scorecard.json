@@ -1,0 +1,98 @@
+{
+  "topicId": "civil-service-vs-private",
+  "tier": "light",
+  "playable": true,
+  "validatedAt": "2026-12-01T17:15:02.000Z",
+  "overallPass": true,
+  "passedAll": true,
+  "gates": {
+    "G0": {
+      "pass": true,
+      "passed": true,
+      "corpusCount": 39,
+      "minRequired": 20,
+      "distinctSources": 36,
+      "distinctQuestions": 36,
+      "lowVoteLe20Count": 32,
+      "highVoteGe50Count": 7,
+      "minVotes": 0,
+      "medianVotes": 3,
+      "maxVotes": 3527,
+      "details": []
+    },
+    "G1": {
+      "pass": true,
+      "rawExtractedTotal": 75,
+      "rawGatePassed": 75,
+      "rawGatePassRate": 1,
+      "shippedEventsCount": 48,
+      "shippedVerbatimRate": 1,
+      "shippedLiteralSubstringRate": 1,
+      "stagesCovered": 5,
+      "stageCounts": {
+        "决定前": 24,
+        "第1年": 6,
+        "第2-3年": 4,
+        "毕业/结局": 4,
+        "之后": 10
+      },
+      "stanceCounts": {
+        "go": 12,
+        "stay": 32,
+        "mixed": 4
+      },
+      "stanceRatios": {
+        "go": 0.25,
+        "stay": 0.667,
+        "mixed": 0.083
+      },
+      "details": [],
+      "passed": true,
+      "verifiedEvents": 48,
+      "passRate": 1,
+      "goRatio": 0.25,
+      "stayRatio": 0.667
+    },
+    "G2": {
+      "pass": true,
+      "pageCount": 4,
+      "choicesPerPage": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "trajectoriesSimulated": 16,
+      "reachableEndingsCount": 3,
+      "reachablePathsByEnding": {
+        "ending-go": 5,
+        "ending-mixed": 6,
+        "ending-stay": 5
+      },
+      "allCitedEventsExist": true,
+      "citesBothHighAndLowVotes": true,
+      "judgeZeroFabricatedQuotes": true,
+      "judgeZeroPreachyVerdicts": true,
+      "spectrumValid": true,
+      "assetsValid": true,
+      "judgeViolations": [],
+      "details": [],
+      "passed": true,
+      "pages": 4,
+      "reachableEndings": 3,
+      "judgeViolationsCount": 0
+    },
+    "G3": {
+      "pass": true,
+      "allUrlsValidZhihu": true,
+      "zeroUtmParams": true,
+      "zeroAuthorImpersonation": true,
+      "zeroSecrets": true,
+      "zeroFakePopulationStats": true,
+      "violations": [],
+      "passed": true,
+      "cleanUrls": true,
+      "nonImpersonation": true
+    }
+  }
+}

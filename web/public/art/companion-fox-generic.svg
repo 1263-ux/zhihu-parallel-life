@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" fill="none">
+  <!-- Post-Hackathon Commercial-Safe Companion Fallback: Paper Origami Bird ("纸鸢向导") -->
+  <defs>
+    <linearGradient id="bgPaper" x1="20" y1="20" x2="236" y2="236" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFDF8"/>
+      <stop offset="100%" stop-color="#F5EFE2"/>
+    </linearGradient>
+    <linearGradient id="amberWing" x1="56" y1="68" x2="196" y2="176" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F3C778"/>
+      <stop offset="100%" stop-color="#D99B43"/>
+    </linearGradient>
+    <linearGradient id="creamFold" x1="80" y1="88" x2="188" y2="190" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFF9EB"/>
+      <stop offset="100%" stop-color="#EAD8B8"/>
+    </linearGradient>
+  </defs>
+  <circle cx="128" cy="128" r="114" fill="url(#bgPaper)" stroke="#D9CBB5" stroke-width="2.5"/>
+  <circle cx="128" cy="128" r="106" fill="none" stroke="#E8DEC9" stroke-width="1.2" stroke-dasharray="5 4"/>
+  <ellipse cx="128" cy="204" rx="48" ry="9" fill="#DFD3BE" fill-opacity="0.55"/>
+  <!-- Origami paper bird folds -->
+  <path d="M52 142 L124 72 L158 134 Z" fill="url(#amberWing)" stroke="#4B3E35" stroke-width="2.4" stroke-linejoin="round"/>
+  <path d="M124 72 L192 108 L158 134 Z" fill="url(#creamFold)" stroke="#4B3E35" stroke-width="2.4" stroke-linejoin="round"/>
+  <path d="M192 108 L214 118 L186 126 Z" fill="#C87A63" stroke="#4B3E35" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M84 140 L158 134 L122 184 L52 142 Z" fill="url(#creamFold)" stroke="#4B3E35" stroke-width="2.4" stroke-linejoin="round"/>
+  <circle cx="178" cy="112" r="2.8" fill="#3B3128"/>
+</svg>

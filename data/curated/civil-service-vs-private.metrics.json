@@ -1,0 +1,13 @@
+{
+  "itemsEvaluated": 38,
+  "cacheHits": 20,
+  "apiCalls": 0,
+  "httpFails": 0,
+  "jsonFails": 0,
+  "latencyP50Ms": null,
+  "latencyP90Ms": null,
+  "rawExtractedTotal": 75,
+  "rawGatePassed": 75,
+  "droppedFailedCount": 0,
+  "rawGatePassRate": 1
+}

@@ -2,9 +2,13 @@
 node_modules/
 .pnpm-store/
 
-# Build outputs
+# Build outputs & packaging staging
 dist/
+web/dist/
 build/
+*.tsbuildinfo
+deploy/staging/
+deploy/*.zip
 *.zip
 
 # Environment & secrets (NEVER commit Zhihu Access Secret or API keys)
@@ -20,8 +24,10 @@ Thumbs.db
 .vscode/
 .idea/
 
-# Logs & temp
+# Logs, caches & temp
 *.log
 npm-debug.log*
 .cache/
+data/curated/.cache/
+data/curated/.*cache*/
 tmp/

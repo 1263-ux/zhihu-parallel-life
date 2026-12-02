@@ -1,0 +1,54 @@
+{
+  "id": "civil-service-vs-private",
+  "tier": "light",
+  "playable": true,
+  "title": "应届考公 vs 进私企",
+  "subtitle": "体制内的确定性与市场化的高弹性，三年后谁更从容？",
+  "tags": [
+    "应届择业",
+    "考公上岸",
+    "互联网私企",
+    "职业稳定性"
+  ],
+  "keywords": [
+    "考公",
+    "公务员",
+    "选调",
+    "编制",
+    "体制内",
+    "事业编",
+    "国考",
+    "省考",
+    "私企",
+    "大厂",
+    "应届生",
+    "年薪",
+    "公积金",
+    "加班",
+    "稳定"
+  ],
+  "sampleDilemmas": [
+    "应届生手里捏着30万互联网offer，父母却坚持让我趁应届身份考公，怎么选？",
+    "放弃高薪技术岗去市直机关拿稳当工资，三年后会羡慕留在外面的同学吗？",
+    "全职备考还是先去私企上班边干边考？怕错过应届红利又怕脱产陪跑。"
+  ],
+  "stances": {
+    "go": "奔赴体制派 · 锁定应届窗口与长期确定性底座",
+    "stay": "闯荡市场派 · 趁年轻在私企大厂攒高薪与硬本领",
+    "mixed": "两手准备派 · 拒绝全职裸考赌博保住双向选择"
+  },
+  "initialStamps": {
+    "savings": 56,
+    "passion": 68,
+    "timeline": 70,
+    "fallback": 62
+  },
+  "coverScene": "cover-ginkgo",
+  "sceneTags": [
+    "cover-ginkgo",
+    "library-lamp",
+    "office-rain",
+    "crossroad-mist",
+    "ending-morning"
+  ]
+}

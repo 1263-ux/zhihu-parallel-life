@@ -1,0 +1,54 @@
+{
+  "id": "tier1-vs-hometown",
+  "tier": "light",
+  "playable": true,
+  "title": "留一线（北上广深）vs 回老家",
+  "subtitle": "机会密度与生活成本的拉锯战，转身或留下的人三年后怎么样了？",
+  "tags": [
+    "城市选择",
+    "逃离北上广",
+    "返乡定居",
+    "生活成本"
+  ],
+  "keywords": [
+    "北上广",
+    "深圳",
+    "上海",
+    "北京",
+    "广州",
+    "一线城市",
+    "回老家",
+    "返乡",
+    "省会",
+    "二线",
+    "小城市",
+    "县城",
+    "首付",
+    "房租",
+    "通勤"
+  ],
+  "sampleDilemmas": [
+    "在深圳工作五年还是攒不够首付，回省会老家能全款买房但薪资腰斩，该走吗？",
+    "北漂每天通勤两小时身体吃不消，可老家几乎没有对口岗位，留还是回？",
+    "30岁站在结婚定居的节点，留在一线拼上限还是回老家换松弛感？"
+  ],
+  "stances": {
+    "go": "转身返乡派 · 告别高房价换取生活从容度",
+    "stay": "留守一线派 · 珍惜透明规则与高密度机会",
+    "mixed": "双城折中派 · 一线攒筹码再向省会软着陆"
+  },
+  "initialStamps": {
+    "savings": 58,
+    "passion": 66,
+    "timeline": 62,
+    "fallback": 60
+  },
+  "coverScene": "train-sunset",
+  "sceneTags": [
+    "train-sunset",
+    "office-rain",
+    "hometown-evening",
+    "crossroad-mist",
+    "ending-morning"
+  ]
+}

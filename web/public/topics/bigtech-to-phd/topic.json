@@ -1,0 +1,56 @@
+{
+  "id": "bigtech-to-phd",
+  "tier": "flagship",
+  "playable": true,
+  "title": "大厂裸辞读博",
+  "subtitle": "放弃年薪与职级，重返象牙塔的 4–6 年真实账本",
+  "tags": [
+    "职场突围",
+    "大龄读博",
+    "沉没成本",
+    "学术理想"
+  ],
+  "keywords": [
+    "大厂",
+    "裸辞",
+    "辞职",
+    "读博",
+    "博士",
+    "PhD",
+    "科研",
+    "算法",
+    "实验室",
+    "延毕",
+    "导师",
+    "教职",
+    "青椒",
+    "高校",
+    "年龄线",
+    "35岁"
+  ],
+  "sampleDilemmas": [
+    "30岁在大厂做算法天天熬夜迭代，手里攒了点钱，要不要裸辞去读博换条赛道？",
+    "工作四年拿到了985博士录取，舍不得现在的年薪又怕以后后悔，该怎么选？",
+    "想逃离互联网内卷去高校当老师，大龄辞职读博真的是避风港吗？"
+  ],
+  "stances": {
+    "go": "出发读博派 · 趁青壮年追逐学术与人生自主",
+    "stay": "留守深耕派 · 正视延毕降薪守住现金流与赛道",
+    "mixed": "清醒折中派 · 算清底气与退出机制再决定启程"
+  },
+  "initialStamps": {
+    "savings": 72,
+    "passion": 62,
+    "timeline": 58,
+    "fallback": 65
+  },
+  "coverScene": "cover-ginkgo",
+  "sceneTags": [
+    "cover-ginkgo",
+    "office-rain",
+    "campus-dusk",
+    "library-lamp",
+    "crossroad-mist",
+    "ending-morning"
+  ]
+}

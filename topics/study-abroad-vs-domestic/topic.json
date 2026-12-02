@@ -1,0 +1,45 @@
+{
+  "id": "study-abroad-vs-domestic",
+  "tier": "showcase",
+  "playable": false,
+  "title": "出国留学 vs 国内读研 / 直接工作",
+  "subtitle": "几十万投入换来的视野、身份与回国求职真实落差",
+  "tags": [
+    "出国留学",
+    "国内读研",
+    "海归求职",
+    "教育投资"
+  ],
+  "keywords": [
+    "留学",
+    "出国",
+    "海归",
+    "一年硕",
+    "考研",
+    "读研",
+    "直接工作",
+    "学费"
+  ],
+  "sampleDilemmas": [
+    "普通中产家庭掏空60万送我出国读一年制硕士，回国能回本吗？",
+    "二战考研、申请海外硕士还是直接秋招工作，哪条路更不后悔？"
+  ],
+  "stances": {
+    "go": "远航开眼派 · 把留学视为人生体验与全球视野投资",
+    "stay": "本土深耕派 · 省下高额学费在国内积累实战履历",
+    "mixed": "精算匹配派 · 依预算量力而行不动家庭底线资金"
+  },
+  "initialStamps": {
+    "savings": 3,
+    "passion": 4,
+    "timeline": 3,
+    "fallback": 3
+  },
+  "coverScene": "train-sunset",
+  "sceneTags": [
+    "train-sunset",
+    "campus-dusk",
+    "crossroad-mist",
+    "ending-morning"
+  ]
+}
