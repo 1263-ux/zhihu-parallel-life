@@ -1,7 +1,11 @@
 import type {
+  ChoiceRecord,
+  DecisionSlip,
   ParallelEcho,
   RoastMood,
+  StoryChoice,
   StoryGraph,
+  StoryPage,
   TopicPack,
   V5SceneTag,
   VerifiedEvent,
@@ -285,6 +289,70 @@ function buildFallbackParallelEcho(
   };
 }
 
+function synthesizeFallbackSlips(
+  pageIdx: number,
+  c0: StoryChoice,
+  c1: StoryChoice,
+  citedEvents: VerifiedEvent[],
+  allEvents: VerifiedEvent[],
+): DecisionSlip[] {
+  const evGo = citedEvents.find((e) => e.stance === "go") ?? citedEvents[0] ?? allEvents[0];
+  const evStay =
+    citedEvents.find((e) => e.stance === "stay" && e.eventId !== evGo?.eventId) ??
+    citedEvents[1] ??
+    allEvents.find((e) => e.eventId !== evGo?.eventId) ??
+    evGo;
+  const evBridge =
+    citedEvents.find((e) => e.eventId !== evGo?.eventId && e.eventId !== evStay?.eventId) ??
+    allEvents.find((e) => e.stance === "mixed") ??
+    evStay;
+
+  return [
+    {
+      id: `fb-p${pageIdx + 1}-s1`,
+      tag: "心气筹码",
+      label: c0.label,
+      surfacePromise: c0.subtext || "把不甘心放在前面，亲自试一次未知的可能",
+      xrayNote: `${evGo?.votes ?? 1}赞实录：${(evGo?.quote || "新赛道的头两年往往伴随着隐形落差").slice(0, 34)}…`,
+      stanceWeight: "go",
+      previewSceneTag: toCanonicalSceneTag(c0.nextSceneTag || "pack-box"),
+      hoverWhisper: "手刚碰到这张筹码，心气涨了，但现金流和时序可要跟着承压咯。",
+      hoverMood: c0.roastMood || "eye-roll",
+      stampDelta: c0.stampDelta,
+      citedEventId: evGo?.eventId || "",
+      citedEvent: evGo,
+    },
+    {
+      id: `fb-p${pageIdx + 1}-s2`,
+      tag: "底气筹码",
+      label: c1.label,
+      surfacePromise: c1.subtext || "先握紧看得见的确定性与现金流安全垫",
+      xrayNote: `${evStay?.votes ?? 3}赞对照：${(evStay?.quote || "留在熟悉轨道同样要面对窗口期与消耗").slice(0, 34)}…`,
+      stanceWeight: "stay",
+      previewSceneTag: toCanonicalSceneTag(c1.nextSceneTag || "night-desk"),
+      hoverWhisper: "稳字当头确实踏实，就是半夜偶尔还会想起没去试的那条路。",
+      hoverMood: c1.roastMood || "sip-tea",
+      stampDelta: c1.stampDelta,
+      citedEventId: evStay?.eventId || "",
+      citedEvent: evStay,
+    },
+    {
+      id: `fb-p${pageIdx + 1}-s3`,
+      tag: "退路筹码",
+      label: "预留随时止损与转身的缓冲阀",
+      surfacePromise: "不签孤注一掷的契约，给自己保留半年容错窗口",
+      xrayNote: `${evBridge?.votes ?? 5}赞经验：${(evBridge?.quote || "提前留好备选方案的人，走哪边都不至于失速").slice(0, 34)}…`,
+      stanceWeight: "bridge",
+      previewSceneTag: "rain-convenience",
+      hoverWhisper: "知道给自己留把雨伞再出门，这枚章盖得挺清醒。",
+      hoverMood: "soften",
+      stampDelta: { savings: 4, passion: 4, timeline: 4, fallback: 12 },
+      citedEventId: evBridge?.eventId || "",
+      citedEvent: evBridge,
+    },
+  ];
+}
+
 export function enrichStoryForV5(
   story: StoryGraph,
   pack: TopicPack,
@@ -294,6 +362,31 @@ export function enrichStoryForV5(
   const spec =
     TOPIC_V5_ENRICHMENTS[pack.topic.id] ?? TOPIC_V5_ENRICHMENTS["bigtech-to-phd"];
   const kw = extractEchoKeyword(userOpeningLine);
+  const eventMap = new Map(pack.events.map((e) => [e.eventId, e]));
+
+  const enrichSlipsList = (
+    rawSlips: DecisionSlip[] | undefined,
+    idx: number,
+    c0: StoryChoice,
+    c1: StoryChoice,
+    citePool: VerifiedEvent[],
+  ): DecisionSlip[] => {
+    if (!rawSlips || rawSlips.length < 3) {
+      return synthesizeFallbackSlips(idx, c0, c1, citePool, pack.events);
+    }
+    return rawSlips.map((s, sIdx) => {
+      const resolvedEv =
+        s.citedEvent ||
+        eventMap.get(s.citedEventId) ||
+        citePool[sIdx % Math.max(1, citePool.length)] ||
+        pack.events[0];
+      return {
+        ...s,
+        previewSceneTag: toCanonicalSceneTag(s.previewSceneTag),
+        citedEvent: resolvedEv,
+      };
+    });
+  };
 
   const pages = story.pages.map((page, idx) => {
     const pSpec = spec.pages[idx] ?? spec.pages[0];
@@ -327,12 +420,48 @@ export function enrichStoryForV5(
       };
     };
 
+    const enrichedChoices: [StoryChoice, StoryChoice] = [
+      enrichChoice(c0, true),
+      enrichChoice(c1, false),
+    ];
+
+    let enrichedStayBranch = page.stayBranch;
+    if (page.stayBranch) {
+      const [sbc0, sbc1] = page.stayBranch.choices;
+      const sbChoices: [StoryChoice, StoryChoice] = [
+        enrichChoice(sbc0, true),
+        enrichChoice(sbc1, false),
+      ];
+      enrichedStayBranch = {
+        ...page.stayBranch,
+        v5SceneTag: toCanonicalSceneTag(
+          page.stayBranch.v5SceneTag || page.stayBranch.sceneTag,
+        ),
+        choices: sbChoices,
+        slips: enrichSlipsList(
+          page.stayBranch.slips,
+          idx,
+          sbChoices[0],
+          sbChoices[1],
+          page.stayBranch.citedEvents,
+        ),
+      };
+    }
+
     return {
       ...page,
       sceneTag: toCanonicalSceneTag(
-        idx === 0 ? pSpec.sceneTag : page.sceneTag || pSpec.sceneTag,
+        idx === 0 ? pSpec.sceneTag : page.v5SceneTag || page.sceneTag || pSpec.sceneTag,
       ),
-      choices: [enrichChoice(c0, true), enrichChoice(c1, false)] as [typeof c0, typeof c1],
+      choices: enrichedChoices,
+      slips: enrichSlipsList(
+        page.slips,
+        idx,
+        enrichedChoices[0],
+        enrichedChoices[1],
+        page.citedEvents,
+      ),
+      ...(enrichedStayBranch ? { stayBranch: enrichedStayBranch } : {}),
     };
   });
 
@@ -346,6 +475,36 @@ export function enrichStoryForV5(
     pages,
     parallelEcho,
   };
+}
+
+/**
+ * Causal Dual-Branch Router:
+ * If the player has stayed on the conservative/anchor path so far (`!history.some(h => h.stance === "go")`)
+ * on Acts 2-4 (`pageIndex >= 1`) and `page.stayBranch` exists, resolves the page into the genuine
+ * `stayBranch` storyline (with its own title, narrative, scene, verbatim Zhihu quotes, and slips).
+ * If they departed (`stance === "go"`) on Act 1 — or pivoted to `go` mid-way — resolves into the `go` track!
+ */
+export function resolveCausalStoryPage(
+  page: StoryPage,
+  history: ChoiceRecord[],
+): StoryPage {
+  const hasDepartedSoFar = history.some((h) => h.stance === "go");
+  if (page.pageIndex >= 1 && history.length > 0 && !hasDepartedSoFar && page.stayBranch) {
+    const sb = page.stayBranch;
+    return {
+      ...page,
+      id: `${page.id}-staybranch`,
+      title: sb.title,
+      sceneTag: toCanonicalSceneTag(sb.v5SceneTag || sb.sceneTag),
+      narrative: sb.narrative,
+      kanshanComment: sb.kanshanComment,
+      citedEventIds: sb.citedEventIds,
+      citedEvents: sb.citedEvents,
+      choices: sb.choices,
+      slips: sb.slips || page.slips,
+    };
+  }
+  return page;
 }
 
 export function ensureEventAuthorDisplay(ev: VerifiedEvent): string {

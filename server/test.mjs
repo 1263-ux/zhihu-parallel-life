@@ -109,6 +109,12 @@ test("1. Sub-100ms Deterministic Fallback Mode (zero LLM keys configured)", asyn
     assert.equal(st.json.mode, "fallback");
     assert.equal(st.json.judge.passed, true);
     assert.equal(st.json.story.pages.length, 4);
+    assert.equal(st.json.story.pages[0].slips.length, 3);
+    assert.ok(st.json.story.pages[0].slips[0].citedEvent?.quote, "Slip should carry hydrated verbatim quote");
+    assert.ok(st.json.story.pages[1].stayBranch?.title, "Page 2 should include true causal stayBranch");
+    assert.equal(st.json.story.pages[1].stayBranch.slips.length, 3);
+    assert.ok(st.json.story.parallelEcho?.title, "Story should carry parallelEcho");
+    assert.ok(st.json.story.userOpeningLine?.includes("30岁在大厂"), "Story should carry userOpeningLine");
 
     const cl = await postJson(`${srv.baseUrl}/api/closing`, {
       topicId: "bigtech-to-phd",

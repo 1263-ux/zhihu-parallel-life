@@ -6,6 +6,7 @@
 
 import fs from "node:fs";
 import path from "node:path";
+import { pathToFileURL } from "node:url";
 import { STAGES, VALID_SCENE_TAGS } from "./lib/topic-configs.mjs";
 import {
   norm,
@@ -364,6 +365,39 @@ export function validateTopicPack(topicId, { writeScorecard = false } = {}) {
             proseBlocks.push({ ctx: `choice[${ch.id}].consequence`, text: ch.consequence || "" });
           }
         }
+
+        if (Array.isArray(p.slips)) {
+          if (p.slips.length !== 3) {
+            g2Details.push(`page[${idx}].slips expected 3 items, got ${p.slips.length}`);
+          }
+          for (const s of p.slips) {
+            checkCitedArray(s.citedEventId ? [s.citedEventId] : [], null, `page[${idx}].slip[${s.id}]`);
+            proseBlocks.push({ ctx: `page[${idx}].slip[${s.id}].xrayNote`, text: s.xrayNote || "" });
+            proseBlocks.push({ ctx: `page[${idx}].slip[${s.id}].hoverWhisper`, text: s.hoverWhisper || "" });
+          }
+        }
+
+        if (p.stayBranch && typeof p.stayBranch === "object") {
+          const sb = p.stayBranch;
+          checkCitedArray(sb.citedEventIds, sb.citedEvents, `page[${idx}].stayBranch`);
+          proseBlocks.push({ ctx: `page[${idx}].stayBranch.narrative`, text: sb.narrative || "" });
+          proseBlocks.push({ ctx: `page[${idx}].stayBranch.kanshanComment`, text: sb.kanshanComment || "" });
+          if (Array.isArray(sb.choices)) {
+            for (const ch of sb.choices) {
+              checkCitedArray(ch.citedEventIds, null, `page[${idx}].stayBranch.choice[${ch.id}]`);
+              proseBlocks.push({ ctx: `page[${idx}].stayBranch.choice[${ch.id}].label`, text: ch.label || "" });
+            }
+          }
+          if (Array.isArray(sb.slips)) {
+            if (sb.slips.length !== 3) {
+              g2Details.push(`page[${idx}].stayBranch.slips expected 3 items, got ${sb.slips.length}`);
+            }
+            for (const s of sb.slips) {
+              checkCitedArray(s.citedEventId ? [s.citedEventId] : [], null, `page[${idx}].stayBranch.slip[${s.id}]`);
+              proseBlocks.push({ ctx: `page[${idx}].stayBranch.slip[${s.id}].xrayNote`, text: s.xrayNote || "" });
+            }
+          }
+        }
       });
 
       endings.forEach((end, idx) => {
@@ -683,7 +717,7 @@ export function validateIndexFile() {
 }
 
 // CLI entrypoint
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
   const args = process.argv.slice(2);
   const writeFlag = args.includes("--write") || args.includes("--write-scorecard");
   const positional = args.filter((a) => !a.startsWith("--"));

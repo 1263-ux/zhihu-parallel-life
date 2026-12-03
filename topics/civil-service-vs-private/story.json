@@ -1,6 +1,6 @@
 {
   "topicId": "civil-service-vs-private",
-  "version": "1.0.0",
+  "version": "5.2.0",
   "stampLabels": {
     "savings": "底气",
     "passion": "心气",
@@ -18,34 +18,19 @@
       "pageIndex": 0,
       "id": "page-1",
       "stage": "决定前",
-      "title": "第一页 · 三方协议与国考岗位表",
+      "title": "第一幕 · 三方协议与仅此一次的应届身份",
       "cardKind": "glimmer",
       "sceneTag": "library-lamp",
-      "narrative": "秋招的尾声里，桌左边是一份起薪可观的私企三方协议，桌右边是密密麻麻标注着仅限应届的考公岗位表。一个许诺你前三年看得见的存款跃升，一个许诺你三十五岁以后不必失眠的工牌。",
-      "kanshanComment": "翻看真实知乎账本：3500赞的高赞回答拆解了考公的真实门槛，而1赞帖子记录着放弃40万offer后的具体悲喜。",
+      "narrative": "秋招倒计时最后三天：桌左是月薪过万但当月缴社保的大厂私企合同，桌右是报录比友好得多的「仅限应届」国考岗位表。应届身份只有一次，这局开场你签哪一边？",
+      "kanshanComment": "掀开折角看看：3527赞教你算清真实报录比，而1赞长文痛心写着『随手缴了社保才懂应届保护罩有多贵』。",
       "citedEventIds": [
-        "civil-service-vs-private-ev-05",
-        "civil-service-vs-private-ev-01",
-        "civil-service-vs-private-ev-12"
+        "civil-service-vs-private-ev-03",
+        "civil-service-vs-private-ev-21",
+        "civil-service-vs-private-ev-34"
       ],
       "citedEvents": [
         {
-          "eventId": "civil-service-vs-private-ev-05",
-          "contentId": "-9206120587209481428",
-          "sourceUrl": "https://www.zhihu.com/question/312288441/answer/913497194",
-          "questionTitle": "有哪些考公务员必须知道的事?",
-          "authorName": "马特拉齐",
-          "authorBadge": "公务机关 公务员",
-          "votes": 216,
-          "stage": "决定前",
-          "stance": "go",
-          "sentiment": "positive",
-          "kind": "experience",
-          "title": "战友考军队文职",
-          "quote": "我认识县武装部一个小伙子就是应届生考上的，工资一个月9000多，非常高。"
-        },
-        {
-          "eventId": "civil-service-vs-private-ev-01",
+          "eventId": "civil-service-vs-private-ev-03",
           "contentId": "8164601041600778816",
           "sourceUrl": "https://www.zhihu.com/question/452059767/answer/2063244452",
           "questionTitle": "考公的真实情况是怎么样的?",
@@ -53,26 +38,41 @@
           "authorBadge": "湖南大学 化学硕士",
           "votes": 3527,
           "stage": "决定前",
-          "stance": "stay",
-          "sentiment": "negative",
-          "kind": "experience",
-          "title": "应届身份给了资本家",
-          "quote": "本人，达利特专业，18年毕业，应届身份给了资本家，打工两年多"
+          "stance": "mixed",
+          "sentiment": "neutral",
+          "kind": "opinion",
+          "title": "量化报录比估认真对手",
+          "quote": "如果报录比1000你认真的对手大概就是150多人，300就是45个人"
         },
         {
-          "eventId": "civil-service-vs-private-ev-12",
-          "contentId": "3188615189615800073",
-          "sourceUrl": "https://zhuanlan.zhihu.com/p/2102548310536074063",
-          "questionTitle": "建筑学长放弃 大厂offer 选择 体制内,发现“人际反而简单 ”",
-          "authorName": "UniDesignLab",
-          "authorBadge": "设计矩阵媒体，全网id: unidesignlab",
-          "votes": 0,
+          "eventId": "civil-service-vs-private-ev-21",
+          "contentId": "-190731886443076698",
+          "sourceUrl": "https://zhuanlan.zhihu.com/p/1992288523533981051",
+          "questionTitle": "应届生身份有多金贵?打拼十年的我,真想回到毕业那年敲醒自己!",
+          "authorName": "南乔理理",
+          "authorBadge": "黑色的脑洞",
+          "votes": 1,
           "stage": "决定前",
           "stance": "stay",
           "sentiment": "negative",
           "kind": "experience",
-          "title": "开会扯皮挤压产出时间",
-          "quote": "日会、周会、月会，OKR拆了又拆，对齐、复盘、抢活、扯皮，一天下来真正写PRD、理需求的时间其实远没有开会议、统一意见的时间多。"
+          "title": "盲签私企丢应届身份",
+          "quote": "转头就随便找了家私企签了正式合同，公司当月就给缴了社保"
+        },
+        {
+          "eventId": "civil-service-vs-private-ev-34",
+          "contentId": "-8760965849910251620",
+          "sourceUrl": "https://zhuanlan.zhihu.com/p/2069169267380073695",
+          "questionTitle": "2026年毕业季出现一件以前不会发生的事:985、211电子信息、通信工程的应届生,主动放弃互联网大厂30万以上的技术岗,转向公务员、央国企",
+          "authorName": "大王的职场课",
+          "authorBadge": "🏃🏻‍♂️15+年职场大活人 🎯前500强人才发展/领导力专家 …",
+          "votes": 2,
+          "stage": "决定前",
+          "stance": "stay",
+          "sentiment": "neutral",
+          "kind": "experience",
+          "title": "多份大厂offer在手",
+          "quote": "今年虽然整体肯定不如当年，但是我这个表弟自己也争气，趁着毕业前大厂校招，offer 拿了一大圈，华子给开了34万的年包，杂粮厂也差不多一年下来30个左右，还有两家20多万的，都没进他的决赛圈。"
         }
       ],
       "choices": [
@@ -89,9 +89,12 @@
           },
           "consequence": "你把行测申论铺满书桌，决定趁应届身份去争那张稳稳的船票。",
           "citedEventIds": [
-            "civil-service-vs-private-ev-05",
-            "civil-service-vs-private-ev-41"
-          ]
+            "civil-service-vs-private-ev-03",
+            "civil-service-vs-private-ev-44"
+          ],
+          "kanshanRoast": "行测申论刚翻开第一页就开始算退休金了？先把资料分析错题改完再做梦喂！",
+          "roastMood": "eye-roll",
+          "nextSceneTag": "lab-lamp"
         },
         {
           "id": "p1-stay",
@@ -106,9 +109,68 @@
           },
           "consequence": "你签下入职协议，走进节奏飞快但回报直接的写字楼。",
           "citedEventIds": [
-            "civil-service-vs-private-ev-01",
-            "civil-service-vs-private-ev-18"
-          ]
+            "civil-service-vs-private-ev-34",
+            "civil-service-vs-private-ev-38"
+          ],
+          "kanshanRoast": "签私企合同的时候豪气干云，一听同学晒双边四千公积金，手里的冰美式突然有点酸。",
+          "roastMood": "sip-tea",
+          "nextSceneTag": "night-desk"
+        }
+      ],
+      "slips": [
+        {
+          "id": "cvp-p1-s1",
+          "tag": "时序筹码",
+          "label": "死守应届生黄金身份，全力冲刺国省考与选调",
+          "surfacePromise": "抓住报录比最友好的唯一窗口，一步锁定终身稳态底座",
+          "xrayNote": "1赞前车之鉴：全职死磕若落榜极易陷入多年简历空窗，三年损失二十万收入与晋升期",
+          "stanceWeight": "go",
+          "previewSceneTag": "lab-lamp",
+          "hoverWhisper": "把应届王牌押在考场上？闭馆音乐响之前可不许刷短视频哦。",
+          "hoverMood": "eye-roll",
+          "stampDelta": {
+            "savings": -12,
+            "passion": 6,
+            "timeline": 10,
+            "fallback": 12
+          },
+          "citedEventId": "civil-service-vs-private-ev-22"
+        },
+        {
+          "id": "cvp-p1-s2",
+          "tag": "底气筹码",
+          "label": "签下高薪私企Offer落袋为安，先把第一桶金赚到手",
+          "surfacePromise": "拒绝脱产啃老焦虑，在真刀真枪的业务里快速涨身价",
+          "xrayNote": "1赞代价：正式合同当月缴社保即失去应届资格，日后社招考公常是几百人抢一岗",
+          "stanceWeight": "stay",
+          "previewSceneTag": "night-desk",
+          "hoverWhisper": "第一个月工资到账确实爽，就是应届生那张保护罩得当场交出去咯。",
+          "hoverMood": "sip-tea",
+          "stampDelta": {
+            "savings": 16,
+            "passion": 10,
+            "timeline": -4,
+            "fallback": -6
+          },
+          "citedEventId": "civil-service-vs-private-ev-21"
+        },
+        {
+          "id": "cvp-p1-s3",
+          "tag": "退路筹码",
+          "label": "拒绝跟风盲报偏远坑岗，春招保底与公考两手抓",
+          "surfacePromise": "不赌三千公里外的五年服务期，不把上岸当唯一救命草",
+          "xrayNote": "3527赞算式：报录比300里真正认真复习的对手约45人，选对岗位友好度胜过盲目苦熬",
+          "stanceWeight": "bridge",
+          "previewSceneTag": "rain-convenience",
+          "hoverWhisper": "不孤注一掷的人考场心态最松弛，往往反而超常发挥！",
+          "hoverMood": "soften",
+          "stampDelta": {
+            "savings": 6,
+            "passion": 6,
+            "timeline": 6,
+            "fallback": 14
+          },
+          "citedEventId": "civil-service-vs-private-ev-03"
         }
       ]
     },
@@ -116,19 +178,19 @@
       "pageIndex": 1,
       "id": "page-2",
       "stage": "第1年",
-      "title": "第二页 · 公积金账单与年终奖之夜",
+      "title": "第二幕 · 双边四千公积金与基层材料夜",
       "cardKind": "crossroad",
       "sceneTag": "office-rain",
-      "narrative": "入职第一年，同学聚会上的话题悄然分岔。进机关的人看着不高却雷打不动的工资条与公积金，开始熟悉公文材料与值班节奏；进私企的人拿到了丰厚的年终奖，却也在深夜十点的打车软件排队里揉着太阳穴。",
-      "kanshanComment": "有趣的是，两边第一年都在互相羡慕：围城外看的是稳定，围城里算的是现金流与成长感。",
+      "narrative": "上岸第一年，月到手六千出头比大厂同学少了一大截，但手机里双边四千多的公积金短信准时跳出；只是新手期刚过，迎检公文与能者多劳的杂务也摆满了桌面。",
+      "kanshanComment": "掀开折角看看1赞与5赞的体制内真话：治好了裁员失眠是真的，干得好变成部门万能螺丝钉也是真的。",
       "citedEventIds": [
-        "civil-service-vs-private-ev-15",
-        "civil-service-vs-private-ev-07",
-        "civil-service-vs-private-ev-02"
+        "civil-service-vs-private-ev-16",
+        "civil-service-vs-private-ev-20",
+        "civil-service-vs-private-ev-10"
       ],
       "citedEvents": [
         {
-          "eventId": "civil-service-vs-private-ev-15",
+          "eventId": "civil-service-vs-private-ev-16",
           "contentId": "6647332731388649416",
           "sourceUrl": "https://zhuanlan.zhihu.com/p/2064379105747940973",
           "questionTitle": "放弃大厂40万年薪考编的同学,入职半年后,我看了一眼他的公积金…",
@@ -139,38 +201,38 @@
           "stance": "go",
           "sentiment": "positive",
           "kind": "experience",
-          "title": "同学弃40万考公",
-          "quote": "去年，他放弃了某大厂40万年薪的offer，考上了老家一个市直单位的公务员。"
+          "title": "公积金双边四千",
+          "quote": "公积金到账短信，双边4000多。"
         },
         {
-          "eventId": "civil-service-vs-private-ev-07",
-          "contentId": "-9206120587209481428",
-          "sourceUrl": "https://www.zhihu.com/question/312288441/answer/913497194",
-          "questionTitle": "有哪些考公务员必须知道的事?",
-          "authorName": "马特拉齐",
-          "authorBadge": "公务机关 公务员",
-          "votes": 216,
-          "stage": "第1年",
+          "eventId": "civil-service-vs-private-ev-20",
+          "contentId": "-8070239058422411242",
+          "sourceUrl": "https://zhuanlan.zhihu.com/p/616211949",
+          "questionTitle": "毕业生放弃年薪30万私企,进入梦寐的公务员,工作3年却后悔了",
+          "authorName": "教育的天堂",
+          "authorBadge": "分析教育和职场的发展前景，教你如何判断职业生涯规划。",
+          "votes": 1,
+          "stage": "第2-3年",
           "stance": "stay",
           "sentiment": "negative",
           "kind": "experience",
-          "title": "错过国考后悔进私企",
-          "quote": "等到我毕业了，找了个私企上班，才后悔不已。"
+          "title": "基层琐碎成螺丝钉",
+          "quote": "之前的七年私企工作让她的能力很出众，工作没多久就被领导认识了，但也因为能力出众，经常干好几个人的活，本就缺人手，她更是成为部门的螺丝钉，能力出众好像成为了劣势。"
         },
         {
-          "eventId": "civil-service-vs-private-ev-02",
-          "contentId": "8164601041600778816",
-          "sourceUrl": "https://www.zhihu.com/question/452059767/answer/2063244452",
-          "questionTitle": "考公的真实情况是怎么样的?",
-          "authorName": "Sumskii丶L",
-          "authorBadge": "湖南大学 化学硕士",
-          "votes": 3527,
-          "stage": "第1年",
-          "stance": "mixed",
-          "sentiment": "neutral",
+          "eventId": "civil-service-vs-private-ev-10",
+          "contentId": "-2555930188895070817",
+          "sourceUrl": "https://zhuanlan.zhihu.com/p/2109225732484363231",
+          "questionTitle": "大龄考公,这可能是你离上岸最近的一次:说点掏心窝子的话",
+          "authorName": "无远弗届",
+          "authorBadge": "追梦人",
+          "votes": 5,
+          "stage": "之后",
+          "stance": "go",
+          "sentiment": "positive",
           "kind": "experience",
-          "title": "建群交流备考样本有限",
-          "quote": "虽然总的样本数不超过50个，且各地情况千差万别，但我还是尽量用数字来回答概率"
+          "title": "工资到账的确定感",
+          "quote": "你不再害怕手机响，不再担心周一开会宣布裁员。"
         }
       ],
       "choices": [
@@ -187,9 +249,12 @@
           },
           "consequence": "你渐渐摸清了单位的脉络，在规律作息里找回了生活的秩序感。",
           "citedEventIds": [
-            "civil-service-vs-private-ev-15",
-            "civil-service-vs-private-ev-16"
-          ]
+            "civil-service-vs-private-ev-16",
+            "civil-service-vs-private-ev-10"
+          ],
+          "kanshanRoast": "周末终于敢把工作群设免打扰了——虽然工资条波澜不惊，但胃病好了一大半。",
+          "roastMood": "soften",
+          "nextSceneTag": "train-sunset"
         },
         {
           "id": "p2-stay",
@@ -204,25 +269,558 @@
           },
           "consequence": "你在高速迭代的项目里迅速独当一面，存款数字稳步攀升。",
           "citedEventIds": [
-            "civil-service-vs-private-ev-07",
-            "civil-service-vs-private-ev-08"
-          ]
+            "civil-service-vs-private-ev-48",
+            "civil-service-vs-private-ev-20"
+          ],
+          "kanshanRoast": "看着亮灯的写字楼念叨『三十万是我干三年才能攒下的钱』？围城定律诚不我欺！",
+          "roastMood": "eye-roll",
+          "nextSceneTag": "rain-convenience"
         }
-      ]
+      ],
+      "slips": [
+        {
+          "id": "cvp-p2-go-s1",
+          "tag": "退路筹码",
+          "label": "稳守不断供的公积金底座，放平升官发财执念",
+          "surfacePromise": "不再害怕周一开会裁员，把下班时间还给家人与健康",
+          "xrayNote": "154赞现实：省城十万全包还完房贷交完学费后手头紧巴，需彻底调低高消费预期",
+          "stanceWeight": "go",
+          "previewSceneTag": "morning-window",
+          "hoverWhisper": "图稳就别眼红同学的年终奖，能准点陪家人散步就是你的隐形年薪。",
+          "hoverMood": "soften",
+          "stampDelta": {
+            "savings": 4,
+            "passion": 6,
+            "timeline": 10,
+            "fallback": 14
+          },
+          "citedEventId": "civil-service-vs-private-ev-16"
+        },
+        {
+          "id": "cvp-p2-go-s2",
+          "tag": "心气筹码",
+          "label": "把协调与材料本事练精，争取向上遴选去更大平台",
+          "surfacePromise": "不当混日子的边缘人，在规则之内争取更高职级台阶",
+          "xrayNote": "1赞教训：基层缺人手时能力太出众极易包揽几个人的活，还得防备无休止借调",
+          "stanceWeight": "go",
+          "previewSceneTag": "lab-lamp",
+          "hoverWhisper": "想当笔杆子骨干？那迎检周的浓茶可得提前备好两罐咯。",
+          "hoverMood": "sip-tea",
+          "stampDelta": {
+            "savings": 6,
+            "passion": 12,
+            "timeline": 8,
+            "fallback": 4
+          },
+          "citedEventId": "civil-service-vs-private-ev-20"
+        },
+        {
+          "id": "cvp-p2-go-s3",
+          "tag": "底气筹码",
+          "label": "保持市场技能不生锈，不把一辈子锁死在单一格子间",
+          "surfacePromise": "业余深耕专业证书与新工具，留足随时可转身的能力底牌",
+          "xrayNote": "1赞警醒：纯公文协调技能一旦离开体制性价比暴跌，保留一门硬手艺才真安心",
+          "stanceWeight": "stay",
+          "previewSceneTag": "rain-convenience",
+          "hoverWhisper": "端着铁饭碗还偷偷练硬本事？你这危机意识我给满分。",
+          "hoverMood": "eye-roll",
+          "stampDelta": {
+            "savings": 10,
+            "passion": 8,
+            "timeline": 2,
+            "fallback": 10
+          },
+          "citedEventId": "civil-service-vs-private-ev-27"
+        }
+      ],
+      "stayBranch": {
+        "title": "第二幕 · 拆不完的OKR周会与凌晨三点半的台灯",
+        "sceneTag": "office-rain",
+        "v5SceneTag": "night-desk",
+        "narrative": "进了私企第一年，银行卡数字涨得飞快，可日会周会复盘抢活占满了白天。听说大学室友稳稳上岸后，你在加班打车回家的雨夜里，第一次犹豫要不要定个凌晨看书的闹钟。",
+        "kanshanComment": "掀开折角看看0赞产品新人和216赞在职考公人的实录：私企给钱痛快，但每一分都标着工时与心力的价签。",
+        "citedEventIds": [
+          "civil-service-vs-private-ev-12",
+          "civil-service-vs-private-ev-08",
+          "civil-service-vs-private-ev-26"
+        ],
+        "choices": [
+          {
+            "id": "p2-cvp-stay-go",
+            "label": "保住工资不断粮，早起三小时开启硬核在职备考",
+            "subtext": "绝不裸辞赌博，用职场实战经验去面试场降维打击",
+            "stance": "go",
+            "stampDelta": {
+              "savings": 8,
+              "passion": 8,
+              "timeline": 4,
+              "fallback": 14
+            },
+            "consequence": "你在清晨安静的书桌前摊开真题，手里有工资心里一点不慌。",
+            "kanshanRoast": "白天跟需求扯皮、清晨刷资料分析——这股狠劲拿去考场，面试官都得高看一眼！",
+            "roastMood": "eye-roll",
+            "nextSceneTag": "lab-lamp",
+            "citedEventIds": [
+              "civil-service-vs-private-ev-08",
+              "civil-service-vs-private-ev-11"
+            ]
+          },
+          {
+            "id": "p2-cvp-stay-stay",
+            "label": "砍掉考公杂念全力冲刺核心项目，三年实现薪资翻倍",
+            "subtext": "不在两头摇摆中耗光精力，靠硬核业绩拿到市场话语权",
+            "stance": "stay",
+            "stampDelta": {
+              "savings": 16,
+              "passion": 12,
+              "timeline": 6,
+              "fallback": 4
+            },
+            "consequence": "你把行测书送了人，一头扎进最能出成果的业务主航道。",
+            "kanshanRoast": "不跟风去挤几百比一的独木桥，把本事练成随时能跳槽的硬通货，敞亮！",
+            "roastMood": "sip-tea",
+            "nextSceneTag": "rain-convenience",
+            "citedEventIds": [
+              "civil-service-vs-private-ev-31",
+              "civil-service-vs-private-ev-18"
+            ]
+          }
+        ],
+        "slips": [
+          {
+            "id": "cvp-p2-stay-s1",
+            "tag": "底气筹码",
+            "label": "聚焦能写进简历的核心项目，三年拼出翻倍年薪",
+            "surfacePromise": "趁二十多岁精力最旺，快速从基层执行升到项目负责人",
+            "xrayNote": "1赞案例：有人三次公考失利后专心互联网，三年做到项目负责人年薪翻三倍",
+            "stanceWeight": "stay",
+            "previewSceneTag": "night-desk",
+            "hoverWhisper": "与其在扯皮会里内耗，不如拿下一个硬仗把身价打出来。",
+            "hoverMood": "sip-tea",
+            "stampDelta": {
+              "savings": 16,
+              "passion": 10,
+              "timeline": 6,
+              "fallback": 2
+            },
+            "citedEventId": "civil-service-vs-private-ev-31"
+          },
+          {
+            "id": "cvp-p2-stay-s2",
+            "tag": "退路筹码",
+            "label": "绝不裸辞，用清晨与周末时间稳扎稳打在职备考",
+            "surfacePromise": "工资照拿、社保照交，考上了是惊喜、没考上也不伤筋骨",
+            "xrayNote": "216赞经验：一天上班10小时后硬学效率极低，把作息倒过来清晨看书才坐得住",
+            "stanceWeight": "go",
+            "previewSceneTag": "lab-lamp",
+            "hoverWhisper": "不断粮在职考，就算差0.5分也不会沦落到出租屋里怀疑人生。",
+            "hoverMood": "soften",
+            "stampDelta": {
+              "savings": 6,
+              "passion": 6,
+              "timeline": -2,
+              "fallback": 14
+            },
+            "citedEventId": "civil-service-vs-private-ev-08"
+          },
+          {
+            "id": "cvp-p2-stay-s3",
+            "tag": "心气筹码",
+            "label": "强制储蓄五成以上工资，拒掉高消费负债陷阱",
+            "surfacePromise": "不被高薪幻觉推高房贷车贷，给自己攒随时说不的底金",
+            "xrayNote": "3赞痛点：行业波动降薪时，真正压垮32岁打工人的往往是高预期下背满的房贷",
+            "stanceWeight": "bridge",
+            "previewSceneTag": "rain-convenience",
+            "hoverWhisper": "存钱才是打工人自建的『野生编制』，这枚章盖得太清醒了。",
+            "hoverMood": "soften",
+            "stampDelta": {
+              "savings": 14,
+              "passion": 4,
+              "timeline": 4,
+              "fallback": 12
+            },
+            "citedEventId": "civil-service-vs-private-ev-26"
+          }
+        ],
+        "citedEvents": [
+          {
+            "eventId": "civil-service-vs-private-ev-12",
+            "contentId": "3188615189615800073",
+            "sourceUrl": "https://zhuanlan.zhihu.com/p/2102548310536074063",
+            "questionTitle": "建筑学长放弃 大厂offer 选择 体制内,发现“人际反而简单 ”",
+            "authorName": "UniDesignLab",
+            "authorBadge": "设计矩阵媒体，全网id: unidesignlab",
+            "votes": 0,
+            "stage": "决定前",
+            "stance": "stay",
+            "sentiment": "negative",
+            "kind": "experience",
+            "title": "开会扯皮挤压产出时间",
+            "quote": "日会、周会、月会，OKR拆了又拆，对齐、复盘、抢活、扯皮，一天下来真正写PRD、理需求的时间其实远没有开会议、统一意见的时间多。"
+          },
+          {
+            "eventId": "civil-service-vs-private-ev-08",
+            "contentId": "-9206120587209481428",
+            "sourceUrl": "https://www.zhihu.com/question/312288441/answer/913497194",
+            "questionTitle": "有哪些考公务员必须知道的事?",
+            "authorName": "马特拉齐",
+            "authorBadge": "公务机关 公务员",
+            "votes": 216,
+            "stage": "第1年",
+            "stance": "stay",
+            "sentiment": "negative",
+            "kind": "experience",
+            "title": "边上班边备考的辛苦",
+            "quote": "上班准备考公真的是非常辛苦的，尤其是我这样一天要工作10个小时以上的工作，下班回到宿舍就想着要睡觉"
+          },
+          {
+            "eventId": "civil-service-vs-private-ev-26",
+            "contentId": "6535992857138650213",
+            "sourceUrl": "https://www.zhihu.com/question/533615912/answer/2094885245904601580",
+            "questionTitle": "32岁,后悔没有考公务员,很压抑,怎么办?",
+            "authorName": "黎明",
+            "authorBadge": "好好学习天天向上，快乐生活。",
+            "votes": 3,
+            "stage": "第1年",
+            "stance": "go",
+            "sentiment": "positive",
+            "kind": "experience",
+            "title": "同学上岸对比私企降薪",
+            "quote": "疫情那几年我们公司降薪、人员优化，每个月发工资都悬着一颗心，房贷压在身上，夜里经常睡不着。"
+          }
+        ]
+      }
     },
     {
       "pageIndex": 2,
       "id": "page-3",
       "stage": "第2-3年",
-      "title": "第三页 · 第三年的围城对账",
+      "title": "第三幕 · 第三年的复印机日常与30万诱惑",
       "cardKind": "rainnight",
       "sceneTag": "crossroad-mist",
-      "narrative": "工作满三年，行业周期的涟漪扩散开来。私企经历了业务调整与绩效考核的紧绷，而体制内的朋友也在日复一日的材料与缓慢晋升中思考自我价值；更有脱产备考多年未果的人，感叹沉没成本的重量。",
-      "kanshanComment": "低赞亲历帖里最扎心的一句提醒：普通家庭切忌裸奔式全职赌博，稳住心态与底盘比执念更重要。",
+      "narrative": "进体制满三年，日子安稳得像复印机里吐出来的纸，一张张一模一样。某天前同事猎头打来电话，开出三十万年薪邀你出山当业务负责人——窗外高楼灯火亮得晃眼。",
+      "kanshanComment": "掀开折角看看154赞与20赞的围城心理战：三十万是你在机关干三年才能攒下的钱，可一旦迈出去就没有回头船。",
+      "citedEventIds": [
+        "civil-service-vs-private-ev-45",
+        "civil-service-vs-private-ev-48",
+        "civil-service-vs-private-ev-42"
+      ],
+      "citedEvents": [
+        {
+          "eventId": "civil-service-vs-private-ev-45",
+          "contentId": "7707818032031303586",
+          "sourceUrl": "https://zhuanlan.zhihu.com/p/2086043113739511382",
+          "questionTitle": "2018年辞掉公务员编制,拿30万年薪去了私企,5年后才明白丢了什么",
+          "authorName": "知乎用户万事皆0K",
+          "authorBadge": "喜欢就看看，感谢大家",
+          "votes": 154,
+          "stage": "决定前",
+          "stance": "stay",
+          "sentiment": "negative",
+          "kind": "experience",
+          "title": "机关日子如复印机",
+          "quote": "日子像复印机里吐出来的纸，一张一张，一模一样。"
+        },
+        {
+          "eventId": "civil-service-vs-private-ev-48",
+          "contentId": "7707818032031303586",
+          "sourceUrl": "https://zhuanlan.zhihu.com/p/2086043113739511382",
+          "questionTitle": "2018年辞掉公务员编制,拿30万年薪去了私企,5年后才明白丢了什么",
+          "authorName": "知乎用户万事皆0K",
+          "authorBadge": "喜欢就看看，感谢大家",
+          "votes": 154,
+          "stage": "决定前",
+          "stance": "stay",
+          "sentiment": "negative",
+          "kind": "experience",
+          "title": "骑电动车对比高楼",
+          "quote": "我看着那些亮着灯的高楼，心里翻来覆去就一个数字——三十万，是我在体制内干三年才能攒下的钱。"
+        },
+        {
+          "eventId": "civil-service-vs-private-ev-42",
+          "contentId": "-9181565195804446038",
+          "sourceUrl": "https://www.zhihu.com/question/2049831825896477916/answer/2111049038917325893",
+          "questionTitle": "为了考公务员放弃大厂年薪40万,我男朋友脑子进水了吧? ?",
+          "authorName": "吃碗面试试",
+          "authorBadge": "公务员考试话题下的优秀答主",
+          "votes": 20,
+          "stage": "毕业/结局",
+          "stance": "go",
+          "sentiment": "positive",
+          "kind": "opinion",
+          "title": "县城公务员加积蓄舒服",
+          "quote": "县城里当个公务员已经属于上等人的生生活了，加上这些年大厂的收入积累，可以说很舒服了。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "p3-go",
+          "label": "珍视抗风险底座，在细水长流中深耕长期价值",
+          "subtext": "不向短期高薪焦虑看齐，守住稳稳的基本盘",
+          "stance": "go",
+          "stampDelta": {
+            "savings": 6,
+            "passion": 6,
+            "timeline": 10,
+            "fallback": 12
+          },
+          "consequence": "你在风浪起伏的年份里睡得踏实，明白细水长流也是一种力量。",
+          "citedEventIds": [
+            "civil-service-vs-private-ev-42",
+            "civil-service-vs-private-ev-10"
+          ],
+          "kanshanRoast": "挂掉猎头电话下楼陪家人骑车——看透了前高后低的薪资曲线，你坐得挺稳嘛！",
+          "roastMood": "soften",
+          "nextSceneTag": "morning-window"
+        },
+        {
+          "id": "p3-stay",
+          "label": "坚持能力本位，靠硬核实力跨越周期波动",
+          "subtext": "真正的安全感来自随时能换赛道的本事",
+          "stance": "stay",
+          "stampDelta": {
+            "savings": 12,
+            "passion": 10,
+            "timeline": -6,
+            "fallback": 8
+          },
+          "consequence": "你没有被考编热潮裹挟，而是用实打实的项目履历拓宽了出路。",
+          "citedEventIds": [
+            "civil-service-vs-private-ev-47",
+            "civil-service-vs-private-ev-48"
+          ],
+          "kanshanRoast": "嫌一眼望到头的日子磨灭心气？趁年轻闯出去试试水深，至少老了不念叨如果。",
+          "roastMood": "eye-roll",
+          "nextSceneTag": "pack-box"
+        }
+      ],
+      "slips": [
+        {
+          "id": "cvp-p3-go-s1",
+          "tag": "退路筹码",
+          "label": "婉拒高薪挖角，稳坐40年不断流的确定性牌桌",
+          "surfacePromise": "算清全生命周期总账，不拿半生安稳换三年泡沫高薪",
+          "xrayNote": "20赞实话：在地方市县有编制加早年积蓄已属优渥，跳回私企直面35岁裁员悬剑",
+          "stanceWeight": "go",
+          "previewSceneTag": "morning-window",
+          "hoverWhisper": "三十万听着烫手，可外面的末位淘汰季风也刮得正紧呢。",
+          "hoverMood": "sip-tea",
+          "stampDelta": {
+            "savings": 4,
+            "passion": 6,
+            "timeline": 10,
+            "fallback": 14
+          },
+          "citedEventId": "civil-service-vs-private-ev-42"
+        },
+        {
+          "id": "cvp-p3-go-s2",
+          "tag": "底气筹码",
+          "label": "趁三十岁前果断跳出围城，去市场兑现三年攒下的资源",
+          "surfacePromise": "拒绝一眼望到退休的复印机人生，趁年轻搏一把资产跃迁",
+          "xrayNote": "154赞挣扎：三十万抵得上体制内攒三年，但跳出去那一刻就彻底告别了兜底保护",
+          "stanceWeight": "stay",
+          "previewSceneTag": "pack-box",
+          "hoverWhisper": "别人挤破头想进的城你往外跳？行，是个狠人！",
+          "hoverMood": "eye-roll",
+          "stampDelta": {
+            "savings": 16,
+            "passion": 12,
+            "timeline": -4,
+            "fallback": -10
+          },
+          "citedEventId": "civil-service-vs-private-ev-48"
+        },
+        {
+          "id": "cvp-p3-go-s3",
+          "tag": "心气筹码",
+          "label": "用八小时外的合法写作与爱好，治好复印机式精神倦怠",
+          "surfacePromise": "主业求稳保底盘，副业与热爱安放表达欲和创造力",
+          "xrayNote": "3527赞榜样：机关材料狗下班写书做乐评一样风生水起，工作不必承载全部意义",
+          "stanceWeight": "bridge",
+          "previewSceneTag": "lab-lamp",
+          "hoverWhisper": "班上得稳稳当当，下班活得热气腾腾，这才是体制内高段位玩家。",
+          "hoverMood": "soften",
+          "stampDelta": {
+            "savings": 8,
+            "passion": 14,
+            "timeline": 6,
+            "fallback": 10
+          },
+          "citedEventId": "civil-service-vs-private-ev-45"
+        }
+      ],
+      "stayBranch": {
+        "title": "第三幕 · 裁员潮掠过工位与放宽到38岁的报名表",
+        "sceneTag": "crossroad-mist",
+        "v5SceneTag": "train-sunset",
+        "narrative": "私企打拼满三年，你攒下了一笔硬核存款，却也亲眼目睹隔壁项目组一天之内清电脑退工牌；恰好省考传来部分岗位放宽至38周岁的消息，你站在十字路口重新盘点手里的牌。",
+        "kanshanComment": "掀开折角看看1赞与3赞的职场中场复盘：赚够首付再考上岸成了新神话，但全职裸考依然是大忌。",
+        "citedEventIds": [
+          "civil-service-vs-private-ev-17",
+          "civil-service-vs-private-ev-32",
+          "civil-service-vs-private-ev-13"
+        ],
+        "choices": [
+          {
+            "id": "p3-cvp-stay-go",
+            "label": "揣着三年攒下的存款在职冲刺省直/市直岗，赢则软着陆",
+            "subtext": "前半程赚够市场高薪，后半程换取不焦虑的下半生",
+            "stance": "go",
+            "stampDelta": {
+              "savings": 8,
+              "passion": 8,
+              "timeline": 10,
+              "fallback": 14
+            },
+            "consequence": "你带着三年私企练出的沉稳走进面试场，对答如流毫不怯场。",
+            "kanshanRoast": "先把大厂的钱揣兜里再考进岸上？这波『先富后稳』属实把版本答案玩透了！",
+            "roastMood": "soften",
+            "nextSceneTag": "morning-window",
+            "citedEventIds": [
+              "civil-service-vs-private-ev-32",
+              "civil-service-vs-private-ev-11"
+            ]
+          },
+          {
+            "id": "p3-cvp-stay-stay",
+            "label": "不被裁员恐慌吓退，凭核心业务战绩跃升管理与专家岗",
+            "subtext": "拒绝窝回出租屋脱产刷题，在市场浪潮里握紧主动权",
+            "stance": "stay",
+            "stampDelta": {
+              "savings": 16,
+              "passion": 12,
+              "timeline": 4,
+              "fallback": 8
+            },
+            "consequence": "你在行业洗牌期接下了最关键的业务盘子，成了公司离不开的中坚。",
+            "kanshanRoast": "别人慌着抢救生圈的时候你在掌舵，只要本事够硬，哪家公司都得给你发船票。",
+            "roastMood": "sip-tea",
+            "nextSceneTag": "train-sunset",
+            "citedEventIds": [
+              "civil-service-vs-private-ev-31",
+              "civil-service-vs-private-ev-17"
+            ]
+          }
+        ],
+        "slips": [
+          {
+            "id": "cvp-p3-stay-s1",
+            "tag": "退路筹码",
+            "label": "带着大厂积蓄在职投考，尝试「先赚够钱再上岸」路线",
+            "surfacePromise": "有存款托底完全输得起，面试还能用实战案例降维打击",
+            "xrayNote": "5赞经验：考官极青睐来了就能干活协调的成熟职场人，私企学费全能变现",
+            "stanceWeight": "go",
+            "previewSceneTag": "train-sunset",
+            "hoverWhisper": "兜里有几十万存款去考公，连涂答题卡的铅笔都比别人稳当。",
+            "hoverMood": "soften",
+            "stampDelta": {
+              "savings": 8,
+              "passion": 8,
+              "timeline": 8,
+              "fallback": 14
+            },
+            "citedEventId": "civil-service-vs-private-ev-32"
+          },
+          {
+            "id": "cvp-p3-stay-s2",
+            "tag": "底气筹码",
+            "label": "深耕高壁垒业务线，把个人品牌与行业人脉打通",
+            "surfacePromise": "摆脱单一雇主依赖，走到哪都有老客户与猎头买单",
+            "xrayNote": "1赞警示：大厂优化不看苦劳只看性价比，唯有掌握核心业务闭环才能防裁",
+            "stanceWeight": "stay",
+            "previewSceneTag": "night-desk",
+            "hoverWhisper": "把公司平台变成你的个人跳板，这才是市场派的真护城河。",
+            "hoverMood": "sip-tea",
+            "stampDelta": {
+              "savings": 16,
+              "passion": 10,
+              "timeline": 4,
+              "fallback": 8
+            },
+            "citedEventId": "civil-service-vs-private-ev-17"
+          },
+          {
+            "id": "cvp-p3-stay-s3",
+            "tag": "心气筹码",
+            "label": "严守「绝不脱产三战」红线，拒绝孔乙己式长衫内耗",
+            "surfacePromise": "哪怕换赛道也保持职场在场感，绝不关在屋里赌运气",
+            "xrayNote": "5赞血泪：全职备考屡败极易从自信滑向怨天尤人，保住现金流才能保住心态",
+            "stanceWeight": "bridge",
+            "previewSceneTag": "morning-window",
+            "hoverWhisper": "死守不断粮底线，你就永远不会掉进脱产焦虑的漩涡里。",
+            "hoverMood": "eye-roll",
+            "stampDelta": {
+              "savings": 10,
+              "passion": 6,
+              "timeline": 8,
+              "fallback": 12
+            },
+            "citedEventId": "civil-service-vs-private-ev-13"
+          }
+        ],
+        "citedEvents": [
+          {
+            "eventId": "civil-service-vs-private-ev-17",
+            "contentId": "6647332731388649416",
+            "sourceUrl": "https://zhuanlan.zhihu.com/p/2064379105747940973",
+            "questionTitle": "放弃大厂40万年薪考编的同学,入职半年后,我看了一眼他的公积金…",
+            "authorName": "局中人",
+            "authorBadge": "专注职场干货/好物测评/副业变现",
+            "votes": 1,
+            "stage": "之后",
+            "stance": "stay",
+            "sentiment": "negative",
+            "kind": "experience",
+            "title": "大厂朋友被裁走人",
+            "quote": "我另一个在大厂的朋友，去年项目被砍，HR找他谈话，下一秒就是清电脑、退工牌、打包走人。"
+          },
+          {
+            "eventId": "civil-service-vs-private-ev-32",
+            "contentId": "-4083341062918188407",
+            "sourceUrl": "https://www.zhihu.com/question/2008671520495522709/answer/2032374638047671851",
+            "questionTitle": "对于普通人来说,“高薪大厂工作十年后考上编制”是不是顶配的幸福感?",
+            "authorName": "趣笔谈教",
+            "authorBadge": "干过编辑、记者、自媒体，卖过货、打过工……聊聊现在的故事",
+            "votes": 3,
+            "stage": "之后",
+            "stance": "go",
+            "sentiment": "positive",
+            "kind": "opinion",
+            "title": "35岁上岸即躺平",
+            "quote": "财富自由，35上岸，上岸即躺平，享受下半生！"
+          },
+          {
+            "eventId": "civil-service-vs-private-ev-13",
+            "contentId": "-8203806890480080084",
+            "sourceUrl": "https://www.zhihu.com/question/2049831825896477916/answer/2071141833057514080",
+            "questionTitle": "为了考公务员放弃大厂年薪40万,我男朋友脑子进水了吧?  ?",
+            "authorName": "萱珏",
+            "authorBadge": "社会工作者职业资格证持证人",
+            "votes": 5,
+            "stage": "第2-3年",
+            "stance": "stay",
+            "sentiment": "negative",
+            "kind": "experience",
+            "title": "三战心态崩塌",
+            "quote": "第二次开始自我怀疑，第三次就变成怨天尤人……到那时，他每天窝在出租屋里刷题"
+          }
+        ]
+      }
+    },
+    {
+      "pageIndex": 3,
+      "id": "page-4",
+      "stage": "之后",
+      "title": "第四幕 · 第五年的走廊晨光与心安账本",
+      "cardKind": "reconcile",
+      "sceneTag": "ending-morning",
+      "narrative": "五年翻到末页。走在熟悉的单位走廊里，工资涨幅虽慢但下个月永远都在；私企历练过的人情统筹或是应届直入的踏实，都已经长成了你从容生活的一部分。",
+      "kanshanComment": "掀开最后一页折角：体制给的是地板高度，市场给的是天花板弹性——认清自己要哪一头，就不再眼红另一头。",
       "citedEventIds": [
         "civil-service-vs-private-ev-10",
-        "civil-service-vs-private-ev-13",
-        "civil-service-vs-private-ev-20"
+        "civil-service-vs-private-ev-11",
+        "civil-service-vs-private-ev-33"
       ],
       "citedEvents": [
         {
@@ -241,132 +839,34 @@
           "quote": "你不再害怕手机响，不再担心周一开会宣布裁员。"
         },
         {
-          "eventId": "civil-service-vs-private-ev-13",
-          "contentId": "-8203806890480080084",
-          "sourceUrl": "https://www.zhihu.com/question/2049831825896477916/answer/2071141833057514080",
-          "questionTitle": "为了考公务员放弃大厂年薪40万,我男朋友脑子进水了吧?  ?",
-          "authorName": "萱珏",
-          "authorBadge": "社会工作者职业资格证持证人",
+          "eventId": "civil-service-vs-private-ev-11",
+          "contentId": "-2555930188895070817",
+          "sourceUrl": "https://zhuanlan.zhihu.com/p/2109225732484363231",
+          "questionTitle": "大龄考公,这可能是你离上岸最近的一次:说点掏心窝子的话",
+          "authorName": "无远弗届",
+          "authorBadge": "追梦人",
           "votes": 5,
-          "stage": "第2-3年",
-          "stance": "stay",
-          "sentiment": "negative",
-          "kind": "experience",
-          "title": "三战心态崩塌",
-          "quote": "第二次开始自我怀疑，第三次就变成怨天尤人……到那时，他每天窝在出租屋里刷题"
-        },
-        {
-          "eventId": "civil-service-vs-private-ev-20",
-          "contentId": "-8070239058422411242",
-          "sourceUrl": "https://zhuanlan.zhihu.com/p/616211949",
-          "questionTitle": "毕业生放弃年薪30万私企,进入梦寐的公务员,工作3年却后悔了",
-          "authorName": "教育的天堂",
-          "authorBadge": "分析教育和职场的发展前景，教你如何判断职业生涯规划。",
-          "votes": 1,
-          "stage": "第2-3年",
-          "stance": "stay",
-          "sentiment": "negative",
-          "kind": "experience",
-          "title": "基层琐碎成螺丝钉",
-          "quote": "之前的七年私企工作让她的能力很出众，工作没多久就被领导认识了，但也因为能力出众，经常干好几个人的活，本就缺人手，她更是成为部门的螺丝钉，能力出众好像成为了劣势。"
-        }
-      ],
-      "choices": [
-        {
-          "id": "p3-go",
-          "label": "珍视抗风险底座，在细水长流中深耕长期价值",
-          "subtext": "不向短期高薪焦虑看齐，守住稳稳的基本盘",
-          "stance": "go",
-          "stampDelta": {
-            "savings": 6,
-            "passion": 6,
-            "timeline": 10,
-            "fallback": 12
-          },
-          "consequence": "你在风浪起伏的年份里睡得踏实，明白细水长流也是一种力量。",
-          "citedEventIds": [
-            "civil-service-vs-private-ev-10",
-            "civil-service-vs-private-ev-11"
-          ]
-        },
-        {
-          "id": "p3-stay",
-          "label": "坚持能力本位，靠硬核实力跨越周期波动",
-          "subtext": "真正的安全感来自随时能换赛道的本事",
-          "stance": "stay",
-          "stampDelta": {
-            "savings": 12,
-            "passion": 10,
-            "timeline": -6,
-            "fallback": 8
-          },
-          "consequence": "你没有被考编热潮裹挟，而是用实打实的项目履历拓宽了出路。",
-          "citedEventIds": [
-            "civil-service-vs-private-ev-13",
-            "civil-service-vs-private-ev-22"
-          ]
-        }
-      ]
-    },
-    {
-      "pageIndex": 3,
-      "id": "page-4",
-      "stage": "之后",
-      "title": "第四页 · 五年后的安全感定义",
-      "cardKind": "reconcile",
-      "sceneTag": "ending-morning",
-      "narrative": "五年过去，你终于看懂了那笔收入账与风险账：体制给的是地板高度，市场给的是天花板弹性。没有哪张工牌能包办一生，真正托住你的，是你对所选之路的清醒认知。",
-      "kanshanComment": "无论是高赞的考公全景科普，还是1赞的长文复盘，最后都指向同一个答案：别以年纪为借口消磨自己，也别拿别人的尺子否定当下。",
-      "citedEventIds": [
-        "civil-service-vs-private-ev-31",
-        "civil-service-vs-private-ev-09",
-        "civil-service-vs-private-ev-14"
-      ],
-      "citedEvents": [
-        {
-          "eventId": "civil-service-vs-private-ev-31",
-          "contentId": "2275799512999250321",
-          "sourceUrl": "https://www.zhihu.com/question/545043011/answer/1897383268023783639",
-          "questionTitle": "如何取消心中考公的执念,其实并不是非公不可,早已通过司考,完全有更好的出路,但总是有这个执念?",
-          "authorName": "today",
-          "authorBadge": "知乎亲历答主",
-          "votes": 1,
           "stage": "之后",
           "stance": "go",
           "sentiment": "positive",
           "kind": "experience",
-          "title": "大厂三年年薪翻三倍",
-          "quote": "在第三次失利后，她选择入职互联网公司，三年时间从基层员工成长为项目负责人，年薪翻了三倍。"
+          "title": "私企经验反哺工作",
+          "quote": "这些本事，是你之前在私企交学费学来的，现在全用上了。"
         },
         {
-          "eventId": "civil-service-vs-private-ev-09",
-          "contentId": "-7912520154867430828",
-          "sourceUrl": "https://zhuanlan.zhihu.com/p/2097438333609717990",
-          "questionTitle": "00后:两千人抢一个岗位, 我把国考志愿翻到了省外",
-          "authorName": "小圆子在发芽",
-          "authorBadge": "路虽远，行则将至，事虽难，做则必成！",
+          "eventId": "civil-service-vs-private-ev-33",
+          "contentId": "-8760965849910251620",
+          "sourceUrl": "https://zhuanlan.zhihu.com/p/2069169267380073695",
+          "questionTitle": "2026年毕业季出现一件以前不会发生的事:985、211电子信息、通信工程的应届生,主动放弃互联网大厂30万以上的技术岗,转向公务员、央国企",
+          "authorName": "大王的职场课",
+          "authorBadge": "🏃🏻‍♂️15+年职场大活人 🎯前500强人才发展/领导力专家 …",
           "votes": 2,
-          "stage": "之后",
-          "stance": "stay",
-          "sentiment": "negative",
-          "kind": "experience",
-          "title": "应届备考得失心重",
-          "quote": "紧张、焦虑，一旦结果不如预期，会陷入很长一段时间的自我怀疑。"
-        },
-        {
-          "eventId": "civil-service-vs-private-ev-14",
-          "contentId": "-8203806890480080084",
-          "sourceUrl": "https://www.zhihu.com/question/2049831825896477916/answer/2071141833057514080",
-          "questionTitle": "为了考公务员放弃大厂年薪40万,我男朋友脑子进水了吧?  ?",
-          "authorName": "萱珏",
-          "authorBadge": "社会工作者职业资格证持证人",
-          "votes": 5,
           "stage": "毕业/结局",
           "stance": "stay",
-          "sentiment": "negative",
+          "sentiment": "neutral",
           "kind": "experience",
-          "title": "年薪四十万风险垫",
-          "quote": "失去40万年薪，损失的不仅仅是钱，更是你们共同抵御风险的缓冲垫。"
+          "title": "弃大厂offer回省会",
+          "quote": "他选择回我们老家省会城市的通信管理局，第一年杂七杂八的加一块到手都不到10万块。"
         }
       ],
       "choices": [
@@ -383,9 +883,12 @@
           },
           "consequence": "清晨阳光穿过办公楼走廊，你从容翻开新一天的日程本。",
           "citedEventIds": [
-            "civil-service-vs-private-ev-31",
-            "civil-service-vs-private-ev-32"
-          ]
+            "civil-service-vs-private-ev-10",
+            "civil-service-vs-private-ev-42"
+          ],
+          "kanshanRoast": "低开稳走也是种本事，把虚名放平，下班接家人吃顿热乎饭比什么都强。",
+          "roastMood": "soften",
+          "nextSceneTag": "morning-window"
         },
         {
           "id": "p4-stay",
@@ -400,11 +903,227 @@
           },
           "consequence": "你带着前几年攒下的积蓄与本领，自信地走向下一程山海。",
           "citedEventIds": [
-            "civil-service-vs-private-ev-09",
-            "civil-service-vs-private-ev-17"
-          ]
+            "civil-service-vs-private-ev-11",
+            "civil-service-vs-private-ev-31"
+          ],
+          "kanshanRoast": "在稳态底盘上还保持着随时能战斗的锐气，你把日子过成活水啦。",
+          "roastMood": "soften",
+          "nextSceneTag": "morning-window"
         }
-      ]
+      ],
+      "slips": [
+        {
+          "id": "cvp-p4-s1",
+          "tag": "退路筹码",
+          "label": "安心享受穿越周期的确定感，把温柔留给家人与健康",
+          "surfacePromise": "失眠好了、胃病不犯了，周末能关掉工作群踏实晒太阳",
+          "xrayNote": "5赞感言：不再害怕手机半夜响起的那份踏实，是用少赚的账面溢价换来的",
+          "stanceWeight": "go",
+          "previewSceneTag": "morning-window",
+          "hoverWhisper": "平平安安把小日子过热乎，本就是人间顶配的福气。",
+          "hoverMood": "soften",
+          "stampDelta": {
+            "savings": 6,
+            "passion": 10,
+            "timeline": 10,
+            "fallback": 14
+          },
+          "citedEventId": "civil-service-vs-private-ev-10"
+        },
+        {
+          "id": "cvp-p4-s2",
+          "tag": "心气筹码",
+          "label": "不拿稳定当躺平借口，持续保持学习与做事的锋芒",
+          "surfacePromise": "不管在体制内还是市场外，自己有货才永远受人尊重",
+          "xrayNote": "5赞体悟：领导心里都有杆秤，真正解决问题的实干能力在任何地方都发光",
+          "stanceWeight": "stay",
+          "previewSceneTag": "morning-window",
+          "hoverWhisper": "敬你到了第五年还没把心气磨平！",
+          "hoverMood": "sip-tea",
+          "stampDelta": {
+            "savings": 10,
+            "passion": 14,
+            "timeline": 8,
+            "fallback": 8
+          },
+          "citedEventId": "civil-service-vs-private-ev-11"
+        },
+        {
+          "id": "cvp-p4-s3",
+          "tag": "底气筹码",
+          "label": "算清扣除房租后的真实净结余，与当年的选择坦然和解",
+          "surfacePromise": "不眼红别人的账面四十万，也不妄自菲薄手里的十余万",
+          "xrayNote": "2赞精算：超一线三十多万年包扣完税与合租开销，年末净结余未必赢过家乡稳岗",
+          "stanceWeight": "bridge",
+          "previewSceneTag": "morning-window",
+          "hoverWhisper": "把虚荣税滤掉之后，你手里的日子其实比想象中厚实得多。",
+          "hoverMood": "soften",
+          "stampDelta": {
+            "savings": 12,
+            "passion": 8,
+            "timeline": 8,
+            "fallback": 12
+          },
+          "citedEventId": "civil-service-vs-private-ev-35"
+        }
+      ],
+      "stayBranch": {
+        "title": "第四幕 · 第五年的自由航道与自建安全垫",
+        "sceneTag": "ending-morning",
+        "v5SceneTag": "morning-window",
+        "narrative": "留在市场打拼的第五年，你没有铁饭碗工牌，却靠实打实的储蓄和项目口碑建起了自己的防波堤。回想毕业那年没随波逐流去挤独木桥，你笑着合上了手账。",
+        "kanshanComment": "掀开折角看看：不是只有考上编制才叫上岸——手里有随时换桌子的本事，整片海都是你的岸。",
+        "citedEventIds": [
+          "civil-service-vs-private-ev-31",
+          "civil-service-vs-private-ev-38",
+          "civil-service-vs-private-ev-35"
+        ],
+        "choices": [
+          {
+            "id": "p4-cvp-staybranch-go",
+            "label": "放慢狂奔脚步，转入节奏更从容的外企或自营咨询阶段",
+            "subtext": "前半程攒够了底金，后半程把生活主动权拿回来",
+            "stance": "go",
+            "stampDelta": {
+              "savings": 10,
+              "passion": 10,
+              "timeline": 10,
+              "fallback": 14
+            },
+            "consequence": "你不再需要用熬夜证明价值，在舒展的节奏里享受成熟的果实。",
+            "kanshanRoast": "能冲也能随时踩刹车看风景，这才是真本事换来的底气。",
+            "roastMood": "soften",
+            "nextSceneTag": "morning-window",
+            "citedEventIds": [
+              "civil-service-vs-private-ev-38",
+              "civil-service-vs-private-ev-35"
+            ]
+          },
+          {
+            "id": "p4-cvp-staybranch-stay",
+            "label": "继续驰骋开放市场，拥抱凭本事定价的广阔天地",
+            "subtext": "不再把考编当成唯一的标准答案，自在奔赴下一程",
+            "stance": "stay",
+            "stampDelta": {
+              "savings": 16,
+              "passion": 14,
+              "timeline": 6,
+              "fallback": 8
+            },
+            "consequence": "清晨阳光洒在宽敞的书桌上，你步履轻快地走向下一个五年。",
+            "kanshanRoast": "当年没被焦虑劝退的少年，如今真把自由活成铁饭碗咯！",
+            "roastMood": "soften",
+            "nextSceneTag": "morning-window",
+            "citedEventIds": [
+              "civil-service-vs-private-ev-31",
+              "civil-service-vs-private-ev-18"
+            ]
+          }
+        ],
+        "slips": [
+          {
+            "id": "cvp-p4-stay-s1",
+            "tag": "心气筹码",
+            "label": "拥抱职场成就感与自由选择权，不慕围城安逸",
+            "surfacePromise": "自己掌舵风浪，每一分回报都写着能力的定价",
+            "xrayNote": "1赞心声：当初以为考公是唯一的路，走出来才发现自由选择的人生同样值得奔赴",
+            "stanceWeight": "stay",
+            "previewSceneTag": "morning-window",
+            "hoverWhisper": "海阔凭鱼跃，你不属于复印机式的格子间。",
+            "hoverMood": "soften",
+            "stampDelta": {
+              "savings": 14,
+              "passion": 14,
+              "timeline": 6,
+              "fallback": 8
+            },
+            "citedEventId": "civil-service-vs-private-ev-31"
+          },
+          {
+            "id": "cvp-p4-stay-s2",
+            "tag": "底气筹码",
+            "label": "守稳五年积累的被动收益与应急缓冲金",
+            "surfacePromise": "哪怕明天休息半年也毫不慌张，自己给家庭兜底",
+            "xrayNote": "5赞提醒：抵抗风险靠的是持续积累的现金缓冲垫，而非任何单一头衔",
+            "stanceWeight": "bridge",
+            "previewSceneTag": "morning-window",
+            "hoverWhisper": "自己攒出来的养老金和缓冲垫，花起来最硬气。",
+            "hoverMood": "sip-tea",
+            "stampDelta": {
+              "savings": 16,
+              "passion": 6,
+              "timeline": 6,
+              "fallback": 14
+            },
+            "citedEventId": "civil-service-vs-private-ev-14"
+          },
+          {
+            "id": "cvp-p4-stay-s3",
+            "tag": "时序筹码",
+            "label": "给紧绷了五年的发条松绑，把健康与陪伴补回来",
+            "surfacePromise": "事业已上轨道，学会拒绝无效加班与精神内耗",
+            "xrayNote": "20赞对照：无论赚四十万还是十万，保住好身体与尊严才是下半场的本钱",
+            "stanceWeight": "go",
+            "previewSceneTag": "morning-window",
+            "hoverWhisper": "拼了五年也该疼惜一下自己啦，今晚早点关电脑回家！",
+            "hoverMood": "soften",
+            "stampDelta": {
+              "savings": 6,
+              "passion": 10,
+              "timeline": 12,
+              "fallback": 12
+            },
+            "citedEventId": "civil-service-vs-private-ev-40"
+          }
+        ],
+        "citedEvents": [
+          {
+            "eventId": "civil-service-vs-private-ev-31",
+            "contentId": "2275799512999250321",
+            "sourceUrl": "https://www.zhihu.com/question/545043011/answer/1897383268023783639",
+            "questionTitle": "如何取消心中考公的执念,其实并不是非公不可,早已通过司考,完全有更好的出路,但总是有这个执念?",
+            "authorName": "today",
+            "authorBadge": "知乎亲历答主",
+            "votes": 1,
+            "stage": "之后",
+            "stance": "go",
+            "sentiment": "positive",
+            "kind": "experience",
+            "title": "大厂三年年薪翻三倍",
+            "quote": "在第三次失利后，她选择入职互联网公司，三年时间从基层员工成长为项目负责人，年薪翻了三倍。"
+          },
+          {
+            "eventId": "civil-service-vs-private-ev-38",
+            "contentId": "-7470465607481002687",
+            "sourceUrl": "https://www.zhihu.com/question/316022446/answer/1994430522613577493",
+            "questionTitle": "考完公考,你发现公考里有哪些坑?",
+            "authorName": "Mine mine",
+            "authorBadge": "教师资格证持证人",
+            "votes": 1,
+            "stage": "毕业/结局",
+            "stance": "stay",
+            "sentiment": "neutral",
+            "kind": "experience",
+            "title": "签私企保底",
+            "quote": "精疲力尽，最终签了一个月薪12000的私企保底。"
+          },
+          {
+            "eventId": "civil-service-vs-private-ev-35",
+            "contentId": "-8760965849910251620",
+            "sourceUrl": "https://zhuanlan.zhihu.com/p/2069169267380073695",
+            "questionTitle": "2026年毕业季出现一件以前不会发生的事:985、211电子信息、通信工程的应届生,主动放弃互联网大厂30万以上的技术岗,转向公务员、央国企",
+            "authorName": "大王的职场课",
+            "authorBadge": "🏃🏻‍♂️15+年职场大活人 🎯前500强人才发展/领导力专家 …",
+            "votes": 2,
+            "stage": "之后",
+            "stance": "stay",
+            "sentiment": "negative",
+            "kind": "experience",
+            "title": "算大厂年薪落袋账",
+            "quote": "比如华子左右30多万的年薪，扣完税到手大概也就是二十五六万，可是在超一线城市，合租一个两居室最少都要3,000起，再加上衣食住行和一些娱乐消费，杂七杂八算下来，一年到头能剩下个10万块都已经顶天了。"
+          }
+        ]
+      }
     }
   ],
   "endings": [
@@ -558,5 +1277,40 @@
         "maxGoChoices": 1
       }
     }
-  ]
+  ],
+  "parallelEcho": {
+    "title": "殊途 · 同归：围城内外都在找的那份踏实",
+    "insight": "体制内的人在琐碎材料里怀念破局的锐气，私企里的人在深夜加班后向往不断供的公积金——两条斜率不同的曲线，终点都是学会给自己兜底。",
+    "goEvent": {
+      "eventId": "civil-service-vs-private-ev-10",
+      "contentId": "-2555930188895070817",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/2109225732484363231",
+      "questionTitle": "大龄考公,这可能是你离上岸最近的一次:说点掏心窝子的话",
+      "authorName": "无远弗届",
+      "authorBadge": "追梦人",
+      "votes": 5,
+      "stage": "之后",
+      "stance": "go",
+      "sentiment": "positive",
+      "kind": "experience",
+      "title": "工资到账的确定感",
+      "quote": "你不再害怕手机响，不再担心周一开会宣布裁员。"
+    },
+    "stayEvent": {
+      "eventId": "civil-service-vs-private-ev-31",
+      "contentId": "2275799512999250321",
+      "sourceUrl": "https://www.zhihu.com/question/545043011/answer/1897383268023783639",
+      "questionTitle": "如何取消心中考公的执念,其实并不是非公不可,早已通过司考,完全有更好的出路,但总是有这个执念?",
+      "authorName": "today",
+      "authorBadge": "知乎亲历答主",
+      "votes": 1,
+      "stage": "之后",
+      "stance": "go",
+      "sentiment": "positive",
+      "kind": "experience",
+      "title": "大厂三年年薪翻三倍",
+      "quote": "在第三次失利后，她选择入职互联网公司，三年时间从基层员工成长为项目负责人，年薪翻了三倍。"
+    },
+    "kanshanGentleLine": "哪有什么一劳永逸的铁饭碗呀。不管是编制给的底线，还是本事给的上限，认认真真把牌打好的人都值得鼓掌。"
+  }
 }

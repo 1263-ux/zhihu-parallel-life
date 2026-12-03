@@ -1,10 +1,15 @@
 import { FALLBACK_PACKS } from "../data/fallbackPacks";
 import type {
   CardKind,
+  DecisionSlip,
+  ParallelEcho,
+  RoastMood,
   ScorecardData,
+  SlipStanceWeight,
   SpectrumPoint,
   StampValues,
   Stance,
+  StayBranchPage,
   StoryChoice,
   StoryEnding,
   StoryGraph,
@@ -173,6 +178,66 @@ export function normalizeStoryGraph(
         ? rawKind
         : cardKinds[idx] ?? "glimmer";
 
+    const parseMood = (m: unknown): RoastMood =>
+      m === "eye-roll" || m === "sip-tea" || m === "sigh" || m === "soften" ? m : "sip-tea";
+
+    const parseSlipWeight = (w: unknown, sIdx: number): SlipStanceWeight =>
+      w === "go" || w === "stay" || w === "bridge"
+        ? w
+        : sIdx === 0
+          ? "go"
+          : sIdx === 1
+            ? "stay"
+            : "bridge";
+
+    const parseSlips = (rawSlips: unknown, fallbackCitePool: VerifiedEvent[]): DecisionSlip[] | undefined => {
+      if (!Array.isArray(rawSlips) || rawSlips.length < 3) return undefined;
+      return rawSlips.slice(0, 3).map((sRaw, sIdx): DecisionSlip => {
+        const sl = (sRaw && typeof sRaw === "object" ? sRaw : {}) as Record<string, unknown>;
+        const cid = String(sl.citedEventId ?? "");
+        const preEv = sl.citedEvent ? normalizeEvents([sl.citedEvent])[0] : undefined;
+        const resolvedEv = preEv ?? eventMap.get(cid) ?? fallbackCitePool[sIdx % Math.max(1, fallbackCitePool.length)] ?? events[0];
+        return {
+          id: String(sl.id ?? `p${idx + 1}-s${sIdx + 1}`),
+          tag: String(sl.tag ?? ["心气筹码", "底气筹码", "退路筹码"][sIdx]),
+          label: String(sl.label ?? ""),
+          surfacePromise: String(sl.surfacePromise ?? ""),
+          xrayNote: String(sl.xrayNote ?? ""),
+          stanceWeight: parseSlipWeight(sl.stanceWeight, sIdx),
+          previewSceneTag: String(sl.previewSceneTag ?? p.sceneTag ?? defaultScenes[idx] ?? "night-desk"),
+          hoverWhisper: String(sl.hoverWhisper ?? ""),
+          hoverMood: parseMood(sl.hoverMood),
+          stampDelta: normalizeStampDelta(sl.stampDelta),
+          citedEventId: cid || (resolvedEv?.eventId ?? ""),
+          ...(resolvedEv ? { citedEvent: resolvedEv } : {}),
+        };
+      });
+    };
+
+    let stayBranch: StayBranchPage | undefined;
+    if (p.stayBranch && typeof p.stayBranch === "object") {
+      const sb = p.stayBranch as Record<string, unknown>;
+      const sbCited = hydrate(sb.citedEventIds, sb.citedEvents);
+      const sbCitedIds =
+        Array.isArray(sb.citedEventIds) && sb.citedEventIds.length > 0
+          ? sb.citedEventIds.map(String)
+          : sbCited.map((e) => e.eventId);
+      const sbChoicesRaw = Array.isArray(sb.choices) ? sb.choices : rawChoices;
+      stayBranch = {
+        title: String(sb.title ?? p.title ?? `第 ${idx + 1} 页`),
+        sceneTag: String(sb.sceneTag ?? p.sceneTag ?? defaultScenes[idx] ?? "office-rain"),
+        v5SceneTag: typeof sb.v5SceneTag === "string" && sb.v5SceneTag ? sb.v5SceneTag : undefined,
+        narrative: String(sb.narrative ?? ""),
+        kanshanComment: String(sb.kanshanComment ?? ""),
+        citedEventIds: sbCitedIds,
+        citedEvents: sbCited,
+        choices: [makeChoice(sbChoicesRaw[0], 0), makeChoice(sbChoicesRaw[1], 1)],
+        slips: parseSlips(sb.slips, sbCited),
+      };
+    }
+
+    const slips = parseSlips(p.slips, citedEvents);
+
     return {
       pageIndex: idx,
       id: String(p.id ?? `page-${idx + 1}`),
@@ -180,6 +245,7 @@ export function normalizeStoryGraph(
       title: String(p.title ?? `第 ${idx + 1} 页`),
       cardKind,
       sceneTag: String(p.sceneTag ?? (pageAssetScene || defaultScenes[idx] || "cover-ginkgo")),
+      v5SceneTag: typeof p.v5SceneTag === "string" && p.v5SceneTag ? p.v5SceneTag : undefined,
       narrative: String(p.narrative ?? p.setup ?? p.text ?? ""),
       kanshanComment: String(
         p.kanshanComment ??
@@ -189,6 +255,8 @@ export function normalizeStoryGraph(
       citedEventIds,
       citedEvents,
       choices: [makeChoice(rawChoices[0], 0), makeChoice(rawChoices[1], 1)],
+      ...(slips ? { slips } : {}),
+      ...(stayBranch ? { stayBranch } : {}),
     };
   });
 
@@ -212,10 +280,29 @@ export function normalizeStoryGraph(
         })
       : fallbackStory?.endings ?? [];
 
+  let parallelEcho: ParallelEcho | undefined;
+  if (s.parallelEcho && typeof s.parallelEcho === "object") {
+    const pe = s.parallelEcho as Record<string, unknown>;
+    const goEv = pe.goEvent ? normalizeEvents([pe.goEvent])[0] : undefined;
+    const stayEv = pe.stayEvent ? normalizeEvents([pe.stayEvent])[0] : undefined;
+    if (goEv && stayEv && pe.title) {
+      parallelEcho = {
+        title: String(pe.title),
+        insight: String(pe.insight ?? ""),
+        goEvent: goEv,
+        stayEvent: stayEv,
+        kanshanGentleLine: String(pe.kanshanGentleLine ?? ""),
+      };
+    }
+  }
+
   return {
+    ...(typeof s.version === "string" ? { version: s.version } : {}),
+    ...(typeof s.userOpeningLine === "string" && s.userOpeningLine ? { userOpeningLine: s.userOpeningLine } : {}),
     initialStamps: normalizeInitialStamps(s.initialStamps),
     pages,
     endings,
+    ...(parallelEcho ? { parallelEcho } : {}),
   };
 }
 

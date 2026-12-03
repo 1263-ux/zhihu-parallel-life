@@ -1,6 +1,6 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import type { CompanionCharacterConfig } from "../config/character";
-import { resolveKanshanMoodSticker } from "../lib/artRegistry";
+import { resolveKanshanMoodSticker, toCanonicalSceneTag } from "../lib/artRegistry";
 import { playKanshanPopSound, playPageFlipSound } from "../lib/soundEngine";
 import { ensureEventAuthorDisplay } from "../lib/v5Enricher";
 import type {
@@ -17,11 +17,31 @@ const InlineRoastFox: React.FC<{ mood?: RoastMood; scarfColor: string }> = ({
   mood = "sip-tea",
   scarfColor,
 }) => (
-  <svg width="54" height="54" viewBox="0 0 56 56" fill="none" aria-hidden="true">
+  <svg width="46" height="46" viewBox="0 0 56 56" fill="none" aria-hidden="true">
     <circle cx="28" cy="28" r="26" fill="#FFFDF8" stroke="#E5DBC7" strokeWidth="1.5" />
-    <path d="M15 24L17 12L25 20Z" fill="#FFF7EB" stroke="#3B3128" strokeWidth="1.6" strokeLinejoin="round" />
-    <path d="M41 24L39 12L31 20Z" fill="#FFF7EB" stroke="#3B3128" strokeWidth="1.6" strokeLinejoin="round" />
-    <ellipse cx="28" cy="29" rx="13" ry="11" fill="#FFFFFF" stroke="#3B3128" strokeWidth="1.6" />
+    <path
+      d="M15 24L17 12L25 20Z"
+      fill="#FFF7EB"
+      stroke="#3B3128"
+      strokeWidth="1.6"
+      strokeLinejoin="round"
+    />
+    <path
+      d="M41 24L39 12L31 20Z"
+      fill="#FFF7EB"
+      stroke="#3B3128"
+      strokeWidth="1.6"
+      strokeLinejoin="round"
+    />
+    <ellipse
+      cx="28"
+      cy="29"
+      rx="13"
+      ry="11"
+      fill="#FFFFFF"
+      stroke="#3B3128"
+      strokeWidth="1.6"
+    />
     {mood === "eye-roll" ? (
       <>
         <line x1="21" y1="26" x2="25" y2="26" stroke="#3B3128" strokeWidth="1.8" strokeLinecap="round" />
@@ -72,38 +92,49 @@ export const StorySpread: React.FC<StorySpreadProps> = ({
   stamps,
   lastDelta,
   pulseTick,
-  history,
   character,
   useAltCharacter,
   onChoose,
   onRecordFlip,
 }) => {
   const [isFlipped, setIsFlipped] = useState(false);
-  const [pendingRoast, setPendingRoast] = useState<StoryChoice | null>(null);
-  const roastTimerRef = useRef<number | null>(null);
+  const [hoveredChoiceId, setHoveredChoiceId] = useState<string | null>(null);
+  const [selectedChoice, setSelectedChoice] = useState<StoryChoice | null>(null);
 
   useEffect(() => {
     setIsFlipped(false);
-    setPendingRoast(null);
-    if (roastTimerRef.current) {
-      window.clearTimeout(roastTimerRef.current);
-      roastTimerRef.current = null;
-    }
+    setHoveredChoiceId(null);
+    setSelectedChoice(null);
   }, [page.id, page.pageIndex]);
-
-  useEffect(() => {
-    return () => {
-      if (roastTimerRef.current) {
-        window.clearTimeout(roastTimerRef.current);
-      }
-    };
-  }, []);
 
   const quotes = page.citedEvents;
   const featuredVotes =
     quotes.length > 0
-      ? quotes.map((q) => `${q.votes}赞`).slice(0, 2).join(" / ")
+      ? quotes
+          .map((q) => `${q.votes}赞`)
+          .slice(0, 2)
+          .join(" / ")
       : "真实原话";
+
+  const hoveredChoice = useMemo(
+    () => page.choices.find((c) => c.id === hoveredChoiceId) ?? null,
+    [page.choices, hoveredChoiceId],
+  );
+
+  // Live illustration preview on Left Page: hover previews immediately; click locks preview
+  const displaySceneTag = useMemo(() => {
+    const target = hoveredChoice ?? selectedChoice;
+    if (target?.nextSceneTag) {
+      return toCanonicalSceneTag(target.nextSceneTag);
+    }
+    return activeSceneTag;
+  }, [hoveredChoice, selectedChoice, activeSceneTag]);
+
+  // Subtle watercolor dot breath on Top Stamps (zero raw numbers)
+  const previewDelta = useMemo(() => {
+    const target = hoveredChoice ?? selectedChoice;
+    return target ? target.stampDelta : null;
+  }, [hoveredChoice, selectedChoice]);
 
   const handleToggleFlip = () => {
     playPageFlipSound();
@@ -114,32 +145,30 @@ export const StorySpread: React.FC<StorySpreadProps> = ({
     }
   };
 
-  const commitChoice = (choice: StoryChoice) => {
-    if (roastTimerRef.current) {
-      window.clearTimeout(roastTimerRef.current);
-      roastTimerRef.current = null;
-    }
-    setPendingRoast(null);
-    playPageFlipSound();
-    onChoose(choice);
-  };
-
   const handleSelectChoice = (choice: StoryChoice) => {
-    if (pendingRoast) return;
-    playKanshanPopSound();
-    setPendingRoast(choice);
-    roastTimerRef.current = window.setTimeout(() => {
-      commitChoice(choice);
-    }, 1850);
+    if (selectedChoice?.id !== choice.id) {
+      playKanshanPopSound();
+    }
+    setSelectedChoice(choice);
   };
 
-  const stickerRel = pendingRoast
-    ? resolveKanshanMoodSticker(pendingRoast.roastMood, useAltCharacter)
+  const handleConfirmNextPage = () => {
+    if (!selectedChoice) return;
+    playPageFlipSound();
+    onChoose(selectedChoice);
+  };
+
+  const stickerRel = selectedChoice
+    ? resolveKanshanMoodSticker(selectedChoice.roastMood, useAltCharacter)
     : null;
+  const isLastPage = page.pageIndex + 1 >= totalPages;
 
   return (
-    <div className="ink-bloom-enter" style={{ display: "flex", flexDirection: "column", gap: 14 }}>
-      {/* Clean Picture-Book Top Strip: Page Indicator + 4 Tactile Watercolor Stamps ONLY */}
+    <div
+      className="ink-bloom-enter"
+      style={{ display: "flex", flexDirection: "column", gap: 14 }}
+    >
+      {/* Quiet Picture-Book Header + 4 Serene Watercolor Stamps */}
       <div
         style={{
           background: "rgba(255, 253, 248, 0.86)",
@@ -181,25 +210,29 @@ export const StorySpread: React.FC<StorySpreadProps> = ({
           )}
         </div>
 
-        <StampHeader stamps={stamps} lastDelta={lastDelta} pulseTick={pulseTick} />
+        <StampHeader
+          stamps={stamps}
+          lastDelta={lastDelta}
+          previewDelta={previewDelta}
+          pulseTick={pulseTick}
+        />
       </div>
 
-      {/* Open Two-Page Picture Book Spread */}
-      <div className="book-spread" key={`${page.id}-${activeSceneTag}`}>
-        {/* Left Page: Live Stroke-by-Stroke Human Protagonist Illustration */}
+      {/* Serene Two-Page Picture Book Spread */}
+      <div className="book-spread" key={page.id}>
+        {/* Left Page: Pure Live-Sketched Illustration + Quiet Cover Thread */}
         <div className="book-left-page" style={{ justifyContent: "space-between" }}>
-          <div>
-            <AliveSketchScene
-              sceneTag={activeSceneTag}
-              height={315}
-              playSketchSoundOnMount
-            />
+          <AliveSketchScene
+            sceneTag={displaySceneTag}
+            height={335}
+            playSketchSoundOnMount
+            fastPreview={Boolean(hoveredChoice || selectedChoice)}
+          />
 
-            {/* User's Opening Sentence Thread */}
+          {userOpeningLine && (
             <div
               style={{
-                marginTop: 14,
-                padding: "10px 14px",
+                padding: "9px 14px",
                 borderLeft: "2.5px solid #D9A441",
                 fontFamily: "var(--font-serif)",
                 fontSize: 13.5,
@@ -207,35 +240,12 @@ export const StorySpread: React.FC<StorySpreadProps> = ({
                 color: "#6D5E50",
               }}
             >
-              <div style={{ fontSize: 11, color: "#968676", marginBottom: 2 }}>
-                你在扉页写下的那句话：
-              </div>
               “{userOpeningLine}”
-            </div>
-          </div>
-
-          {history.length > 0 && (
-            <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
-              {history.map((h) => (
-                <span
-                  key={h.pageIndex}
-                  style={{
-                    fontSize: 11.5,
-                    color: "#6D5E50",
-                    background: "rgba(250, 246, 238, 0.9)",
-                    border: "1px solid #E5DBC7",
-                    padding: "3px 9px",
-                    borderRadius: 999,
-                  }}
-                >
-                  0{h.pageIndex + 1} · {h.label.slice(0, 12)}…
-                </span>
-              ))}
             </div>
           )}
         </div>
 
-        {/* Right Page: Story Narrative + 3D Curled-Corner Flip + 0ms Kanshan Roast */}
+        {/* Right Page: Clean Narrative + Minimalist A/B Choices + Curled Corner Flip */}
         <div className="book-right-page" style={{ justifyContent: "flex-start", position: "relative" }}>
           <div className="flip-stage">
             <div className={`flip-inner ${isFlipped ? "is-flipped" : ""}`}>
@@ -250,6 +260,7 @@ export const StorySpread: React.FC<StorySpreadProps> = ({
               >
                 <div>
                   <h2
+                    data-testid="story-page-title"
                     style={{
                       margin: "0 0 14px",
                       fontFamily: "var(--font-serif)",
@@ -263,32 +274,47 @@ export const StorySpread: React.FC<StorySpreadProps> = ({
 
                   <p
                     style={{
-                      margin: "0 0 20px",
+                      margin: "0 0 22px",
                       fontFamily: "var(--font-serif)",
                       fontSize: 16,
-                      lineHeight: 1.85,
+                      lineHeight: 1.88,
                       color: "#3B3128",
                     }}
                   >
                     {page.narrative}
                   </p>
 
-                  {/* Two Choices */}
-                  <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+                  {/* Minimalist Two Choices (hover previews Left Page illustration; click selects & allows switching) */}
+                  <div style={{ display: "flex", flexDirection: "column", gap: 11 }}>
                     {page.choices.map((ch, idx) => {
-                      const isSelected = pendingRoast?.id === ch.id;
+                      const isSelected = selectedChoice?.id === ch.id;
                       return (
                         <button
                           key={ch.id}
                           type="button"
                           data-testid={`choice-btn-${idx}`}
-                          disabled={Boolean(pendingRoast)}
                           onClick={() => handleSelectChoice(ch)}
+                          onMouseEnter={() => setHoveredChoiceId(ch.id)}
+                          onMouseLeave={() =>
+                            setHoveredChoiceId((cur) => (cur === ch.id ? null : cur))
+                          }
+                          onFocus={() => setHoveredChoiceId(ch.id)}
+                          onBlur={() =>
+                            setHoveredChoiceId((cur) => (cur === ch.id ? null : cur))
+                          }
                           className={`choice-btn stance-${ch.stance}`}
                           style={{
-                            borderColor: isSelected ? "#D9A441" : undefined,
-                            background: isSelected ? "#FDF5E4" : undefined,
-                            opacity: pendingRoast && !isSelected ? 0.48 : 1,
+                            borderColor: isSelected
+                              ? ch.stance === "stay"
+                                ? "#6E8CA0"
+                                : "#D9A441"
+                              : undefined,
+                            background: isSelected
+                              ? ch.stance === "stay"
+                                ? "#EEF4F8"
+                                : "#FDF5E4"
+                              : undefined,
+                            opacity: selectedChoice && !isSelected ? 0.68 : 1,
                           }}
                         >
                           <span
@@ -312,18 +338,18 @@ export const StorySpread: React.FC<StorySpreadProps> = ({
                     })}
                   </div>
 
-                  {/* 0ms Liu Kanshan Snarky-Warm Roast Bubble on Choice Click */}
-                  {pendingRoast && (
+                  {/* Single Clean Liu Kanshan Reaction + Manual Next-Page Button */}
+                  {selectedChoice && (
                     <div
                       className="ink-bloom-enter"
                       data-testid="kanshan-roast-bubble"
                       style={{
                         marginTop: 16,
-                        padding: "13px 15px",
+                        padding: "12px 15px",
                         borderRadius: "16px 18px 16px 6px",
                         background: character.surfaceTint,
                         border: `1.5px solid ${character.borderTint}`,
-                        boxShadow: "0 10px 26px rgba(59, 49, 40, 0.10)",
+                        boxShadow: "0 8px 22px rgba(59, 49, 40, 0.08)",
                         display: "flex",
                         alignItems: "center",
                         gap: 12,
@@ -334,53 +360,40 @@ export const StorySpread: React.FC<StorySpreadProps> = ({
                           <img
                             src={`./${stickerRel}`}
                             alt={character.name}
-                            style={{ width: 52, height: 52, objectFit: "contain" }}
+                            style={{ width: 46, height: 46, objectFit: "contain" }}
                           />
                         ) : (
                           <InlineRoastFox
-                            mood={pendingRoast.roastMood}
+                            mood={selectedChoice.roastMood}
                             scarfColor={character.scarfColor}
                           />
                         )}
                       </div>
 
-                      <div style={{ flex: 1 }}>
-                        <div
-                          style={{
-                            fontSize: 11.5,
-                            fontWeight: 700,
-                            color: "#557184",
-                            marginBottom: 3,
-                          }}
-                        >
-                          {character.name} · 嘴硬心软旁白
-                        </div>
-                        <div
-                          style={{
-                            fontFamily: "var(--font-serif)",
-                            fontSize: 14.5,
-                            lineHeight: 1.55,
-                            color: "#3B3128",
-                          }}
-                        >
-                          “{pendingRoast.kanshanRoast || page.kanshanComment}”
-                        </div>
+                      <div
+                        style={{
+                          flex: 1,
+                          fontFamily: "var(--font-serif)",
+                          fontSize: 14.5,
+                          lineHeight: 1.58,
+                          color: "#3B3128",
+                        }}
+                      >
+                        “{selectedChoice.kanshanRoast || page.kanshanComment}”
                       </div>
 
                       <button
                         type="button"
                         data-testid="roast-continue-btn"
-                        onClick={() => commitChoice(pendingRoast)}
-                        className="ghost-pill-btn"
+                        onClick={handleConfirmNextPage}
+                        className="amber-cta-btn"
                         style={{
                           flexShrink: 0,
-                          fontWeight: 700,
-                          color: "#3B3128",
-                          borderColor: "#D9A441",
-                          background: "#FFFDF8",
+                          padding: "8px 16px",
+                          fontSize: 13.5,
                         }}
                       >
-                        下一页 →
+                        {isLastPage ? "看结局手账 →" : "下一页 →"}
                       </button>
                     </div>
                   )}
@@ -389,7 +402,7 @@ export const StorySpread: React.FC<StorySpreadProps> = ({
                 {/* Breathing Curled Page-Corner */}
                 <div
                   style={{
-                    marginTop: 20,
+                    marginTop: 22,
                     paddingTop: 14,
                     borderTop: "1px dashed #E6DCC8",
                     display: "flex",
@@ -399,8 +412,8 @@ export const StorySpread: React.FC<StorySpreadProps> = ({
                     flexWrap: "wrap",
                   }}
                 >
-                  <span style={{ fontSize: 12, color: "#8E7E6E" }}>
-                    {page.kanshanComment.slice(0, 28)}…
+                  <span style={{ fontSize: 12.5, color: "#8E7E6E" }}>
+                    {page.kanshanComment}
                   </span>
                   <button
                     type="button"
@@ -460,7 +473,7 @@ export const StorySpread: React.FC<StorySpreadProps> = ({
                       display: "flex",
                       flexDirection: "column",
                       gap: 10,
-                      maxHeight: 380,
+                      maxHeight: 390,
                       overflowY: "auto",
                     }}
                   >

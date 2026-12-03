@@ -18,7 +18,11 @@ import {
   toCanonicalSceneTag,
 } from "./lib/artRegistry";
 import { isSoundMuted, setSoundMuted } from "./lib/soundEngine";
-import { enrichStoryForV5, ensureEventAuthorDisplay } from "./lib/v5Enricher";
+import {
+  enrichStoryForV5,
+  ensureEventAuthorDisplay,
+  resolveCausalStoryPage,
+} from "./lib/v5Enricher";
 import "./styles/storybook.css";
 import type {
   AuthMeResponse,
@@ -259,18 +263,23 @@ export const App: React.FC = () => {
     setFlippedEventIds((prev) => Array.from(new Set([...prev, ...ids])));
   }, []);
 
+  const resolvedCurrentPage = useMemo(() => {
+    const rawPage = storyGraph.pages[pageIndex];
+    if (!rawPage) return undefined;
+    return resolveCausalStoryPage(rawPage, history);
+  }, [storyGraph.pages, pageIndex, history]);
+
   const activePageSceneTag = useMemo(() => {
-    const currentPage = storyGraph.pages[pageIndex];
-    if (!currentPage) return "night-desk";
+    if (!resolvedCurrentPage) return "night-desk";
     if (pageIndex > 0 && history[pageIndex - 1]?.nextSceneTag) {
       return history[pageIndex - 1].nextSceneTag;
     }
-    return toCanonicalSceneTag(currentPage.sceneTag);
-  }, [storyGraph.pages, pageIndex, history]);
+    return toCanonicalSceneTag(resolvedCurrentPage.sceneTag);
+  }, [resolvedCurrentPage, pageIndex, history]);
 
   const handleChoose = useCallback(
     (choice: StoryChoice) => {
-      const currentPage = storyGraph.pages[pageIndex];
+      const currentPage = resolvedCurrentPage;
       if (!currentPage) return;
 
       const scaledDelta = scaleDeltaIfSmall(choice.stampDelta);
@@ -348,6 +357,7 @@ export const App: React.FC = () => {
     },
     [
       storyGraph,
+      resolvedCurrentPage,
       pageIndex,
       stamps,
       activePack,
@@ -511,13 +521,13 @@ export const App: React.FC = () => {
           />
         )}
 
-        {/* Act 1: 4-Page Live-Sketched Picture Book + 0ms Kanshan Roast */}
-        {act === "story" && storyGraph.pages[pageIndex] && (
+        {/* Act 1: 4-Page Live-Sketched Picture Book + 3-Pick-2 Stamp Sacrifice */}
+        {act === "story" && resolvedCurrentPage && (
           <StorySpread
             topicTitle={activePack.topic.title}
             userOpeningLine={userOpeningLine}
             sourceNotice={sourceNotice}
-            page={storyGraph.pages[pageIndex]}
+            page={resolvedCurrentPage}
             activeSceneTag={activePageSceneTag}
             totalPages={storyGraph.pages.length}
             stamps={stamps}

@@ -1,10 +1,7 @@
 import { checkTextTone, judgeAndHealStory } from "./judge.mjs";
 
-function personalizeStoryDeterministically(canonicalPack, dilemmaText, persona) {
+function personalizeStoryDeterministically(canonicalPack, _dilemmaText, persona) {
   const story = structuredClone(canonicalPack.story);
-  const cleanDilemma = String(dilemmaText || "").trim();
-  const stageLabel = String(persona?.stageLabel || "").trim();
-  const tension = String(persona?.coreTension || "").trim();
 
   if (persona?.initialStamps && typeof persona.initialStamps === "object") {
     story.initialStamps = {
@@ -13,13 +10,6 @@ function personalizeStoryDeterministically(canonicalPack, dilemmaText, persona) 
       timeline: Number(persona.initialStamps.timeline ?? story.initialStamps.timeline),
       fallback: Number(persona.initialStamps.fallback ?? story.initialStamps.fallback),
     };
-  }
-
-  if (story.pages.length > 0 && (cleanDilemma || stageLabel)) {
-    const p0 = story.pages[0];
-    const prefix = stageLabel ? `作为「${stageLabel}」，` : "";
-    const tensionNote = tension ? `你正困在${tension}之间。` : "";
-    p0.narrative = `${prefix}${tensionNote}${p0.narrative}`.slice(0, 180);
   }
 
   return story;
@@ -134,7 +124,10 @@ export async function generatePersonalizedStory({
     });
     return {
       topicId: pack.topic.id,
-      story: judged.story,
+      story: {
+        ...judged.story,
+        ...(cleanDilemma ? { userOpeningLine: cleanDilemma } : {}),
+      },
       judge: judged.judge,
       mode: "fallback",
       provider: "fallback",
@@ -160,7 +153,10 @@ export async function generatePersonalizedStory({
 
   return {
     topicId: pack.topic.id,
-    story: judged.story,
+    story: {
+      ...judged.story,
+      ...(cleanDilemma ? { userOpeningLine: cleanDilemma } : {}),
+    },
     judge: judged.judge,
     mode: "llm",
     provider: llmResp.provider,

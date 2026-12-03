@@ -1,6 +1,6 @@
 {
   "topicId": "tier1-vs-hometown",
-  "version": "1.0.0",
+  "version": "5.2.0",
   "stampLabels": {
     "savings": "底气",
     "passion": "心气",
@@ -18,32 +18,17 @@
       "pageIndex": 0,
       "id": "page-1",
       "stage": "决定前",
-      "title": "第一页 · 续租合同与回家车票",
+      "title": "第一幕 · 续租账单与返乡高铁票",
       "cardKind": "glimmer",
       "sceneTag": "office-rain",
-      "narrative": "房东发来新一年的续租消息，窗外是北上广深永不熄灭的写字楼灯火。算算手头的存款，在这里只够一个卫生间的首付，回到老家或省会却能立刻拥有一盏属于自己的阳台灯。",
-      "kanshanComment": "翻开卡片背面：有人被一线城市的公平与密度托举，也有人在深夜地铁里算清了青春与房租的汇率。",
+      "narrative": "来回三小时的晚高峰地铁把人摇得发木，房东微信弹出涨租三百的通知；另一边父母发来老家南北通透新房的视频。站在续签与退租的路口，今年你往哪边走？",
+      "kanshanComment": "掀开折角看看：209赞晒着老家全天晒到太阳的屋子，0赞却冷冷写着『回去八个月不是降薪，是资产清零』。",
       "citedEventIds": [
-        "tier1-vs-hometown-ev-55",
         "tier1-vs-hometown-ev-02",
+        "tier1-vs-hometown-ev-53",
         "tier1-vs-hometown-ev-20"
       ],
       "citedEvents": [
-        {
-          "eventId": "tier1-vs-hometown-ev-55",
-          "contentId": "5435298185493807179",
-          "sourceUrl": "https://www.zhihu.com/question/1920609014603024328/answer/1959305452434203103",
-          "questionTitle": "离开深圳,在回到家乡工作定居的你的生活状态是怎样的? 谈谈你的感受?",
-          "authorName": "小希同学",
-          "authorBadge": "知乎亲历答主",
-          "votes": 209,
-          "stage": "决定前",
-          "stance": "go",
-          "sentiment": "positive",
-          "kind": "opinion",
-          "title": "同学房贷月供千余元",
-          "quote": "我同学他们的房贷基本上都只要1000多一个月，也就是你月薪3000就能供得起一套房子"
-        },
         {
           "eventId": "tier1-vs-hometown-ev-02",
           "contentId": "8410233144253155412",
@@ -58,6 +43,21 @@
           "kind": "experience",
           "title": "三点五小时通勤想辞职",
           "quote": "每天从郊区跑来市区上班，天天要来回摇地铁通勤时间3个半小时，每天上班都想辞职，每天都感觉度日如年"
+        },
+        {
+          "eventId": "tier1-vs-hometown-ev-53",
+          "contentId": "5435298185493807179",
+          "sourceUrl": "https://www.zhihu.com/question/1920609014603024328/answer/1959305452434203103",
+          "questionTitle": "离开深圳,在回到家乡工作定居的你的生活状态是怎样的? 谈谈你的感受?",
+          "authorName": "小希同学",
+          "authorBadge": "知乎亲历答主",
+          "votes": 209,
+          "stage": "第1年",
+          "stance": "go",
+          "sentiment": "positive",
+          "kind": "experience",
+          "title": "回老家晒太阳住通透房",
+          "quote": "然后这次我回老家发现，原来我们家是东西南北通透的，从早到晚都能晒到太阳"
         },
         {
           "eventId": "tier1-vs-hometown-ev-20",
@@ -89,9 +89,12 @@
           },
           "consequence": "你把多年攒下的家当装进纸箱，踏上了暮色中的返程高铁。",
           "citedEventIds": [
-            "tier1-vs-hometown-ev-55",
-            "tier1-vs-hometown-ev-11"
-          ]
+            "tier1-vs-hometown-ev-53",
+            "tier1-vs-hometown-ev-30"
+          ],
+          "kanshanRoast": "每次挤完晚八点地铁都想连夜打包回老家，这次真退押金了，倒敬你是条汉子！",
+          "roastMood": "sip-tea",
+          "nextSceneTag": "pack-box"
         },
         {
           "id": "p1-stay",
@@ -106,9 +109,68 @@
           },
           "consequence": "你续签了一年租约，决定在机会最密集的地方再拼一个周期。",
           "citedEventIds": [
-            "tier1-vs-hometown-ev-02",
-            "tier1-vs-hometown-ev-17"
-          ]
+            "tier1-vs-hometown-ev-11",
+            "tier1-vs-hometown-ev-35"
+          ],
+          "kanshanRoast": "嘴上嫌弃出租屋只有十平米，真让你明早离开，你又舍不得这口滚烫的自由。",
+          "roastMood": "eye-roll",
+          "nextSceneTag": "rain-convenience"
+        }
+      ],
+      "slips": [
+        {
+          "id": "t1h-p1-s1",
+          "tag": "时序筹码",
+          "label": "退租打包回老家，赎回每天三小时通勤生命",
+          "surfacePromise": "告别合租屋，住进南北通透晒满太阳的宽敞家里",
+          "xrayNote": "5赞铁律：没有亲友兜底与本地资源仓促回乡，新潮技能极易水土不服",
+          "stanceWeight": "go",
+          "previewSceneTag": "pack-box",
+          "hoverWhisper": "纸箱一封口，北上广深的早高峰就再也挤不到你啦——但先想好回去干啥哦。",
+          "hoverMood": "sip-tea",
+          "stampDelta": {
+            "savings": 10,
+            "passion": -6,
+            "timeline": 14,
+            "fallback": 6
+          },
+          "citedEventId": "tier1-vs-hometown-ev-53"
+        },
+        {
+          "id": "t1h-p1-s2",
+          "tag": "心气筹码",
+          "label": "咬牙续签留在一线，吃透平台定价的行业复利",
+          "surfacePromise": "留在规则更透明、高薪岗位最密集的主航道继续升值",
+          "xrayNote": "217赞痛感：郊区往返市区三小时度日如年，房租吞掉大半张工资条",
+          "stanceWeight": "stay",
+          "previewSceneTag": "night-desk",
+          "hoverWhisper": "选择继续当都市追光者？那今晚这碗便利店关东煮我陪你吃。",
+          "hoverMood": "eye-roll",
+          "stampDelta": {
+            "savings": -8,
+            "passion": 16,
+            "timeline": -8,
+            "fallback": 4
+          },
+          "citedEventId": "tier1-vs-hometown-ev-11"
+        },
+        {
+          "id": "t1h-p1-s3",
+          "tag": "退路筹码",
+          "label": "绝不裸退，先摸清老家对口岗或新一线省会跳板",
+          "surfacePromise": "用三年一线履历当筹码，骑驴找马再决定落脚城市",
+          "xrayNote": "0赞忠告：普通家庭无本地资源者，小城安稳岗往往轮不到外人空降",
+          "stanceWeight": "bridge",
+          "previewSceneTag": "rain-convenience",
+          "hoverWhisper": "先把下家坑位占住再退房押金，成年人的体面全在算盘里。",
+          "hoverMood": "soften",
+          "stampDelta": {
+            "savings": 8,
+            "passion": 4,
+            "timeline": 4,
+            "fallback": 14
+          },
+          "citedEventId": "tier1-vs-hometown-ev-20"
         }
       ]
     },
@@ -116,61 +178,61 @@
       "pageIndex": 1,
       "id": "page-2",
       "stage": "第1年",
-      "title": "第二页 · 降速日常与职场温差",
+      "title": "第二幕 · 返乡蜜月期后的熟人江湖",
       "cardKind": "crossroad",
       "sceneTag": "train-sunset",
-      "narrative": "第一年的体感反差扑面而来。回到老家的人实现了十五分钟通勤与晚饭后的河畔散步，却也第一次直面岗位稀少与熟人社会的寒暄；留下的人加薪升职，却在体检报告和节假日空荡的房间里沉默。",
-      "kanshanComment": "真实回答里没有完美城市：回乡的痛点常在职场天花板与人情，留守的痛点常在漂泊感与透支。",
+      "narrative": "回老家头两个月没有996睡觉都香，可到了第三个月：对口岗位寥寥无几、薪资直接腰斩，长辈安排的相亲局不能一口回绝，连办张工资卡都被笑问是不是大城市回来的大龄单身。",
+      "kanshanComment": "掀开折角看看66赞和30赞的返乡实录：省下了房租，但人情世故这张考卷才刚发下来。",
       "citedEventIds": [
-        "tier1-vs-hometown-ev-07",
-        "tier1-vs-hometown-ev-19",
-        "tier1-vs-hometown-ev-04"
+        "tier1-vs-hometown-ev-14",
+        "tier1-vs-hometown-ev-18",
+        "tier1-vs-hometown-ev-46"
       ],
       "citedEvents": [
         {
-          "eventId": "tier1-vs-hometown-ev-07",
-          "contentId": "-3553802988236009895",
-          "sourceUrl": "https://www.zhihu.com/question/2011895059709179407/answer/2014599803460400419",
-          "questionTitle": "26 应届生该怎么选城市?留北上广还是回老家?",
-          "authorName": "巴洛克",
-          "authorBadge": "二级建造师执业资格证书持证人",
-          "votes": 51,
-          "stage": "第1年",
-          "stance": "go",
-          "sentiment": "positive",
-          "kind": "experience",
-          "title": "朋友侄女老家房车备齐",
-          "quote": "家里房、车父母都已经帮其置齐，不仅不用承担房租压力"
-        },
-        {
-          "eventId": "tier1-vs-hometown-ev-19",
-          "contentId": "2661110256113683243",
-          "sourceUrl": "https://www.zhihu.com/question/22631142/answer/2037235738979350154",
-          "questionTitle": "从北上广逃离,回到自己家二线城市生活,是怎样一种生活状态和心理状态,求真实分享?",
-          "authorName": "唐人牧文",
-          "authorBadge": "讲好故事",
-          "votes": 2,
+          "eventId": "tier1-vs-hometown-ev-14",
+          "contentId": "-6750028243520785363",
+          "sourceUrl": "https://www.zhihu.com/question/517801716/answer/3561944966",
+          "questionTitle": "从大城市回到小城市你后悔了吗?",
+          "authorName": "呵呵哒",
+          "authorBadge": "生活不止眼前的苟且，还有未来的苟且",
+          "votes": 66,
           "stage": "第1年",
           "stance": "stay",
           "sentiment": "negative",
           "kind": "experience",
-          "title": "大厂裁员后算账躺平",
-          "quote": "存款3万2，房租每月2800，饭费每天50，还能躺平……三个月。"
+          "title": "收入腰斩从头做起",
+          "quote": "工作上，小城市岗位行业有限，能跨行入职已是万幸，所以也不得不从基础的岗位做起。然后收入也几乎腰斩"
         },
         {
-          "eventId": "tier1-vs-hometown-ev-04",
-          "contentId": "8410233144253155412",
-          "sourceUrl": "https://zhuanlan.zhihu.com/p/619854233",
-          "questionTitle": "逃离广州回三线城市的焦虑",
-          "authorName": "逃离地球的妞",
-          "authorBadge": "知乎亲历答主",
-          "votes": 217,
+          "eventId": "tier1-vs-hometown-ev-18",
+          "contentId": "-3980122705940957362",
+          "sourceUrl": "https://zhuanlan.zhihu.com/p/2012896801036973719",
+          "questionTitle": "30岁遇到的最大骗局:回老家躺平",
+          "authorName": "网易看客",
+          "authorBadge": "看看这个荒诞而有趣的世界。公众号：pic163",
+          "votes": 43,
           "stage": "第1年",
           "stance": "stay",
-          "sentiment": "positive",
+          "sentiment": "negative",
           "kind": "experience",
-          "title": "拼车通勤后决定留下养老",
-          "quote": "我还是坚持下来了，我不在乎领导的感受每天按时上下班，并且在小区找了一个固定邻居拼车上下班，三十五分钟到公司"
+          "title": "老家相亲人情压力",
+          "quote": "就算你最开始就知道这个人跟你聊不到一起，你也不能一口回绝，要“给多一点大家彼此接触的机会”。"
+        },
+        {
+          "eventId": "tier1-vs-hometown-ev-46",
+          "contentId": "5343068896810737114",
+          "sourceUrl": "https://zhuanlan.zhihu.com/p/1986147989178324556",
+          "questionTitle": "你那大不了回老家县城的退路,其实是绝路!",
+          "authorName": "招财小粽子",
+          "authorBadge": "ETF投资人 纪录片导演 分享投资理念和行业资讯",
+          "votes": 30,
+          "stage": "第1年",
+          "stance": "stay",
+          "sentiment": "negative",
+          "kind": "experience",
+          "title": "县城求职碰壁",
+          "quote": "县城根本不需要你这种“专业能力强”的人。"
         }
       ],
       "choices": [
@@ -187,9 +249,12 @@
           },
           "consequence": "你学会了准点下班做一顿热饭，把省下的精力投入自己的小天地。",
           "citedEventIds": [
-            "tier1-vs-hometown-ev-07",
-            "tier1-vs-hometown-ev-30"
-          ]
+            "tier1-vs-hometown-ev-55",
+            "tier1-vs-hometown-ev-27"
+          ],
+          "kanshanRoast": "脱下大厂高冷范儿陪七大姑唠家常——既图离家近就不既要又要，心态稳！",
+          "roastMood": "soften",
+          "nextSceneTag": "lab-lamp"
         },
         {
           "id": "p2-stay",
@@ -204,25 +269,241 @@
           },
           "consequence": "你在核心项目里扛起大梁，让自己的名字留在更有议价权的履历上。",
           "citedEventIds": [
-            "tier1-vs-hometown-ev-19",
-            "tier1-vs-hometown-ev-14"
-          ]
+            "tier1-vs-hometown-ev-31",
+            "tier1-vs-hometown-ev-29"
+          ],
+          "kanshanRoast": "试了半年发现受不了熟人圈排异反应？买张高铁票杀回省会不丢人！",
+          "roastMood": "sigh",
+          "nextSceneTag": "train-sunset"
         }
-      ]
+      ],
+      "slips": [
+        {
+          "id": "t1h-p2-go-s1",
+          "tag": "底气筹码",
+          "label": "放下身段入职本地稳态岗或备考家乡编制",
+          "surfacePromise": "月供一千多毫无压力，稳稳守住低成本高舒适度日常",
+          "xrayNote": "66赞现实：小城岗位有限，常需从基础岗做起且收入腰斩，人情网错综复杂",
+          "stanceWeight": "go",
+          "previewSceneTag": "lab-lamp",
+          "hoverWhisper": "把北上广的PPT黑话收进抽屉，先学会在本地饭桌上敬茶吧。",
+          "hoverMood": "sip-tea",
+          "stampDelta": {
+            "savings": 10,
+            "passion": -4,
+            "timeline": 12,
+            "fallback": 8
+          },
+          "citedEventId": "tier1-vs-hometown-ev-14"
+        },
+        {
+          "id": "t1h-p2-go-s2",
+          "tag": "心气筹码",
+          "label": "承认水土不服，果断收拾行囊杀回一线或省会",
+          "surfacePromise": "趁专业技能还没荒废，回到按能力出价的大市场",
+          "xrayNote": "0赞洞察：平台定价型人才硬留小城八个月等于资产清零，及时折返反而是止损",
+          "stanceWeight": "stay",
+          "previewSceneTag": "train-sunset",
+          "hoverWhisper": "当一回『回笼漂』怎么啦？试过才知道哪双鞋真合脚。",
+          "hoverMood": "eye-roll",
+          "stampDelta": {
+            "savings": 6,
+            "passion": 14,
+            "timeline": -6,
+            "fallback": 8
+          },
+          "citedEventId": "tier1-vs-hometown-ev-29"
+        },
+        {
+          "id": "t1h-p2-go-s3",
+          "tag": "退路筹码",
+          "label": "肉身住老家省房租，网线接一线远程业务赚差价",
+          "surfacePromise": "不掺和本地酒局圈子，用大城市客源养小城神仙日子",
+          "xrayNote": "209赞体验：吃住成本极低但村镇同龄朋友少，得耐得住线下社交的冷清",
+          "stanceWeight": "bridge",
+          "previewSceneTag": "morning-window",
+          "hoverWhisper": "赚北上广的钱花老家的物价？这波地理套利被你玩明白了！",
+          "hoverMood": "soften",
+          "stampDelta": {
+            "savings": 14,
+            "passion": 8,
+            "timeline": 6,
+            "fallback": 10
+          },
+          "citedEventId": "tier1-vs-hometown-ev-54"
+        }
+      ],
+      "stayBranch": {
+        "title": "第二幕 · 拼车三十五分钟与大城升级战",
+        "sceneTag": "office-rain",
+        "v5SceneTag": "night-desk",
+        "narrative": "留在北上广深第二年，你找了同小区邻居拼车把通勤压到了三十五分钟，脸皮练厚了不再为领导眼色内耗，下班顺手考证攒筹码——只是深夜空屋里偶尔还是会想念老家的热汤。",
+        "kanshanComment": "掀开折角看看217赞答主一年后的反转：留在一线不靠打鸡血硬熬，靠的是把通勤与心态理顺。",
+        "citedEventIds": [
+          "tier1-vs-hometown-ev-04",
+          "tier1-vs-hometown-ev-34",
+          "tier1-vs-hometown-ev-35"
+        ],
+        "choices": [
+          {
+            "id": "p2-t1h-stay-go",
+            "label": "攒够履历与首付底子后，阶梯式跳往新一线省会",
+            "subtext": "不在超一线硬磕天价房，去成都杭州武汉拿高职级",
+            "stance": "go",
+            "stampDelta": {
+              "savings": 12,
+              "passion": 8,
+              "timeline": 8,
+              "fallback": 14
+            },
+            "consequence": "你把一线练出的复杂项目经验打包，稳稳瞄准了省会核心岗。",
+            "kanshanRoast": "先在一线镀完真金再回省会当骨干，这路线比应届裸回高明多了！",
+            "roastMood": "soften",
+            "nextSceneTag": "train-sunset",
+            "citedEventIds": [
+              "tier1-vs-hometown-ev-04",
+              "tier1-vs-hometown-ev-36"
+            ]
+          },
+          {
+            "id": "p2-t1h-stay-stay",
+            "label": "死磕更复杂的头部项目，把自己的市场定价拉满",
+            "subtext": "一线奖励持续升级的人，用不可替代性换议价权",
+            "stance": "stay",
+            "stampDelta": {
+              "savings": 14,
+              "passion": 12,
+              "timeline": -4,
+              "fallback": 8
+            },
+            "consequence": "你在高标准项目里连打几场胜仗，薪资斜率彻底拉开了身位。",
+            "kanshanRoast": "学会按时下班还不耽误涨身价，等于在一线给自己批了张精神返乡证。",
+            "roastMood": "sip-tea",
+            "nextSceneTag": "lab-lamp",
+            "citedEventIds": [
+              "tier1-vs-hometown-ev-35",
+              "tier1-vs-hometown-ev-04"
+            ]
+          }
+        ],
+        "slips": [
+          {
+            "id": "t1h-p2-stay-s1",
+            "tag": "心气筹码",
+            "label": "接手高复杂度大项目，借高标准训练抬高身价",
+            "surfacePromise": "把每一次高压实战都变成简历上别人抢不走的复利",
+            "xrayNote": "7赞真话：前几年房租贵加班多很狼狈，但被高标准训练过的人市场出价最高",
+            "stanceWeight": "stay",
+            "previewSceneTag": "night-desk",
+            "hoverWhisper": "在大池子里跟高手过招确实累，但涨本事也是真快。",
+            "hoverMood": "sip-tea",
+            "stampDelta": {
+              "savings": 12,
+              "passion": 12,
+              "timeline": -6,
+              "fallback": 6
+            },
+            "citedEventId": "tier1-vs-hometown-ev-35"
+          },
+          {
+            "id": "t1h-p2-stay-s2",
+            "tag": "退路筹码",
+            "label": "拼车减通勤 + 准点下班考证，绝不被职场PUA消耗",
+            "surfacePromise": "守住身心边界，把冷板凳时间变成自我增值窗口",
+            "xrayNote": "217赞亲测：三十五分钟拼车加厚脸皮按时下班，焦虑感瞬间消掉大半",
+            "stanceWeight": "bridge",
+            "previewSceneTag": "rain-convenience",
+            "hoverWhisper": "不被老板的脸色绑架，你在哪座城市都能活得挺滋润。",
+            "hoverMood": "soften",
+            "stampDelta": {
+              "savings": 6,
+              "passion": 6,
+              "timeline": 8,
+              "fallback": 14
+            },
+            "citedEventId": "tier1-vs-hometown-ev-04"
+          },
+          {
+            "id": "t1h-p2-stay-s3",
+            "tag": "时序筹码",
+            "label": "瞄准强省会与新一线机会，准备带资软着陆",
+            "surfacePromise": "既有产业上下游承接本事，又能买得起带阳台的房",
+            "xrayNote": "2赞现实：一线普通人若无首付托底极难扎根，转战强二线是高性价比折中",
+            "stanceWeight": "go",
+            "previewSceneTag": "train-sunset",
+            "hoverWhisper": "进可攻退可守，高房价这把镰刀算是割不到你咯。",
+            "hoverMood": "eye-roll",
+            "stampDelta": {
+              "savings": 10,
+              "passion": 4,
+              "timeline": 10,
+              "fallback": 10
+            },
+            "citedEventId": "tier1-vs-hometown-ev-51"
+          }
+        ],
+        "citedEvents": [
+          {
+            "eventId": "tier1-vs-hometown-ev-04",
+            "contentId": "8410233144253155412",
+            "sourceUrl": "https://zhuanlan.zhihu.com/p/619854233",
+            "questionTitle": "逃离广州回三线城市的焦虑",
+            "authorName": "逃离地球的妞",
+            "authorBadge": "知乎亲历答主",
+            "votes": 217,
+            "stage": "第1年",
+            "stance": "stay",
+            "sentiment": "positive",
+            "kind": "experience",
+            "title": "拼车通勤后决定留下养老",
+            "quote": "我还是坚持下来了，我不在乎领导的感受每天按时上下班，并且在小区找了一个固定邻居拼车上下班，三十五分钟到公司"
+          },
+          {
+            "eventId": "tier1-vs-hometown-ev-34",
+            "contentId": "606068922818754081",
+            "sourceUrl": "https://www.zhihu.com/question/2044846229343954310/answer/2055951304489439892",
+            "questionTitle": "月薪 1 万留在一线城市,和月薪 6000 回家乡工作,哪个更划算?",
+            "authorName": "星轨说职场",
+            "authorBadge": "10+年职场与管理经验 市场定价｜职业选择｜AI时代竞争力",
+            "votes": 7,
+            "stage": "第1年",
+            "stance": "stay",
+            "sentiment": "negative",
+            "kind": "experience",
+            "title": "初到一线狼狈期",
+            "quote": "房租贵，通勤累，加班多，犯错多，也背过锅，熬过很长一段看不到结果的日子。"
+          },
+          {
+            "eventId": "tier1-vs-hometown-ev-35",
+            "contentId": "606068922818754081",
+            "sourceUrl": "https://www.zhihu.com/question/2044846229343954310/answer/2055951304489439892",
+            "questionTitle": "月薪 1 万留在一线城市,和月薪 6000 回家乡工作,哪个更划算?",
+            "authorName": "星轨说职场",
+            "authorBadge": "10+年职场与管理经验 市场定价｜职业选择｜AI时代竞争力",
+            "votes": 7,
+            "stage": "第2-3年",
+            "stance": "stay",
+            "sentiment": "positive",
+            "kind": "opinion",
+            "title": "一线带来升级机会",
+            "quote": "它给了我更复杂的项目，更高要求的老板，更强的同事，更大的客户，更快的行业变化，也给了我一次次被迫升级的机会。"
+          }
+        ]
+      }
     },
     {
       "pageIndex": 2,
       "id": "page-3",
       "stage": "第2-3年",
-      "title": "第三页 · 第三年的回望时刻",
+      "title": "第三幕 · 小城慢时光里的得失对账",
       "cardKind": "rainnight",
       "sceneTag": "hometown-evening",
-      "narrative": "第三年，最初的新鲜或阵痛都褪去了外壳。回乡的朋友偶尔刷到前同事的行业动态会心里一动，留守的伙伴看着老家同学晒出的宽敞新居也会怔神片刻——原来每一种安稳都有暗标的价格。",
-      "kanshanComment": "低赞区里有许多三年后的复盘：真正决定后不后悔的，从来不是城市级别，而是你在当地有没有找到支撑感。",
+      "narrative": "返乡满三年，亲友婚礼、周末野餐成了常态，人生进度条明显加快；只是夜深刷到一线新行业的浪潮时，看着本地三年未变的岗位薪资，心里偶尔还会泛起一丝微澜。",
+      "kanshanComment": "掀开折角看看9赞与1赞的三年复盘：老家治好了孤独，却也需要你亲手调低对搞钱的执念。",
       "citedEventIds": [
         "tier1-vs-hometown-ev-26",
-        "tier1-vs-hometown-ev-25",
-        "tier1-vs-hometown-ev-08"
+        "tier1-vs-hometown-ev-41",
+        "tier1-vs-hometown-ev-43"
       ],
       "citedEvents": [
         {
@@ -241,90 +522,7 @@
           "quote": "不只是兼顾工作和生活，阿龙的人生进度也因为回乡明显加快"
         },
         {
-          "eventId": "tier1-vs-hometown-ev-25",
-          "contentId": "-6934250224217438362",
-          "sourceUrl": "https://zhuanlan.zhihu.com/p/1989289299124978079",
-          "questionTitle": "一线访谈丨返乡三年的90后们,后悔了吗?",
-          "authorName": "惊蛰研究所",
-          "authorBadge": "探索发现新经济。",
-          "votes": 1,
-          "stage": "第2-3年",
-          "stance": "stay",
-          "sentiment": "negative",
-          "kind": "experience",
-          "title": "转行二手车仍焦虑",
-          "quote": "有时候一两个月没成交，很着急，也会怀疑是不是要换方向。"
-        },
-        {
-          "eventId": "tier1-vs-hometown-ev-08",
-          "contentId": "-3553802988236009895",
-          "sourceUrl": "https://www.zhihu.com/question/2011895059709179407/answer/2014599803460400419",
-          "questionTitle": "26 应届生该怎么选城市?留北上广还是回老家?",
-          "authorName": "巴洛克",
-          "authorBadge": "二级建造师执业资格证书持证人",
-          "votes": 51,
-          "stage": "第2-3年",
-          "stance": "stay",
-          "sentiment": "negative",
-          "kind": "opinion",
-          "title": "老家薪资打三折",
-          "quote": "容易出现“薪资打三折、专业不对口”的现象。"
-        }
-      ],
-      "choices": [
-        {
-          "id": "p3-go",
-          "label": "扎根在地烟火气，接纳平实但踏实的长期生活",
-          "subtext": "用陪伴家人与低负债换取内心的松弛",
-          "stance": "go",
-          "stampDelta": {
-            "savings": 10,
-            "passion": -6,
-            "timeline": 10,
-            "fallback": 8
-          },
-          "consequence": "你在傍晚熟悉的街巷里不再焦虑比较，日子有了具体的根系。",
-          "citedEventIds": [
-            "tier1-vs-hometown-ev-26",
-            "tier1-vs-hometown-ev-41"
-          ]
-        },
-        {
-          "id": "p3-stay",
-          "label": "保持高线视野，或布局向新一线城市弹性迁移",
-          "subtext": "拒绝困在单一围城里，保留双向选择权",
-          "stance": "stay",
-          "stampDelta": {
-            "savings": 8,
-            "passion": 10,
-            "timeline": -6,
-            "fallback": 12
-          },
-          "consequence": "你把存款与经验化作底牌，让留守与迁徙都握在自己手中。",
-          "citedEventIds": [
-            "tier1-vs-hometown-ev-25",
-            "tier1-vs-hometown-ev-35"
-          ]
-        }
-      ]
-    },
-    {
-      "pageIndex": 3,
-      "id": "page-4",
-      "stage": "之后",
-      "title": "第四页 · 此心安处的坐标",
-      "cardKind": "reconcile",
-      "sceneTag": "crossroad-mist",
-      "narrative": "翻到第四页，北上广深与老家不再是对立的标签。你终于明白，城市只是容器，真正装在里面的，是你愿意用多少不确定性去交换多少生活密度。",
-      "kanshanComment": "无论是几百赞的逆袭故事，还是两三赞的返乡周记，都在说同一件事：选你输得起、也睡得着的那座城。",
-      "citedEventIds": [
-        "tier1-vs-hometown-ev-42",
-        "tier1-vs-hometown-ev-12",
-        "tier1-vs-hometown-ev-43"
-      ],
-      "citedEvents": [
-        {
-          "eventId": "tier1-vs-hometown-ev-42",
+          "eventId": "tier1-vs-hometown-ev-41",
           "contentId": "-5388958775118454043",
           "sourceUrl": "https://zhuanlan.zhihu.com/p/1972639575080997863",
           "questionTitle": "逃离广州半年,我成了这样……",
@@ -335,23 +533,8 @@
           "stance": "go",
           "sentiment": "positive",
           "kind": "experience",
-          "title": "老家亲情归属感强",
-          "quote": "同时，老家人情紧密，更有亲情感和归属感。"
-        },
-        {
-          "eventId": "tier1-vs-hometown-ev-12",
-          "contentId": "-2930893716074683311",
-          "sourceUrl": "https://www.zhihu.com/question/2011895059709179407/answer/2015011950313108197",
-          "questionTitle": "26 应届生该怎么选城市?留北上广还是回老家?",
-          "authorName": "HR大掌柜",
-          "authorBadge": "求职话题下的优秀答主",
-          "votes": 68,
-          "stage": "之后",
-          "stance": "stay",
-          "sentiment": "negative",
-          "kind": "experience",
-          "title": "调研后决心引AI",
-          "quote": "去年年底我和董事长去一线城市调研走访，返程路上我两不谋而合"
+          "title": "穿衣随意生活接地气",
+          "quote": "这是我十几年来第一次感觉到世俗的、脚踏实地的生活！"
         },
         {
           "eventId": "tier1-vs-hometown-ev-43",
@@ -371,6 +554,323 @@
       ],
       "choices": [
         {
+          "id": "p3-go",
+          "label": "扎根在地烟火气，接纳平实但踏实的长期生活",
+          "subtext": "用陪伴家人与低负债换取内心的松弛",
+          "stance": "go",
+          "stampDelta": {
+            "savings": 10,
+            "passion": -6,
+            "timeline": 10,
+            "fallback": 8
+          },
+          "consequence": "你在傍晚熟悉的街巷里不再焦虑比较，日子有了具体的根系。",
+          "citedEventIds": [
+            "tier1-vs-hometown-ev-41",
+            "tier1-vs-hometown-ev-26"
+          ],
+          "kanshanRoast": "把攀比心关掉之后，小城一顿三百块四个人吃撑的火锅就是顶级治愈。",
+          "roastMood": "soften",
+          "nextSceneTag": "morning-window"
+        },
+        {
+          "id": "p3-stay",
+          "label": "保持高线视野，或布局向新一线城市弹性迁移",
+          "subtext": "拒绝困在单一围城里，保留双向选择权",
+          "stance": "stay",
+          "stampDelta": {
+            "savings": 8,
+            "passion": 10,
+            "timeline": -6,
+            "fallback": 12
+          },
+          "consequence": "你把存款与经验化作底牌，让留守与迁徙都握在自己手中。",
+          "citedEventIds": [
+            "tier1-vs-hometown-ev-43",
+            "tier1-vs-hometown-ev-36"
+          ],
+          "kanshanRoast": "觉得太安逸像牢笼？那就用自媒体和副业把触角伸出去，谁说小城不能看世界。",
+          "roastMood": "sip-tea",
+          "nextSceneTag": "lab-lamp"
+        }
+      ],
+      "slips": [
+        {
+          "id": "t1h-p3-go-s1",
+          "tag": "时序筹码",
+          "label": "安心扎根世俗烟火，把陪伴父母与小家放在首位",
+          "surfacePromise": "不用挤春运抢票，每一顿热乎晚饭都算数",
+          "xrayNote": "9赞感叹：十几年来第一次感到脚踏实地的生活，亲情归属感无可替代",
+          "stanceWeight": "go",
+          "previewSceneTag": "morning-window",
+          "hoverWhisper": "父母渐渐白了头发的时候，你在身边就是千金不换的底气。",
+          "hoverMood": "soften",
+          "stampDelta": {
+            "savings": 8,
+            "passion": 6,
+            "timeline": 14,
+            "fallback": 8
+          },
+          "citedEventId": "tier1-vs-hometown-ev-41"
+        },
+        {
+          "id": "t1h-p3-go-s2",
+          "tag": "心气筹码",
+          "label": "拒绝精神闭塞，靠线上业务保持一线行业敏锐度",
+          "surfacePromise": "身在低成本小城，脑子依然留在时代前沿",
+          "xrayNote": "9赞反面提醒：若彻底放弃目标感，小城一眼望到头的日子久了也像温柔牢笼",
+          "stanceWeight": "stay",
+          "previewSceneTag": "lab-lamp",
+          "hoverWhisper": "身在桃源心系江湖，这股不服老的劲儿我喜欢。",
+          "hoverMood": "eye-roll",
+          "stampDelta": {
+            "savings": 12,
+            "passion": 12,
+            "timeline": -2,
+            "fallback": 8
+          },
+          "citedEventId": "tier1-vs-hometown-ev-43"
+        },
+        {
+          "id": "t1h-p3-go-s3",
+          "tag": "底气筹码",
+          "label": "严控物欲与投资冲动，守好手里的现金存款",
+          "surfacePromise": "不在熟人忽悠下盲目开店创业，稳吃低物价红利",
+          "xrayNote": "1赞教训：小城好地段与客源高度固化，盲目投钱做小生意极易踩坑",
+          "stanceWeight": "bridge",
+          "previewSceneTag": "rain-convenience",
+          "hoverWhisper": "捂紧钱袋子不瞎折腾开店，你就已经跑赢九成返乡人啦！",
+          "hoverMood": "sip-tea",
+          "stampDelta": {
+            "savings": 14,
+            "passion": 2,
+            "timeline": 4,
+            "fallback": 12
+          },
+          "citedEventId": "tier1-vs-hometown-ev-26"
+        }
+      ],
+      "stayBranch": {
+        "title": "第三幕 · 站在智能经济潮头与故乡灯火之间",
+        "sceneTag": "crossroad-mist",
+        "v5SceneTag": "lab-lamp",
+        "narrative": "留城第三年，新兴产业70%的机会依然聚在一线，你的薪水翻过了当年的坎；只是每次春节返程关上老家房门那一刻，看着父母站在路口挥手，心里还是会酸一下。",
+        "kanshanComment": "掀开折角看看68赞与7赞的行业真相：一线不会因为你辛苦多给钱，只会因为你的能力稀缺而出高价。",
+        "citedEventIds": [
+          "tier1-vs-hometown-ev-12",
+          "tier1-vs-hometown-ev-36",
+          "tier1-vs-hometown-ev-50"
+        ],
+        "choices": [
+          {
+            "id": "p3-t1h-stay-go",
+            "label": "带着一线攒够的首付，在省会安家把父母接来常住",
+            "subtext": "用前几年的拼搏兑换一家人团聚的折中解",
+            "stance": "go",
+            "stampDelta": {
+              "savings": 8,
+              "passion": 10,
+              "timeline": 12,
+              "fallback": 12
+            },
+            "consequence": "你在高铁两小时圈的省会买下新居，终于兼顾了事业与至亲。",
+            "kanshanRoast": "不是狼狈退场，而是揣着筹码优雅换城——这波操作满分。",
+            "roastMood": "soften",
+            "nextSceneTag": "train-sunset",
+            "citedEventIds": [
+              "tier1-vs-hometown-ev-36",
+              "tier1-vs-hometown-ev-03"
+            ]
+          },
+          {
+            "id": "p3-t1h-stay-stay",
+            "label": "继续锚定一线核心生态，用更高收入组建自己的港湾",
+            "subtext": "绝不当被榨干的干电池，往不可替代的管理与专家位走",
+            "stance": "stay",
+            "stampDelta": {
+              "savings": 16,
+              "passion": 12,
+              "timeline": 4,
+              "fallback": 8
+            },
+            "consequence": "你在产业最前沿站稳了脚跟，也有能力随时为家人买一张头等舱机票。",
+            "kanshanRoast": "把异乡熬成了主场，这份狠劲和清醒确实配得上高溢价。",
+            "roastMood": "sip-tea",
+            "nextSceneTag": "morning-window",
+            "citedEventIds": [
+              "tier1-vs-hometown-ev-12",
+              "tier1-vs-hometown-ev-35"
+            ]
+          }
+        ],
+        "slips": [
+          {
+            "id": "t1h-p3-stay-s1",
+            "tag": "底气筹码",
+            "label": "卡位一线AI与高附加值赛道，吃透区位溢价",
+            "surfacePromise": "留在买家最集中的市场，让每一年经验都算复利",
+            "xrayNote": "7赞洞察：小城不是你不努力，是市场本身给不出更高报价，一线才有斜率",
+            "stanceWeight": "stay",
+            "previewSceneTag": "lab-lamp",
+            "hoverWhisper": "站在风口最密集的地方，连跳槽谈薪的腰杆都硬三分。",
+            "hoverMood": "sip-tea",
+            "stampDelta": {
+              "savings": 16,
+              "passion": 10,
+              "timeline": 2,
+              "fallback": 6
+            },
+            "citedEventId": "tier1-vs-hometown-ev-36"
+          },
+          {
+            "id": "t1h-p3-stay-s2",
+            "tag": "时序筹码",
+            "label": "在强省会置业安家，缩短与父母的物理距离",
+            "surfacePromise": "告别天价老破小，换取两小时高铁可达的团圆",
+            "xrayNote": "217赞追问：孩子教育与双方老人照料终究要落地，省会往往是最优最大公约数",
+            "stanceWeight": "go",
+            "previewSceneTag": "train-sunset",
+            "hoverWhisper": "退半步海阔天空，省会既有地铁咖啡也有爸妈炖的汤。",
+            "hoverMood": "soften",
+            "stampDelta": {
+              "savings": 8,
+              "passion": 6,
+              "timeline": 12,
+              "fallback": 12
+            },
+            "citedEventId": "tier1-vs-hometown-ev-03"
+          },
+          {
+            "id": "t1h-p3-stay-s3",
+            "tag": "退路筹码",
+            "label": "拒绝高杠杆背满房贷，保持高现金流随时自由迁徙",
+            "surfacePromise": "租好房住舒服点，绝不让三十年房贷锁死人生选择权",
+            "xrayNote": "2赞警醒：没有家里厚实托底硬上车超一线房贷，极易沦为不敢停工的干电池",
+            "stanceWeight": "bridge",
+            "previewSceneTag": "morning-window",
+            "hoverWhisper": "不背沉重房贷的一线打工人，才是真正来去自如的潇洒客！",
+            "hoverMood": "eye-roll",
+            "stampDelta": {
+              "savings": 12,
+              "passion": 8,
+              "timeline": 4,
+              "fallback": 14
+            },
+            "citedEventId": "tier1-vs-hometown-ev-50"
+          }
+        ],
+        "citedEvents": [
+          {
+            "eventId": "tier1-vs-hometown-ev-12",
+            "contentId": "-2930893716074683311",
+            "sourceUrl": "https://www.zhihu.com/question/2011895059709179407/answer/2015011950313108197",
+            "questionTitle": "26 应届生该怎么选城市?留北上广还是回老家?",
+            "authorName": "HR大掌柜",
+            "authorBadge": "求职话题下的优秀答主",
+            "votes": 68,
+            "stage": "之后",
+            "stance": "stay",
+            "sentiment": "negative",
+            "kind": "experience",
+            "title": "调研后决心引AI",
+            "quote": "去年年底我和董事长去一线城市调研走访，返程路上我两不谋而合"
+          },
+          {
+            "eventId": "tier1-vs-hometown-ev-36",
+            "contentId": "606068922818754081",
+            "sourceUrl": "https://www.zhihu.com/question/2044846229343954310/answer/2055951304489439892",
+            "questionTitle": "月薪 1 万留在一线城市,和月薪 6000 回家乡工作,哪个更划算?",
+            "authorName": "星轨说职场",
+            "authorBadge": "10+年职场与管理经验 市场定价｜职业选择｜AI时代竞争力",
+            "votes": 7,
+            "stage": "之后",
+            "stance": "go",
+            "sentiment": "negative",
+            "kind": "opinion",
+            "title": "家乡岗位天花板低",
+            "quote": "如果本地产业结构比较窄，岗位层级有限，薪资天花板清晰，你很可能工作几年后发现：不是你不努力，而是这个市场本身没有给你更高报价的空间。"
+          },
+          {
+            "eventId": "tier1-vs-hometown-ev-50",
+            "contentId": "7691744059569911570",
+            "sourceUrl": "https://www.zhihu.com/question/433234154/answer/2098373629528498672",
+            "questionTitle": "大学毕业是留在大城市还是回家乡的小地方,你们都怎么选的?",
+            "authorName": "百里推冰",
+            "authorBadge": "科研行业 从业人员",
+            "votes": 2,
+            "stage": "决定前",
+            "stance": "stay",
+            "sentiment": "negative",
+            "kind": "opinion",
+            "title": "一线城市普通人是干电池",
+            "quote": "每个普通大学生都会平等的成为一块干电池，等待价值被榨干后由后来者补上"
+          }
+        ]
+      }
+    },
+    {
+      "pageIndex": 3,
+      "id": "page-4",
+      "stage": "之后",
+      "title": "第四幕 · 万家灯火里属于你的那一盏",
+      "cardKind": "reconcile",
+      "sceneTag": "crossroad-mist",
+      "narrative": "五年落定。站在洒满晨光的窗前，你终于看懂了那笔账：回老家不是认输，留一线也不是执念——知道自己的本事在哪儿出价、心在哪儿安宁，就够了。",
+      "kanshanComment": "最后一页折角里藏着0赞神评：同样是回老家四个字，对有人是上岸，对有人是拆船——而你已经修好了自己的船。",
+      "citedEventIds": [
+        "tier1-vs-hometown-ev-28",
+        "tier1-vs-hometown-ev-42",
+        "tier1-vs-hometown-ev-36"
+      ],
+      "citedEvents": [
+        {
+          "eventId": "tier1-vs-hometown-ev-28",
+          "contentId": "-6422254506598737794",
+          "sourceUrl": "https://www.zhihu.com/question/2044846229343954310/answer/2088536642697040798",
+          "questionTitle": "月薪 1 万留在一线城市,和月薪 6000 回家乡工作,哪个更划算?",
+          "authorName": "前树后凉",
+          "authorBadge": "农家子综合大学工科毕业工程师高级管理者再有6年退休欢迎关注",
+          "votes": 0,
+          "stage": "之后",
+          "stance": "go",
+          "sentiment": "neutral",
+          "kind": "opinion",
+          "title": "老C返乡的得失",
+          "quote": "老C的岗位，是通用定价。他回老家没错，他只是没算到天花板那么低。"
+        },
+        {
+          "eventId": "tier1-vs-hometown-ev-42",
+          "contentId": "-5388958775118454043",
+          "sourceUrl": "https://zhuanlan.zhihu.com/p/1972639575080997863",
+          "questionTitle": "逃离广州半年,我成了这样……",
+          "authorName": "本宫林衣",
+          "authorBadge": "公众号：广州林衣。弯弓征战作男儿，梦里曾经与画眉。",
+          "votes": 9,
+          "stage": "之后",
+          "stance": "go",
+          "sentiment": "positive",
+          "kind": "experience",
+          "title": "老家亲情归属感强",
+          "quote": "同时，老家人情紧密，更有亲情感和归属感。"
+        },
+        {
+          "eventId": "tier1-vs-hometown-ev-36",
+          "contentId": "606068922818754081",
+          "sourceUrl": "https://www.zhihu.com/question/2044846229343954310/answer/2055951304489439892",
+          "questionTitle": "月薪 1 万留在一线城市,和月薪 6000 回家乡工作,哪个更划算?",
+          "authorName": "星轨说职场",
+          "authorBadge": "10+年职场与管理经验 市场定价｜职业选择｜AI时代竞争力",
+          "votes": 7,
+          "stage": "之后",
+          "stance": "go",
+          "sentiment": "negative",
+          "kind": "opinion",
+          "title": "家乡岗位天花板低",
+          "quote": "如果本地产业结构比较窄，岗位层级有限，薪资天花板清晰，你很可能工作几年后发现：不是你不努力，而是这个市场本身没有给你更高报价的空间。"
+        }
+      ],
+      "choices": [
+        {
           "id": "p4-go",
           "label": "守住万家灯火里属于自己的那一盏",
           "subtext": "让时间流向家人、健康与真实的生活质感",
@@ -385,7 +885,10 @@
           "citedEventIds": [
             "tier1-vs-hometown-ev-42",
             "tier1-vs-hometown-ev-28"
-          ]
+          ],
+          "kanshanRoast": "少了超一线的光鲜抬头，换来每天晚饭后慢慢散步的一小时，这买卖不亏。",
+          "roastMood": "soften",
+          "nextSceneTag": "morning-window"
         },
         {
           "id": "p4-stay",
@@ -400,11 +903,227 @@
           },
           "consequence": "清晨地铁驶过天际线，你知道每一分打拼都在拓宽未来的边界。",
           "citedEventIds": [
-            "tier1-vs-hometown-ev-12",
-            "tier1-vs-hometown-ev-44"
-          ]
+            "tier1-vs-hometown-ev-36",
+            "tier1-vs-hometown-ev-35"
+          ],
+          "kanshanRoast": "留下来不是被房租绑架，是你终于分清了什么是老板的KPI、什么是自己的日子。",
+          "roastMood": "soften",
+          "nextSceneTag": "morning-window"
         }
-      ]
+      ],
+      "slips": [
+        {
+          "id": "t1h-p4-s1",
+          "tag": "时序筹码",
+          "label": "拥抱低负债慢节奏，把时间花在具体的人身上",
+          "surfacePromise": "三餐四季、家人常伴，不再拿别人的尺子量自己",
+          "xrayNote": "9赞温暖印记：老家人情紧密带来的归属感，能稳稳接住前半生的漂泊疲惫",
+          "stanceWeight": "go",
+          "previewSceneTag": "morning-window",
+          "hoverWhisper": "窗台上的花开了，不用赶早高峰的早晨真好呀。",
+          "hoverMood": "soften",
+          "stampDelta": {
+            "savings": 8,
+            "passion": 10,
+            "timeline": 12,
+            "fallback": 10
+          },
+          "citedEventId": "tier1-vs-hometown-ev-42"
+        },
+        {
+          "id": "t1h-p4-s2",
+          "tag": "底气筹码",
+          "label": "握紧随时可跨城流动的核心手艺与存款",
+          "surfacePromise": "无论身在哪座城，自己就是自己最稳的屋檐",
+          "xrayNote": "0赞金句：看清通用定价与平台定价的边界，去留皆是主动选择",
+          "stanceWeight": "stay",
+          "previewSceneTag": "morning-window",
+          "hoverWhisper": "兜里有钱、手里有活，地图上哪座城市都拦不住你。",
+          "hoverMood": "sip-tea",
+          "stampDelta": {
+            "savings": 14,
+            "passion": 10,
+            "timeline": 6,
+            "fallback": 12
+          },
+          "citedEventId": "tier1-vs-hometown-ev-28"
+        },
+        {
+          "id": "t1h-p4-s3",
+          "tag": "心气筹码",
+          "label": "彻底戒掉地域比较焦虑，活好自己选定的时区",
+          "surfacePromise": "不在大城羡慕安逸，也不在小城懊恼薪水",
+          "xrayNote": "7赞总结：城市从不自动给人未来，清醒匹配需求的人在何处都自在",
+          "stanceWeight": "bridge",
+          "previewSceneTag": "morning-window",
+          "hoverWhisper": "能和没选的那座城市笑着挥手道别，这册手账就算圆满啦。",
+          "hoverMood": "soften",
+          "stampDelta": {
+            "savings": 6,
+            "passion": 14,
+            "timeline": 8,
+            "fallback": 10
+          },
+          "citedEventId": "tier1-vs-hometown-ev-36"
+        }
+      ],
+      "stayBranch": {
+        "title": "第四幕 · 把异乡灯火熬成自己的主场",
+        "sceneTag": "ending-morning",
+        "v5SceneTag": "morning-window",
+        "narrative": "在大城市扎根的第五年清晨，阳光穿过落地窗洒在手账本上。你没有沦为随波逐流的干电池，而是攒下了随时能给父母买房或转身的底气——去或留，早已不再困住你。",
+        "kanshanComment": "掀开折角看看：真正让你安心的从来不是北上广深四个字，而是这五年被高标准锻造出来的你自己。",
+        "citedEventIds": [
+          "tier1-vs-hometown-ev-35",
+          "tier1-vs-hometown-ev-29",
+          "tier1-vs-hometown-ev-05"
+        ],
+        "choices": [
+          {
+            "id": "p4-t1h-staybranch-go",
+            "label": "带着丰厚积蓄开启双城自由生活，工作家庭两不误",
+            "subtext": "把一线积累的势能转化为下半场的舒展",
+            "stance": "go",
+            "stampDelta": {
+              "savings": 10,
+              "passion": 10,
+              "timeline": 12,
+              "fallback": 12
+            },
+            "consequence": "你在繁华与烟火之间搭起了自由往返的桥。",
+            "kanshanRoast": "既有大城市的眼界又有随时回家的车票，这波属于两边好处都让你占了！",
+            "roastMood": "soften",
+            "nextSceneTag": "morning-window",
+            "citedEventIds": [
+              "tier1-vs-hometown-ev-05",
+              "tier1-vs-hometown-ev-35"
+            ]
+          },
+          {
+            "id": "p4-t1h-staybranch-stay",
+            "label": "留在开阔多元的大城潮汐里，按自己的意愿自在生长",
+            "subtext": "享受清晰的社交边界与持续向上的生命力",
+            "stance": "stay",
+            "stampDelta": {
+              "savings": 14,
+              "passion": 14,
+              "timeline": 6,
+              "fallback": 10
+            },
+            "consequence": "推开晨窗微风拂面，你在偌大的城市里活出了笃定的秩序。",
+            "kanshanRoast": "把漂泊过成了定居，今天这杯手冲咖啡算我敬你的韧劲。",
+            "roastMood": "soften",
+            "nextSceneTag": "morning-window",
+            "citedEventIds": [
+              "tier1-vs-hometown-ev-05",
+              "tier1-vs-hometown-ev-29"
+            ]
+          }
+        ],
+        "slips": [
+          {
+            "id": "t1h-p4-stay-s1",
+            "tag": "心气筹码",
+            "label": "享受大城清爽边界感，按自己喜欢的节奏生活",
+            "surfacePromise": "不被催婚和熟人面子工程裹挟，活出舒展自我",
+            "xrayNote": "51赞共鸣：多元包容的大城让人看到人生不止一套固定模板",
+            "stanceWeight": "stay",
+            "previewSceneTag": "morning-window",
+            "hoverWhisper": "周末一个人看展喝咖啡也没人催婚，这份清净确实千金难买。",
+            "hoverMood": "soften",
+            "stampDelta": {
+              "savings": 8,
+              "passion": 14,
+              "timeline": 6,
+              "fallback": 10
+            },
+            "citedEventId": "tier1-vs-hometown-ev-05"
+          },
+          {
+            "id": "t1h-p4-stay-s2",
+            "tag": "底气筹码",
+            "label": "持续沉淀平台核心资产，把抗风险护城河筑深",
+            "surfacePromise": "手里有不可替代的专业筹码，无惧任何行业洗牌",
+            "xrayNote": "7赞印证：吃过的复杂项目苦，最终都兑现成了别人拿不走的市场定价",
+            "stanceWeight": "stay",
+            "previewSceneTag": "lab-lamp",
+            "hoverWhisper": "自己长成了大树，风往哪边吹都不慌。",
+            "hoverMood": "sip-tea",
+            "stampDelta": {
+              "savings": 16,
+              "passion": 10,
+              "timeline": 4,
+              "fallback": 12
+            },
+            "citedEventId": "tier1-vs-hometown-ev-35"
+          },
+          {
+            "id": "t1h-p4-stay-s3",
+            "tag": "退路筹码",
+            "label": "定期接父母来小住，用厚实收入弥补距离遗憾",
+            "surfacePromise": "不一定非要回县城才算尽孝，换种方式护住家人",
+            "xrayNote": "0赞清醒账：守住了高收入底盘，反而更有能力给家人提供高质量医疗与保障",
+            "stanceWeight": "go",
+            "previewSceneTag": "train-sunset",
+            "hoverWhisper": "能把爸妈接来看风景，当年的咬牙坚持就全都值回票价啦。",
+            "hoverMood": "soften",
+            "stampDelta": {
+              "savings": 6,
+              "passion": 8,
+              "timeline": 12,
+              "fallback": 12
+            },
+            "citedEventId": "tier1-vs-hometown-ev-29"
+          }
+        ],
+        "citedEvents": [
+          {
+            "eventId": "tier1-vs-hometown-ev-35",
+            "contentId": "606068922818754081",
+            "sourceUrl": "https://www.zhihu.com/question/2044846229343954310/answer/2055951304489439892",
+            "questionTitle": "月薪 1 万留在一线城市,和月薪 6000 回家乡工作,哪个更划算?",
+            "authorName": "星轨说职场",
+            "authorBadge": "10+年职场与管理经验 市场定价｜职业选择｜AI时代竞争力",
+            "votes": 7,
+            "stage": "第2-3年",
+            "stance": "stay",
+            "sentiment": "positive",
+            "kind": "opinion",
+            "title": "一线带来升级机会",
+            "quote": "它给了我更复杂的项目，更高要求的老板，更强的同事，更大的客户，更快的行业变化，也给了我一次次被迫升级的机会。"
+          },
+          {
+            "eventId": "tier1-vs-hometown-ev-29",
+            "contentId": "-6422254506598737794",
+            "sourceUrl": "https://www.zhihu.com/question/2044846229343954310/answer/2088536642697040798",
+            "questionTitle": "月薪 1 万留在一线城市,和月薪 6000 回家乡工作,哪个更划算?",
+            "authorName": "前树后凉",
+            "authorBadge": "农家子综合大学工科毕业工程师高级管理者再有6年退休欢迎关注",
+            "votes": 0,
+            "stage": "之后",
+            "stance": "stay",
+            "sentiment": "negative",
+            "kind": "opinion",
+            "title": "D姐回老家的落差",
+            "quote": "她回来是对的——她回去那八个月，不是降薪，是资产清零。"
+          },
+          {
+            "eventId": "tier1-vs-hometown-ev-05",
+            "contentId": "-3553802988236009895",
+            "sourceUrl": "https://www.zhihu.com/question/2011895059709179407/answer/2014599803460400419",
+            "questionTitle": "26 应届生该怎么选城市?留北上广还是回老家?",
+            "authorName": "巴洛克",
+            "authorBadge": "二级建造师执业资格证书持证人",
+            "votes": 51,
+            "stage": "决定前",
+            "stance": "stay",
+            "sentiment": "positive",
+            "kind": "opinion",
+            "title": "一线多元与独立生活",
+            "quote": "可能会更加倾向于按照个人的意愿去生活。"
+          }
+        ]
+      }
     }
   ],
   "endings": [
@@ -558,5 +1277,40 @@
         "maxGoChoices": 1
       }
     }
-  ]
+  ],
+  "parallelEcho": {
+    "title": "殊途 · 同归：两座城市同一扇黄昏车窗",
+    "insight": "回乡的人在洒满阳光的大房子里怀念大城市的边界感，留守的人在深夜地铁里羡慕老家的热汤——原来安全感不在地图上，在自己手里。",
+    "goEvent": {
+      "eventId": "tier1-vs-hometown-ev-53",
+      "contentId": "5435298185493807179",
+      "sourceUrl": "https://www.zhihu.com/question/1920609014603024328/answer/1959305452434203103",
+      "questionTitle": "离开深圳,在回到家乡工作定居的你的生活状态是怎样的? 谈谈你的感受?",
+      "authorName": "小希同学",
+      "authorBadge": "知乎亲历答主",
+      "votes": 209,
+      "stage": "第1年",
+      "stance": "go",
+      "sentiment": "positive",
+      "kind": "experience",
+      "title": "回老家晒太阳住通透房",
+      "quote": "然后这次我回老家发现，原来我们家是东西南北通透的，从早到晚都能晒到太阳"
+    },
+    "stayEvent": {
+      "eventId": "tier1-vs-hometown-ev-35",
+      "contentId": "606068922818754081",
+      "sourceUrl": "https://www.zhihu.com/question/2044846229343954310/answer/2055951304489439892",
+      "questionTitle": "月薪 1 万留在一线城市,和月薪 6000 回家乡工作,哪个更划算?",
+      "authorName": "星轨说职场",
+      "authorBadge": "10+年职场与管理经验 市场定价｜职业选择｜AI时代竞争力",
+      "votes": 7,
+      "stage": "第2-3年",
+      "stance": "stay",
+      "sentiment": "positive",
+      "kind": "opinion",
+      "title": "一线带来升级机会",
+      "quote": "它给了我更复杂的项目，更高要求的老板，更强的同事，更大的客户，更快的行业变化，也给了我一次次被迫升级的机会。"
+    },
+    "kanshanGentleLine": "别信网上非黑即白的地域站队啦。无论留在牌桌还是转身回家，能让你晚上踏实睡着的地方，就是对的坐标。"
+  }
 }

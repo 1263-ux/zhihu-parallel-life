@@ -1,6 +1,6 @@
 {
   "topicId": "bigtech-to-phd",
-  "version": "1.0.0",
+  "version": "5.2.0",
   "stampLabels": {
     "savings": "底气",
     "passion": "心气",
@@ -18,14 +18,14 @@
       "pageIndex": 0,
       "id": "page-1",
       "stage": "决定前",
-      "title": "第一页 · 雨夜工牌与拟录取通知",
+      "title": "第一幕 · 雨夜工牌与拟录取通知",
       "cardKind": "glimmer",
       "sceneTag": "office-rain",
-      "narrative": "晚上十一点的写字楼外下着细雨，工位屏幕上还挂着未合入的需求单，手机里却躺着一封期待已久的博士拟录取通知。一边是每月准时到账的薪水与熟悉的疲惫，一边是未知但属于自己的四年。",
-      "kanshanComment": "翻开折角看看：有人在800多赞的长文里感慨青春宝贵，也有人在4赞角落记录了前同事36岁毕业后的真实落差。",
+      "narrative": "凌晨一点的写字楼外飘着细雨，双屏上还挂着没合入的代码，手机却亮起博导发来的拟录取确认。一边是每月准时落袋的体面年包，一边是再不试就彻底关门的学术门票。",
+      "kanshanComment": "先别急着拍板——掀开右下角折角看看，813赞的少年意气和1赞里少赚百万的账单，写的可是同一扇门。",
       "citedEventIds": [
         "bigtech-to-phd-ev-58",
-        "bigtech-to-phd-ev-17",
+        "bigtech-to-phd-ev-21",
         "bigtech-to-phd-ev-01"
       ],
       "citedEvents": [
@@ -45,19 +45,19 @@
           "quote": "过了个不安的春节后，在元宵节那天拿到了梦寐以求的西海岸某公立前十学校的全奖offer。"
         },
         {
-          "eventId": "bigtech-to-phd-ev-17",
-          "contentId": "8511440649068931082",
-          "sourceUrl": "https://www.zhihu.com/question/306419493/answer/2110644414767013982",
-          "questionTitle": "有谁有硕士毕业后,出去工作几年,再回去读博士的经验?",
-          "authorName": "投必得论文编译",
-          "authorBadge": "已认证机构号",
-          "votes": 2,
+          "eventId": "bigtech-to-phd-ev-21",
+          "contentId": "2489433663460604142",
+          "sourceUrl": "https://www.zhihu.com/question/1913013291644621296/answer/2066570374075175514",
+          "questionTitle": "想辞掉工作去读博值得吗?",
+          "authorName": "珞珞伊森",
+          "authorBadge": "上海大学 工程管理硕士",
+          "votes": 1,
           "stage": "决定前",
           "stance": "stay",
           "sentiment": "negative",
           "kind": "experience",
-          "title": "离职读博断薪断社保",
-          "quote": "在我未来四五年的博士生涯中，没有工资、没有社保、没有公积金，将完全依靠我的妻子来支撑一家老小的开支。"
+          "title": "算账少百万收入",
+          "quote": "为了读博，我的代价是未来4到5年我少了一百多万的收入"
         },
         {
           "eventId": "bigtech-to-phd-ev-01",
@@ -90,8 +90,11 @@
           "consequence": "你办完离职手续，拖着行李箱走进了久违的校园秋风里。",
           "citedEventIds": [
             "bigtech-to-phd-ev-58",
-            "bigtech-to-phd-ev-09"
-          ]
+            "bigtech-to-phd-ev-35"
+          ],
+          "kanshanRoast": "嘴上说去追逐人类知识边界，我看你是想合法拒回凌晨两点的报警群吧？",
+          "roastMood": "eye-roll",
+          "nextSceneTag": "pack-box"
         },
         {
           "id": "p1-stay",
@@ -106,9 +109,68 @@
           },
           "consequence": "你婉拒了脱产入学，决定先攒够更厚的底气再看下一步。",
           "citedEventIds": [
-            "bigtech-to-phd-ev-17",
-            "bigtech-to-phd-ev-21"
-          ]
+            "bigtech-to-phd-ev-21",
+            "bigtech-to-phd-ev-05"
+          ],
+          "kanshanRoast": "离职信在备忘录敲了三行半，一算四年少赚一百万，手指头又诚实地按了退格。",
+          "roastMood": "sip-tea",
+          "nextSceneTag": "night-desk"
+        }
+      ],
+      "slips": [
+        {
+          "id": "b2p-p1-s1",
+          "tag": "心气筹码",
+          "label": "奔赴论文写自己名字的四年",
+          "surfacePromise": "告别给业务拧螺丝，攒一份带得走的学术资产",
+          "xrayNote": "1赞实账：脱产4到5年账面少赚一百多万，月均补助仅三千出头",
+          "stanceWeight": "go",
+          "previewSceneTag": "pack-box",
+          "hoverWhisper": "手刚碰到离职箱，顶上的『底气』印章就已经开始发抖咯。",
+          "hoverMood": "eye-roll",
+          "stampDelta": {
+            "savings": -18,
+            "passion": 18,
+            "timeline": -8,
+            "fallback": -8
+          },
+          "citedEventId": "bigtech-to-phd-ev-35"
+        },
+        {
+          "id": "b2p-p1-s2",
+          "tag": "底气筹码",
+          "label": "攥紧每月准时落袋的大厂现金流",
+          "surfacePromise": "不断社保不断粮，用银行卡余额抵抗大环境寒意",
+          "xrayNote": "4赞痛点：重复迭代消耗心气，再拖两年就彻底撞上35岁申博与考编红线",
+          "stanceWeight": "stay",
+          "previewSceneTag": "night-desk",
+          "hoverWhisper": "想保住工资条？行，那明天早会继续对齐颗粒度，别叹气就行。",
+          "hoverMood": "sip-tea",
+          "stampDelta": {
+            "savings": 16,
+            "passion": -12,
+            "timeline": 6,
+            "fallback": 8
+          },
+          "citedEventId": "bigtech-to-phd-ev-21"
+        },
+        {
+          "id": "b2p-p1-s3",
+          "tag": "退路筹码",
+          "label": "锁死「随时可转硕或撤回」的安全阀",
+          "surfacePromise": "不签卖身契，先探清导师人品与毕业底线再押注",
+          "xrayNote": "813赞铁律：哪怕真去读，也得保住搞抑郁前随时quit或转硕的退路权",
+          "stanceWeight": "bridge",
+          "previewSceneTag": "rain-convenience",
+          "hoverWhisper": "哟，学聪明了，知道带把降落伞再往外跳？这枚章盖得不亏。",
+          "hoverMood": "soften",
+          "stampDelta": {
+            "savings": 2,
+            "passion": 4,
+            "timeline": 4,
+            "fallback": 14
+          },
+          "citedEventId": "bigtech-to-phd-ev-04"
         }
       ]
     },
@@ -116,19 +178,19 @@
       "pageIndex": 1,
       "id": "page-2",
       "stage": "第1年",
-      "title": "第二页 · 身份归零的第一年",
+      "title": "第二幕 · 工牌归零后的实验室台灯",
       "cardKind": "crossroad",
       "sceneTag": "campus-dusk",
-      "narrative": "第一年的时钟走得格外微妙。走进实验室的人发现每月补贴只够食堂与房租，曾经熟悉的工程经验在顶会论文面前从零开始；留在职场的人则在又一轮架构重组里，看着同龄人的不同去向暗自出神。",
-      "kanshanComment": "知乎上的博一记录很诚实：有人享受导师和睦与自由阅读的松弛，也有人在14赞回答里坦言只有录取的那天是开心的。",
+      "narrative": "脱产博一的秋天静得让人心慌。以前在大厂发版有人喝彩，如今从早坐到晚看文献改PPT到凌晨，银行卡每月只进账三千五补助，开题构思还被导师一句话推翻。",
+      "kanshanComment": "欢迎来到没有加班费的纯公益熬夜局——掀开折角看看，博一最怕的不是做错实验，是不敢动手。",
       "citedEventIds": [
-        "bigtech-to-phd-ev-47",
-        "bigtech-to-phd-ev-26",
-        "bigtech-to-phd-ev-40"
+        "bigtech-to-phd-ev-44",
+        "bigtech-to-phd-ev-51",
+        "bigtech-to-phd-ev-24"
       ],
       "citedEvents": [
         {
-          "eventId": "bigtech-to-phd-ev-47",
+          "eventId": "bigtech-to-phd-ev-44",
           "contentId": "-1647139105962617729",
           "sourceUrl": "https://www.zhihu.com/question/1905208808910885005/answer/2047665089575129760",
           "questionTitle": "读研/读博期间,你认为什么习惯帮助了你?",
@@ -136,41 +198,41 @@
           "authorBadge": "科研等 2 个话题下的优秀答主",
           "votes": 74,
           "stage": "第1年",
+          "stance": "stay",
+          "sentiment": "negative",
+          "kind": "experience",
+          "title": "首年空转无成果",
+          "quote": "坐在实验室从早坐到晚，看文献看到眼睛发酸，做PPT改到凌晨三点，一天下来腰酸背痛，回头一看什么成果都没有。"
+        },
+        {
+          "eventId": "bigtech-to-phd-ev-51",
+          "contentId": "-6195117441626312661",
+          "sourceUrl": "https://zhuanlan.zhihu.com/p/706084855",
+          "questionTitle": "读博一年的一些碎碎念",
+          "authorName": "向阳",
+          "authorBadge": "我心向阳",
+          "votes": 116,
+          "stage": "第1年",
+          "stance": "mixed",
+          "sentiment": "neutral",
+          "kind": "experience",
+          "title": "博士工资少但做实验上头",
+          "quote": "现在做实验真的上头（因此博士那点工资根本不够我造，每个月都是穷光蛋，勉强能够做到月光，倒也不用父母给钱了）"
+        },
+        {
+          "eventId": "bigtech-to-phd-ev-24",
+          "contentId": "1578704966207763690",
+          "sourceUrl": "https://www.zhihu.com/question/306419493/answer/2060448400538067797",
+          "questionTitle": "有谁有硕士毕业后,出去工作几年,再回去读博士的经验?",
+          "authorName": "Sweet学姐",
+          "authorBadge": "教育培训行业 从业人员",
+          "votes": 4,
+          "stage": "第1年",
           "stance": "go",
           "sentiment": "positive",
-          "kind": "experience",
-          "title": "打下手摸透设备",
-          "quote": "帮他们看台架，采集颗粒物，处理数据，在这个过程中，我慢慢摸透了课题组每台设备的脾气"
-        },
-        {
-          "eventId": "bigtech-to-phd-ev-26",
-          "contentId": "6292054257719652468",
-          "sourceUrl": "https://zhuanlan.zhihu.com/p/2094024509997184796",
-          "questionTitle": "在职想读博?这5条体会是我用身体换来的",
-          "authorName": "共产主义接班人",
-          "authorBadge": "教师资格证持证人",
-          "votes": 2,
-          "stage": "第1年",
-          "stance": "stay",
-          "sentiment": "negative",
-          "kind": "experience",
-          "title": "课程博士被批延毕",
-          "quote": "结果每个月开组会的时候，都被博导劈头盖脸骂一顿，最后还因为我的自以为是耽误了宝贵的毕业时间（延毕是要交半个学期学费的）。"
-        },
-        {
-          "eventId": "bigtech-to-phd-ev-40",
-          "contentId": "9185095832223207567",
-          "sourceUrl": "https://www.zhihu.com/question/465337784/answer/1924417298019616029",
-          "questionTitle": "有没有人读博的时候很后悔,但是工作几年之后却庆幸自己读了博的人,能分享一下经验吗?",
-          "authorName": "科研大喵叫喵大",
-          "authorBadge": "高等教育行业 商学院副教授",
-          "votes": 71,
-          "stage": "第1年",
-          "stance": "stay",
-          "sentiment": "negative",
-          "kind": "experience",
-          "title": "导师跳槽被迫想退学",
-          "quote": "我却在一边不断尝试换课题，一边投简历找工作，想着赔偿学校奖学金，放弃读博，继续去工业界工作。"
+          "kind": "opinion",
+          "title": "职场人读博内驱力更强",
+          "quote": "经历过职场毒打的成年人，清楚自己想要什么，能扛得住科研压力、坐得住冷板凳，极少出现摆烂、退学的情况。"
         }
       ],
       "choices": [
@@ -188,8 +250,11 @@
           "consequence": "你在深夜台灯下一篇篇精读文献，慢慢找回了久违的专注感。",
           "citedEventIds": [
             "bigtech-to-phd-ev-47",
-            "bigtech-to-phd-ev-50"
-          ]
+            "bigtech-to-phd-ev-24"
+          ],
+          "kanshanRoast": "把写周报换成了啃台架数据，虽然月底准时月光，但眼神比在工位时亮多了。",
+          "roastMood": "soften",
+          "nextSceneTag": "lab-lamp"
         },
         {
           "id": "p2-stay",
@@ -204,25 +269,558 @@
           },
           "consequence": "你给自己划定了清晰的时间窗口，拒绝陷入盲目消耗。",
           "citedEventIds": [
-            "bigtech-to-phd-ev-26",
-            "bigtech-to-phd-ev-44"
-          ]
+            "bigtech-to-phd-ev-40",
+            "bigtech-to-phd-ev-51"
+          ],
+          "kanshanRoast": "一边改开题PPT一边偷偷刷招聘软件——承认心里打鼓不丢人，留条后路睡得香。",
+          "roastMood": "sigh",
+          "nextSceneTag": "rain-convenience"
         }
-      ]
+      ],
+      "slips": [
+        {
+          "id": "b2p-p2-go-s1",
+          "tag": "心气筹码",
+          "label": "泡在实验室摸透每台设备脾气",
+          "surfacePromise": "放下前大厂身段从打杂做起，把工程底子炼成科研手感",
+          "xrayNote": "74赞实录：头半年看文献看到眼酸，一个半月构思常被现实一击即碎",
+          "stanceWeight": "go",
+          "previewSceneTag": "lab-lamp",
+          "hoverWhisper": "绿罩台灯一开就是十一点，博士那点补助可不够你点夜宵外卖啊。",
+          "hoverMood": "sigh",
+          "stampDelta": {
+            "savings": -10,
+            "passion": 14,
+            "timeline": 4,
+            "fallback": -4
+          },
+          "citedEventId": "bigtech-to-phd-ev-47"
+        },
+        {
+          "id": "b2p-p2-go-s2",
+          "tag": "底气筹码",
+          "label": "接点老东家远程私活补贴空钱包",
+          "surfacePromise": "不当伸手向家里要钱的大龄学生，守住体面生活线",
+          "xrayNote": "116赞提醒：精力分叉极易拖慢开题节点，时间节点在博一格外要命",
+          "stanceWeight": "stay",
+          "previewSceneTag": "rain-convenience",
+          "hoverWhisper": "便利店关东煮配外包代码？钱包回血了，小心组会上被导师点名。",
+          "hoverMood": "eye-roll",
+          "stampDelta": {
+            "savings": 12,
+            "passion": -6,
+            "timeline": -8,
+            "fallback": 8
+          },
+          "citedEventId": "bigtech-to-phd-ev-51"
+        },
+        {
+          "id": "b2p-p2-go-s3",
+          "tag": "退路筹码",
+          "label": "死盯三年毕业硬指标，绝不恋战冷门坑",
+          "surfacePromise": "只选有算力与师兄带路的方向，把按期毕业刻在桌角",
+          "xrayNote": "71赞前车之鉴：有人博一果断换课题止损，才换来第三年末顺利答辩",
+          "stanceWeight": "bridge",
+          "previewSceneTag": "lab-lamp",
+          "hoverWhisper": "经历过职场毒打的人就是不一样，知道先把毕业路线图焊死。",
+          "hoverMood": "sip-tea",
+          "stampDelta": {
+            "savings": 0,
+            "passion": 4,
+            "timeline": 10,
+            "fallback": 10
+          },
+          "citedEventId": "bigtech-to-phd-ev-24"
+        }
+      ],
+      "stayBranch": {
+        "title": "第二幕 · 留在工位的晋升榜与深夜冷美式",
+        "sceneTag": "office-rain",
+        "v5SceneTag": "rain-convenience",
+        "narrative": "婉拒脱产后第一年，银行卡多了二十万存款，可新一轮组织架构调整也如期而至。同组有人连升两级春风得意，也有人一年半没产出开始内部流转，你端着便利店热汤看着窗外雨丝出神。",
+        "kanshanComment": "留在大厂也不是旱涝保收的保险箱——掀开折角看看，有人连升两级，也有人因为不愿死卷绩效落在了校招生后面。",
+        "citedEventIds": [
+          "bigtech-to-phd-ev-63",
+          "bigtech-to-phd-ev-33",
+          "bigtech-to-phd-ev-56"
+        ],
+        "choices": [
+          {
+            "id": "p2-staybranch-go",
+            "label": "白天扛住业务，夜里偷偷备考套磁留火种",
+            "subtext": "不断现金流的前提下，花四个月试探学术门票",
+            "stance": "go",
+            "stampDelta": {
+              "savings": 6,
+              "passion": 12,
+              "timeline": -6,
+              "fallback": 6
+            },
+            "consequence": "你在下班后的台灯下重新摊开文献，不裸辞先拿稳筹码。",
+            "kanshanRoast": "白天改线上Bug晚上啃论文？行，这波『带薪备考』把算盘珠子拨得噼啪响。",
+            "roastMood": "eye-roll",
+            "nextSceneTag": "lab-lamp",
+            "citedEventIds": [
+              "bigtech-to-phd-ev-56",
+              "bigtech-to-phd-ev-31"
+            ]
+          },
+          {
+            "id": "p2-staybranch-stay",
+            "label": "彻底放下读博执念，扑进大模型核心业务抢职级",
+            "subtext": "既然留下来了就别三心二意，先把市场身价打出来",
+            "stance": "stay",
+            "stampDelta": {
+              "savings": 14,
+              "passion": 4,
+              "timeline": 8,
+              "fallback": 10
+            },
+            "consequence": "你关掉了高校招生简章，主动接下了团队最硬的业务重构。",
+            "kanshanRoast": "想通了『硕士够在代码堆里混口好饭吃』？不内耗的打工人最可怕。",
+            "roastMood": "sip-tea",
+            "nextSceneTag": "night-desk",
+            "citedEventIds": [
+              "bigtech-to-phd-ev-63",
+              "bigtech-to-phd-ev-79"
+            ]
+          }
+        ],
+        "slips": [
+          {
+            "id": "b2p-p2-stay-s1",
+            "tag": "底气筹码",
+            "label": "死磕核心业务产出，冲刺年内晋升涨薪",
+            "surfacePromise": "留在牌桌上就要赢筹码，把年包再往上抬一个台阶",
+            "xrayNote": "98赞观察：跟对核心产品线能连升两级，但一旦业务变动照样流转",
+            "stanceWeight": "stay",
+            "previewSceneTag": "night-desk",
+            "hoverWhisper": "人体工学椅调直了？看来今晚这顿加班餐你是准备主动报销啊。",
+            "hoverMood": "sip-tea",
+            "stampDelta": {
+              "savings": 14,
+              "passion": 2,
+              "timeline": 6,
+              "fallback": 6
+            },
+            "citedEventId": "bigtech-to-phd-ev-63"
+          },
+          {
+            "id": "b2p-p2-stay-s2",
+            "tag": "心气筹码",
+            "label": "下班后雷打不动学四小时，带薪套磁申博",
+            "surfacePromise": "不丢饭碗先拿录取offer，拒绝盲目裸辞空窗",
+            "xrayNote": "596赞亲历：白天上班晚上备考连轴转四个月，作息极度考验体力",
+            "stanceWeight": "go",
+            "previewSceneTag": "lab-lamp",
+            "hoverWhisper": "偷偷在工位背单词看顶会？只要别投屏时切错窗口，我看好你。",
+            "hoverMood": "eye-roll",
+            "stampDelta": {
+              "savings": 4,
+              "passion": 12,
+              "timeline": -6,
+              "fallback": 8
+            },
+            "citedEventId": "bigtech-to-phd-ev-56"
+          },
+          {
+            "id": "b2p-p2-stay-s3",
+            "tag": "退路筹码",
+            "label": "拒绝无意义996消耗，骑驴找马看国央企与外企",
+            "surfacePromise": "趁未满35岁黄金线，用大厂技术履历换更稳的岸",
+            "xrayNote": "5赞实情：在稳态单位若不肯卷加班，绩效可能还不如刚来的校招生",
+            "stanceWeight": "bridge",
+            "previewSceneTag": "rain-convenience",
+            "hoverWhisper": "不拿命换绩效，留点力气挑下家，这才是老油条的生存智慧嘛。",
+            "hoverMood": "soften",
+            "stampDelta": {
+              "savings": 6,
+              "passion": 2,
+              "timeline": 6,
+              "fallback": 12
+            },
+            "citedEventId": "bigtech-to-phd-ev-33"
+          }
+        ],
+        "citedEvents": [
+          {
+            "eventId": "bigtech-to-phd-ev-63",
+            "contentId": "2050323087391542116",
+            "sourceUrl": "https://zhuanlan.zhihu.com/p/11203159956",
+            "questionTitle": "博士进入互联网后发展会不会比硕士好很多?分享几个大厂的真实案例!",
+            "authorName": "strive",
+            "authorBadge": "10年大厂经验，擅长推荐和大模型，分享真实职场经历和大厂技术",
+            "votes": 98,
+            "stage": "决定前",
+            "stance": "stay",
+            "sentiment": "neutral",
+            "kind": "opinion",
+            "title": "博士在大厂发展顺",
+            "quote": "早就升了两级，比我高一级，在业务团队，负责一个产品，每年都有强论文产出，且业务产出也很多，活得很好"
+          },
+          {
+            "eventId": "bigtech-to-phd-ev-33",
+            "contentId": "-4908252560580931027",
+            "sourceUrl": "https://www.zhihu.com/question/28215769/answer/2068355830206953031",
+            "questionTitle": "你为什么在工作几年后选择考博?",
+            "authorName": "男医",
+            "authorBadge": "前银行总行程序员，现辞职读博士，分享职业选择、读博与AI学习",
+            "votes": 5,
+            "stage": "决定前",
+            "stance": "stay",
+            "sentiment": "negative",
+            "kind": "experience",
+            "title": "不愿加班绩效偏低",
+            "quote": "有些时候，因为我不愿意长期加班，绩效甚至还不如部分校招员工。"
+          },
+          {
+            "eventId": "bigtech-to-phd-ev-56",
+            "contentId": "-8217259729407428514",
+            "sourceUrl": "https://www.zhihu.com/question/42069587/answer/147937848",
+            "questionTitle": "工作之后再辞职去读博是一番怎样的体验?",
+            "authorName": "倪歌柔",
+            "authorBadge": "PhD Sustainability",
+            "votes": 596,
+            "stage": "决定前",
+            "stance": "mixed",
+            "sentiment": "negative",
+            "kind": "experience",
+            "title": "在职备考四个月",
+            "quote": "备考的日子是无比规律也无比辛苦的，白天上班晚上学习的日子坚持了四个月。"
+          }
+        ]
+      }
     },
     {
       "pageIndex": 2,
       "id": "page-3",
       "stage": "第2-3年",
-      "title": "第三页 · 实验反复与同辈时差",
+      "title": "第三幕 · 审稿拒信与三十五岁时钟",
       "cardKind": "rainnight",
       "sceneTag": "library-lamp",
-      "narrative": "第三年是最磨人的分水岭。实验数据推翻重来、审稿意见喜忧参半，朋友圈里前同事有人升职买房，也有人遭遇裁员寻找出路。当初以为能避开的风浪，只是换了一种海况出现。",
-      "kanshanComment": "低赞回答里藏着最容易被忽略的变量：预期四年毕业，一旦课题踩坑延毕一年半，年龄时钟就会悄然跨过35岁。",
+      "narrative": "博三的梅雨季格外漫长。小论文连续三次被拒，周末不想出门却在实验室坐立难安；更刺眼的是朋友圈里前同事晒出新房钥匙，而你离 35 岁教职年龄红线只剩两年。",
+      "kanshanComment": "1460赞的博士长文写透了这种失重感——掀开折角看看，硬熬顶会还是务实保毕业，代价天差地别。",
+      "citedEventIds": [
+        "bigtech-to-phd-ev-61",
+        "bigtech-to-phd-ev-41",
+        "bigtech-to-phd-ev-28"
+      ],
+      "citedEvents": [
+        {
+          "eventId": "bigtech-to-phd-ev-61",
+          "contentId": "4908061895658303364",
+          "sourceUrl": "https://www.zhihu.com/question/2038718154193556233/answer/2038955707295328195",
+          "questionTitle": "你在实验室哭过吗?",
+          "authorName": "渐明",
+          "authorBadge": "中国农业大学 农学博士",
+          "votes": 1460,
+          "stage": "第2-3年",
+          "stance": "stay",
+          "sentiment": "negative",
+          "kind": "experience",
+          "title": "状态迟钝不想出门",
+          "quote": "朋友叫你出去吃饭你不太想动，周末也不想出门，觉得哪都不想去，但待在实验室又干不下去。"
+        },
+        {
+          "eventId": "bigtech-to-phd-ev-41",
+          "contentId": "9185095832223207567",
+          "sourceUrl": "https://www.zhihu.com/question/465337784/answer/1924417298019616029",
+          "questionTitle": "有没有人读博的时候很后悔,但是工作几年之后却庆幸自己读了博的人,能分享一下经验吗?",
+          "authorName": "科研大喵叫喵大",
+          "authorBadge": "高等教育行业 商学院副教授",
+          "votes": 71,
+          "stage": "第2-3年",
+          "stance": "stay",
+          "sentiment": "negative",
+          "kind": "experience",
+          "title": "论文连拒陷自我怀疑",
+          "quote": "第二篇论文被所有可以想到的期刊拒稿，在之后的一年时间里，被拒被拒被拒成为生活的全部"
+        },
+        {
+          "eventId": "bigtech-to-phd-ev-28",
+          "contentId": "4748412871866671239",
+          "sourceUrl": "https://www.zhihu.com/question/652333337/answer/3467592347",
+          "questionTitle": "大家会放弃大厂月薪两万多的工作去读博吗?",
+          "authorName": "体制内老博士",
+          "authorBadge": "北京邮电大学 网络空间安全博士",
+          "votes": 4,
+          "stage": "第2-3年",
+          "stance": "stay",
+          "sentiment": "negative",
+          "kind": "opinion",
+          "title": "错导师天坑专业风险",
+          "quote": "如果一步走错，跟了不对的导师，选了天坑专业，学校名气不大，很可能，四年到五年的读博时光就付诸流水了。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "p3-go",
+          "label": "死磕核心成果，把冷板凳坐穿到花开",
+          "subtext": "赌一把真正的代表作与长期学术壁垒",
+          "stance": "go",
+          "stampDelta": {
+            "savings": -12,
+            "passion": 12,
+            "timeline": -12,
+            "fallback": -8
+          },
+          "consequence": "你关掉社交软件的同辈对比，把全部精力压在关键实验上。",
+          "citedEventIds": [
+            "bigtech-to-phd-ev-61",
+            "bigtech-to-phd-ev-70"
+          ],
+          "kanshanRoast": "三封拒信都没把你劝退，行，我把毒舌咽回去，敬你这股不肯认输的轴劲。",
+          "roastMood": "soften",
+          "nextSceneTag": "train-sunset"
+        },
+        {
+          "id": "p3-stay",
+          "label": "务实收敛预期，提前衔接产业界与稳妥教职",
+          "subtext": "不执着于顶会光环，优先确保按期着陆",
+          "stance": "stay",
+          "stampDelta": {
+            "savings": 10,
+            "passion": -8,
+            "timeline": 10,
+            "fallback": 14
+          },
+          "consequence": "你主动调整方向与求职策略，在理想与现实之间搭起桥梁。",
+          "citedEventIds": [
+            "bigtech-to-phd-ev-28",
+            "bigtech-to-phd-ev-37"
+          ],
+          "kanshanRoast": "不跟顶会死磕面子、先把学位证揣兜里——能在35岁前全身而退就是赢家。",
+          "roastMood": "sip-tea",
+          "nextSceneTag": "rain-convenience"
+        }
+      ],
+      "slips": [
+        {
+          "id": "b2p-p3-go-s1",
+          "tag": "心气筹码",
+          "label": "咬牙重做核心实验，哪怕延毕半年也要发顶刊",
+          "surfacePromise": "没有硬核一作敲不开好高校的门，宁可慢一点也要代表作",
+          "xrayNote": "4赞血泪：预估四年结果延了一年半，36岁拿证时公办本科教职已超龄",
+          "stanceWeight": "go",
+          "previewSceneTag": "lab-lamp",
+          "hoverWhisper": "想赌顶刊？先算算身份证上的年份，35岁那道闸门可不讲人情哦。",
+          "hoverMood": "sigh",
+          "stampDelta": {
+            "savings": -12,
+            "passion": 14,
+            "timeline": -14,
+            "fallback": -8
+          },
+          "citedEventId": "bigtech-to-phd-ev-37"
+        },
+        {
+          "id": "b2p-p3-go-s2",
+          "tag": "时序筹码",
+          "label": "收敛野心先凑齐毕业小论文，死保按期拿证",
+          "surfacePromise": "先下牌桌保住年龄窗口，绝不让自己在实验室耗成孤岛",
+          "xrayNote": "71赞双刃剑：提前答辩虽能避开延毕，但论文未正式见刊时求职也会卡壳",
+          "stanceWeight": "stay",
+          "previewSceneTag": "train-sunset",
+          "hoverWhisper": "先毕业再谈理想，这句大实话多少人延到博六才悟出来。",
+          "hoverMood": "sip-tea",
+          "stampDelta": {
+            "savings": 6,
+            "passion": -4,
+            "timeline": 12,
+            "fallback": 10
+          },
+          "citedEventId": "bigtech-to-phd-ev-41"
+        },
+        {
+          "id": "b2p-p3-go-s3",
+          "tag": "退路筹码",
+          "label": "同步对接大模型工业界实习，不吊死在教职一棵树",
+          "surfacePromise": "有大厂前底子加持，进可去研究所、退可回产业拿高薪",
+          "xrayNote": "66赞现实：非大模型方向HC缩水严重，尽早贴近产业热点才能握住议价权",
+          "stanceWeight": "bridge",
+          "previewSceneTag": "rain-convenience",
+          "hoverWhisper": "两条腿走路最稳当，高校嫌你没帽子的时候，大厂还认你的工程底子。",
+          "hoverMood": "soften",
+          "stampDelta": {
+            "savings": 10,
+            "passion": 4,
+            "timeline": 4,
+            "fallback": 12
+          },
+          "citedEventId": "bigtech-to-phd-ev-61"
+        }
+      ],
+      "stayBranch": {
+        "title": "第三幕 · 三十二岁的裁员风声与窗口倒计时",
+        "sceneTag": "library-lamp",
+        "v5SceneTag": "train-sunset",
+        "narrative": "留在职场第三年，存款跨过了体面门槛，但部门缩编与 35 岁焦虑越来越近。当年去读博的前同事还在苦熬论文，而站在高铁窗前的你，也在算手里的筹码该往哪张牌桌挪。",
+        "kanshanComment": "没去读博省下了四年青春和百万工资，但职场下半场的考题一样不轻松——掀开折角看看过来人的出路。",
+        "citedEventIds": [
+          "bigtech-to-phd-ev-66",
+          "bigtech-to-phd-ev-05",
+          "bigtech-to-phd-ev-73"
+        ],
+        "choices": [
+          {
+            "id": "p3-staybranch-go",
+            "label": "趁积蓄厚实转身去海外/港校读四年制全奖博",
+            "subtext": "兜里有粮心不慌，带着工业界视野做真正想做的方向",
+            "stance": "go",
+            "stampDelta": {
+              "savings": -8,
+              "passion": 14,
+              "timeline": -6,
+              "fallback": 6
+            },
+            "consequence": "你揣着攒够的安全垫踏上求学列车，这次不为逃避只为进阶。",
+            "kanshanRoast": "攒够老婆饼本钱再去读书，底气比当年裸辞硬气了不止一星半点！",
+            "roastMood": "soften",
+            "nextSceneTag": "train-sunset",
+            "citedEventIds": [
+              "bigtech-to-phd-ev-86",
+              "bigtech-to-phd-ev-80"
+            ]
+          },
+          {
+            "id": "p3-staybranch-stay",
+            "label": "卡在 35 岁红线前转轨国央企科技岗或二线研究所",
+            "subtext": "不断粮直接软着陆，省去五年读博的不确定折腾",
+            "stance": "stay",
+            "stampDelta": {
+              "savings": 10,
+              "passion": 4,
+              "timeline": 12,
+              "fallback": 14
+            },
+            "consequence": "你用扎实的大厂履历敲开了稳态岗位的门，绕开了学历内卷窄桥。",
+            "kanshanRoast": "别人读完博想进的稳当单位，你用硕士加履历直接抄近道进去了？精明！",
+            "roastMood": "eye-roll",
+            "nextSceneTag": "morning-window",
+            "citedEventIds": [
+              "bigtech-to-phd-ev-05",
+              "bigtech-to-phd-ev-78"
+            ]
+          }
+        ],
+        "slips": [
+          {
+            "id": "b2p-p3-stay-s1",
+            "tag": "时序筹码",
+            "label": "卡住 35 岁窗口平移去研究所或国企科技岗",
+            "surfacePromise": "不脱产不赌延毕，直接兑换大厂履历拿稳下半场船票",
+            "xrayNote": "197赞铁律：选调、国企与多数稳态岗卡死35岁，硕士早占坑比晚拿博更稳",
+            "stanceWeight": "stay",
+            "previewSceneTag": "train-sunset",
+            "hoverWhisper": "趁还没过35岁检票口直接换乘慢车，这算盘打得连我都挑不出刺。",
+            "hoverMood": "sip-tea",
+            "stampDelta": {
+              "savings": 8,
+              "passion": 2,
+              "timeline": 12,
+              "fallback": 14
+            },
+            "citedEventId": "bigtech-to-phd-ev-05"
+          },
+          {
+            "id": "b2p-p3-stay-s2",
+            "tag": "心气筹码",
+            "label": "带着百万存款底气，去申学制更短的港校/海外博",
+            "surfacePromise": "不用为三千补助发愁，纯为打造技术堡垒去深造",
+            "xrayNote": "74赞对比：港博四年若方向对口上限更高，但同样要扛住高强度发文章压力",
+            "stanceWeight": "go",
+            "previewSceneTag": "lab-lamp",
+            "hoverWhisper": "兜里有存款再去实验室，至少导师画饼的时候你敢优雅地喝口茶。",
+            "hoverMood": "soften",
+            "stampDelta": {
+              "savings": -8,
+              "passion": 14,
+              "timeline": -6,
+              "fallback": 4
+            },
+            "citedEventId": "bigtech-to-phd-ev-86"
+          },
+          {
+            "id": "b2p-p3-stay-s3",
+            "tag": "底气筹码",
+            "label": "抱紧大模型核心业务线，继续吃透高薪红利",
+            "surfacePromise": "趁行业还在给头部方向开高价，把家庭资产池彻底筑牢",
+            "xrayNote": "66赞警示：非核心AI岗位缩招明显，一旦脱离主航道极易陷入被动流转",
+            "stanceWeight": "stay",
+            "previewSceneTag": "night-desk",
+            "hoverWhisper": "继续在风暴眼里淘金？记得每年体检报告出来先给我瞄一眼。",
+            "hoverMood": "eye-roll",
+            "stampDelta": {
+              "savings": 16,
+              "passion": 4,
+              "timeline": -4,
+              "fallback": 4
+            },
+            "citedEventId": "bigtech-to-phd-ev-73"
+          }
+        ],
+        "citedEvents": [
+          {
+            "eventId": "bigtech-to-phd-ev-66",
+            "contentId": "2050323087391542116",
+            "sourceUrl": "https://zhuanlan.zhihu.com/p/11203159956",
+            "questionTitle": "博士进入互联网后发展会不会比硕士好很多?分享几个大厂的真实案例!",
+            "authorName": "strive",
+            "authorBadge": "10年大厂经验，擅长推荐和大模型，分享真实职场经历和大厂技术",
+            "votes": 98,
+            "stage": "之后",
+            "stance": "stay",
+            "sentiment": "negative",
+            "kind": "experience",
+            "title": "绩效普通升职无望",
+            "quote": "一年半没有产出，绩效普通，无法升职，然后遇到公司变动，持续流转"
+          },
+          {
+            "eventId": "bigtech-to-phd-ev-05",
+            "contentId": "2531102037621408908",
+            "sourceUrl": "https://www.zhihu.com/question/2051983462756775289/answer/2063640879512949023",
+            "questionTitle": "我在考虑是否读博,这条路真的值得吗?",
+            "authorName": "工藤正男",
+            "authorBadge": "科研等 2 个话题下的优秀答主",
+            "votes": 197,
+            "stage": "决定前",
+            "stance": "stay",
+            "sentiment": "negative",
+            "kind": "opinion",
+            "title": "35岁年龄红线",
+            "quote": "公务员选调、二本以上高校教职、国企校招，基本都卡35岁。"
+          },
+          {
+            "eventId": "bigtech-to-phd-ev-73",
+            "contentId": "6006883053758656048",
+            "sourceUrl": "https://www.zhihu.com/question/13651466989/answer/1996846226906300525",
+            "questionTitle": "2025 年国内博士就业形势如何?",
+            "authorName": "极光战虎",
+            "authorBadge": "这个人很懒，什么也没有留下。",
+            "votes": 66,
+            "stage": "决定前",
+            "stance": "stay",
+            "sentiment": "negative",
+            "kind": "opinion",
+            "title": "互联网缩招裁撤人才计划",
+            "quote": "现在好了，互联网不但缩招还裁员，人才计划基本都是大模型相关，其他研究方向hc少得可怜"
+          }
+        ]
+      }
+    },
+    {
+      "pageIndex": 3,
+      "id": "page-4",
+      "stage": "毕业/结局",
+      "title": "第四幕 · 拨穗清晨与重新排队的站台",
+      "cardKind": "reconcile",
+      "sceneTag": "crossroad-mist",
+      "narrative": "五年翻到最后一页。通过答辩那天没有想象中的狂喜，只有大病初愈般的平静——面前一边是年薪砍到三分之一却不用凌晨救火的高校教职，一边是重返产业界的高薪邀约。",
+      "kanshanComment": "掀开最后一页折角吧：121赞的潇洒和4赞的感慨并排摆着，哪份标价你认账，哪条路就是正解。",
       "citedEventIds": [
         "bigtech-to-phd-ev-10",
-        "bigtech-to-phd-ev-14",
-        "bigtech-to-phd-ev-41"
+        "bigtech-to-phd-ev-39",
+        "bigtech-to-phd-ev-87"
       ],
       "citedEvents": [
         {
@@ -241,132 +839,34 @@
           "quote": "毕业后发现随便找个学校教书不要太轻松，正想继续干下去又有熟人介绍出去做一站博后，补贴加工资一年几十w，心动了就去了。"
         },
         {
-          "eventId": "bigtech-to-phd-ev-14",
-          "contentId": "5022330552104537803",
-          "sourceUrl": "https://www.zhihu.com/question/2058638849778177605/answer/2093466048041313029",
+          "eventId": "bigtech-to-phd-ev-39",
+          "contentId": "4966568858505690535",
+          "sourceUrl": "https://www.zhihu.com/question/2058638849778177605/answer/2098697136485540712",
           "questionTitle": "三十岁辞去高薪读博,如何评估得失?",
-          "authorName": "天悟命知",
-          "authorBadge": "裁人的人最终自裁，该读书的时候没读书，在不该读书的年纪苦读的人",
-          "votes": 7,
-          "stage": "第2-3年",
-          "stance": "stay",
-          "sentiment": "negative",
-          "kind": "opinion",
-          "title": "高学历干部辞职背锅",
-          "quote": "很多当年上去的高学历干部辞职或者背锅。"
-        },
-        {
-          "eventId": "bigtech-to-phd-ev-41",
-          "contentId": "9185095832223207567",
-          "sourceUrl": "https://www.zhihu.com/question/465337784/answer/1924417298019616029",
-          "questionTitle": "有没有人读博的时候很后悔,但是工作几年之后却庆幸自己读了博的人,能分享一下经验吗?",
-          "authorName": "科研大喵叫喵大",
-          "authorBadge": "高等教育行业 商学院副教授",
-          "votes": 71,
-          "stage": "第2-3年",
+          "authorName": "职场小牛",
+          "authorBadge": "证券从业资格证持证人",
+          "votes": 4,
+          "stage": "之后",
           "stance": "stay",
           "sentiment": "negative",
           "kind": "experience",
-          "title": "论文连拒陷自我怀疑",
-          "quote": "第二篇论文被所有可以想到的期刊拒稿，在之后的一年时间里，被拒被拒被拒成为生活的全部"
-        }
-      ],
-      "choices": [
-        {
-          "id": "p3-go",
-          "label": "死磕核心成果，把冷板凳坐穿到花开",
-          "subtext": "赌一把真正的代表作与长期学术壁垒",
-          "stance": "go",
-          "stampDelta": {
-            "savings": -12,
-            "passion": 12,
-            "timeline": -12,
-            "fallback": -8
-          },
-          "consequence": "你关掉社交软件的同辈对比，把全部精力压在关键实验上。",
-          "citedEventIds": [
-            "bigtech-to-phd-ev-10",
-            "bigtech-to-phd-ev-11"
-          ]
+          "title": "收入锐减学术幻想落空",
+          "quote": "稳定确实稳定，不用赶大促、不用凌晨救火，但是收入直接砍到原来的三分之一"
         },
         {
-          "id": "p3-stay",
-          "label": "务实收敛预期，提前衔接产业界与稳妥教职",
-          "subtext": "不执着于顶会光环，优先确保按期着陆",
-          "stance": "stay",
-          "stampDelta": {
-            "savings": 10,
-            "passion": -8,
-            "timeline": 10,
-            "fallback": 14
-          },
-          "consequence": "你主动调整方向与求职策略，在理想与现实之间搭起桥梁。",
-          "citedEventIds": [
-            "bigtech-to-phd-ev-14",
-            "bigtech-to-phd-ev-60"
-          ]
-        }
-      ]
-    },
-    {
-      "pageIndex": 3,
-      "id": "page-4",
-      "stage": "毕业/结局",
-      "title": "第四页 · 站在五年后的出站口",
-      "cardKind": "reconcile",
-      "sceneTag": "crossroad-mist",
-      "narrative": "五年的光阴翻到最后一页。无论是带着博士学位重新面对高校与大厂的双向挑选，还是握着几年攒下的积蓄回望当初没去的校园，你终于看清了两条路各自的标价。",
-      "kanshanComment": "就像高赞与中赞答主反复提到的那样：无论选哪条路都会有遗憾，认清代价后选当下的最优解就够了。",
-      "citedEventIds": [
-        "bigtech-to-phd-ev-27",
-        "bigtech-to-phd-ev-37",
-        "bigtech-to-phd-ev-38"
-      ],
-      "citedEvents": [
-        {
-          "eventId": "bigtech-to-phd-ev-27",
-          "contentId": "6292054257719652468",
-          "sourceUrl": "https://zhuanlan.zhihu.com/p/2094024509997184796",
-          "questionTitle": "在职想读博?这5条体会是我用身体换来的",
-          "authorName": "共产主义接班人",
-          "authorBadge": "教师资格证持证人",
-          "votes": 2,
-          "stage": "之后",
+          "eventId": "bigtech-to-phd-ev-87",
+          "contentId": "1148041757696606960",
+          "sourceUrl": "https://www.zhihu.com/question/1908533576145835530/answer/1908833899313890770",
+          "questionTitle": "要不要辞掉大厂工作去读计算机博士?",
+          "authorName": "Journey",
+          "authorBadge": "中国科学院大学 计算机科学与技术博士",
+          "votes": 74,
+          "stage": "毕业/结局",
           "stance": "go",
           "sentiment": "positive",
-          "kind": "experience",
-          "title": "留职政策助力读博",
-          "quote": "我当时还是吃到了政策的福利，带着这个福利就去了。"
-        },
-        {
-          "eventId": "bigtech-to-phd-ev-37",
-          "contentId": "4966568858505690535",
-          "sourceUrl": "https://www.zhihu.com/question/2058638849778177605/answer/2098697136485540712",
-          "questionTitle": "三十岁辞去高薪读博,如何评估得失?",
-          "authorName": "职场小牛",
-          "authorBadge": "证券从业资格证持证人",
-          "votes": 4,
-          "stage": "毕业/结局",
-          "stance": "stay",
-          "sentiment": "negative",
-          "kind": "experience",
-          "title": "延毕一年半36岁毕业",
-          "quote": "他本来预估4年毕业，结果课题踩坑、实验反复，延了一年半，36岁才拿到学位。"
-        },
-        {
-          "eventId": "bigtech-to-phd-ev-38",
-          "contentId": "4966568858505690535",
-          "sourceUrl": "https://www.zhihu.com/question/2058638849778177605/answer/2098697136485540712",
-          "questionTitle": "三十岁辞去高薪读博,如何评估得失?",
-          "authorName": "职场小牛",
-          "authorBadge": "证券从业资格证持证人",
-          "votes": 4,
-          "stage": "之后",
-          "stance": "stay",
-          "sentiment": "negative",
-          "kind": "experience",
-          "title": "超龄失本科教职",
-          "quote": "他成果中等，年龄超线，公办本科教职很难拿到，最后只能去一所偏远地市的高职"
+          "kind": "opinion",
+          "title": "博士求职看成果上限高",
+          "quote": "博士毕业后求职主要看成果，成果好的话可以谈的上限会高很多"
         }
       ],
       "choices": [
@@ -383,9 +883,12 @@
           },
           "consequence": "你合上厚厚的论文与笔记，走向那条更安静也更属于自己的路。",
           "citedEventIds": [
-            "bigtech-to-phd-ev-27",
-            "bigtech-to-phd-ev-70"
-          ]
+            "bigtech-to-phd-ev-10",
+            "bigtech-to-phd-ev-39"
+          ],
+          "kanshanRoast": "存款薄了一截，但醒来不用先摸手机看报警群——这笔账，你自己认领就值了。",
+          "roastMood": "soften",
+          "nextSceneTag": "morning-window"
         },
         {
           "id": "p4-stay",
@@ -400,11 +903,227 @@
           },
           "consequence": "你把这段经历化作清醒的筹码，稳稳接住了眼前的烟火日常。",
           "citedEventIds": [
-            "bigtech-to-phd-ev-37",
-            "bigtech-to-phd-ev-39"
-          ]
+            "bigtech-to-phd-ev-87",
+            "bigtech-to-phd-ev-75"
+          ],
+          "kanshanRoast": "兜了一圈带着博士头衔杀回产业界拿高薪，合着这五年你是去练绝世武功了？",
+          "roastMood": "sip-tea",
+          "nextSceneTag": "morning-window"
         }
-      ]
+      ],
+      "slips": [
+        {
+          "id": "b2p-p4-go-s1",
+          "tag": "心气筹码",
+          "label": "签下高校或博后教职，赎回不用凌晨救火的人生",
+          "surfacePromise": "寒暑假与自由支配的书桌，是当年辞职最想换回的东西",
+          "xrayNote": "4赞实情：普通院校年包约18到22万且杂事不少，得坦然接受收入砍半",
+          "stanceWeight": "go",
+          "previewSceneTag": "morning-window",
+          "hoverWhisper": "推开窗晒太阳不用看钉钉红点，少赚的那点钱就当买清风明月啦。",
+          "hoverMood": "soften",
+          "stampDelta": {
+            "savings": -4,
+            "passion": 16,
+            "timeline": 8,
+            "fallback": 8
+          },
+          "citedEventId": "bigtech-to-phd-ev-39"
+        },
+        {
+          "id": "b2p-p4-go-s2",
+          "tag": "底气筹码",
+          "label": "带着博士成果杀回AI硬科技企业，把四年亏损赚回来",
+          "surfacePromise": "工程履历叠加上顶会成果，谈薪职级直接连跨两档",
+          "xrayNote": "74赞印证：成果过硬时工业界上限极高，但依旧要面对965/996的业务节奏",
+          "stanceWeight": "stay",
+          "previewSceneTag": "night-desk",
+          "hoverWhisper": "刚脱下学位服又要戴回工牌？不过这次你的工牌含金量可不一样咯。",
+          "hoverMood": "eye-roll",
+          "stampDelta": {
+            "savings": 18,
+            "passion": 6,
+            "timeline": 6,
+            "fallback": 8
+          },
+          "citedEventId": "bigtech-to-phd-ev-87"
+        },
+        {
+          "id": "b2p-p4-go-s3",
+          "tag": "退路筹码",
+          "label": "放下“上岸”滤镜，与窄赛道上的平凡自己握手言和",
+          "surfacePromise": "不拿顶薪衡量成败，也不拿头衔绑架下半生",
+          "xrayNote": "121赞心声：这年代能按自己舒服的节奏把日子过好，老了就不算遗憾",
+          "stanceWeight": "bridge",
+          "previewSceneTag": "morning-window",
+          "hoverWhisper": "这枚章盖下去最轻巧，却最需要这五年的摔打才盖得稳。",
+          "hoverMood": "soften",
+          "stampDelta": {
+            "savings": 6,
+            "passion": 10,
+            "timeline": 8,
+            "fallback": 12
+          },
+          "citedEventId": "bigtech-to-phd-ev-10"
+        }
+      ],
+      "stayBranch": {
+        "title": "第四幕 · 第五年的晨光与未寄出的那封申请信",
+        "sceneTag": "ending-morning",
+        "v5SceneTag": "morning-window",
+        "narrative": "五年过去，你没有博士头衔，却靠着不断档的积累换到了作息可控的岗位与厚实的存款。偶尔刷到当年同期读博的人刚走出答辩室，你泡了一杯热茶，终于不再追问如果当初。",
+        "kanshanComment": "掀开折角看看那些走过五年职场路的人怎么说：看清每条路都有标价，留下来深耕一样海阔天空。",
+        "citedEventIds": [
+          "bigtech-to-phd-ev-08",
+          "bigtech-to-phd-ev-78",
+          "bigtech-to-phd-ev-64"
+        ],
+        "choices": [
+          {
+            "id": "p4-staybranch-go",
+            "label": "用攒下的财务自由度开启业余研究与个人创造",
+            "subtext": "不靠学位证加冕，依然保留探索热爱的心气",
+            "stance": "go",
+            "stampDelta": {
+              "savings": 6,
+              "passion": 14,
+              "timeline": 8,
+              "fallback": 10
+            },
+            "consequence": "清晨阳光铺满木桌，你翻开笔记本写下完全属于自己的新课题。",
+            "kanshanRoast": "不用看审稿人脸色、花自己的钱研究喜欢的事——这才是隐藏版真·自由学者！",
+            "roastMood": "soften",
+            "nextSceneTag": "morning-window",
+            "citedEventIds": [
+              "bigtech-to-phd-ev-78",
+              "bigtech-to-phd-ev-11"
+            ]
+          },
+          {
+            "id": "p4-staybranch-stay",
+            "label": "稳稳握住手里的生活底盘，珍惜眼前的烟火日常",
+            "subtext": "不美化未曾走过的路，把当下的每一天过扎实",
+            "stance": "stay",
+            "stampDelta": {
+              "savings": 14,
+              "passion": 8,
+              "timeline": 10,
+              "fallback": 12
+            },
+            "consequence": "晚风拂过自家的阳台，你彻底与五年前那个纠结的雨夜和解了。",
+            "kanshanRoast": "看清了哪条赛道都得排队，今晚下班路上的晚风，终于不用再替别人叹气啦。",
+            "roastMood": "soften",
+            "nextSceneTag": "morning-window",
+            "citedEventIds": [
+              "bigtech-to-phd-ev-08",
+              "bigtech-to-phd-ev-64"
+            ]
+          }
+        ],
+        "slips": [
+          {
+            "id": "b2p-p4-stay-s1",
+            "tag": "底气筹码",
+            "label": "守住五年攒下的房车与存款安全垫",
+            "surfacePromise": "家人看病、生活兜底全在手里，不为虚名清零重来",
+            "xrayNote": "197赞复盘：四五年职场攒下的房产人脉与职级，本就是极昂贵的机会成本",
+            "stanceWeight": "stay",
+            "previewSceneTag": "morning-window",
+            "hoverWhisper": "实打实的存款数字躺卡里，比任何画在天上的饼都催眠助眠。",
+            "hoverMood": "sip-tea",
+            "stampDelta": {
+              "savings": 14,
+              "passion": 4,
+              "timeline": 8,
+              "fallback": 12
+            },
+            "citedEventId": "bigtech-to-phd-ev-08"
+          },
+          {
+            "id": "b2p-p4-stay-s2",
+            "tag": "心气筹码",
+            "label": "在稳态节奏里重拾八小时外的阅读与创造",
+            "surfacePromise": "不被文凭定义好奇心，下班后的书桌依然属于自己",
+            "xrayNote": "297赞对照：切入节奏稳定的研究所或新方向后，生活与思考终于能兼顾",
+            "stanceWeight": "go",
+            "previewSceneTag": "lab-lamp",
+            "hoverWhisper": "不用发愁毕不了业的读书，才是最纯粹的快乐呀。",
+            "hoverMood": "soften",
+            "stampDelta": {
+              "savings": 4,
+              "passion": 14,
+              "timeline": 6,
+              "fallback": 8
+            },
+            "citedEventId": "bigtech-to-phd-ev-78"
+          },
+          {
+            "id": "b2p-p4-stay-s3",
+            "tag": "退路筹码",
+            "label": "与五年前没选的那条平行线温柔道别",
+            "surfacePromise": "承认每条路都有遗憾，从此只看脚下不回头张望",
+            "xrayNote": "98赞印证：兜兜转转带团队深耕业务的人，回头看当年不折腾反而是福气",
+            "stanceWeight": "bridge",
+            "previewSceneTag": "morning-window",
+            "hoverWhisper": "合上这页手账，你已经不用借别人的学历来证明自己咯。",
+            "hoverMood": "soften",
+            "stampDelta": {
+              "savings": 8,
+              "passion": 8,
+              "timeline": 10,
+              "fallback": 12
+            },
+            "citedEventId": "bigtech-to-phd-ev-64"
+          }
+        ],
+        "citedEvents": [
+          {
+            "eventId": "bigtech-to-phd-ev-08",
+            "contentId": "2531102037621408908",
+            "sourceUrl": "https://www.zhihu.com/question/2051983462756775289/answer/2063640879512949023",
+            "questionTitle": "我在考虑是否读博,这条路真的值得吗?",
+            "authorName": "工藤正男",
+            "authorBadge": "科研等 2 个话题下的优秀答主",
+            "votes": 197,
+            "stage": "之后",
+            "stance": "stay",
+            "sentiment": "negative",
+            "kind": "opinion",
+            "title": "代价大于收益",
+            "quote": "绝大多数辞职读博的人，最后都会发现：付出的代价比预想的大，得到的收益比预想的少。"
+          },
+          {
+            "eventId": "bigtech-to-phd-ev-78",
+            "contentId": "-2749257216379581601",
+            "sourceUrl": "https://www.zhihu.com/question/620386887/answer/4598756463",
+            "questionTitle": "计算机博士未来发展真的能比硕士好很多吗??",
+            "authorName": "六六在努力",
+            "authorBadge": "高等教育行业 从业人员",
+            "votes": 297,
+            "stage": "决定前",
+            "stance": "mixed",
+            "sentiment": "neutral",
+            "kind": "experience",
+            "title": "转述稳定研究所去向",
+            "quote": "一位回老家研究所工作，年薪不到50万，但工作稳定。"
+          },
+          {
+            "eventId": "bigtech-to-phd-ev-64",
+            "contentId": "2050323087391542116",
+            "sourceUrl": "https://zhuanlan.zhihu.com/p/11203159956",
+            "questionTitle": "博士进入互联网后发展会不会比硕士好很多?分享几个大厂的真实案例!",
+            "authorName": "strive",
+            "authorBadge": "10年大厂经验，擅长推荐和大模型，分享真实职场经历和大厂技术",
+            "votes": 98,
+            "stage": "决定前",
+            "stance": "stay",
+            "sentiment": "positive",
+            "kind": "experience",
+            "title": "离职返司仍受重用",
+            "quote": "破格重回我司，工资相比离职时涨薪30%，持续带之前的团队"
+          }
+        ]
+      }
     }
   ],
   "endings": [
@@ -558,5 +1277,40 @@
         "maxGoChoices": 1
       }
     }
-  ]
+  ],
+  "parallelEcho": {
+    "title": "殊途 · 同归：凌晨一点半的同一盏灯",
+    "insight": "一个交出工牌走进实验室改审稿意见，一个留在双屏工位熬过架构重组——翻到深夜那一页，两边都在学着为自己的选择认账。",
+    "goEvent": {
+      "eventId": "bigtech-to-phd-ev-04",
+      "contentId": "5409347997263638620",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/2068755571583489681",
+      "questionTitle": "放弃AI Infra大厂Offer转算法博一年,我的经历与思考",
+      "authorName": "MisakiQAQ",
+      "authorBadge": "中国科学技术大学 电子信息博士在读",
+      "votes": 813,
+      "stage": "决定前",
+      "stance": "go",
+      "sentiment": "positive",
+      "kind": "opinion",
+      "title": "定下读博铁律",
+      "quote": "这个博士我需要读的相对开心一点，如果真给自己搞抑郁了我需要可以随时quit或者转硕毕业的权力。"
+    },
+    "stayEvent": {
+      "eventId": "bigtech-to-phd-ev-05",
+      "contentId": "2531102037621408908",
+      "sourceUrl": "https://www.zhihu.com/question/2051983462756775289/answer/2063640879512949023",
+      "questionTitle": "我在考虑是否读博,这条路真的值得吗?",
+      "authorName": "工藤正男",
+      "authorBadge": "科研等 2 个话题下的优秀答主",
+      "votes": 197,
+      "stage": "决定前",
+      "stance": "stay",
+      "sentiment": "negative",
+      "kind": "opinion",
+      "title": "35岁年龄红线",
+      "quote": "公务员选调、二本以上高校教职、国企校招，基本都卡35岁。"
+    },
+    "kanshanGentleLine": "前四页我嘴欠逗你的。真话只有一句：没有哪条路能免掉颠簸，但把暗坑看清了再迈步的人，走哪边都不算输。"
+  }
 }

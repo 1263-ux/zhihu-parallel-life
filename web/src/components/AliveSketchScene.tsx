@@ -336,6 +336,7 @@ export interface AliveSketchSceneProps {
   borderless?: boolean;
   height?: number | string;
   playSketchSoundOnMount?: boolean;
+  fastPreview?: boolean;
 }
 
 /**
@@ -348,18 +349,21 @@ export const AliveSketchScene: React.FC<AliveSketchSceneProps> = ({
   borderless = false,
   height = 290,
   playSketchSoundOnMount = false,
+  fastPreview = false,
 }) => {
   const [timeSec, setTimeSec] = useState(0);
 
   useEffect(() => {
-    setTimeSec(0);
-    if (playSketchSoundOnMount) {
+    const startOffset = fastPreview ? 0.36 : 0;
+    const speedMult = fastPreview ? 1.65 : 1;
+    setTimeSec(startOffset);
+    if (playSketchSoundOnMount && !fastPreview) {
       playPencilSketchSound();
     }
     let raf = 0;
     const t0 = performance.now();
     const tick = (now: number) => {
-      const elapsed = (now - t0) / 1000;
+      const elapsed = startOffset + ((now - t0) / 1000) * speedMult;
       setTimeSec((prev) => {
         if (elapsed < 1.85) return elapsed;
         const nextBucket = Math.floor(elapsed * 5);
@@ -370,7 +374,7 @@ export const AliveSketchScene: React.FC<AliveSketchSceneProps> = ({
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [sceneTag, playSketchSoundOnMount]);
+  }, [sceneTag, playSketchSoundOnMount, fastPreview]);
 
   return (
     <AliveSketchRenderer

@@ -223,6 +223,33 @@ export async function judgeAndHealStory({
       };
     });
 
+    const hydrateSlipsVerbatim = (rawSlips) => {
+      if (!Array.isArray(rawSlips)) return undefined;
+      return rawSlips.map((s) => {
+        const cid = s?.citedEventId ? String(s.citedEventId) : "";
+        const [cev] = cid ? hydrateVerifiedEvents([cid]) : [];
+        return {
+          ...s,
+          stampDelta: normalizeStampDelta(s?.stampDelta),
+          ...(cev ? { citedEvent: cev } : {}),
+        };
+      });
+    };
+
+    let healedStayBranch = undefined;
+    if (basePage.stayBranch && typeof basePage.stayBranch === "object") {
+      const sb = structuredClone(basePage.stayBranch);
+      const sbIds = Array.isArray(sb.citedEventIds)
+        ? sb.citedEventIds.map(String).filter((id) => eventsById.has(id))
+        : [];
+      healedStayBranch = {
+        ...sb,
+        citedEventIds: sbIds,
+        citedEvents: hydrateVerifiedEvents(sbIds),
+        ...(Array.isArray(sb.slips) ? { slips: hydrateSlipsVerbatim(sb.slips) } : {}),
+      };
+    }
+
     return {
       ...basePage,
       title,
@@ -231,6 +258,8 @@ export async function judgeAndHealStory({
       citedEventIds: finalCitedIds,
       citedEvents: hydrateVerifiedEvents(finalCitedIds),
       choices,
+      ...(Array.isArray(basePage.slips) ? { slips: hydrateSlipsVerbatim(basePage.slips) } : {}),
+      ...(healedStayBranch ? { stayBranch: healedStayBranch } : {}),
     };
   });
 
@@ -317,6 +346,7 @@ export async function judgeAndHealStory({
   const autoHealed = healedFields.length > 0 || violations.length > 0;
   return {
     story: {
+      ...(baseStory?.version ? { version: String(baseStory.version) } : {}),
       initialStamps: draftStory.initialStamps
         ? {
             savings: Number(draftStory.initialStamps.savings ?? baseStory.initialStamps.savings),
@@ -327,6 +357,7 @@ export async function judgeAndHealStory({
         : structuredClone(baseStory.initialStamps),
       pages: healedPages,
       endings: healedEndings,
+      ...(baseStory?.parallelEcho ? { parallelEcho: structuredClone(baseStory.parallelEcho) } : {}),
     },
     judge: {
       passed: !autoHealed,

@@ -50,11 +50,6 @@ function toFiveDots(val: number): number {
   return Math.max(1, Math.min(5, Math.round(val / 20)));
 }
 
-function toDisplayScore(val: number): number {
-  if (val <= 5) return Math.round(val * 20);
-  return Math.max(5, Math.min(100, Math.round(val)));
-}
-
 function describeTier(dots: number): string {
   if (dots >= 5) return "充盈";
   if (dots === 4) return "笃定";
@@ -66,32 +61,42 @@ function describeTier(dots: number): string {
 interface StampHeaderProps {
   stamps: StampValues;
   lastDelta?: StampValues | null;
+  previewDelta?: StampValues | null;
   pulseTick?: number;
 }
 
 export const StampHeader: React.FC<StampHeaderProps> = ({
   stamps,
   lastDelta,
+  previewDelta = null,
   pulseTick = 0,
 }) => {
   return (
     <div className="stamps-bar" aria-label="四维水彩心境印章">
       {STAMP_METAS.map((meta) => {
         const raw = stamps[meta.key];
-        const clamped = toFiveDots(raw);
-        const score = toDisplayScore(raw);
+        const pDelta = previewDelta ? previewDelta[meta.key] : 0;
+        const previewRaw =
+          pDelta !== 0 ? Math.max(8, Math.min(98, raw + pDelta)) : raw;
+        const clamped = toFiveDots(previewRaw);
         const delta = lastDelta ? lastDelta[meta.key] : 0;
-        const changed = delta !== 0;
+        const changed = delta !== 0 && pDelta === 0;
+        const previewCls =
+          pDelta > 0 ? "is-preview-up" : pDelta < 0 ? "is-preview-down" : "";
 
         return (
           <div
             key={`${meta.key}-${changed ? pulseTick : 0}`}
-            className={`watercolor-stamp ${changed ? "is-pulsing" : ""}`}
+            className={`watercolor-stamp ${changed ? "is-pulsing" : ""} ${previewCls}`}
             style={{
               background: meta.tintBg,
-              borderColor: meta.tintBorder,
+              borderColor:
+                pDelta > 0
+                  ? "#D49B38"
+                  : pDelta < 0
+                    ? "#7B96A8"
+                    : meta.tintBorder,
             }}
-            title={`${meta.label}（${meta.subtitle}）：${score}`}
           >
             <div style={{ minWidth: 0 }}>
               <div
@@ -108,26 +113,13 @@ export const StampHeader: React.FC<StampHeaderProps> = ({
                     fontWeight: 700,
                     fontSize: 14,
                     color: "#3B3128",
-                    whiteSpace: "nowrap",
                   }}
                 >
                   {meta.label}
                 </span>
-                <span style={{ fontSize: 11.5, color: "#6D5E50", whiteSpace: "nowrap" }}>
+                <span style={{ fontSize: 11.5, color: "#6D5E50" }}>
                   · {describeTier(clamped)}
                 </span>
-                {changed && (
-                  <span
-                    style={{
-                      fontSize: 11,
-                      fontWeight: 700,
-                      color: delta > 0 ? "#9C6514" : "#557184",
-                      whiteSpace: "nowrap",
-                    }}
-                  >
-                    {delta > 0 ? `+${delta}` : delta}
-                  </span>
-                )}
               </div>
               <div
                 style={{
@@ -137,7 +129,7 @@ export const StampHeader: React.FC<StampHeaderProps> = ({
                   whiteSpace: "nowrap",
                 }}
               >
-                {meta.subtitle} · {score}
+                {meta.subtitle}
               </div>
             </div>
 

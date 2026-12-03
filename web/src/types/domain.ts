@@ -15,6 +15,8 @@ export type CardKind = "glimmer" | "crossroad" | "rainnight" | "reconcile";
 
 export type RoastMood = "eye-roll" | "sip-tea" | "sigh" | "soften";
 
+export type SlipStanceWeight = "go" | "stay" | "bridge";
+
 export type V5SceneTag =
   | "night-desk"
   | "pack-box"
@@ -80,6 +82,33 @@ export interface StoryChoice {
   nextSceneTag?: V5SceneTag | string;
 }
 
+export interface DecisionSlip {
+  id: string;
+  tag: string;
+  label: string;
+  surfacePromise: string;
+  xrayNote: string;
+  stanceWeight: SlipStanceWeight;
+  previewSceneTag: V5SceneTag | string;
+  hoverWhisper: string;
+  hoverMood: RoastMood;
+  stampDelta: StampValues;
+  citedEventId: string;
+  citedEvent?: VerifiedEvent;
+}
+
+export interface StayBranchPage {
+  title: string;
+  sceneTag: string;
+  v5SceneTag?: V5SceneTag | string;
+  narrative: string;
+  kanshanComment: string;
+  citedEventIds: string[];
+  citedEvents: VerifiedEvent[];
+  choices: [StoryChoice, StoryChoice];
+  slips?: DecisionSlip[];
+}
+
 export interface StoryPage {
   pageIndex: number;
   id: string;
@@ -87,11 +116,14 @@ export interface StoryPage {
   title: string;
   cardKind: CardKind;
   sceneTag: string;
+  v5SceneTag?: V5SceneTag | string;
   narrative: string;
   kanshanComment: string;
   citedEventIds: string[];
   citedEvents: VerifiedEvent[];
   choices: [StoryChoice, StoryChoice];
+  slips?: DecisionSlip[];
+  stayBranch?: StayBranchPage;
 }
 
 export interface StoryEnding {
@@ -115,6 +147,8 @@ export interface ParallelEcho {
 }
 
 export interface StoryGraph {
+  version?: string;
+  userOpeningLine?: string;
   initialStamps: StampValues;
   pages: StoryPage[];
   endings: StoryEnding[];

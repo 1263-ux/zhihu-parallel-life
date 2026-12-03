@@ -607,6 +607,42 @@ export function hydrateStoryGraph(rawStory, events, fallbackStory) {
       };
     });
 
+    const hydrateSlips = (rawSlips) => {
+      if (!Array.isArray(rawSlips)) return undefined;
+      return rawSlips.map((s) => {
+        const cid = s?.citedEventId ? String(s.citedEventId) : "";
+        const cev = cid ? eventsById.get(cid) : null;
+        return {
+          ...s,
+          stampDelta: normalizeStampDelta(s?.stampDelta),
+          ...(cev ? { citedEvent: cev } : {}),
+        };
+      });
+    };
+
+    let stayBranchOut = undefined;
+    if (p?.stayBranch && typeof p.stayBranch === "object") {
+      const sb = p.stayBranch;
+      const sbIds = Array.isArray(sb.citedEventIds)
+        ? sb.citedEventIds.map(String).filter((id) => eventsById.has(id))
+        : [];
+      const sbChoices = Array.isArray(sb.choices)
+        ? sb.choices.map((c, cIdx) => ({
+            ...c,
+            id: String(c?.id || `p${idx + 1}-sb-${cIdx === 0 ? "a" : "b"}`),
+            stance: normalizeStance(c?.stance ?? (cIdx === 0 ? "go" : "stay")),
+            stampDelta: normalizeStampDelta(c?.stampDelta),
+          }))
+        : choices;
+      stayBranchOut = {
+        ...sb,
+        citedEventIds: sbIds,
+        citedEvents: sbIds.map((id) => eventsById.get(id)).filter(Boolean),
+        choices: sbChoices,
+        ...(Array.isArray(sb.slips) ? { slips: hydrateSlips(sb.slips) } : {}),
+      };
+    }
+
     return {
       ...p,
       pageIndex: idx,
@@ -620,6 +656,8 @@ export function hydrateStoryGraph(rawStory, events, fallbackStory) {
       citedEventIds: finalIds,
       citedEvents: finalIds.map((id) => eventsById.get(id)).filter(Boolean),
       choices,
+      ...(Array.isArray(p?.slips) ? { slips: hydrateSlips(p.slips) } : {}),
+      ...(stayBranchOut ? { stayBranch: stayBranchOut } : {}),
     };
   });
 
@@ -649,9 +687,11 @@ export function hydrateStoryGraph(rawStory, events, fallbackStory) {
   });
 
   return {
+    ...(base?.version ? { version: String(base.version) } : {}),
     initialStamps,
     pages,
     endings,
+    ...(base?.parallelEcho ? { parallelEcho: structuredClone(base.parallelEcho) } : {}),
   };
 }
 
