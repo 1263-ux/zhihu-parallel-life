@@ -1,0 +1,1400 @@
+{
+  "topicId": "startup-vs-stable",
+  "version": "2.0.0",
+  "stampLabels": {
+    "savings": "底气",
+    "passion": "心气",
+    "timeline": "时序",
+    "fallback": "退路"
+  },
+  "initialStamps": {
+    "savings": 68,
+    "passion": 72,
+    "timeline": 62,
+    "fallback": 60
+  },
+  "corpusStats": {
+    "rawAnswersCount": 276,
+    "verifiedEventsCount": 57,
+    "highVoteCount": 13,
+    "silentMajorityCount": 40
+  },
+  "fiveYearBaseline": {
+    "goCurve": [
+      62,
+      54,
+      68,
+      82
+    ],
+    "stayCurve": [
+      68,
+      72,
+      70,
+      76
+    ]
+  },
+  "pages": [
+    {
+      "pageIndex": 0,
+      "id": "page-1",
+      "stage": "决定前",
+      "title": "第一幕 · 周报内耗与第一笔私单入账",
+      "cardKind": "glimmer",
+      "sceneTag": "office-rain",
+      "narrative": "下午三点的对齐会开了整整两小时，你看着屏幕上刚到账的第一笔八千元外部咨询费，心里第一次冒出那个念头：如果把每天耗在汇报上的精力全用来干自己的事，会怎样？",
+      "kanshanComment": "想当自己老板之前，先掀开折角看看——高赞里『睡到自然醒』和低赞里『全额自缴社保加三个月零进账』，可是打包发货的。",
+      "citedEventIds": [
+        "startup-vs-stable-ev-01",
+        "startup-vs-stable-ev-18"
+      ],
+      "citedEvents": [
+        {
+          "eventId": "startup-vs-stable-ev-01",
+          "contentId": "4178961366282768500",
+          "sourceUrl": "https://zhuanlan.zhihu.com/p/696388156",
+          "questionTitle": "离开大厂创业一年,从未受过这么大的打击!",
+          "authorName": "程序员鱼皮",
+          "authorBadge": "开源项目《ai-guide》 作者",
+          "votes": 1864,
+          "stage": "决定前",
+          "stance": "go",
+          "sentiment": "neutral",
+          "kind": "experience",
+          "title": "时间过得真快呀转眼间…",
+          "quote": "时间过得真快呀，转眼间我从腾讯出来、自主创业竟然已经整整一年了！",
+          "yearBucket": "y0",
+          "geneAffinity": [
+            "leap"
+          ]
+        },
+        {
+          "eventId": "startup-vs-stable-ev-18",
+          "contentId": "6946980096746857358",
+          "sourceUrl": "https://zhuanlan.zhihu.com/p/1915736733582102940",
+          "questionTitle": "离职转AI独立开发半年,我感受到了真正的生活",
+          "authorName": "金蝉蝉挖机",
+          "authorBadge": "一枚程序媛。",
+          "votes": 20,
+          "stage": "第1年",
+          "stance": "mixed",
+          "sentiment": "neutral",
+          "kind": "experience",
+          "title": "如何向别人解释我这个…",
+          "quote": "如何向别人解释我这个2000年出生的\"孩子\"，毕业仅仅半年就对光鲜的互联网工作心生倦意？",
+          "yearBucket": "y1",
+          "geneAffinity": [
+            "endurance"
+          ]
+        }
+      ],
+      "choices": [
+        {
+          "id": "p1-go",
+          "label": "递交辞呈开启独立单干，把时间彻底赎回自己手里",
+          "subtext": "告别无意义汇报，直接向市场交作业",
+          "stance": "go",
+          "stampDelta": {
+            "savings": -16,
+            "passion": 18,
+            "timeline": -6,
+            "fallback": -12
+          },
+          "consequence": "你退出了二十几个工作群，在书桌前贴上了自己的第一个季度营收目标。",
+          "kanshanRoast": "恭喜晋升 CEO、CFO 兼保洁员——下个月社保记得自己手动点扣款哦。",
+          "roastMood": "eye-roll",
+          "nextSceneTag": "pack-box",
+          "citedEventIds": [
+            "startup-vs-stable-ev-01",
+            "startup-vs-stable-ev-08"
+          ]
+        },
+        {
+          "id": "p1-stay",
+          "label": "按下辞职冲动，先拿大公司发薪水养着副业跑通闭环",
+          "subtext": "把老板当成最稳的天使投资人",
+          "stance": "stay",
+          "stampDelta": {
+            "savings": 14,
+            "passion": -4,
+            "timeline": 8,
+            "fallback": 12
+          },
+          "consequence": "你合上离职模板，决定在副业连续半年稳超月薪之前，绝不交出工资单。",
+          "kanshanRoast": "拿着固定月薪试错，这才是最低成本的创业孵化器。",
+          "roastMood": "sip-tea",
+          "nextSceneTag": "night-desk",
+          "citedEventIds": [
+            "startup-vs-stable-ev-02",
+            "startup-vs-stable-ev-06"
+          ]
+        }
+      ],
+      "slips": [
+        {
+          "id": "startup-vs-stable-p1-s1",
+          "tag": "心气筹码",
+          "label": "跑通『无需熟人介绍也能成交』的陌生获客",
+          "surfacePromise": "验证需求真伪，而不是靠前同事人情单撑门面",
+          "xrayNote": "单干铁律：前三个月吃老关系很容易，第半年能不能持续来新客才是生死线",
+          "stanceWeight": "go",
+          "previewSceneTag": "lab-lamp",
+          "hoverWhisper": "人情单总有吃完的一天，能从陌生市场赚到钱才算真出师。",
+          "hoverMood": "soften",
+          "stampDelta": {
+            "savings": 6,
+            "passion": 14,
+            "timeline": -4,
+            "fallback": 8
+          },
+          "citedEventId": "startup-vs-stable-ev-01"
+        },
+        {
+          "id": "startup-vs-stable-p1-s2",
+          "tag": "底气筹码",
+          "label": "锁死 18 个月家庭刚性开支现金储备",
+          "surfacePromise": "绝不借贷创业、绝不押房押车",
+          "xrayNote": "低赞血泪：现金流一断，人就会被迫接烂单甚至心态彻底崩盘",
+          "stanceWeight": "stay",
+          "previewSceneTag": "night-desk",
+          "hoverWhisper": "轻资产、零负债、留够一年半口粮，创业才不会变成赌命。",
+          "hoverMood": "sip-tea",
+          "stampDelta": {
+            "savings": 16,
+            "passion": -4,
+            "timeline": 6,
+            "fallback": 14
+          },
+          "citedEventId": "startup-vs-stable-ev-06"
+        },
+        {
+          "id": "startup-vs-stable-p1-s3",
+          "tag": "退路筹码",
+          "label": "先做「最小可行副业」测三个月复购",
+          "surfacePromise": "下班两小时跑通小闭环，用数据决定辞不辞",
+          "xrayNote": "过来人忠告：在大厂干到烦躁时最容易把『逃离上班』错当成『适合创业』",
+          "stanceWeight": "bridge",
+          "previewSceneTag": "rain-convenience",
+          "hoverWhisper": "先分清楚：你是真想创业，还是单纯讨厌现在的老板？",
+          "hoverMood": "eye-roll",
+          "stampDelta": {
+            "savings": 8,
+            "passion": 8,
+            "timeline": 4,
+            "fallback": 12
+          },
+          "citedEventId": "startup-vs-stable-ev-03"
+        }
+      ]
+    },
+    {
+      "pageIndex": 1,
+      "id": "page-2",
+      "stage": "第1年",
+      "title": "第二幕 · 零打卡的自由与空窗期的心跳",
+      "cardKind": "twist",
+      "sceneTag": "library-lamp",
+      "narrative": "单干第一年最爽的是周一上午十点去无人的咖啡馆，最慌的是连续三周微信没有新客户询盘、还得自己催甲方结清拖了两个月的尾款。",
+      "kanshanComment": "辞职后你确实不用听一个老板的了——因为每个付钱的甲方都是你的新老板。",
+      "citedEventIds": [
+        "startup-vs-stable-ev-03",
+        "startup-vs-stable-ev-20",
+        "startup-vs-stable-ev-09"
+      ],
+      "citedEvents": [
+        {
+          "eventId": "startup-vs-stable-ev-03",
+          "contentId": "-160262899873723645",
+          "sourceUrl": "https://zhuanlan.zhihu.com/p/552596693",
+          "questionTitle": "我从百度辞去年入50w的产品经理,成立了四百击|一个90后女创业者的10年",
+          "authorName": "产品经理艺雯",
+          "authorBadge": "前百度高级PM，建筑专业0基础转行，求职咨询请看主页置顶文章",
+          "votes": 425,
+          "stage": "毕业/结局",
+          "stance": "mixed",
+          "sentiment": "neutral",
+          "kind": "experience",
+          "title": "第二天我们直接收到了…",
+          "quote": "第二天我们直接收到了5000元的学费，第一个学生买了我们1v1的十个小时。",
+          "yearBucket": "y5",
+          "geneAffinity": [
+            "endurance"
+          ]
+        },
+        {
+          "eventId": "startup-vs-stable-ev-20",
+          "contentId": "-933405318901679294",
+          "sourceUrl": "https://zhuanlan.zhihu.com/p/5444460346",
+          "questionTitle": "离开大厂,我为5000个失意人占卜,收入比在大厂还高",
+          "authorName": "每日人物",
+          "authorBadge": "已认证机构号",
+          "votes": 14,
+          "stage": "之后",
+          "stance": "mixed",
+          "sentiment": "neutral",
+          "kind": "experience",
+          "title": "2019年从大厂离职…",
+          "quote": "2019年从大厂离职后，我选择全职做塔罗师，有些孤注一掷。",
+          "yearBucket": "y5",
+          "geneAffinity": [
+            "endurance"
+          ]
+        },
+        {
+          "eventId": "startup-vs-stable-ev-09",
+          "contentId": "7485056364256213287",
+          "sourceUrl": "https://www.zhihu.com/question/446600499/answer/1947745365433516317",
+          "questionTitle": "打工永远没有出头之日,放弃一切去创业有必要吗?",
+          "authorName": "阿凯财富论",
+          "authorBadge": "知乎亲历答主",
+          "votes": 76,
+          "stage": "之后",
+          "stance": "go",
+          "sentiment": "positive",
+          "kind": "opinion",
+          "title": "是实现财务自由人生价…",
+          "quote": "是实现财务自由、人生价值、迎娶白富美、走上人生巅峰的唯一通道。",
+          "yearBucket": "y5",
+          "geneAffinity": [
+            "leap",
+            "endurance"
+          ]
+        }
+      ],
+      "choices": [
+        {
+          "id": "p2-go",
+          "label": "从按天卖时间升级为标准化产品与内容获客",
+          "subtext": "搭建可复用的流量入口与产品化交付",
+          "stance": "go",
+          "stampDelta": {
+            "savings": 8,
+            "passion": 14,
+            "timeline": -4,
+            "fallback": 10
+          },
+          "consequence": "你不再只靠接散活维生，第一款标准化服务开始在睡后也能收到咨询。",
+          "kanshanRoast": "从『个体打零工』升级成『有复利的系统』，这步跨得太关键了！",
+          "roastMood": "soften",
+          "nextSceneTag": "lab-lamp",
+          "citedEventIds": [
+            "startup-vs-stable-ev-09",
+            "startup-vs-stable-ev-10"
+          ]
+        },
+        {
+          "id": "p2-stay",
+          "label": "果断砍掉低毛利烂单，收紧成本保住利润率",
+          "subtext": "宁可规模小一点，也要让每一单都落袋为安",
+          "stance": "stay",
+          "stampDelta": {
+            "savings": 14,
+            "passion": 2,
+            "timeline": 6,
+            "fallback": 10
+          },
+          "consequence": "你定下了『先付定金再开工』的铁规矩，账面现金流瞬间健康起来。",
+          "kanshanRoast": "不收定金不干活，这才是成熟老板的第一课。",
+          "roastMood": "sip-tea",
+          "nextSceneTag": "rain-convenience",
+          "citedEventIds": [
+            "startup-vs-stable-ev-15",
+            "startup-vs-stable-ev-16"
+          ]
+        }
+      ],
+      "slips": [
+        {
+          "id": "startup-vs-stable-p2-s1",
+          "tag": "心气筹码",
+          "label": "建立规律作息与独立工作节奏",
+          "surfacePromise": "没有考勤机也能保持高能产出",
+          "xrayNote": "自由职业真相：真正打败很多人的不是没能力，是失去外部约束后的拖延与孤独",
+          "stanceWeight": "go",
+          "previewSceneTag": "morning-window",
+          "hoverWhisper": "自由的另一面叫高度自律，先把闹钟定稳了。",
+          "hoverMood": "soften",
+          "stampDelta": {
+            "savings": 6,
+            "passion": 12,
+            "timeline": 8,
+            "fallback": 8
+          },
+          "citedEventId": "startup-vs-stable-ev-10"
+        },
+        {
+          "id": "startup-vs-stable-p2-s2",
+          "tag": "底气筹码",
+          "label": "严格做到先收预付款、绝不替人垫资",
+          "surfacePromise": "把坏账风险挡在门外",
+          "xrayNote": "血泪经验：账面流水再好看，收不回来的应收账款一分都不算你的",
+          "stanceWeight": "stay",
+          "previewSceneTag": "night-desk",
+          "hoverWhisper": "现金流就是氧气，宁少赚别垫资。",
+          "hoverMood": "sip-tea",
+          "stampDelta": {
+            "savings": 14,
+            "passion": 2,
+            "timeline": 6,
+            "fallback": 12
+          },
+          "citedEventId": "startup-vs-stable-ev-22"
+        },
+        {
+          "id": "startup-vs-stable-p2-s3",
+          "tag": "退路筹码",
+          "label": "保持行业核心竞争力，随时保留回厂资格",
+          "surfacePromise": "创业失败不等于人生失败，随时能体面软着陆",
+          "xrayNote": "松弛心态：允许自己『试一年不行就回去上班』，反而更容易把事做成",
+          "stanceWeight": "bridge",
+          "previewSceneTag": "train-sunset",
+          "hoverWhisper": "能进能退，心态一松，单子反而谈得更顺。",
+          "hoverMood": "soften",
+          "stampDelta": {
+            "savings": 6,
+            "passion": 8,
+            "timeline": 6,
+            "fallback": 14
+          },
+          "citedEventId": "startup-vs-stable-ev-06"
+        }
+      ],
+      "stayBranch": {
+        "title": "第二幕 · 稳健打工与业余暗线并行",
+        "sceneTag": "library-lamp",
+        "narrative": "留在大公司的第一年，看着单干的朋友有人月入十万也有人默默回厂面试，你一边拿着准时落袋的工资和五险一金，一边用周末把自己的个人品牌和副业渠道一点点养大。",
+        "kanshanComment": "白天借平台修内功，晚上给未来埋种子，其实一点都不丢人。",
+        "citedEventIds": [
+          "startup-vs-stable-ev-16",
+          "startup-vs-stable-ev-21",
+          "startup-vs-stable-ev-04"
+        ],
+        "citedEvents": [
+          {
+            "eventId": "startup-vs-stable-ev-16",
+            "contentId": "-7078854243327761225",
+            "sourceUrl": "https://zhuanlan.zhihu.com/p/2094729711993742061",
+            "questionTitle": "真的别怕换工作",
+            "authorName": "李慢慢",
+            "authorBadge": "制造业11年，管理6年，前研发经理 职场干货/搞钱/认知/AI/女性突…",
+            "votes": 44,
+            "stage": "第1年",
+            "stance": "stay",
+            "sentiment": "negative",
+            "kind": "opinion",
+            "title": "这些焦虑都是正常的但…",
+            "quote": "这些焦虑都是正常的，但是焦虑是一种很弱的情绪，它几乎不会给你带来任何正向的东西。",
+            "yearBucket": "y1",
+            "geneAffinity": [
+              "anchor",
+              "regret"
+            ]
+          },
+          {
+            "eventId": "startup-vs-stable-ev-21",
+            "contentId": "6901818913259366391",
+            "sourceUrl": "https://www.zhihu.com/question/12829679694/answer/2102090505836351585",
+            "questionTitle": "为什么近些年「自由职业者」越来越多,但许多人最终又选择回归职场?",
+            "authorName": "知识重构者",
+            "authorBadge": "伊利诺伊大学香槟分校 图书馆与信息科学硕士",
+            "votes": 14,
+            "stage": "之后",
+            "stance": "mixed",
+            "sentiment": "neutral",
+            "kind": "experience",
+            "title": "从最初一个月200多…",
+            "quote": "从最初一个月200多元（2026年5月），到现在一个月只剩下7元（2026年9月）。",
+            "yearBucket": "y5",
+            "geneAffinity": [
+              "endurance"
+            ]
+          },
+          {
+            "eventId": "startup-vs-stable-ev-04",
+            "contentId": "-381432976580530863",
+            "sourceUrl": "https://www.zhihu.com/question/20883020/answer/3200152873",
+            "questionTitle": "面试最后一关谈期望薪资时, HR压价该怎么应对?",
+            "authorName": "洛洛聊职场",
+            "authorBadge": "打怪升级",
+            "votes": 377,
+            "stage": "第2-3年",
+            "stance": "mixed",
+            "sentiment": "neutral",
+            "kind": "opinion",
+            "title": "通常求职跳槽的平均薪…",
+            "quote": "通常求职跳槽的平均薪酬增幅，要在15%以上，这样才能抵消因此带来的潜在风险成本。",
+            "yearBucket": "y3",
+            "geneAffinity": [
+              "endurance"
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "id": "p2-sb-go",
+            "label": "副业收入连续超主业，顺理成章切入全职独立",
+            "subtext": "水到渠成，零恐慌平稳起飞",
+            "stance": "go",
+            "stampDelta": {
+              "savings": 8,
+              "passion": 16,
+              "timeline": 4,
+              "fallback": 10
+            },
+            "consequence": "办离职那天你没有一丝悲壮，因为新引擎早就轰鸣着跑起来了。",
+            "kanshanRoast": "这叫『无缝换挡』，比盲目跳崖丝滑一万倍！",
+            "roastMood": "soften",
+            "nextSceneTag": "pack-box",
+            "citedEventIds": [
+              "startup-vs-stable-ev-09",
+              "startup-vs-stable-ev-10"
+            ]
+          },
+          {
+            "id": "p2-sb-stay",
+            "label": "继续保持『主业托底 + 副业增收』的双引擎结构",
+            "subtext": "进可攻退可守，风险系数降到最低",
+            "stance": "stay",
+            "stampDelta": {
+              "savings": 16,
+              "passion": 6,
+              "timeline": 8,
+              "fallback": 14
+            },
+            "consequence": "两份收入叠加下来，你的储蓄速度竟然比很多全职创业者还快。",
+            "kanshanRoast": "两手抓、两手都稳，晚上睡得比谁都香。",
+            "roastMood": "sip-tea",
+            "nextSceneTag": "night-desk",
+            "citedEventIds": [
+              "startup-vs-stable-ev-15",
+              "startup-vs-stable-ev-16"
+            ]
+          }
+        ],
+        "slips": [
+          {
+            "id": "startup-vs-stable-p2-sb-s1",
+            "tag": "心气筹码",
+            "label": "建立规律作息与独立工作节奏",
+            "surfacePromise": "没有考勤机也能保持高能产出",
+            "xrayNote": "自由职业真相：真正打败很多人的不是没能力，是失去外部约束后的拖延与孤独",
+            "stanceWeight": "go",
+            "previewSceneTag": "morning-window",
+            "hoverWhisper": "自由的另一面叫高度自律，先把闹钟定稳了。",
+            "hoverMood": "soften",
+            "stampDelta": {
+              "savings": 6,
+              "passion": 12,
+              "timeline": 8,
+              "fallback": 8
+            },
+            "citedEventId": "startup-vs-stable-ev-10"
+          },
+          {
+            "id": "startup-vs-stable-p2-sb-s2",
+            "tag": "底气筹码",
+            "label": "严格做到先收预付款、绝不替人垫资",
+            "surfacePromise": "把坏账风险挡在门外",
+            "xrayNote": "血泪经验：账面流水再好看，收不回来的应收账款一分都不算你的",
+            "stanceWeight": "stay",
+            "previewSceneTag": "night-desk",
+            "hoverWhisper": "现金流就是氧气，宁少赚别垫资。",
+            "hoverMood": "sip-tea",
+            "stampDelta": {
+              "savings": 14,
+              "passion": 2,
+              "timeline": 6,
+              "fallback": 12
+            },
+            "citedEventId": "startup-vs-stable-ev-22"
+          },
+          {
+            "id": "startup-vs-stable-p2-sb-s3",
+            "tag": "退路筹码",
+            "label": "保持行业核心竞争力，随时保留回厂资格",
+            "surfacePromise": "创业失败不等于人生失败，随时能体面软着陆",
+            "xrayNote": "松弛心态：允许自己『试一年不行就回去上班』，反而更容易把事做成",
+            "stanceWeight": "bridge",
+            "previewSceneTag": "train-sunset",
+            "hoverWhisper": "能进能退，心态一松，单子反而谈得更顺。",
+            "hoverMood": "soften",
+            "stampDelta": {
+              "savings": 6,
+              "passion": 8,
+              "timeline": 6,
+              "fallback": 14
+            },
+            "citedEventId": "startup-vs-stable-ev-06"
+          }
+        ]
+      }
+    },
+    {
+      "pageIndex": 2,
+      "id": "page-3",
+      "stage": "第2-3年",
+      "title": "第三幕 · 规模扩张的诱惑与小而美的克制",
+      "cardKind": "reckoning",
+      "sceneTag": "crossroad-mist",
+      "narrative": "第三年，你的业务终于稳定下来。这时候摆在眼前的是新的岔路：是招人租办公室博一把大的，还是保持轻盈的『一人公司 / 极小团队』守住高利润和自由？",
+      "kanshanComment": "很多小老板不是死在没订单，是死在刚赚到钱就急着扩办公室招十个人。",
+      "citedEventIds": [
+        "startup-vs-stable-ev-05",
+        "startup-vs-stable-ev-22",
+        "startup-vs-stable-ev-12"
+      ],
+      "citedEvents": [
+        {
+          "eventId": "startup-vs-stable-ev-05",
+          "contentId": "346306362050301786",
+          "sourceUrl": "https://www.zhihu.com/question/2064829238373509045/answer/2106904857085007515",
+          "questionTitle": "假如自媒体每月能稳定赚一至三千,你会放弃月薪一到两万的工作吗?",
+          "authorName": "水果篮子兔兔耳",
+          "authorBadge": "我是餐饮从业者，已经深耕这个行业20年。爱生活，爱养花，爱有点小文艺范…",
+          "votes": 200,
+          "stage": "之后",
+          "stance": "mixed",
+          "sentiment": "neutral",
+          "kind": "experience",
+          "title": "我目前的主业是餐饮在…",
+          "quote": "我目前的主业是餐饮，在现在的这家店已经干14年了，算是小小管理层，薪资稳定 工作稳定，是我生活最稳固的底气。",
+          "yearBucket": "y5",
+          "geneAffinity": [
+            "endurance"
+          ]
+        },
+        {
+          "eventId": "startup-vs-stable-ev-22",
+          "contentId": "-2040402707026560070",
+          "sourceUrl": "https://zhuanlan.zhihu.com/p/2054246221791901650",
+          "questionTitle": "2026 年就业环境下,普通人到底要不要裸辞?",
+          "authorName": "十二",
+          "authorBadge": "山高自由客行路，水深自有渡船人",
+          "votes": 13,
+          "stage": "之后",
+          "stance": "stay",
+          "sentiment": "neutral",
+          "kind": "opinion",
+          "title": "如果你裸辞后空窗两三…",
+          "quote": "如果你裸辞后空窗两三个月，再找工作议价权会大幅下跌，很难拿到满意薪资。",
+          "yearBucket": "y5",
+          "geneAffinity": [
+            "anchor"
+          ]
+        },
+        {
+          "eventId": "startup-vs-stable-ev-12",
+          "contentId": "7453855245480053027",
+          "sourceUrl": "https://zhuanlan.zhihu.com/p/2097958284124746961",
+          "questionTitle": "35岁,不上班10年赚七位数:我整理了当下能养活自己的20个自由职业",
+          "authorName": "军哥副业社",
+          "authorBadge": "公众号【思知财】，专注自媒体、电商；持续成长，持续赚钱。",
+          "votes": 54,
+          "stage": "之后",
+          "stance": "go",
+          "sentiment": "positive",
+          "kind": "experience",
+          "title": "今天我整理了20个不…",
+          "quote": "今天我整理了20个，不上班，也能让你活得更幸福的自由职业。",
+          "yearBucket": "y5",
+          "geneAffinity": [
+            "leap",
+            "endurance"
+          ]
+        }
+      ],
+      "choices": [
+        {
+          "id": "p3-go",
+          "label": "保持极简小团队 + 自动化杠杆，把净利率做到极致",
+          "subtext": "拒绝虚胖规模，赚属于自己的自由钱",
+          "stance": "go",
+          "stampDelta": {
+            "savings": 16,
+            "passion": 14,
+            "timeline": 8,
+            "fallback": 12
+          },
+          "consequence": "你用极低的固定成本撑起了可观的年利润，终于尝到了真正的时间自由。",
+          "kanshanRoast": "小而美、高净利、零内耗，这才是当代打工人梦里的理想形态！",
+          "roastMood": "soften",
+          "nextSceneTag": "morning-window",
+          "citedEventIds": [
+            "startup-vs-stable-ev-12",
+            "startup-vs-stable-ev-14"
+          ]
+        },
+        {
+          "id": "p3-stay",
+          "label": "把个人品牌与项目战绩变成筹码，空降大厂高阶管理位",
+          "subtext": "用实战老板思维降维回归大平台",
+          "stance": "stay",
+          "stampDelta": {
+            "savings": 16,
+            "passion": 6,
+            "timeline": 8,
+            "fallback": 14
+          },
+          "consequence": "带着亲手做过生意的全局视野回到平台，你的薪资与话语权直接跳了一大级。",
+          "kanshanRoast": "出去闯过一圈再回来，早就不是当年那个只会拧螺丝的你了。",
+          "roastMood": "sip-tea",
+          "nextSceneTag": "night-desk",
+          "citedEventIds": [
+            "startup-vs-stable-ev-22",
+            "startup-vs-stable-ev-26"
+          ]
+        }
+      ],
+      "slips": [
+        {
+          "id": "startup-vs-stable-p3-s1",
+          "tag": "心气筹码",
+          "label": "用工具和外包放大产出，克制盲目扩编",
+          "surfacePromise": "把固定成本压到最低，随时抗住行业寒冬",
+          "xrayNote": "创业常识：固定工资和房租是吞噬小团队现金流的头号黑洞",
+          "stanceWeight": "go",
+          "previewSceneTag": "lab-lamp",
+          "hoverWhisper": "利润比排场重要一万倍，别为了像个老板而多花冤枉钱。",
+          "hoverMood": "soften",
+          "stampDelta": {
+            "savings": 12,
+            "passion": 10,
+            "timeline": 8,
+            "fallback": 10
+          },
+          "citedEventId": "startup-vs-stable-ev-17"
+        },
+        {
+          "id": "startup-vs-stable-p3-s2",
+          "tag": "底气筹码",
+          "label": "按月强制提取个人分红与社保养老金",
+          "surfacePromise": "把公司账和家庭账彻底分开",
+          "xrayNote": "过来人忠告：不管生意多大，先把落袋的钱转进家庭安全垫",
+          "stanceWeight": "stay",
+          "previewSceneTag": "night-desk",
+          "hoverWhisper": "赚进兜里且能留住的，才叫真利润。",
+          "hoverMood": "sip-tea",
+          "stampDelta": {
+            "savings": 16,
+            "passion": 2,
+            "timeline": 8,
+            "fallback": 14
+          },
+          "citedEventId": "startup-vs-stable-ev-32"
+        },
+        {
+          "id": "startup-vs-stable-p3-s3",
+          "tag": "退路筹码",
+          "label": "维护高质量同行圈子，告别单打独斗",
+          "surfacePromise": "信息互通、互相导流，打破自由职业的孤岛感",
+          "xrayNote": "真实感受：找几个同频的独立创业伙伴定期复盘，能少踩一半坑",
+          "stanceWeight": "bridge",
+          "previewSceneTag": "train-sunset",
+          "hoverWhisper": "一个人走得快，三五个靠谱同行能让你走得又稳又远。",
+          "hoverMood": "soften",
+          "stampDelta": {
+            "savings": 6,
+            "passion": 12,
+            "timeline": 8,
+            "fallback": 12
+          },
+          "citedEventId": "startup-vs-stable-ev-09"
+        }
+      ],
+      "stayBranch": {
+        "title": "第三幕 · 平台复利与副业护城河",
+        "sceneTag": "crossroad-mist",
+        "narrative": "留守平台的第三年，大环境波动让不少人开始焦虑裁员，但你因为有稳定副业和过硬主业的双重缓冲，成了办公室里最从容的那一个。",
+        "kanshanComment": "当你不再害怕被裁员，上班的体验都会瞬间变好。",
+        "citedEventIds": [
+          "startup-vs-stable-ev-26",
+          "startup-vs-stable-ev-23",
+          "startup-vs-stable-ev-06"
+        ],
+        "citedEvents": [
+          {
+            "eventId": "startup-vs-stable-ev-26",
+            "contentId": "-2838362086881926543",
+            "sourceUrl": "https://www.zhihu.com/question/1897995329418289980/answer/2104290910582335085",
+            "questionTitle": "已经31岁了,当今形式下,老老实实的上班,还是辞职创业搏一搏好呢?",
+            "authorName": "人宅",
+            "authorBadge": "资深UnrealEngine引擎研发-目前在为梦想而努力",
+            "votes": 7,
+            "stage": "毕业/结局",
+            "stance": "stay",
+            "sentiment": "negative",
+            "kind": "experience",
+            "title": "现在大环境特别差互联…",
+            "quote": "现在大环境特别差，互联网创业者成吨成吨的倒闭加破产。",
+            "yearBucket": "y5",
+            "geneAffinity": [
+              "anchor",
+              "regret"
+            ]
+          },
+          {
+            "eventId": "startup-vs-stable-ev-23",
+            "contentId": "7109336214402525299",
+            "sourceUrl": "https://zhuanlan.zhihu.com/p/2100871939329992530",
+            "questionTitle": "11.3",
+            "authorName": "懂懂不懂",
+            "authorBadge": "知乎亲历答主",
+            "votes": 10,
+            "stage": "第2-3年",
+            "stance": "mixed",
+            "sentiment": "neutral",
+            "kind": "opinion",
+            "title": "当他看到给出2000…",
+            "quote": "当他看到给出2000元的月薪时，他觉得是奇耻大辱。",
+            "yearBucket": "y3",
+            "geneAffinity": [
+              "endurance"
+            ]
+          },
+          {
+            "eventId": "startup-vs-stable-ev-06",
+            "contentId": "-3575208924695061771",
+            "sourceUrl": "https://www.zhihu.com/question/13725868605/answer/2104536604249534718",
+            "questionTitle": "打工只能活着,想创业,又没人带,也没有原始的资本积累,怎么破局,大佬们指点指点?",
+            "authorName": "墨苍离",
+            "authorBadge": "文明其精神，野蛮其意志。世故其言行，耿直其理想。",
+            "votes": 106,
+            "stage": "决定前",
+            "stance": "stay",
+            "sentiment": "neutral",
+            "kind": "experience",
+            "title": "缘由是不能把自己的现…",
+            "quote": "缘由是，不能把自己的现金流当成一个企业管理的人，也管理不好企业的财务和现金流。",
+            "yearBucket": "y0",
+            "geneAffinity": [
+              "anchor"
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "id": "p3-sb-go",
+            "label": "趁势把副业独立成长期可复利的小生意",
+            "subtext": "拥有属于自己的睡后资产与定价权",
+            "stance": "go",
+            "stampDelta": {
+              "savings": 14,
+              "passion": 14,
+              "timeline": 6,
+              "fallback": 12
+            },
+            "consequence": "你终于体会到『不用看单一老板脸色』的底气有多爽。",
+            "kanshanRoast": "手握第二曲线，腰杆直得很！",
+            "roastMood": "soften",
+            "nextSceneTag": "morning-window",
+            "citedEventIds": [
+              "startup-vs-stable-ev-12",
+              "startup-vs-stable-ev-14"
+            ]
+          },
+          {
+            "id": "p3-sb-stay",
+            "label": "深耕大平台核心业务，稳步晋升并配置稳健资产",
+            "subtext": "把高薪转化成长期被动现金流",
+            "stance": "stay",
+            "stampDelta": {
+              "savings": 16,
+              "passion": 6,
+              "timeline": 10,
+              "fallback": 14
+            },
+            "consequence": "你不靠冒险也稳稳筑起了属于自己的财务安全岛。",
+            "kanshanRoast": "稳健复利虽然不刺激，但真的抗打。",
+            "roastMood": "sip-tea",
+            "nextSceneTag": "morning-window",
+            "citedEventIds": [
+              "startup-vs-stable-ev-22",
+              "startup-vs-stable-ev-26"
+            ]
+          }
+        ],
+        "slips": [
+          {
+            "id": "startup-vs-stable-p3-sb-s1",
+            "tag": "心气筹码",
+            "label": "用工具和外包放大产出，克制盲目扩编",
+            "surfacePromise": "把固定成本压到最低，随时抗住行业寒冬",
+            "xrayNote": "创业常识：固定工资和房租是吞噬小团队现金流的头号黑洞",
+            "stanceWeight": "go",
+            "previewSceneTag": "lab-lamp",
+            "hoverWhisper": "利润比排场重要一万倍，别为了像个老板而多花冤枉钱。",
+            "hoverMood": "soften",
+            "stampDelta": {
+              "savings": 12,
+              "passion": 10,
+              "timeline": 8,
+              "fallback": 10
+            },
+            "citedEventId": "startup-vs-stable-ev-17"
+          },
+          {
+            "id": "startup-vs-stable-p3-sb-s2",
+            "tag": "底气筹码",
+            "label": "按月强制提取个人分红与社保养老金",
+            "surfacePromise": "把公司账和家庭账彻底分开",
+            "xrayNote": "过来人忠告：不管生意多大，先把落袋的钱转进家庭安全垫",
+            "stanceWeight": "stay",
+            "previewSceneTag": "night-desk",
+            "hoverWhisper": "赚进兜里且能留住的，才叫真利润。",
+            "hoverMood": "sip-tea",
+            "stampDelta": {
+              "savings": 16,
+              "passion": 2,
+              "timeline": 8,
+              "fallback": 14
+            },
+            "citedEventId": "startup-vs-stable-ev-32"
+          },
+          {
+            "id": "startup-vs-stable-p3-sb-s3",
+            "tag": "退路筹码",
+            "label": "维护高质量同行圈子，告别单打独斗",
+            "surfacePromise": "信息互通、互相导流，打破自由职业的孤岛感",
+            "xrayNote": "真实感受：找几个同频的独立创业伙伴定期复盘，能少踩一半坑",
+            "stanceWeight": "bridge",
+            "previewSceneTag": "train-sunset",
+            "hoverWhisper": "一个人走得快，三五个靠谱同行能让你走得又稳又远。",
+            "hoverMood": "soften",
+            "stampDelta": {
+              "savings": 6,
+              "passion": 12,
+              "timeline": 8,
+              "fallback": 12
+            },
+            "citedEventId": "startup-vs-stable-ev-09"
+          }
+        ]
+      }
+    },
+    {
+      "pageIndex": 3,
+      "id": "page-4",
+      "stage": "之后",
+      "title": "第四幕 · 第五年的工作主权与松弛日常",
+      "cardKind": "aftermath",
+      "sceneTag": "ending-morning",
+      "narrative": "第五年的上午十点，阳光照进书房。无论是经营着自己的小而美事业，还是在平台里进退自如，你都已经把人生的主动权牢牢拿回了自己手里。",
+      "kanshanComment": "打工和创业都不是目的，能按自己喜欢的节奏体面赚钱，才是终极答案。",
+      "citedEventIds": [
+        "startup-vs-stable-ev-07",
+        "startup-vs-stable-ev-24",
+        "startup-vs-stable-ev-17"
+      ],
+      "citedEvents": [
+        {
+          "eventId": "startup-vs-stable-ev-07",
+          "contentId": "8971975315147586690",
+          "sourceUrl": "https://zhuanlan.zhihu.com/p/1986807520476550527",
+          "questionTitle": "5年裸辞失败,转身套现$8,000,000:一个独立开发者从“闭门造车”到“商业闭环”的深层复盘",
+          "authorName": "木卫一",
+          "authorBadge": "为摸鱼健康工作50年（牛马版）",
+          "votes": 102,
+          "stage": "第1年",
+          "stance": "mixed",
+          "sentiment": "neutral",
+          "kind": "opinion",
+          "title": "Tibo 认为既然有…",
+          "quote": "Tibo 认为，既然有 90% 的失败率，那么缩短单次实验周期就是唯一的胜率算法。",
+          "yearBucket": "y1",
+          "geneAffinity": [
+            "endurance"
+          ]
+        },
+        {
+          "eventId": "startup-vs-stable-ev-24",
+          "contentId": "8208734334943407217",
+          "sourceUrl": "https://zhuanlan.zhihu.com/p/2061961616682438962",
+          "questionTitle": "不上班月入过万,靠5份收入养活自己,适合普通人的搞钱副业",
+          "authorName": "自律的浅浅",
+          "authorBadge": "成长干货|文案分享|好物分享",
+          "votes": 8,
+          "stage": "之后",
+          "stance": "go",
+          "sentiment": "neutral",
+          "kind": "experience",
+          "title": "浅浅从2024年8月…",
+          "quote": "浅浅从2024年8月份开始，基本上每个月自媒体平均收入都有过万，所以我才敢说自己月入过万。",
+          "yearBucket": "y5",
+          "geneAffinity": [
+            "leap"
+          ]
+        },
+        {
+          "eventId": "startup-vs-stable-ev-17",
+          "contentId": "7849814885536080080",
+          "sourceUrl": "https://www.zhihu.com/question/1937464771885634197/answer/1938155119582639205",
+          "questionTitle": "96年,存款40个,4月裸辞后,失业到现在,怎么办?",
+          "authorName": "童先生",
+          "authorBadge": "新知答主",
+          "votes": 26,
+          "stage": "之后",
+          "stance": "go",
+          "sentiment": "neutral",
+          "kind": "experience",
+          "title": "而且4月裸辞到现在也…",
+          "quote": "而且4月裸辞到现在，也就4个月的时间，中途还出去旅游了休息2个月，等于实际只找了2个月的工作。",
+          "yearBucket": "y5",
+          "geneAffinity": [
+            "leap"
+          ]
+        }
+      ],
+      "choices": [
+        {
+          "id": "p4-go",
+          "label": "继续打磨自己的独立品牌与作品，享受创造的自由",
+          "subtext": "把每一天过成自己说了算的样子",
+          "stance": "go",
+          "stampDelta": {
+            "savings": 12,
+            "passion": 16,
+            "timeline": 10,
+            "fallback": 12
+          },
+          "consequence": "你的名字本身，已经成了最好的名片。",
+          "kanshanRoast": "活成一家『一人上市公司』，太酷了！",
+          "roastMood": "soften",
+          "nextSceneTag": "morning-window",
+          "citedEventIds": [
+            "startup-vs-stable-ev-17",
+            "startup-vs-stable-ev-24"
+          ]
+        },
+        {
+          "id": "p4-stay",
+          "label": "守好现金流与生活边界，把更多时间留给热爱与家人",
+          "subtext": "不卷排场，只过好自己的小日子",
+          "stance": "stay",
+          "stampDelta": {
+            "savings": 14,
+            "passion": 10,
+            "timeline": 10,
+            "fallback": 14
+          },
+          "consequence": "你合上账本，泡了杯热茶，窗外风清日暖。",
+          "kanshanRoast": "钱够花、心不慌、时间归自己，这就是顶配人生。",
+          "roastMood": "soften",
+          "nextSceneTag": "morning-window",
+          "citedEventIds": [
+            "startup-vs-stable-ev-27",
+            "startup-vs-stable-ev-32"
+          ]
+        }
+      ],
+      "slips": [
+        {
+          "id": "startup-vs-stable-p4-s1",
+          "tag": "心气筹码",
+          "label": "把赚钱和自我实现拧成长期热爱",
+          "surfacePromise": "做自己愿意做十年的事",
+          "xrayNote": "五年复盘：只有不消耗热情的模式，才能跑成长期复利",
+          "stanceWeight": "go",
+          "previewSceneTag": "morning-window",
+          "hoverWhisper": "能干十年不腻还能赚钱，这才是真自由。",
+          "hoverMood": "soften",
+          "stampDelta": {
+            "savings": 8,
+            "passion": 14,
+            "timeline": 10,
+            "fallback": 10
+          },
+          "citedEventId": "startup-vs-stable-ev-31"
+        },
+        {
+          "id": "startup-vs-stable-p4-s2",
+          "tag": "底气筹码",
+          "label": "筑牢多元收入与抗周期压舱石",
+          "surfacePromise": "不把命运押在单一雇主或单一客户身上",
+          "xrayNote": "财务共识：真正的铁饭碗是随时能创造价值的能力",
+          "stanceWeight": "stay",
+          "previewSceneTag": "night-desk",
+          "hoverWhisper": "东方不亮西方亮，永远不把鸡蛋放一个篮子里。",
+          "hoverMood": "sip-tea",
+          "stampDelta": {
+            "savings": 14,
+            "passion": 6,
+            "timeline": 10,
+            "fallback": 14
+          },
+          "citedEventId": "startup-vs-stable-ev-45"
+        },
+        {
+          "id": "startup-vs-stable-p4-s3",
+          "tag": "退路筹码",
+          "label": "保持对市场的敬畏与终身学习",
+          "surfacePromise": "随时顺应周期调整舵向",
+          "xrayNote": "终章寄语：无论打工还是单干，清醒算账的人永远立于不败之地",
+          "stanceWeight": "bridge",
+          "previewSceneTag": "train-sunset",
+          "hoverWhisper": "风大就收帆，风顺就起航，船长干得不错。",
+          "hoverMood": "soften",
+          "stampDelta": {
+            "savings": 8,
+            "passion": 10,
+            "timeline": 10,
+            "fallback": 12
+          },
+          "citedEventId": "startup-vs-stable-ev-12"
+        }
+      ],
+      "stayBranch": {
+        "title": "第四幕 · 进退自如的第五年",
+        "sceneTag": "ending-morning",
+        "narrative": "第五年，你看着自己稳步增长的资产账户和多元收入来源，再也没有当年坐在格子间里的那种窒息感。原来安全感不是换个标签给的，是自己一砖一瓦建起来的。",
+        "kanshanComment": "手里有退路的人，走到哪都是自由身。",
+        "citedEventIds": [
+          "startup-vs-stable-ev-32",
+          "startup-vs-stable-ev-25",
+          "startup-vs-stable-ev-08"
+        ],
+        "citedEvents": [
+          {
+            "eventId": "startup-vs-stable-ev-32",
+            "contentId": "6132215173524165626",
+            "sourceUrl": "https://zhuanlan.zhihu.com/p/2097378892315206473",
+            "questionTitle": "亲试:别把全职自媒体,当成裸辞后的退路",
+            "authorName": "小王今天进步了嘛",
+            "authorBadge": "已婚未育找不到工作的小王，想躺平却躺不平。 在知乎聊聊我的个人经历以及…",
+            "votes": 3,
+            "stage": "第2-3年",
+            "stance": "stay",
+            "sentiment": "negative",
+            "kind": "experience",
+            "title": "但等我真正做自媒体的…",
+            "quote": "但等我真正做自媒体的时候，却发现真的很难。",
+            "yearBucket": "y3",
+            "geneAffinity": [
+              "anchor",
+              "regret"
+            ]
+          },
+          {
+            "eventId": "startup-vs-stable-ev-25",
+            "contentId": "8785986631451258062",
+            "sourceUrl": "https://zhuanlan.zhihu.com/p/1992184246266257475",
+            "questionTitle": "去大厂当螺丝钉,还是去小厂做\"全能战士\"?",
+            "authorName": "wjjj",
+            "authorBadge": "知乎亲历答主",
+            "votes": 8,
+            "stage": "之后",
+            "stance": "mixed",
+            "sentiment": "neutral",
+            "kind": "experience",
+            "title": "现在想想这逻辑就很离…",
+            "quote": "现在想想，这逻辑就很离谱，其实一个月多个2,3千的，一年也多不了多少，捡了芝麻丢了西瓜。",
+            "yearBucket": "y5",
+            "geneAffinity": [
+              "endurance"
+            ]
+          },
+          {
+            "eventId": "startup-vs-stable-ev-08",
+            "contentId": "3966452720623564129",
+            "sourceUrl": "https://zhuanlan.zhihu.com/p/41944408",
+            "questionTitle": "自由职业生存现状:每天都很焦虑,但不想回去上班",
+            "authorName": "林安的会客厅",
+            "authorBadge": "给予抵抗的方式：沉默 缓慢 独处",
+            "votes": 89,
+            "stage": "毕业/结局",
+            "stance": "go",
+            "sentiment": "positive",
+            "kind": "opinion",
+            "title": "在上文的样本数据中可…",
+            "quote": "在上文的样本数据中，可以看出在此次参与调查的自由职业人群中，30岁以下的年轻人占77%，也就是本科毕业8年以内的人。",
+            "yearBucket": "y5",
+            "geneAffinity": [
+              "leap",
+              "endurance"
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "id": "p4-sb-go",
+            "label": "正式启动筹备已久的独立项目，轻装上阵",
+            "subtext": "带着五年积累的势能，稳稳起飞",
+            "stance": "go",
+            "stampDelta": {
+              "savings": 10,
+              "passion": 16,
+              "timeline": 8,
+              "fallback": 12
+            },
+            "consequence": "这一次出发，你的底气比五年前厚了十倍。",
+            "kanshanRoast": "厚积薄发的出发，胜率拉满！",
+            "roastMood": "soften",
+            "nextSceneTag": "train-sunset",
+            "citedEventIds": [
+              "startup-vs-stable-ev-17",
+              "startup-vs-stable-ev-24"
+            ]
+          },
+          {
+            "id": "p4-sb-stay",
+            "label": "继续享受双引擎带来的从容与丰盛",
+            "subtext": "稳中求进，自在由心",
+            "stance": "stay",
+            "stampDelta": {
+              "savings": 16,
+              "passion": 10,
+              "timeline": 10,
+              "fallback": 14
+            },
+            "consequence": "你在安稳和自由之间，走出了最舒服的步频。",
+            "kanshanRoast": "不盲从任何鸡血，只过适合自己的日子，聪明。",
+            "roastMood": "soften",
+            "nextSceneTag": "morning-window",
+            "citedEventIds": [
+              "startup-vs-stable-ev-27",
+              "startup-vs-stable-ev-32"
+            ]
+          }
+        ],
+        "slips": [
+          {
+            "id": "startup-vs-stable-p4-sb-s1",
+            "tag": "心气筹码",
+            "label": "把赚钱和自我实现拧成长期热爱",
+            "surfacePromise": "做自己愿意做十年的事",
+            "xrayNote": "五年复盘：只有不消耗热情的模式，才能跑成长期复利",
+            "stanceWeight": "go",
+            "previewSceneTag": "morning-window",
+            "hoverWhisper": "能干十年不腻还能赚钱，这才是真自由。",
+            "hoverMood": "soften",
+            "stampDelta": {
+              "savings": 8,
+              "passion": 14,
+              "timeline": 10,
+              "fallback": 10
+            },
+            "citedEventId": "startup-vs-stable-ev-31"
+          },
+          {
+            "id": "startup-vs-stable-p4-sb-s2",
+            "tag": "底气筹码",
+            "label": "筑牢多元收入与抗周期压舱石",
+            "surfacePromise": "不把命运押在单一雇主或单一客户身上",
+            "xrayNote": "财务共识：真正的铁饭碗是随时能创造价值的能力",
+            "stanceWeight": "stay",
+            "previewSceneTag": "night-desk",
+            "hoverWhisper": "东方不亮西方亮，永远不把鸡蛋放一个篮子里。",
+            "hoverMood": "sip-tea",
+            "stampDelta": {
+              "savings": 14,
+              "passion": 6,
+              "timeline": 10,
+              "fallback": 14
+            },
+            "citedEventId": "startup-vs-stable-ev-45"
+          },
+          {
+            "id": "startup-vs-stable-p4-sb-s3",
+            "tag": "退路筹码",
+            "label": "保持对市场的敬畏与终身学习",
+            "surfacePromise": "随时顺应周期调整舵向",
+            "xrayNote": "终章寄语：无论打工还是单干，清醒算账的人永远立于不败之地",
+            "stanceWeight": "bridge",
+            "previewSceneTag": "train-sunset",
+            "hoverWhisper": "风大就收帆，风顺就起航，船长干得不错。",
+            "hoverMood": "soften",
+            "stampDelta": {
+              "savings": 8,
+              "passion": 10,
+              "timeline": 10,
+              "fallback": 12
+            },
+            "citedEventId": "startup-vs-stable-ev-12"
+          }
+        ]
+      }
+    }
+  ],
+  "endings": [
+    {
+      "id": "ending-go",
+      "stance": "go",
+      "title": "赎回时间的一人船长",
+      "subtitle": "你熬过了获客寒冬，把独立单干跑成了高净利的小而美系统",
+      "narrative": "你没有被自由的幻觉冲昏头脑，也没有在空窗期的焦虑里放弃。通过产品化、严控现金流和极致交付，你真正拿回了自己的时间主权和定价权。",
+      "kanshanNote": "敢跳出格子间又能管好现金流的人，配得上这份舒展的自由。",
+      "matchRule": {
+        "minGoChoices": 3,
+        "maxGoChoices": 4
+      },
+      "sceneTag": "ending-morning",
+      "closingQuoteEventId": "startup-vs-stable-ev-01",
+      "citedEventIds": [
+        "startup-vs-stable-ev-01",
+        "startup-vs-stable-ev-21"
+      ],
+      "citedEvents": [
+        {
+          "eventId": "startup-vs-stable-ev-01",
+          "contentId": "4178961366282768500",
+          "sourceUrl": "https://zhuanlan.zhihu.com/p/696388156",
+          "questionTitle": "离开大厂创业一年,从未受过这么大的打击!",
+          "authorName": "程序员鱼皮",
+          "authorBadge": "开源项目《ai-guide》 作者",
+          "votes": 1864,
+          "stage": "决定前",
+          "stance": "go",
+          "sentiment": "neutral",
+          "kind": "experience",
+          "title": "时间过得真快呀转眼间…",
+          "quote": "时间过得真快呀，转眼间我从腾讯出来、自主创业竟然已经整整一年了！",
+          "yearBucket": "y0",
+          "geneAffinity": [
+            "leap"
+          ]
+        },
+        {
+          "eventId": "startup-vs-stable-ev-21",
+          "contentId": "6901818913259366391",
+          "sourceUrl": "https://www.zhihu.com/question/12829679694/answer/2102090505836351585",
+          "questionTitle": "为什么近些年「自由职业者」越来越多,但许多人最终又选择回归职场?",
+          "authorName": "知识重构者",
+          "authorBadge": "伊利诺伊大学香槟分校 图书馆与信息科学硕士",
+          "votes": 14,
+          "stage": "之后",
+          "stance": "mixed",
+          "sentiment": "neutral",
+          "kind": "experience",
+          "title": "从最初一个月200多…",
+          "quote": "从最初一个月200多元（2026年5月），到现在一个月只剩下7元（2026年9月）。",
+          "yearBucket": "y5",
+          "geneAffinity": [
+            "endurance"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ending-mixed",
+      "stance": "mixed",
+      "title": "双引擎驱动的稳健破局者",
+      "subtitle": "你用大平台发薪水孵化副业，进退自如零恐慌",
+      "narrative": "你拒绝了盲目裸辞的豪赌，也不甘心只靠单一工资单过活。靠着副业验证与平台资源的双轮驱动，你以最低的试错成本走出了最抗风浪的曲线。",
+      "kanshanNote": "既拿稳了月薪安全网，又攒出了自己的第二曲线，这手牌打得太漂亮。",
+      "matchRule": {
+        "minGoChoices": 2,
+        "maxGoChoices": 2
+      },
+      "sceneTag": "library-lamp",
+      "closingQuoteEventId": "startup-vs-stable-ev-02",
+      "citedEventIds": [
+        "startup-vs-stable-ev-02",
+        "startup-vs-stable-ev-22"
+      ],
+      "citedEvents": [
+        {
+          "eventId": "startup-vs-stable-ev-02",
+          "contentId": "6868982325859939388",
+          "sourceUrl": "https://www.zhihu.com/question/1928031858928646088/answer/1962839151360583588",
+          "questionTitle": "如何评价勇哥说餐饮?",
+          "authorName": "MACHSPEED",
+          "authorBadge": "知乎亲历答主",
+          "votes": 865,
+          "stage": "之后",
+          "stance": "stay",
+          "sentiment": "neutral",
+          "kind": "opinion",
+          "title": "不过类似6天赔光90…",
+          "quote": "不过类似6天赔光90万这种人形负债，也是合理的。",
+          "yearBucket": "y5",
+          "geneAffinity": [
+            "anchor"
+          ]
+        },
+        {
+          "eventId": "startup-vs-stable-ev-22",
+          "contentId": "-2040402707026560070",
+          "sourceUrl": "https://zhuanlan.zhihu.com/p/2054246221791901650",
+          "questionTitle": "2026 年就业环境下,普通人到底要不要裸辞?",
+          "authorName": "十二",
+          "authorBadge": "山高自由客行路，水深自有渡船人",
+          "votes": 13,
+          "stage": "之后",
+          "stance": "stay",
+          "sentiment": "neutral",
+          "kind": "opinion",
+          "title": "如果你裸辞后空窗两三…",
+          "quote": "如果你裸辞后空窗两三个月，再找工作议价权会大幅下跌，很难拿到满意薪资。",
+          "yearBucket": "y5",
+          "geneAffinity": [
+            "anchor"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ending-stay",
+      "stance": "stay",
+      "title": "大平台里的清醒资本家",
+      "subtitle": "你算清了创业的隐性成本，用平台杠杆稳稳攒下了丰厚家底",
+      "narrative": "你没有被朋友圈的自由职业滤镜蛊惑，而是冷静评估了自己的风险偏好与现金流底线。在大平台里深耕核心能力、高效储蓄，照样活出了随时能说不的体面。",
+      "kanshanNote": "打工不丢人，能借大平台攒够自己一辈子底气的人，才是真正的聪明人。",
+      "matchRule": {
+        "minGoChoices": 0,
+        "maxGoChoices": 1
+      },
+      "sceneTag": "office-rain",
+      "closingQuoteEventId": "startup-vs-stable-ev-15",
+      "citedEventIds": [
+        "startup-vs-stable-ev-15",
+        "startup-vs-stable-ev-23"
+      ],
+      "citedEvents": [
+        {
+          "eventId": "startup-vs-stable-ev-15",
+          "contentId": "2602738904056338131",
+          "sourceUrl": "https://www.zhihu.com/question/6382329611/answer/2096174371173937645",
+          "questionTitle": "如果你有300万存款,你敢辞职躺平吗?",
+          "authorName": "表演式加班",
+          "authorBadge": "36 岁职场老炮｜看透职场人情世故 帮你躲开职场暗坑，拆解实用高效工作…",
+          "votes": 48,
+          "stage": "毕业/结局",
+          "stance": "stay",
+          "sentiment": "negative",
+          "kind": "opinion",
+          "title": "手里握着300万却看…",
+          "quote": "手里握着300万，却看着数字不断缩水，这种确定性的衰败，会不断的滋生焦虑。",
+          "yearBucket": "y5",
+          "geneAffinity": [
+            "anchor",
+            "regret"
+          ]
+        },
+        {
+          "eventId": "startup-vs-stable-ev-23",
+          "contentId": "7109336214402525299",
+          "sourceUrl": "https://zhuanlan.zhihu.com/p/2100871939329992530",
+          "questionTitle": "11.3",
+          "authorName": "懂懂不懂",
+          "authorBadge": "知乎亲历答主",
+          "votes": 10,
+          "stage": "第2-3年",
+          "stance": "mixed",
+          "sentiment": "neutral",
+          "kind": "opinion",
+          "title": "当他看到给出2000…",
+          "quote": "当他看到给出2000元的月薪时，他觉得是奇耻大辱。",
+          "yearBucket": "y3",
+          "geneAffinity": [
+            "endurance"
+          ]
+        }
+      ]
+    }
+  ],
+  "parallelEcho": {
+    "title": "殊途 · 同归：真正的自由，是手握随时说不的底气",
+    "insight": "一个走出工位在市场风浪里练出定价权，一个留在平台用副业与储蓄筑起护城河——五年后回头看，打工和单干都只是手段，活得体面且有选择权才是答案。",
+    "kanshanGentleLine": "别为逃避上班而裸辞，也别因害怕风险而放弃探索；算清现金流，你走哪边都能立得住。",
+    "goEventId": "startup-vs-stable-ev-01",
+    "stayEventId": "startup-vs-stable-ev-02"
+  }
+}

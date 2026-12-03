@@ -1,45 +1,47 @@
 {
   "id": "pivot-to-ai",
-  "tier": "showcase",
-  "playable": false,
+  "tier": "light",
+  "playable": true,
   "title": "传统行业 / 零基础转行做 AI",
-  "subtitle": "风口红利还是焦虑收割？普通人转 AI 的真实落地路径",
+  "subtitle": "算法热潮与现实门槛之间，半路跨行者的真实账本",
   "tags": [
-    "跨界转行",
-    "人工智能",
-    "大模型",
-    "职业转型"
+    "跨行转岗",
+    "AI浪潮",
+    "学习成本",
+    "职业重塑"
   ],
   "keywords": [
     "转行",
     "AI",
-    "人工智能",
     "大模型",
-    "零基础",
-    "传统行业",
     "算法",
-    "应用开发"
-  ],
-  "sampleDilemmas": [
-    "传统工科工作三年，现在自学大模型应用转行AI还来得及吗？",
-    "零基础报班转AI是真有机会，还是培训机构的焦虑收割？"
+    "提示词",
+    "Agent",
+    "传统行业",
+    "零基础",
+    "转型",
+    "程序员",
+    "人工智能"
   ],
   "stances": {
-    "go": "躬身入局派 · 切入AI工程与行业落地完成转型",
-    "stay": "守正赋能派 · 把AI当作深耕原行业的放大器",
-    "mixed": "渐进试水派 · 边在岗做AI项目验证反馈再跨界"
+    "go": "跨界入局派 · 借 AI 应用浪潮打破原有行业天花板",
+    "stay": "本行深耕派 · 警惕伪风口与培训坑，先用 AI 给主业提效",
+    "mixed": "复合嫁接派 · 不裸辞硬转，把 AI 变成老本行的杠杆"
   },
-  "initialStamps": {
-    "savings": 3,
-    "passion": 4,
-    "timeline": 3,
-    "fallback": 3
-  },
-  "coverScene": "campus-dusk",
+  "coverScene": "library-lamp",
   "sceneTags": [
-    "campus-dusk",
     "library-lamp",
     "office-rain",
+    "campus-dusk",
+    "crossroad-mist",
     "ending-morning"
-  ]
+  ],
+  "sampleDilemmas": [
+    "传统制造业干了五年工资见顶，想零基础转行做 AI 应用开发，现在入场还来得及吗？",
+    "文科背景每天用大模型提效，要不要辞职报班全面转向 AI 产品经理？",
+    "看着身边人都去卷大模型，我是守住本行深耕，还是趁早跨界蹭上这波浪潮？"
+  ],
+  "corpusCount": 281,
+  "eventCount": 61,
+  "generatedAt": "2026-12-03T14:24:26.176Z"
 }

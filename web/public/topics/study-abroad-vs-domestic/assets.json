@@ -1,0 +1,109 @@
+{
+  "topicId": "study-abroad-vs-domestic",
+  "paperTexture": "art/paper-texture.png",
+  "characterAsset": "art/liukanshan-placeholder.svg",
+  "cover": "train-sunset",
+  "pages": [
+    "crossroad-mist",
+    "campus-dusk",
+    "office-rain",
+    "ending-morning"
+  ],
+  "endings": {
+    "ending-go": "campus-dusk",
+    "ending-mixed": "train-sunset",
+    "ending-stay": "ending-morning"
+  },
+  "flowClips": {
+    "cover-ginkgo": "/flow/cover-ginkgo.mp4",
+    "office-rain": "/flow/office-rain.mp4",
+    "ending-morning": "/flow/ending-morning.mp4"
+  },
+  "coverBinding": {
+    "sceneTag": "train-sunset",
+    "path": "art/train-sunset.jpg",
+    "stillPath": "art/train-sunset.jpg",
+    "flowVideoPath": null,
+    "dominantTint": "#C87A63",
+    "paletteTint": "#C87A63",
+    "alt": "暮色列车窗外掠过的水彩晚霞与远山"
+  },
+  "pageBindings": [
+    {
+      "pageId": "page-1",
+      "pageIndex": 0,
+      "sceneTag": "crossroad-mist",
+      "path": "art/crossroad-mist.jpg",
+      "stillPath": "art/crossroad-mist.jpg",
+      "flowVideoPath": null,
+      "dominantTint": "#8AA1B4",
+      "paletteTint": "#8AA1B4",
+      "alt": "薄雾十字路口亮起的一盏暖黄街灯"
+    },
+    {
+      "pageId": "page-2",
+      "pageIndex": 1,
+      "sceneTag": "campus-dusk",
+      "path": "art/campus-dusk.jpg",
+      "stillPath": "art/campus-dusk.jpg",
+      "flowVideoPath": null,
+      "dominantTint": "#C67B61",
+      "paletteTint": "#D9A441",
+      "alt": "黄昏校园林荫道与亮起暖灯的实验室长桌"
+    },
+    {
+      "pageId": "page-3",
+      "pageIndex": 2,
+      "sceneTag": "office-rain",
+      "path": "art/office-rain.jpg",
+      "stillPath": "art/office-rain.jpg",
+      "flowVideoPath": "flow/office-rain.mp4",
+      "flowClipPath": "flow/office-rain.mp4",
+      "dominantTint": "#56708E",
+      "paletteTint": "#6E8CA0",
+      "alt": "深夜写字楼玻璃窗上的雨丝与城市灯火散景"
+    },
+    {
+      "pageId": "page-4",
+      "pageIndex": 3,
+      "sceneTag": "ending-morning",
+      "path": "art/ending-morning.jpg",
+      "stillPath": "art/ending-morning.jpg",
+      "flowVideoPath": "flow/ending-morning.mp4",
+      "flowClipPath": "flow/ending-morning.mp4",
+      "dominantTint": "#D9A441",
+      "paletteTint": "#D9A441",
+      "alt": "清晨阳光洒在木桌与合上的水彩笔记本上"
+    }
+  ],
+  "endingBindings": {
+    "ending-go": {
+      "sceneTag": "campus-dusk",
+      "path": "art/campus-dusk.jpg",
+      "stillPath": "art/campus-dusk.jpg",
+      "flowVideoPath": null,
+      "dominantTint": "#C67B61",
+      "paletteTint": "#D9A441",
+      "alt": "黄昏校园林荫道与亮起暖灯的实验室长桌"
+    },
+    "ending-mixed": {
+      "sceneTag": "train-sunset",
+      "path": "art/train-sunset.jpg",
+      "stillPath": "art/train-sunset.jpg",
+      "flowVideoPath": null,
+      "dominantTint": "#C87A63",
+      "paletteTint": "#C87A63",
+      "alt": "暮色列车窗外掠过的水彩晚霞与远山"
+    },
+    "ending-stay": {
+      "sceneTag": "ending-morning",
+      "path": "art/ending-morning.jpg",
+      "stillPath": "art/ending-morning.jpg",
+      "flowVideoPath": "flow/ending-morning.mp4",
+      "flowClipPath": "flow/ending-morning.mp4",
+      "dominantTint": "#D9A441",
+      "paletteTint": "#D9A441",
+      "alt": "清晨阳光洒在木桌与合上的水彩笔记本上"
+    }
+  }
+}

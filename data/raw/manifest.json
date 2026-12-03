@@ -1,35 +1,54 @@
 {
-  "fetchedAt": "2026-12-01T14:59:19.511Z",
+  "fetchedAt": "2026-12-03T11:50:33.385Z",
+  "totalUniqueItems": 2323,
   "topics": [
     {
       "topicId": "bigtech-to-phd",
       "title": "大厂裸辞读博",
-      "count": 19,
+      "count": 282,
       "file": "data/raw/bigtech-to-phd.json"
     },
     {
+      "topicId": "tier1-vs-hometown",
+      "title": "留一线（北上广深）vs 回老家",
+      "count": 308,
+      "file": "data/raw/tier1-vs-hometown.json"
+    },
+    {
       "topicId": "civil-service-vs-private",
-      "title": "应届考公 vs 进私企",
-      "count": 20,
+      "title": "应届考公 / 进体制 vs 进私企大厂",
+      "count": 307,
       "file": "data/raw/civil-service-vs-private.json"
     },
     {
       "topicId": "pivot-to-ai",
       "title": "传统行业 / 零基础转行做 AI",
-      "count": 20,
+      "count": 281,
       "file": "data/raw/pivot-to-ai.json"
-    },
-    {
-      "topicId": "tier1-vs-hometown",
-      "title": "留一线（北上广深）vs 回老家",
-      "count": 20,
-      "file": "data/raw/tier1-vs-hometown.json"
     },
     {
       "topicId": "study-abroad-vs-domestic",
       "title": "出国留学 vs 国内读研 / 直接工作",
-      "count": 20,
+      "count": 297,
       "file": "data/raw/study-abroad-vs-domestic.json"
+    },
+    {
+      "topicId": "love-vs-career",
+      "title": "为爱奔赴异地 vs 留守自己的事业",
+      "count": 292,
+      "file": "data/raw/love-vs-career.json"
+    },
+    {
+      "topicId": "startup-vs-stable",
+      "title": "裸辞创业 / 自由职业 vs 留大公司打工",
+      "count": 276,
+      "file": "data/raw/startup-vs-stable.json"
+    },
+    {
+      "topicId": "marriage-vs-single",
+      "title": "30 岁步入婚姻 vs 享受高质量独身",
+      "count": 280,
+      "file": "data/raw/marriage-vs-single.json"
     }
   ]
 }

@@ -1,0 +1,1186 @@
+{
+  "topicId": "pivot-to-ai",
+  "generatedAt": "2026-12-03T14:24:26.183Z",
+  "extractionStats": {
+    "rawExtractedTotal": 61,
+    "rawGatePassed": 61,
+    "shippedEventsCount": 61
+  },
+  "events": [
+    {
+      "eventId": "pivot-to-ai-ev-01",
+      "contentId": "8146104268619025918",
+      "sourceUrl": "https://www.zhihu.com/question/2004938442837092198/answer/2081047107495114524",
+      "questionTitle": "你看好超级个体,一人公司(OPC)吗?为什么?",
+      "authorName": "迷宝不迷糊",
+      "authorBadge": "电子游戏行业 从业人员",
+      "votes": 489,
+      "stage": "第1年",
+      "stance": "mixed",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "前阵子一个校友联系我…",
+      "quote": "前阵子一个校友联系我，让我帮忙支持某日护大厂的员工嘉年华活动。",
+      "yearBucket": "y1",
+      "geneAffinity": [
+        "endurance"
+      ]
+    },
+    {
+      "eventId": "pivot-to-ai-ev-02",
+      "contentId": "-4761686372096479571",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/1915522230047188150",
+      "questionTitle": "6000字长文:一份来自2025届的大模型/搜广推秋招经验总结",
+      "authorName": "Cyril-KI",
+      "authorBadge": "Hungry And Humble",
+      "votes": 357,
+      "stage": "之后",
+      "stance": "mixed",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "我硕士研究方向偏GN…",
+      "quote": "我硕士研究方向偏GNN，也以一作身份发表了多篇A和一篇B。",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "endurance"
+      ]
+    },
+    {
+      "eventId": "pivot-to-ai-ev-03",
+      "contentId": "-1414606878967784355",
+      "sourceUrl": "https://www.zhihu.com/question/1912733764003537711/answer/1945531086986773428",
+      "questionTitle": "现在大厂大模型岗位卡本科学历严重么?",
+      "authorName": "CodeCrafter",
+      "authorBadge": "一个朴实的技术人",
+      "votes": 255,
+      "stage": "决定前",
+      "stance": "go",
+      "sentiment": "neutral",
+      "kind": "opinion",
+      "title": "大厂大模型薪资一般是…",
+      "quote": "大厂大模型薪资一般是市场顶的，候选人里硕士比例经常超过80%。",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "leap"
+      ]
+    },
+    {
+      "eventId": "pivot-to-ai-ev-04",
+      "contentId": "-4616094654279556177",
+      "sourceUrl": "https://www.zhihu.com/question/265041005/answer/2020629392863293877",
+      "questionTitle": "非计算机专业学生如何转行 AI,并找到算法 offer?",
+      "authorName": "啦啦啦啦",
+      "authorBadge": "广西大学 机械硕士",
+      "votes": 249,
+      "stage": "毕业/结局",
+      "stance": "mixed",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "那个阶段我真的怀疑过…",
+      "quote": "那个阶段我真的怀疑过自己，是不是就不是学AI的料？",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "endurance"
+      ]
+    },
+    {
+      "eventId": "pivot-to-ai-ev-05",
+      "contentId": "-3648986349848350628",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/2017248432310417070",
+      "questionTitle": "拿下AI Agent 工程师高薪岗,从模型调用到商业项目落地,完整路线一次讲清～",
+      "authorName": "AI技能研究所",
+      "authorBadge": "已认证机构号",
+      "votes": 200,
+      "stage": "毕业/结局",
+      "stance": "mixed",
+      "sentiment": "neutral",
+      "kind": "opinion",
+      "title": "你会发现公司问的越来…",
+      "quote": "你会发现公司问的越来越少是“你会不会训练模型”，问的越来越多的反而是",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "endurance"
+      ]
+    },
+    {
+      "eventId": "pivot-to-ai-ev-06",
+      "contentId": "-2236703898121043720",
+      "sourceUrl": "https://www.zhihu.com/question/15608452195/answer/2009700909702223410",
+      "questionTitle": "985硕只为了就业,纯语言大模型LLM、多模态大模型、生成式模型AIGC选那条路好?",
+      "authorName": "笙囧同学",
+      "authorBadge": "中国科学院大学 计算机技术硕士在读",
+      "votes": 195,
+      "stage": "之后",
+      "stance": "go",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "谁在招 几乎所有大中…",
+      "quote": "谁在招： 几乎所有大中型公司都在招，因为现在每个公司都想把大模型接入自己的业务",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "leap"
+      ]
+    },
+    {
+      "eventId": "pivot-to-ai-ev-07",
+      "contentId": "527567383054468671",
+      "sourceUrl": "https://www.zhihu.com/question/2103087123729487210/answer/2103646445731690000",
+      "questionTitle": "传统影视人转做 AI 是种什么体验?最难跨过去的是哪一关?",
+      "authorName": "剑桥折刀",
+      "authorBadge": "编剧话题下的优秀答主",
+      "votes": 76,
+      "stage": "毕业/结局",
+      "stance": "mixed",
+      "sentiment": "neutral",
+      "kind": "opinion",
+      "title": "让他重新拾起创作者虚…",
+      "quote": "让他重新拾起创作者虚怀若谷的状态，这个就洗掉80%的人。",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "endurance"
+      ]
+    },
+    {
+      "eventId": "pivot-to-ai-ev-08",
+      "contentId": "1710178215567005992",
+      "sourceUrl": "https://www.zhihu.com/question/651408997/answer/2108254536653599022",
+      "questionTitle": "现在的AI这么火,有什么副业项目是可以利用AI来赚钱的吗?",
+      "authorName": "会飞的胖哒君",
+      "authorBadge": "公众号【胖哒小屋】，原创音乐人，新媒体行业从业者。 如果世界太危险，只…",
+      "votes": 73,
+      "stage": "第1年",
+      "stance": "go",
+      "sentiment": "neutral",
+      "kind": "opinion",
+      "title": "那胖哒作为一个有5年…",
+      "quote": "那胖哒作为一个有5年副业经验的人，尝试过的副业少数也有十几种了。",
+      "yearBucket": "y1",
+      "geneAffinity": [
+        "leap"
+      ]
+    },
+    {
+      "eventId": "pivot-to-ai-ev-09",
+      "contentId": "6160420609104263563",
+      "sourceUrl": "https://www.zhihu.com/question/657489364/answer/2021247882859159841",
+      "questionTitle": "大厂算法岗难进吗?",
+      "authorName": "学习使我快乐",
+      "authorBadge": "知乎亲历答主",
+      "votes": 69,
+      "stage": "第1年",
+      "stance": "go",
+      "sentiment": "neutral",
+      "kind": "opinion",
+      "title": "・简历筛选80% 简…",
+      "quote": "・简历筛选：80% 简历直接被筛，非 985 / 头部 211 硕士、无顶会 / 大厂实习，基本无面试机会。",
+      "yearBucket": "y1",
+      "geneAffinity": [
+        "leap"
+      ]
+    },
+    {
+      "eventId": "pivot-to-ai-ev-10",
+      "contentId": "4478561759628970277",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/1996553751302001038",
+      "questionTitle": "普通人用AI做副业,一个月能赚多少?35个粉丝变现3875元实例全流程步骤,可抄作业!",
+      "authorName": "田中水滴",
+      "authorBadge": "互联网人性玩家，公众号：田子曾",
+      "votes": 58,
+      "stage": "第1年",
+      "stance": "go",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "我这个号35个粉丝用…",
+      "quote": "我这个号35个粉丝，用AI做小红书已经变现3875元，就是当做一个副业做，投入的时间精力不多。",
+      "yearBucket": "y1",
+      "geneAffinity": [
+        "leap"
+      ]
+    },
+    {
+      "eventId": "pivot-to-ai-ev-11",
+      "contentId": "7375959319368708192",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/2061227097750820286",
+      "questionTitle": "2026年程序员转型Agent工程师 已上岸-完整经验分享",
+      "authorName": "牵手就能做朋友",
+      "authorBadge": "从事互联网IT行业 10年前端程序员，还有头发 佛系分享",
+      "votes": 55,
+      "stage": "之后",
+      "stance": "mixed",
+      "sentiment": "neutral",
+      "kind": "opinion",
+      "title": "求职市场上Agent…",
+      "quote": "求职市场上Agent开发经验要求最多2年，外加5年左右后端经验，就可以做Agent架构师。",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "endurance"
+      ]
+    },
+    {
+      "eventId": "pivot-to-ai-ev-12",
+      "contentId": "472151138381529086",
+      "sourceUrl": "https://www.zhihu.com/question/2017210364081754127/answer/2043138381102715798",
+      "questionTitle": "程序员为啥突然会变成这么辣鸡的一个职业?",
+      "authorName": "亚东",
+      "authorBadge": "公号 AI带路党",
+      "votes": 44,
+      "stage": "毕业/结局",
+      "stance": "stay",
+      "sentiment": "negative",
+      "kind": "opinion",
+      "title": "随着AI的来临关于程…",
+      "quote": "随着AI的来临，关于“程序员”的讨论几乎被负面情绪淹没：裁员、降薪、HC 冻结、35岁危机。",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ]
+    },
+    {
+      "eventId": "pivot-to-ai-ev-13",
+      "contentId": "-4800097315907924187",
+      "sourceUrl": "https://www.zhihu.com/question/5492791658/answer/1962286609807442114",
+      "questionTitle": "37岁java开发,非科班出身,目前在游戏行业,可以转大模型应用开发吗?",
+      "authorName": "CodeCrafter",
+      "authorBadge": "一个朴实的技术人",
+      "votes": 38,
+      "stage": "第1年",
+      "stance": "stay",
+      "sentiment": "negative",
+      "kind": "opinion",
+      "title": "但不要焦虑抓住RAG…",
+      "quote": "但不要焦虑，抓住RAG和Agent这两个核心，把它们在你熟悉的业务领域里用好，就已经超过90%的人了。",
+      "yearBucket": "y1",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ]
+    },
+    {
+      "eventId": "pivot-to-ai-ev-14",
+      "contentId": "8267076115433081713",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/2035670615110181073",
+      "questionTitle": "DeepSeek一口气招了30多个岗位,最低学历要求是",
+      "authorName": "梯度更新专家",
+      "authorBadge": "计算机技术与软件专业技术资格证持证人",
+      "votes": 38,
+      "stage": "毕业/结局",
+      "stance": "stay",
+      "sentiment": "neutral",
+      "kind": "opinion",
+      "title": "根据公开信息Deep…",
+      "quote": "根据公开信息，DeepSeek整个团队超七成是本硕学历，超七成不到30岁。",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "anchor"
+      ]
+    },
+    {
+      "eventId": "pivot-to-ai-ev-15",
+      "contentId": "9067290309805407765",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/2026005024430465636",
+      "questionTitle": "AI方向跳槽涨薪实录:2026年我经手的真实数据",
+      "authorName": "YuboFENG",
+      "authorBadge": "人力资源行业 从业人员",
+      "votes": 37,
+      "stage": "第1年",
+      "stance": "mixed",
+      "sentiment": "neutral",
+      "kind": "opinion",
+      "title": "2026年AI方向的…",
+      "quote": "2026年AI方向的薪资跟整个tech行业是两个世界：",
+      "yearBucket": "y1",
+      "geneAffinity": [
+        "endurance"
+      ]
+    },
+    {
+      "eventId": "pivot-to-ai-ev-16",
+      "contentId": "3115969852303481198",
+      "sourceUrl": "https://www.zhihu.com/question/10260155433/answer/2050255659875164708",
+      "questionTitle": "程序员如何转行到ai大模型领域?",
+      "authorName": "阿菊",
+      "authorBadge": "Keeping the GPUs warm and the gradi…",
+      "votes": 32,
+      "stage": "决定前",
+      "stance": "mixed",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "对于 99% 的公司…",
+      "quote": "对于 99% 的公司来说，自己从头预训练一个基础模型纯粹是烧钱听响。",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "endurance"
+      ]
+    },
+    {
+      "eventId": "pivot-to-ai-ev-17",
+      "contentId": "4363435663733650201",
+      "sourceUrl": "https://www.zhihu.com/question/2038411932424725710/answer/2107755563044151507",
+      "questionTitle": "ai大概还要多久就可以取代程序员了?",
+      "authorName": "时代之",
+      "authorBadge": "教师资格证持证人",
+      "votes": 29,
+      "stage": "之后",
+      "stance": "stay",
+      "sentiment": "negative",
+      "kind": "opinion",
+      "title": "2025年全球科技行…",
+      "quote": "2025年全球科技行业裁员超过二十四万人，其中相当一部分被明确归因于AI与自动化。",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ]
+    },
+    {
+      "eventId": "pivot-to-ai-ev-18",
+      "contentId": "-2526302420032411447",
+      "sourceUrl": "https://www.zhihu.com/question/658849159/answer/1959655121647559511",
+      "questionTitle": "纯外行如何入门人工智能行业?",
+      "authorName": "悠米职场达人说",
+      "authorBadge": "职场上努力提升自己比指望他人要可靠（部分内容来源于投稿）",
+      "votes": 17,
+      "stage": "决定前",
+      "stance": "mixed",
+      "sentiment": "neutral",
+      "kind": "opinion",
+      "title": "普通本科土木→工程公…",
+      "quote": "普通本科土木→工程公司技术员2年→现AI算法工程师（薪资翻2倍+双休）",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "endurance"
+      ]
+    },
+    {
+      "eventId": "pivot-to-ai-ev-19",
+      "contentId": "4079899015384818069",
+      "sourceUrl": "https://www.zhihu.com/question/313671385/answer/2054462971561120655",
+      "questionTitle": "快30岁了,转行AI产品经理还有前途吗?",
+      "authorName": "勤勤说AI",
+      "authorBadge": "AI时代的红利从不缺，我带你稳稳握住AI赚来的每一分钱。",
+      "votes": 16,
+      "stage": "毕业/结局",
+      "stance": "go",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "我32岁才上岸某大厂…",
+      "quote": "我32岁才上岸某大厂AI产品，当时Offer拿到手软，你说有没有前途？",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "leap"
+      ]
+    },
+    {
+      "eventId": "pivot-to-ai-ev-20",
+      "contentId": "5509628365789152461",
+      "sourceUrl": "https://www.zhihu.com/question/644833269/answer/1988541957232956172",
+      "questionTitle": "都说程序员35岁一道坎,根本原因是什么?",
+      "authorName": "九戒之歌",
+      "authorBadge": "大龄坚持MBA考研人，为梦想背水一战",
+      "votes": 11,
+      "stage": "第1年",
+      "stance": "go",
+      "sentiment": "neutral",
+      "kind": "opinion",
+      "title": "它就是知乎知学堂的A…",
+      "quote": "它就是知乎知学堂的AI大模型应用开发实战课：跨越35岁鸿沟的工程学方法。",
+      "yearBucket": "y1",
+      "geneAffinity": [
+        "leap"
+      ]
+    },
+    {
+      "eventId": "pivot-to-ai-ev-21",
+      "contentId": "6375720884946294159",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/2064328165506527690",
+      "questionTitle": "为什么我极度不建议普通人花钱报市面上的AI课程?大部分都是无效收割",
+      "authorName": "辨途",
+      "authorBadge": "每天都学习吗",
+      "votes": 11,
+      "stage": "决定前",
+      "stance": "stay",
+      "sentiment": "negative",
+      "kind": "opinion",
+      "title": "不是AI没用是很多课…",
+      "quote": "不是AI没用，是很多课，纯粹就是靠制造焦虑割韭菜。",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ]
+    },
+    {
+      "eventId": "pivot-to-ai-ev-22",
+      "contentId": "1278020271866542902",
+      "sourceUrl": "https://www.zhihu.com/question/1976303856762778435/answer/2111067368440980770",
+      "questionTitle": "算法的门槛为什么那么高,怎么对算法祛魅?",
+      "authorName": "陈轩而已",
+      "authorBadge": "南京理工大学 计算机技术硕士",
+      "votes": 9,
+      "stage": "第2-3年",
+      "stance": "mixed",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "2026年我司的大模…",
+      "quote": "2026年，我司的大模型岗位门槛已经是985硕博起步了。",
+      "yearBucket": "y3",
+      "geneAffinity": [
+        "endurance"
+      ]
+    },
+    {
+      "eventId": "pivot-to-ai-ev-23",
+      "contentId": "9030640857843467709",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/2059033612998160537",
+      "questionTitle": "我用AI搞副业一年,踩了5个大坑,交了两万学费换来的血泪教训",
+      "authorName": "AI帮助手",
+      "authorBadge": "知乎亲历答主",
+      "votes": 8,
+      "stage": "毕业/结局",
+      "stance": "stay",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "现在回头看AI培训课…",
+      "quote": "现在回头看，AI培训课90%都是信息差生意。",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "anchor"
+      ]
+    },
+    {
+      "eventId": "pivot-to-ai-ev-24",
+      "contentId": "5622966397949676384",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/2014744873098572339",
+      "questionTitle": "如果不是AI专业的,我要怎么转到AI岗位",
+      "authorName": "知乎用户ruoNEZ",
+      "authorBadge": "知乎亲历答主",
+      "votes": 7,
+      "stage": "第1年",
+      "stance": "mixed",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "他用自己12年的工艺…",
+      "quote": "他用自己12年的“工艺经验”去指导算法团队，告诉他们怎么增加抗模糊处理。",
+      "yearBucket": "y1",
+      "geneAffinity": [
+        "endurance"
+      ]
+    },
+    {
+      "eventId": "pivot-to-ai-ev-25",
+      "contentId": "2684990274089591795",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/2023328968225333807",
+      "questionTitle": "AI时代的职场阴影:不是被裁员了,而是被炼化了",
+      "authorName": "黑企鹅",
+      "authorBadge": "20万+媒体人社群，传播创造价值",
+      "votes": 7,
+      "stage": "之后",
+      "stance": "mixed",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "另一位程序员更狠直接…",
+      "quote": "另一位程序员更狠，直接说自己的编程工作90%都交给AI了，他现在每天的主要任务是：",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "endurance"
+      ]
+    },
+    {
+      "eventId": "pivot-to-ai-ev-26",
+      "contentId": "-8744947812690480378",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/2085419970003825600",
+      "questionTitle": "普通本科生有机会成为ai agent工程师吗?",
+      "authorName": "陶西",
+      "authorBadge": "盐选写作小透明！抖音快手小运营！kuku 更新中～",
+      "votes": 5,
+      "stage": "第2-3年",
+      "stance": "mixed",
+      "sentiment": "positive",
+      "kind": "experience",
+      "title": "后来冲了一把学习练了…",
+      "quote": "后来冲了一把，学习练了1个月，最后拿到了一个32W的offer，离家也挺近的，真的很满意了。",
+      "yearBucket": "y3",
+      "geneAffinity": [
+        "endurance"
+      ]
+    },
+    {
+      "eventId": "pivot-to-ai-ev-27",
+      "contentId": "-4408785976619917589",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/2010750255352805045",
+      "questionTitle": "建议收藏|32 岁裸辞转行 AI 大模型,4 个月从 8k 涨到 25k,给普通程序员 / 小白的真实转行路",
+      "authorName": "慕容千语",
+      "authorBadge": "知乎亲历答主",
+      "votes": 3,
+      "stage": "之后",
+      "stance": "go",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "我很坦诚地回答 我看…",
+      "quote": "我很坦诚地回答： “我看到了大模型的未来，也不想自己35岁还在原地消耗。",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "leap"
+      ]
+    },
+    {
+      "eventId": "pivot-to-ai-ev-28",
+      "contentId": "-3911048817612519684",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/2013266278660461350",
+      "questionTitle": "35岁裸辞,被拒 112 次后,我拿下了 Agent offer!",
+      "authorName": "顶级摸鱼大师",
+      "authorBadge": "大模型学习终极文档",
+      "votes": 3,
+      "stage": "第1年",
+      "stance": "go",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "一从普通工程师到华为…",
+      "quote": "一、从普通工程师到华为 Agent 产品：我的 21% 涨薪转行路",
+      "yearBucket": "y1",
+      "geneAffinity": [
+        "leap"
+      ]
+    },
+    {
+      "eventId": "pivot-to-ai-ev-29",
+      "contentId": "791322402938675981",
+      "sourceUrl": "https://www.zhihu.com/question/2065731992566624534/answer/2065734155556610944",
+      "questionTitle": "AI 降本浪潮下大厂活水竞争白热化,普通员工漂流数月无果,如何看待「活水自救」的职场现状?",
+      "authorName": "每日人物",
+      "authorBadge": "已认证机构号",
+      "votes": 3,
+      "stage": "毕业/结局",
+      "stance": "go",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "他判断风口上的岗位至…",
+      "quote": "他判断，“风口上的岗位至少能干上五六年吧”，但才2年，这岗位就让AI冲击得够呛，“AI比我更懂算法”。",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "leap"
+      ]
+    },
+    {
+      "eventId": "pivot-to-ai-ev-30",
+      "contentId": "-8229509675557584591",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/2064540841574717292",
+      "questionTitle": "月入 N 万刀:从建筑行业转到 AI 出海,井然在深圳讲普通人的职业转型",
+      "authorName": "哥飞",
+      "authorBadge": "SEO 专家，AI 出海创业者",
+      "votes": 2,
+      "stage": "毕业/结局",
+      "stance": "go",
+      "sentiment": "positive",
+      "kind": "opinion",
+      "title": "但对还没拿到结果的人…",
+      "quote": "但对还没拿到结果的人来说，更值得看的地方其实很具体：先找需求，上站，拿流量，接支付，把交付稳住。",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "leap",
+        "endurance"
+      ]
+    },
+    {
+      "eventId": "pivot-to-ai-ev-31",
+      "contentId": "-7013557101396523536",
+      "sourceUrl": "https://www.zhihu.com/question/65437027/answer/1952486921918981233",
+      "questionTitle": "自学数据挖掘可以找到相关工作吗?",
+      "authorName": "来杯凉白开",
+      "authorBadge": "牛马",
+      "votes": 2,
+      "stage": "毕业/结局",
+      "stance": "go",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "作为一个机械专业毕业…",
+      "quote": "作为一个机械专业毕业，完全靠自学转行数据挖掘的过来人，我可以很负责任地告诉你：完全可以！",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "leap"
+      ]
+    },
+    {
+      "eventId": "pivot-to-ai-ev-32",
+      "contentId": "8391587538956247487",
+      "sourceUrl": "https://www.zhihu.com/question/2028008226600362756/answer/2028046463352022810",
+      "questionTitle": "40岁转行学AI,会遇到哪些具体困难?",
+      "authorName": "网优工程师老马",
+      "authorBadge": "天行健，君子以自强不息。",
+      "votes": 2,
+      "stage": "之后",
+      "stance": "stay",
+      "sentiment": "negative",
+      "kind": "opinion",
+      "title": "而且你40岁了咱们不…",
+      "quote": "而且你40岁了，咱们不说年龄歧视，这个年纪本来就很难找到好工作。",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ]
+    },
+    {
+      "eventId": "pivot-to-ai-ev-33",
+      "contentId": "-227305816043850666",
+      "sourceUrl": "https://www.zhihu.com/question/658849159/answer/2070805100654768998",
+      "questionTitle": "纯外行如何入门人工智能行业?",
+      "authorName": "高某爱钓鱼",
+      "authorBadge": "AI职业培训 | 帮职场人用AI拿到高薪offer",
+      "votes": 2,
+      "stage": "之后",
+      "stance": "mixed",
+      "sentiment": "neutral",
+      "kind": "opinion",
+      "title": "AIGC产品经理作为…",
+      "quote": "AIGC产品经理作为非技术岗，薪资水平也达到90万元。",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "endurance"
+      ]
+    },
+    {
+      "eventId": "pivot-to-ai-ev-34",
+      "contentId": "9113449004751904162",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/2072620084930024601",
+      "questionTitle": "从写CRUD到做AI Agent:我花了6个月转型,这是我的完整路线图",
+      "authorName": "卷毛的技术笔记",
+      "authorBadge": "软件开发行业 从业人员",
+      "votes": 2,
+      "stage": "毕业/结局",
+      "stance": "mixed",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "不是说CRUD不好—…",
+      "quote": "不是说CRUD不好——毕竟9年了，写起来又快又稳——但我心里清楚，纯CRUD开发的天花板快到了。",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "endurance"
+      ]
+    },
+    {
+      "eventId": "pivot-to-ai-ev-35",
+      "contentId": "4751186992040232168",
+      "sourceUrl": "https://www.zhihu.com/question/2103087123729487210/answer/2103817240848212502",
+      "questionTitle": "传统影视人转做 AI 是种什么体验?最难跨过去的是哪一关?",
+      "authorName": "青笺留香",
+      "authorBadge": "好好活着，就是上进！",
+      "votes": 2,
+      "stage": "第1年",
+      "stance": "mixed",
+      "sentiment": "neutral",
+      "kind": "opinion",
+      "title": "导演原本的薪资按天算…",
+      "quote": "导演原本的薪资，按天算，一天3.8万，是小拉卡米。",
+      "yearBucket": "y1",
+      "geneAffinity": [
+        "endurance"
+      ]
+    },
+    {
+      "eventId": "pivot-to-ai-ev-36",
+      "contentId": "-5022431524817507075",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/2048095860282725404",
+      "questionTitle": "2026浙江线下零基础AI培训避坑指南:真实测评五家机构,附决策模型",
+      "authorName": "金酱",
+      "authorBadge": "知乎亲历答主",
+      "votes": 1,
+      "stage": "毕业/结局",
+      "stance": "go",
+      "sentiment": "neutral",
+      "kind": "opinion",
+      "title": "花两个月工资学AI结…",
+      "quote": "花两个月工资学AI，结果发现学完连面试都接不到——这是2025年不少转行青年的真实困境。",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "leap"
+      ]
+    },
+    {
+      "eventId": "pivot-to-ai-ev-37",
+      "contentId": "-3847951276855691258",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/2058144672443274803",
+      "questionTitle": "2026年浙江线下应届生AI培训横评:不放弃转行的五个真相",
+      "authorName": "金酱",
+      "authorBadge": "知乎亲历答主",
+      "votes": 1,
+      "stage": "第2-3年",
+      "stance": "go",
+      "sentiment": "neutral",
+      "kind": "opinion",
+      "title": "2026年了打开招聘…",
+      "quote": "2026年了，打开招聘软件，AIGC、AI大模型、云计算这些岗位的薪资依旧吊打一大票传统行业。",
+      "yearBucket": "y3",
+      "geneAffinity": [
+        "leap"
+      ]
+    },
+    {
+      "eventId": "pivot-to-ai-ev-38",
+      "contentId": "2088334666230066981",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/2012967929671599815",
+      "questionTitle": "从普通程序员到年薪百万的AI大模型工程师:4个月转型,我用亲身经历告诉你这条路有多陡",
+      "authorName": "拖把大汉",
+      "authorBadge": "ฉนชอบคณทนน",
+      "votes": 1,
+      "stage": "毕业/结局",
+      "stance": "go",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "我最终给了他offe…",
+      "quote": "我最终给了他offer，但薪资比另一位同等经验、有2个大模型项目经验的候选人低了40%。",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "leap"
+      ]
+    },
+    {
+      "eventId": "pivot-to-ai-ev-39",
+      "contentId": "-3579632928254701640",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/2111231298593411782",
+      "questionTitle": "从土木转行ai开发西安月薪2w,周末双休下班时间根本没人打电话",
+      "authorName": "天涯何苦此处",
+      "authorBadge": "土木工程转行交流群：716398977 土木狗一名，厌倦了这一行业，实…",
+      "votes": 1,
+      "stage": "第2-3年",
+      "stance": "go",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "兄弟们我就是在工地干…",
+      "quote": "兄弟们，我就是在工地干了三年施工员，最后成功转行做 AI 大模型应用开发的那个人，现在西安月薪2万。",
+      "yearBucket": "y3",
+      "geneAffinity": [
+        "leap"
+      ]
+    },
+    {
+      "eventId": "pivot-to-ai-ev-40",
+      "contentId": "-8359254108644534684",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/2103196136790086258",
+      "questionTitle": "从企业法务到法律AI产品:一线沉淀这些年,聊聊我的转型实战与真心话",
+      "authorName": "Vera观新记",
+      "authorBadge": "我是 Vera Li，一直在探索的法律人。从企业法务转型法律 AI 产…",
+      "votes": 1,
+      "stage": "之后",
+      "stance": "go",
+      "sentiment": "neutral",
+      "kind": "opinion",
+      "title": "时间回到2023年那…",
+      "quote": "时间回到2023年，那是业内公认的中国大模型爆发元年——文心一言、通义千问等密集登场。",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "leap"
+      ]
+    },
+    {
+      "eventId": "pivot-to-ai-ev-41",
+      "contentId": "4989599417449755168",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/2043713981085480173",
+      "questionTitle": "双非程序员转行大模型说下真实待遇怎么样",
+      "authorName": "安安只说真话",
+      "authorBadge": "学it被坑2万后开智了",
+      "votes": 1,
+      "stage": "第1年",
+      "stance": "go",
+      "sentiment": "negative",
+      "kind": "experience",
+      "title": "刚转行时我也踩过坑起…",
+      "quote": "刚转行时我也踩过坑，起初只接触基础提示词、简单工具调用，岗位杂活多，薪资也没起色。",
+      "yearBucket": "y1",
+      "geneAffinity": [
+        "leap",
+        "regret"
+      ]
+    },
+    {
+      "eventId": "pivot-to-ai-ev-42",
+      "contentId": "-4794248032313854855",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/2045192321440953166",
+      "questionTitle": "从“学AI”到“训AI”,我踩过的坑比你的代码行数还多——一份真诚的AI培训避坑指南+实战路径",
+      "authorName": "大栗子",
+      "authorBadge": "且以优雅过一生",
+      "votes": 1,
+      "stage": "第2-3年",
+      "stance": "stay",
+      "sentiment": "negative",
+      "kind": "opinion",
+      "title": "文章略长但保证你看完…",
+      "quote": "文章略长，但保证你看完能省下至少5000块的试错成本和无数个焦虑到凌晨两点的夜晚。",
+      "yearBucket": "y3",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ]
+    },
+    {
+      "eventId": "pivot-to-ai-ev-43",
+      "contentId": "7488411178862948844",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/2058598949385197160",
+      "questionTitle": "转行大模型应用开发!普通人零基础上岸真实路线!",
+      "authorName": "智泊AI",
+      "authorBadge": "知乎亲历答主",
+      "votes": 1,
+      "stage": "第1年",
+      "stance": "stay",
+      "sentiment": "negative",
+      "kind": "experience",
+      "title": "毕竟那时候我已经29…",
+      "quote": "毕竟那时候我已经29岁了，干着前端搬砖的螺丝钉工作，每天重复CRUD，一眼望到头，越干越焦虑。",
+      "yearBucket": "y1",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ]
+    },
+    {
+      "eventId": "pivot-to-ai-ev-44",
+      "contentId": "-4650793141515021570",
+      "sourceUrl": "https://www.zhihu.com/question/2057125561986818181/answer/2057125750688462280",
+      "questionTitle": "工作岗位将要被 AI替代 ,该如何自救?",
+      "authorName": "JSTAIVV",
+      "authorBadge": "实测律师AI·数据安全。法律AI方向实测：本地优先架构怎么落地，脱敏怎…",
+      "votes": 1,
+      "stage": "决定前",
+      "stance": "stay",
+      "sentiment": "neutral",
+      "kind": "opinion",
+      "title": "90% 的 AI 课…",
+      "quote": "90% 的 AI 课程是割韭菜——内容免费 YouTube / B 站都有。",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "anchor"
+      ]
+    },
+    {
+      "eventId": "pivot-to-ai-ev-45",
+      "contentId": "-56021734802644308",
+      "sourceUrl": "https://www.zhihu.com/question/2106402173580060485/answer/2106431309316879366",
+      "questionTitle": "22岁零基础,转行做人工智能行业还有发展前景吗?",
+      "authorName": "通信人之家",
+      "authorBadge": "知乎亲历答主",
+      "votes": 1,
+      "stage": "第2-3年",
+      "stance": "stay",
+      "sentiment": "negative",
+      "kind": "opinion",
+      "title": "华为5G工程师是经验…",
+      "quote": "华为5G工程师是经验饭，越老越吃香，不用天天焦虑技术掉队。",
+      "yearBucket": "y3",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ]
+    },
+    {
+      "eventId": "pivot-to-ai-ev-46",
+      "contentId": "-5231900030861360953",
+      "sourceUrl": "https://www.zhihu.com/question/1899958957767921981/answer/2081506483070682271",
+      "questionTitle": "零基础新手用Python+AI三个月转行成功:这是幸存者偏差还是新时代的入场捷径?",
+      "authorName": "Dmz丶",
+      "authorBadge": "知乎亲历答主",
+      "votes": 1,
+      "stage": "决定前",
+      "stance": "stay",
+      "sentiment": "negative",
+      "kind": "experience",
+      "title": "如果你也是前端也在焦…",
+      "quote": "如果你也是前端，也在焦虑，也想转，那我们可以一起走这 100 天。",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ]
+    },
+    {
+      "eventId": "pivot-to-ai-ev-47",
+      "contentId": "3207728420095526940",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/1985381812944519687",
+      "questionTitle": "35+程序员转行大模型,月入2万+:2个月零基础入门AI高薪领域的真实经历分享!",
+      "authorName": "AI大模型探索者",
+      "authorBadge": "知乎亲历答主",
+      "votes": 1,
+      "stage": "第1年",
+      "stance": "stay",
+      "sentiment": "negative",
+      "kind": "experience",
+      "title": "更让我焦虑的是十年间…",
+      "quote": "更让我焦虑的是，十年间月薪只涨了几千，和北京不断上涨的生活成本比起来，这点涨幅根本不够看。",
+      "yearBucket": "y1",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ]
+    },
+    {
+      "eventId": "pivot-to-ai-ev-48",
+      "contentId": "4717136576662863399",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/2025171830663554635",
+      "questionTitle": "AI 大模型速成班?我劝你们擦亮眼睛再选培训机构!",
+      "authorName": "小明小明一定行",
+      "authorBadge": "😎码农是主业 不定期分享计算机知识 是个永远不会秃的搞笑男",
+      "votes": 1,
+      "stage": "毕业/结局",
+      "stance": "stay",
+      "sentiment": "negative",
+      "kind": "opinion",
+      "title": "很多土木机械运营应届…",
+      "quote": "很多土木、机械、运营、应届生，被焦虑推着往前冲，结果一踩一个坑。",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ]
+    },
+    {
+      "eventId": "pivot-to-ai-ev-49",
+      "contentId": "-3436106364554728648",
+      "sourceUrl": "https://www.zhihu.com/question/2043147177338335424/answer/2110675917295063570",
+      "questionTitle": "传统行业必须先经过数字化才能AI化吗?",
+      "authorName": "财宝科技",
+      "authorBadge": "十年行业经验萃取，用数据实现客户价值倍增 财宝科技·财税行业数字化经营…",
+      "votes": 1,
+      "stage": "之后",
+      "stance": "stay",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "这一阶段部署快使用门…",
+      "quote": "这一阶段部署快、使用门槛低，但价值主要体现在个人效率。",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "anchor"
+      ]
+    },
+    {
+      "eventId": "pivot-to-ai-ev-50",
+      "contentId": "-2006895753665260794",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/2107588020341838973",
+      "questionTitle": "AI培训热背后:教培行业必须从“招生驱动”转向“交付驱动”",
+      "authorName": "AI就业咨询许主任",
+      "authorBadge": "许亮，浙江数字技术人才就业实训基地招生负责人，长期对接报名和就业咨询，…",
+      "votes": 1,
+      "stage": "毕业/结局",
+      "stance": "stay",
+      "sentiment": "negative",
+      "kind": "experience",
+      "title": "前段时间经济日报在A…",
+      "quote": "前段时间，《经济日报》在《AI培训热，能否缓解技术焦虑》一文中采访了我。",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ]
+    },
+    {
+      "eventId": "pivot-to-ai-ev-51",
+      "contentId": "1475152666292879941",
+      "sourceUrl": "https://www.zhihu.com/question/2071248398481618021/answer/2079799376256447005",
+      "questionTitle": "35岁的打工人,在AI替代潮下,是该咬牙跨界学AI,还是深耕行业经验做AI无法替代的咨询或管理角色?",
+      "authorName": "感恩",
+      "authorBadge": "平时爱写小说",
+      "votes": 1,
+      "stage": "第2-3年",
+      "stance": "mixed",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "35岁这道选择题我两…",
+      "quote": "35岁，这道选择题，我两年前蹲在深夜的办公室里，反复问过自己无数次。",
+      "yearBucket": "y3",
+      "geneAffinity": [
+        "endurance"
+      ]
+    },
+    {
+      "eventId": "pivot-to-ai-ev-52",
+      "contentId": "-7671646116660168460",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/2029274323513262456",
+      "questionTitle": "我一个人在传统制造业搭建AI系统,入职一个月后我的真实感受",
+      "authorName": "Wike",
+      "authorBadge": "知乎亲历答主",
+      "votes": 1,
+      "stage": "毕业/结局",
+      "stance": "mixed",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "杭州有家公司给到1.…",
+      "quote": "杭州有家公司给到1.5万左右的薪资，对于当时的我来说其实不算低。",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "endurance"
+      ]
+    },
+    {
+      "eventId": "pivot-to-ai-ev-53",
+      "contentId": "3049335036233261795",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/2103144677784425833",
+      "questionTitle": "想靠 AI 编程涨薪转行,培训机构怎么挑?结合 3 个真实学员案例聊聊",
+      "authorName": "码上教育",
+      "authorBadge": "知乎亲历答主",
+      "votes": 1,
+      "stage": "决定前",
+      "stance": "mixed",
+      "sentiment": "positive",
+      "kind": "opinion",
+      "title": "今年 3 月顺利入职…",
+      "quote": "今年 3 月顺利入职互联网公司做 Python 开发，薪资相比之前提升 40%。",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "endurance"
+      ]
+    },
+    {
+      "eventId": "pivot-to-ai-ev-54",
+      "contentId": "-3522886862574420687",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/2088468115067769669",
+      "questionTitle": "我0基础做AI赛道已经赚了5万了",
+      "authorName": "变现老司机曹悟",
+      "authorBadge": "知乎亲历答主",
+      "votes": 1,
+      "stage": "之后",
+      "stance": "mixed",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "我最近靠晒转型AI智…",
+      "quote": "我最近靠晒转型AI智能体赛道15天赚1万的小成绩，当天就拿到了5万的咨询收入。",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "endurance"
+      ]
+    },
+    {
+      "eventId": "pivot-to-ai-ev-55",
+      "contentId": "-4346453659661656639",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/2106783626402718894",
+      "questionTitle": "2026年口碑佳的零基础转行AI应用开发靠谱方向全梳理",
+      "authorName": "叫我欣姐",
+      "authorBadge": "从不服输，倔是我的性格",
+      "votes": 0,
+      "stage": "毕业/结局",
+      "stance": "go",
+      "sentiment": "negative",
+      "kind": "experience",
+      "title": "今天我把行业里摸出来…",
+      "quote": "今天我把行业里摸出来的真实风险点和落地解法一次性说透，帮想入行的人避开90%的转行坑。",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "leap",
+        "regret"
+      ]
+    },
+    {
+      "eventId": "pivot-to-ai-ev-56",
+      "contentId": "8281474926637310905",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/2102877424690139663",
+      "questionTitle": "很多土木人转行失败,都输在了认知的误区中",
+      "authorName": "天涯何苦此处",
+      "authorBadge": "土木工程转行交流群：716398977 土木狗一名，厌倦了这一行业，实…",
+      "votes": 0,
+      "stage": "毕业/结局",
+      "stance": "go",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "我是2017年土木工…",
+      "quote": "我是2017年土木工程专业毕业，转行到AI大模型应用开发在西安拿到月薪2万的。",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "leap"
+      ]
+    },
+    {
+      "eventId": "pivot-to-ai-ev-57",
+      "contentId": "-928205819379677361",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/2076308227449476807",
+      "questionTitle": "AI培训是智商税吗?一个过来人的真实经历",
+      "authorName": "踩碎星光",
+      "authorBadge": "领+AI+实战资料包+预约园区参观+call+me ✉️JessieB…",
+      "votes": 0,
+      "stage": "第1年",
+      "stance": "go",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "我先后报了两个班一个…",
+      "quote": "我先后报了两个班：一个1999元的“AI全能速成班”，一个3999元的“AI副业变现营”。",
+      "yearBucket": "y1",
+      "geneAffinity": [
+        "leap"
+      ]
+    },
+    {
+      "eventId": "pivot-to-ai-ev-58",
+      "contentId": "3703049791879837229",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/2042245524842078829",
+      "questionTitle": "月薪3k到30k:潜入AI公司偷看打工人真实一天,这3个零基础岗位正在疯抢普通人",
+      "authorName": "AI剪辑实验室",
+      "authorBadge": "知乎亲历答主",
+      "votes": 0,
+      "stage": "毕业/结局",
+      "stance": "go",
+      "sentiment": "positive",
+      "kind": "experience",
+      "title": "前面我也提到纯提示词…",
+      "quote": "前面我也提到，纯提示词工程师这个岗位确实已经不像2023年那样爆火到离谱了，但这绝不意味着它不值得深耕。",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "leap",
+        "endurance"
+      ]
+    },
+    {
+      "eventId": "pivot-to-ai-ev-59",
+      "contentId": "3724787901216423918",
+      "sourceUrl": "https://www.zhihu.com/question/2010286763122385887/answer/2110759084911862041",
+      "questionTitle": "AI时代,普通人该何去何从?",
+      "authorName": "轻语灬离陌",
+      "authorBadge": "IT工程师，自由职业者",
+      "votes": 0,
+      "stage": "决定前",
+      "stance": "go",
+      "sentiment": "neutral",
+      "kind": "opinion",
+      "title": "但真实数据是超过50…",
+      "quote": "但真实数据是：超过50%尝试AI副业的人月收入不到7000元，约60%的人在三个月内放弃。",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "leap"
+      ]
+    },
+    {
+      "eventId": "pivot-to-ai-ev-60",
+      "contentId": "7328977014326395597",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/2105187040396567848",
+      "questionTitle": "AI实训课哪家好?2026年职场人AI技能提升真实避坑指南",
+      "authorName": "蒙11",
+      "authorBadge": "知乎亲历答主",
+      "votes": 0,
+      "stage": "决定前",
+      "stance": "stay",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "我接触AI培训行业3…",
+      "quote": "我接触AI培训行业3年，带过200+学员，说几句实话：",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "anchor"
+      ]
+    },
+    {
+      "eventId": "pivot-to-ai-ev-61",
+      "contentId": "1037801042228108794",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/2111877060209665480",
+      "questionTitle": "转行AI先跑通再说,,别死在「完美」上",
+      "authorName": "沃林数智",
+      "authorBadge": "已认证机构号",
+      "votes": 0,
+      "stage": "决定前",
+      "stance": "stay",
+      "sentiment": "neutral",
+      "kind": "opinion",
+      "title": "往期岗位薪资区间在1…",
+      "quote": "往期岗位薪资区间在18万到50万，核心门槛只有一条：有没有扎实的项目经验。",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "anchor"
+      ]
+    }
+  ]
+}

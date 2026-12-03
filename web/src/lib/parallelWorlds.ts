@@ -1,4 +1,8 @@
 import { toCanonicalSceneTag } from "./artRegistry";
+import {
+  EXTRA_PARALLEL_TICKERS,
+  buildExtraTopicFateDeck,
+} from "./topicFateDecks";
 import type {
   ChoiceRecord,
   StampKey,
@@ -226,6 +230,7 @@ const PARALLEL_TICKERS: Record<
       goBeat: "第 5 年 · 另一个你周末准时关掉工作群，陪家人吃上一顿安稳热乎饭",
     },
   ],
+  ...EXTRA_PARALLEL_TICKERS,
 };
 
 function pickShowdownQuotes(
@@ -294,6 +299,36 @@ const TOPIC_ACT_SCENE_MAP: Record<
     { stay: "cvp-a1-stay", go: "cvp-a1-go" },
     { stay: "cvp-a2-stay", go: "cvp-a2-go" },
     { stay: "cvp-a3-stay", go: "cvp-a3-go" },
+  ],
+  "pivot-to-ai": [
+    { stay: "night-desk", go: "lab-lamp" },
+    { stay: "rain-convenience", go: "pack-box" },
+    { stay: "night-desk", go: "train-sunset" },
+    { stay: "morning-window", go: "cover-ginkgo" },
+  ],
+  "study-abroad-vs-domestic": [
+    { stay: "night-desk", go: "pack-box" },
+    { stay: "rain-convenience", go: "lab-lamp" },
+    { stay: "night-desk", go: "train-sunset" },
+    { stay: "morning-window", go: "cover-ginkgo" },
+  ],
+  "love-vs-career": [
+    { stay: "night-desk", go: "train-sunset" },
+    { stay: "rain-convenience", go: "morning-window" },
+    { stay: "night-desk", go: "train-sunset" },
+    { stay: "morning-window", go: "cover-ginkgo" },
+  ],
+  "startup-vs-stable": [
+    { stay: "night-desk", go: "pack-box" },
+    { stay: "rain-convenience", go: "lab-lamp" },
+    { stay: "night-desk", go: "morning-window" },
+    { stay: "morning-window", go: "cover-ginkgo" },
+  ],
+  "marriage-vs-single": [
+    { stay: "rain-convenience", go: "morning-window" },
+    { stay: "night-desk", go: "train-sunset" },
+    { stay: "rain-convenience", go: "morning-window" },
+    { stay: "morning-window", go: "cover-ginkgo" },
   ],
 };
 
@@ -438,6 +473,23 @@ export function buildTopicFateDeck(
   );
   const qLowNeg2 = pickDistinctQuote(pack, used, (e) => e.votes <= 35);
   const qEcho2 = pickDistinctQuote(pack, used, (e) => e.votes >= 60);
+
+  const extraDeck = buildExtraTopicFateDeck({
+    topicId: pack.topic.id,
+    isGo,
+    lastStance,
+    lowestStamp,
+    stampName,
+    qLowNeg1,
+    qHighPos1,
+    qEcho1,
+    qMidPos2,
+    qLowNeg2,
+    qEcho2,
+  });
+  if (extraDeck) {
+    return extraDeck;
+  }
 
   if (pack.topic.id === "tier1-vs-hometown") {
     return [

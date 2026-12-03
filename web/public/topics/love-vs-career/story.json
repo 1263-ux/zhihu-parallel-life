@@ -1,0 +1,1420 @@
+{
+  "topicId": "love-vs-career",
+  "version": "2.0.0",
+  "stampLabels": {
+    "savings": "底气",
+    "passion": "心气",
+    "timeline": "时序",
+    "fallback": "退路"
+  },
+  "initialStamps": {
+    "savings": 65,
+    "passion": 72,
+    "timeline": 62,
+    "fallback": 60
+  },
+  "corpusStats": {
+    "rawAnswersCount": 292,
+    "verifiedEventsCount": 65,
+    "highVoteCount": 15,
+    "silentMajorityCount": 44
+  },
+  "fiveYearBaseline": {
+    "goCurve": [
+      62,
+      54,
+      68,
+      82
+    ],
+    "stayCurve": [
+      68,
+      72,
+      70,
+      76
+    ]
+  },
+  "pages": [
+    {
+      "pageIndex": 0,
+      "id": "page-1",
+      "stage": "决定前",
+      "title": "第一幕 · 高铁站台与晋升通知书",
+      "cardKind": "glimmer",
+      "sceneTag": "train-sunset",
+      "narrative": "又是一个周日晚上的高铁站台，拥抱完又要隔着屏幕说晚安。手机里刚弹出核心项目的晋升通知，而对方在电话那头轻声问：『今年，我们能不能结束异地？』",
+      "kanshanComment": "爱意最浓的时候最容易把牺牲当浪漫——掀开折角看看，高赞里『奔赴后的烟火』和低赞里『吵架时无处可去』，都在同一个站台。",
+      "citedEventIds": [
+        "love-vs-career-ev-01",
+        "love-vs-career-ev-22",
+        "love-vs-career-ev-03"
+      ],
+      "citedEvents": [
+        {
+          "eventId": "love-vs-career-ev-01",
+          "contentId": "7305547057617483079",
+          "sourceUrl": "https://zhuanlan.zhihu.com/p/56897467",
+          "questionTitle": "恋爱 | 为什么我越在乎她,她反而越不喜欢我?",
+          "authorName": "国士九颜",
+          "authorBadge": "有问题可以点击主页付费咨询按钮",
+          "votes": 2987,
+          "stage": "第1年",
+          "stance": "mixed",
+          "sentiment": "neutral",
+          "kind": "experience",
+          "title": "所以你会害怕很多东西…",
+          "quote": "所以，你会害怕很多东西，害怕自己的付出得不到回报；",
+          "yearBucket": "y1",
+          "geneAffinity": [
+            "endurance"
+          ]
+        },
+        {
+          "eventId": "love-vs-career-ev-22",
+          "contentId": "4096903725349840344",
+          "sourceUrl": "https://zhuanlan.zhihu.com/p/20746317",
+          "questionTitle": "选择留在一线城市奋斗的菇凉们你们后悔过吗",
+          "authorName": "是困困啊",
+          "authorBadge": "知乎亲历答主",
+          "votes": 20,
+          "stage": "毕业/结局",
+          "stance": "go",
+          "sentiment": "neutral",
+          "kind": "experience",
+          "title": "几年来我都坚定不移毕…",
+          "quote": "几年来，我都坚定不移毕业之后一定会回到父母身边，然后安安稳稳地结婚生子陪伴父母。",
+          "yearBucket": "y5",
+          "geneAffinity": [
+            "leap"
+          ]
+        },
+        {
+          "eventId": "love-vs-career-ev-03",
+          "contentId": "2309920080367982685",
+          "sourceUrl": "https://www.zhihu.com/question/516499860/answer/2348348757",
+          "questionTitle": "该不该为爱情放弃编制?",
+          "authorName": "曾经年少",
+          "authorBadge": "曾梦想仗剑走天涯，看一看世界的繁华。",
+          "votes": 159,
+          "stage": "之后",
+          "stance": "go",
+          "sentiment": "positive",
+          "kind": "experience",
+          "title": "要我说如果感情好完全…",
+          "quote": "要我说，如果感情好，完全可以放弃编制和男朋友开开心心在一起，人家还在省城呢。",
+          "yearBucket": "y5",
+          "geneAffinity": [
+            "leap",
+            "endurance"
+          ]
+        }
+      ],
+      "choices": [
+        {
+          "id": "p1-go",
+          "label": "打包行李奔赴对方的城市，结束漫长异地",
+          "subtext": "把周末的拥抱变成每天下班后的热饭",
+          "stance": "go",
+          "stampDelta": {
+            "savings": -14,
+            "passion": 18,
+            "timeline": -6,
+            "fallback": -14
+          },
+          "consequence": "你退掉了熟悉城市的出租屋，拎着两个大箱子走出了对方城市的高铁站。",
+          "kanshanRoast": "敢为了一个人换一座城勇气可嘉，但答应我：到了新城市第一件事还是先找自己的阵地。",
+          "roastMood": "soften",
+          "nextSceneTag": "train-sunset",
+          "citedEventIds": [
+            "love-vs-career-ev-03",
+            "love-vs-career-ev-07"
+          ]
+        },
+        {
+          "id": "p1-stay",
+          "label": "先守住自己的上升期事业，拒绝单方面放弃",
+          "subtext": "保留独立土壤，和对方一起寻找对等的解法",
+          "stance": "stay",
+          "stampDelta": {
+            "savings": 14,
+            "passion": -6,
+            "timeline": 8,
+            "fallback": 14
+          },
+          "consequence": "你坦诚说出了自己的顾虑：『我爱你，但我不能在还没站稳时交出全部底牌。』",
+          "kanshanRoast": "把底线提前摆在台面上，比日后在委屈里翻旧账健康一百倍。",
+          "roastMood": "sip-tea",
+          "nextSceneTag": "night-desk",
+          "citedEventIds": [
+            "love-vs-career-ev-02",
+            "love-vs-career-ev-05"
+          ]
+        }
+      ],
+      "slips": [
+        {
+          "id": "love-vs-career-p1-s1",
+          "tag": "心气筹码",
+          "label": "先拿到新城市的体面 offer 再辞职搬家",
+          "surfacePromise": "带着自己的饭碗去相聚，绝不做依附者",
+          "xrayNote": "过来人铁律：先找好工作再奔赴，感情里的尊严和话语权完全不一样",
+          "stanceWeight": "go",
+          "previewSceneTag": "train-sunset",
+          "hoverWhisper": "带着自己的底气去爱人，爱才不会变成筹码。",
+          "hoverMood": "soften",
+          "stampDelta": {
+            "savings": 4,
+            "passion": 14,
+            "timeline": -4,
+            "fallback": 10
+          },
+          "citedEventId": "love-vs-career-ev-03"
+        },
+        {
+          "id": "love-vs-career-p1-s2",
+          "tag": "底气筹码",
+          "label": "守住个人存款与独立人脉圈",
+          "surfacePromise": "无论感情怎么走，永远有随时体面转身的能力",
+          "xrayNote": "低赞痛悟：在一座没有亲友也没有工作的陌生城市吵架，连出门散心都不知道去哪",
+          "stanceWeight": "stay",
+          "previewSceneTag": "rain-convenience",
+          "hoverWhisper": "独立存款和三五好友，是成年人感情里最好的镇定剂。",
+          "hoverMood": "sip-tea",
+          "stampDelta": {
+            "savings": 14,
+            "passion": -2,
+            "timeline": 6,
+            "fallback": 14
+          },
+          "citedEventId": "love-vs-career-ev-05"
+        },
+        {
+          "id": "love-vs-career-p1-s3",
+          "tag": "退路筹码",
+          "label": "和对方约法三章：共同分担迁徙成本",
+          "surfacePromise": "看清对方是把你的付出当理所当然，还是真的心疼你",
+          "xrayNote": "真实分水岭：决定奔赴前，先看对方愿不愿意为你做出对等让步",
+          "stanceWeight": "bridge",
+          "previewSceneTag": "morning-window",
+          "hoverWhisper": "真正的双向奔赴，绝不是一个人把行李全扛了。",
+          "hoverMood": "eye-roll",
+          "stampDelta": {
+            "savings": 6,
+            "passion": 10,
+            "timeline": 4,
+            "fallback": 12
+          },
+          "citedEventId": "love-vs-career-ev-03"
+        }
+      ]
+    },
+    {
+      "pageIndex": 1,
+      "id": "page-2",
+      "stage": "第1年",
+      "title": "第二幕 · 同城烟火与陌生城市的落差",
+      "cardKind": "twist",
+      "sceneTag": "hometown-evening",
+      "narrative": "结束异地的第一年，下班终于有人一起吃晚饭，可现实的摩擦也接踵而至：新城市的薪资降了一截，周末对方有自己的老友局，而你在陌生的街道上还没找到归属感。",
+      "kanshanComment": "异地恋的敌人是距离，同城后的考题是『谁消化了落差』。",
+      "citedEventIds": [
+        "love-vs-career-ev-03",
+        "love-vs-career-ev-24",
+        "love-vs-career-ev-10"
+      ],
+      "citedEvents": [
+        {
+          "eventId": "love-vs-career-ev-03",
+          "contentId": "2309920080367982685",
+          "sourceUrl": "https://www.zhihu.com/question/516499860/answer/2348348757",
+          "questionTitle": "该不该为爱情放弃编制?",
+          "authorName": "曾经年少",
+          "authorBadge": "曾梦想仗剑走天涯，看一看世界的繁华。",
+          "votes": 159,
+          "stage": "之后",
+          "stance": "go",
+          "sentiment": "positive",
+          "kind": "experience",
+          "title": "要我说如果感情好完全…",
+          "quote": "要我说，如果感情好，完全可以放弃编制和男朋友开开心心在一起，人家还在省城呢。",
+          "yearBucket": "y5",
+          "geneAffinity": [
+            "leap",
+            "endurance"
+          ]
+        },
+        {
+          "eventId": "love-vs-career-ev-24",
+          "contentId": "4633440828000816299",
+          "sourceUrl": "https://www.zhihu.com/question/266818799/answer/1628923185",
+          "questionTitle": "有异地恋分手又成功复合的案例么?",
+          "authorName": "Starry Aesthetic",
+          "authorBadge": "追求美学的文学僧",
+          "votes": 15,
+          "stage": "毕业/结局",
+          "stance": "stay",
+          "sentiment": "neutral",
+          "kind": "experience",
+          "title": "有啊想来给因异地恋而…",
+          "quote": "有啊，想来给因异地恋而分手，一直都在反反复复折磨自己的知乎小伙伴们一点希望或者打打气～",
+          "yearBucket": "y5",
+          "geneAffinity": [
+            "anchor"
+          ]
+        },
+        {
+          "eventId": "love-vs-career-ev-10",
+          "contentId": "555174948803463559",
+          "sourceUrl": "https://www.zhihu.com/question/413403631/answer/1498087187",
+          "questionTitle": "异地恋熬过去真的就能走到一起吗?",
+          "authorName": "水平云端",
+          "authorBadge": "人",
+          "votes": 73,
+          "stage": "第2-3年",
+          "stance": "go",
+          "sentiment": "positive",
+          "kind": "experience",
+          "title": "到这里前三年我们都是…",
+          "quote": "到这里前三年我们都是在一起的，在成长的路上互相支持和陪伴，打怪升级。",
+          "yearBucket": "y3",
+          "geneAffinity": [
+            "leap",
+            "endurance"
+          ]
+        }
+      ],
+      "choices": [
+        {
+          "id": "p2-go",
+          "label": "在新城市重建自己的社交圈与事业支点",
+          "subtext": "不止做谁的伴侣，更要做这座城市里发光的自己",
+          "stance": "go",
+          "stampDelta": {
+            "savings": 8,
+            "passion": 14,
+            "timeline": 4,
+            "fallback": 12
+          },
+          "consequence": "你加入了本地行业社群并拿下了新项目，这座陌生城市终于开始有了属于你的坐标。",
+          "kanshanRoast": "把『他的城市』活成『我的主场』，这才是高级解法！",
+          "roastMood": "soften",
+          "nextSceneTag": "morning-window",
+          "citedEventIds": [
+            "love-vs-career-ev-10",
+            "love-vs-career-ev-15"
+          ]
+        },
+        {
+          "id": "p2-stay",
+          "label": "冷静复盘投入产出，绝不为了迁就放弃远程/外地机会",
+          "subtext": "把生活重心拉回个人成长，拒绝情绪内耗",
+          "stance": "stay",
+          "stampDelta": {
+            "savings": 12,
+            "passion": 4,
+            "timeline": 8,
+            "fallback": 12
+          },
+          "consequence": "你不再围着对方的日程打转，反而让两个人的相处重新有了呼吸感。",
+          "kanshanRoast": "人一旦专注搞自己的事，魅力值和安全感会一起飙升。",
+          "roastMood": "sip-tea",
+          "nextSceneTag": "night-desk",
+          "citedEventIds": [
+            "love-vs-career-ev-08",
+            "love-vs-career-ev-09"
+          ]
+        }
+      ],
+      "slips": [
+        {
+          "id": "love-vs-career-p2-s1",
+          "tag": "心气筹码",
+          "label": "坦诚沟通委屈，不攒沉默的旧账",
+          "surfacePromise": "把『我为你放弃了多少』换成『我们怎么一起解决』",
+          "xrayNote": "亲密关系真相：单方面忍耐攒出来的账单，最后往往会一次性炸毁感情",
+          "stanceWeight": "go",
+          "previewSceneTag": "morning-window",
+          "hoverWhisper": "委屈要当场说开，憋成怨气就晚了。",
+          "hoverMood": "soften",
+          "stampDelta": {
+            "savings": 2,
+            "passion": 14,
+            "timeline": 4,
+            "fallback": 8
+          },
+          "citedEventId": "love-vs-career-ev-15"
+        },
+        {
+          "id": "love-vs-career-p2-s2",
+          "tag": "底气筹码",
+          "label": "保持经济独立与个人银行账户",
+          "surfacePromise": "爱是锦上添花，不是交出财务自主权",
+          "xrayNote": "高赞忠告：经济独立的底气，能让吵架停留在就事论事而不是委曲求全",
+          "stanceWeight": "stay",
+          "previewSceneTag": "night-desk",
+          "hoverWhisper": "手心向上久了，连发脾气都没底气。",
+          "hoverMood": "sip-tea",
+          "stampDelta": {
+            "savings": 14,
+            "passion": 4,
+            "timeline": 6,
+            "fallback": 14
+          },
+          "citedEventId": "love-vs-career-ev-11"
+        },
+        {
+          "id": "love-vs-career-p2-s3",
+          "tag": "退路筹码",
+          "label": "在新城市发展至少三个独立朋友圈",
+          "surfacePromise": "不把全部情绪价值压在伴侣一个人身上",
+          "xrayNote": "生活智慧：健康的爱情是两棵并排的树，不是藤蔓缠死大树",
+          "stanceWeight": "bridge",
+          "previewSceneTag": "rain-convenience",
+          "hoverWhisper": "有自己的茶友和饭搭子，日子才会透出风来。",
+          "hoverMood": "soften",
+          "stampDelta": {
+            "savings": 4,
+            "passion": 10,
+            "timeline": 6,
+            "fallback": 12
+          },
+          "citedEventId": "love-vs-career-ev-06"
+        }
+      ],
+      "stayBranch": {
+        "title": "第二幕 · 各自奔跑的拉锯与考验",
+        "sceneTag": "hometown-evening",
+        "narrative": "选择先守住事业的第一年，你拿下了漂亮的绩效与涨薪，但隔着屏幕的思念和节假日抢票的疲惫也在考验着这段关系的耐心。",
+        "kanshanComment": "两颗独立的行星想要靠拢，总得先攒够彼此都能落地的引力。",
+        "citedEventIds": [
+          "love-vs-career-ev-09",
+          "love-vs-career-ev-25",
+          "love-vs-career-ev-04"
+        ],
+        "citedEvents": [
+          {
+            "eventId": "love-vs-career-ev-09",
+            "contentId": "-9122023236854839657",
+            "sourceUrl": "https://www.zhihu.com/question/614078440/answer/3152747048",
+            "questionTitle": "面临职业上升期 + 婚恋峰值,如何平衡自己的情感需求和职业追求?",
+            "authorName": "宏桑",
+            "authorBadge": "新知答主",
+            "votes": 78,
+            "stage": "第1年",
+            "stance": "stay",
+            "sentiment": "neutral",
+            "kind": "experience",
+            "title": "其实我一直觉得你的感…",
+            "quote": "其实我一直觉得，你的感情关系和你本身的事业，是不能够产生冲突的。",
+            "yearBucket": "y1",
+            "geneAffinity": [
+              "anchor"
+            ]
+          },
+          {
+            "eventId": "love-vs-career-ev-25",
+            "contentId": "-6700989711909861043",
+            "sourceUrl": "https://www.zhihu.com/question/270067488/answer/351839655",
+            "questionTitle": "大学4年异地恋,研究生3年异地恋,最后成功了,是靠什么成功的?",
+            "authorName": "Mercy",
+            "authorBadge": "一只自动化的菜鸟",
+            "votes": 15,
+            "stage": "第1年",
+            "stance": "stay",
+            "sentiment": "neutral",
+            "kind": "experience",
+            "title": "在暑假刚开始投入考研…",
+            "quote": "在暑假刚开始投入考研的时候，她提出了分手，或许是怕耽误她考研吧，又或许真的就没有真正的爱过我吧。",
+            "yearBucket": "y1",
+            "geneAffinity": [
+              "anchor"
+            ]
+          },
+          {
+            "eventId": "love-vs-career-ev-04",
+            "contentId": "2533137033159023228",
+            "sourceUrl": "https://www.zhihu.com/question/31421459/answer/614159375",
+            "questionTitle": "你从失败的恋爱关系中得到了哪些经验教训?",
+            "authorName": "乐言",
+            "authorBadge": "咨询请加：leyanspeak",
+            "votes": 153,
+            "stage": "毕业/结局",
+            "stance": "mixed",
+            "sentiment": "positive",
+            "kind": "opinion",
+            "title": "2. 当你觉得对方不…",
+            "quote": "2. 当你觉得对方不喜欢你，有80%的几率是对方真的没那么喜欢你",
+            "yearBucket": "y5",
+            "geneAffinity": [
+              "endurance"
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "id": "p2-sb-go",
+            "label": "趁自己履历更硬，主动和对方规划「第三座城市」同频方案",
+            "subtext": "都不必彻底妥协，一起去更适合两人的地方",
+            "stance": "go",
+            "stampDelta": {
+              "savings": 6,
+              "passion": 14,
+              "timeline": 4,
+              "fallback": 10
+            },
+            "consequence": "你们在地图上圈出了一座兼顾彼此行业的新一线城市，第一次有了共同的倒计时。",
+            "kanshanRoast": "谁也不用低头委屈，一起去开新地图，这波我站你们！",
+            "roastMood": "soften",
+            "nextSceneTag": "train-sunset",
+            "citedEventIds": [
+              "love-vs-career-ev-10",
+              "love-vs-career-ev-15"
+            ]
+          },
+          {
+            "id": "p2-sb-stay",
+            "label": "继续冲刺核心职级，把命运的锚牢牢攥在手里",
+            "subtext": "哪怕感情有变数，自己的人生绝不塌方",
+            "stance": "stay",
+            "stampDelta": {
+              "savings": 16,
+              "passion": 6,
+              "timeline": 10,
+              "fallback": 14
+            },
+            "consequence": "你越来越清楚自己想要怎样的生活，不再因为害怕失去而放低底线。",
+            "kanshanRoast": "先爱自己的人，才不会被任何一段关系轻易困住。",
+            "roastMood": "sip-tea",
+            "nextSceneTag": "night-desk",
+            "citedEventIds": [
+              "love-vs-career-ev-08",
+              "love-vs-career-ev-09"
+            ]
+          }
+        ],
+        "slips": [
+          {
+            "id": "love-vs-career-p2-sb-s1",
+            "tag": "心气筹码",
+            "label": "坦诚沟通委屈，不攒沉默的旧账",
+            "surfacePromise": "把『我为你放弃了多少』换成『我们怎么一起解决』",
+            "xrayNote": "亲密关系真相：单方面忍耐攒出来的账单，最后往往会一次性炸毁感情",
+            "stanceWeight": "go",
+            "previewSceneTag": "morning-window",
+            "hoverWhisper": "委屈要当场说开，憋成怨气就晚了。",
+            "hoverMood": "soften",
+            "stampDelta": {
+              "savings": 2,
+              "passion": 14,
+              "timeline": 4,
+              "fallback": 8
+            },
+            "citedEventId": "love-vs-career-ev-15"
+          },
+          {
+            "id": "love-vs-career-p2-sb-s2",
+            "tag": "底气筹码",
+            "label": "保持经济独立与个人银行账户",
+            "surfacePromise": "爱是锦上添花，不是交出财务自主权",
+            "xrayNote": "高赞忠告：经济独立的底气，能让吵架停留在就事论事而不是委曲求全",
+            "stanceWeight": "stay",
+            "previewSceneTag": "night-desk",
+            "hoverWhisper": "手心向上久了，连发脾气都没底气。",
+            "hoverMood": "sip-tea",
+            "stampDelta": {
+              "savings": 14,
+              "passion": 4,
+              "timeline": 6,
+              "fallback": 14
+            },
+            "citedEventId": "love-vs-career-ev-11"
+          },
+          {
+            "id": "love-vs-career-p2-sb-s3",
+            "tag": "退路筹码",
+            "label": "在新城市发展至少三个独立朋友圈",
+            "surfacePromise": "不把全部情绪价值压在伴侣一个人身上",
+            "xrayNote": "生活智慧：健康的爱情是两棵并排的树，不是藤蔓缠死大树",
+            "stanceWeight": "bridge",
+            "previewSceneTag": "rain-convenience",
+            "hoverWhisper": "有自己的茶友和饭搭子，日子才会透出风来。",
+            "hoverMood": "soften",
+            "stampDelta": {
+              "savings": 4,
+              "passion": 10,
+              "timeline": 6,
+              "fallback": 12
+            },
+            "citedEventId": "love-vs-career-ev-06"
+          }
+        ]
+      }
+    },
+    {
+      "pageIndex": 2,
+      "id": "page-3",
+      "stage": "第2-3年",
+      "title": "第三幕 · 柴米油盐与底牌检验",
+      "cardKind": "reckoning",
+      "sceneTag": "office-rain",
+      "narrative": "第三年，热恋的滤镜早就褪成了日常的柴米油盐。买房写谁的名字、父母观念碰撞、职业再跳槽——每一件小事都在检验当年那个决定有没有埋下暗雷。",
+      "kanshanComment": "到了第三年你会明白：检验一段感情靠不靠谱，不是看热恋多甜，是看低谷时他怎么接住你。",
+      "citedEventIds": [
+        "love-vs-career-ev-05",
+        "love-vs-career-ev-26",
+        "love-vs-career-ev-16"
+      ],
+      "citedEvents": [
+        {
+          "eventId": "love-vs-career-ev-05",
+          "contentId": "595595411777328565",
+          "sourceUrl": "https://www.zhihu.com/question/21132225/answer/17284134",
+          "questionTitle": "异地恋。方案1:女方妥协去男方城市工作。方案2:男方妥协去女方城市工作。方案1和2最后分手的概率哪个大?",
+          "authorName": "吴小明",
+          "authorBadge": "编辑",
+          "votes": 127,
+          "stage": "决定前",
+          "stance": "stay",
+          "sentiment": "neutral",
+          "kind": "experience",
+          "title": "但倘若一个活得很好另…",
+          "quote": "但倘若，一个活得很好，另一个一般，或更糟，那诸如：“我当初是牺牲自己的城市来陪你的！",
+          "yearBucket": "y0",
+          "geneAffinity": [
+            "anchor"
+          ]
+        },
+        {
+          "eventId": "love-vs-career-ev-26",
+          "contentId": "-3017004411656358629",
+          "sourceUrl": "https://www.zhihu.com/question/531171536/answer/2476017240",
+          "questionTitle": "该不该为了男朋友放弃事业编?",
+          "authorName": "肆惜",
+          "authorBadge": "北京理工大学 理学博士",
+          "votes": 13,
+          "stage": "之后",
+          "stance": "mixed",
+          "sentiment": "neutral",
+          "kind": "experience",
+          "title": "别说他现在每年35万…",
+          "quote": "别说他现在每年35万，就算是以后每年350万，这跟你又有什么直接关系呢？",
+          "yearBucket": "y5",
+          "geneAffinity": [
+            "endurance"
+          ]
+        },
+        {
+          "eventId": "love-vs-career-ev-16",
+          "contentId": "-1084802969163349161",
+          "sourceUrl": "https://zhuanlan.zhihu.com/p/39882313",
+          "questionTitle": "因工作而异地的职场恋人该如何权衡取舍?",
+          "authorName": "小趴菜努力中",
+          "authorBadge": "职场人说职场事，公众号：职场八点半（ID:zhichang-css）",
+          "votes": 46,
+          "stage": "毕业/结局",
+          "stance": "go",
+          "sentiment": "neutral",
+          "kind": "opinion",
+          "title": "既然是因工作而异地说…",
+          "quote": "既然是因工作而异地，说明你们曾经是不异地的，有过在一起真正相处的时间。",
+          "yearBucket": "y5",
+          "geneAffinity": [
+            "leap"
+          ]
+        }
+      ],
+      "choices": [
+        {
+          "id": "p3-go",
+          "label": "彼此托举共建小家，把两个人的资源拧成合力",
+          "subtext": "在真正对等的关系里，爱与事业可以互相成就",
+          "stance": "go",
+          "stampDelta": {
+            "savings": 12,
+            "passion": 14,
+            "timeline": 8,
+            "fallback": 10
+          },
+          "consequence": "你们共同熬过了磨合期，把日子过成了彼此最安心的避风港。",
+          "kanshanRoast": "双向奔赴修成正果，连我都想随个份子钱了。",
+          "roastMood": "soften",
+          "nextSceneTag": "morning-window",
+          "citedEventIds": [
+            "love-vs-career-ev-16",
+            "love-vs-career-ev-20"
+          ]
+        },
+        {
+          "id": "p3-stay",
+          "label": "及时止损或重划边界，绝不在消耗型关系里内耗",
+          "subtext": "爱自己永远是所有亲密关系的前提",
+          "stance": "stay",
+          "stampDelta": {
+            "savings": 12,
+            "passion": 8,
+            "timeline": 8,
+            "fallback": 14
+          },
+          "consequence": "你勇敢面对了真实的落差，没有拿自己的后半生去赌一个不确定的承诺。",
+          "kanshanRoast": "敢爱也敢收手，这份清醒比什么都贵重。",
+          "roastMood": "soften",
+          "nextSceneTag": "train-sunset",
+          "citedEventIds": [
+            "love-vs-career-ev-11",
+            "love-vs-career-ev-17"
+          ]
+        }
+      ],
+      "slips": [
+        {
+          "id": "love-vs-career-p3-s1",
+          "tag": "心气筹码",
+          "label": "用共同目标替代单方迁就",
+          "surfacePromise": "把小家的未来做成两个人的共创项目",
+          "xrayNote": "长久秘诀：好的伴侣会帮你把世界越走越宽，而不是越缩越小",
+          "stanceWeight": "go",
+          "previewSceneTag": "morning-window",
+          "hoverWhisper": "能一起把日子越过越宽敞，才叫真伴侣。",
+          "hoverMood": "soften",
+          "stampDelta": {
+            "savings": 8,
+            "passion": 14,
+            "timeline": 8,
+            "fallback": 10
+          },
+          "citedEventId": "love-vs-career-ev-21"
+        },
+        {
+          "id": "love-vs-career-p3-s2",
+          "tag": "底气筹码",
+          "label": "无论已婚未婚，永不放弃赚钱能力",
+          "surfacePromise": "把职业生命力当成一辈子的护城河",
+          "xrayNote": "知乎高频共识：经济自主权是任何亲密关系里最稳的压舱石",
+          "stanceWeight": "stay",
+          "previewSceneTag": "night-desk",
+          "hoverWhisper": "卡里有钱、手上有活，心里才永远不慌。",
+          "hoverMood": "sip-tea",
+          "stampDelta": {
+            "savings": 16,
+            "passion": 4,
+            "timeline": 8,
+            "fallback": 14
+          },
+          "citedEventId": "love-vs-career-ev-25"
+        },
+        {
+          "id": "love-vs-career-p3-s3",
+          "tag": "退路筹码",
+          "label": "诚实面对直觉，给彼此留出成长空间",
+          "surfacePromise": "既能亲密相拥，也能各自精彩",
+          "xrayNote": "成熟标志：不再把对方当成人生的唯一解药",
+          "stanceWeight": "bridge",
+          "previewSceneTag": "train-sunset",
+          "hoverWhisper": "最好的距离，是靠近时温暖、分开时各自闪耀。",
+          "hoverMood": "soften",
+          "stampDelta": {
+            "savings": 6,
+            "passion": 10,
+            "timeline": 8,
+            "fallback": 12
+          },
+          "citedEventId": "love-vs-career-ev-09"
+        }
+      ],
+      "stayBranch": {
+        "title": "第三幕 · 实力对等后的重新选择",
+        "sceneTag": "office-rain",
+        "narrative": "第三年，凭借一路稳健的事业积累，你已经有了远程办公或跨城挑岗的硬底气。当年觉得无解的『二选一』，在实力足够之后竟然自己长出了第三条路。",
+        "kanshanComment": "很多年轻时觉得死局的题，攒够本事以后，其实都能轻松解开。",
+        "citedEventIds": [
+          "love-vs-career-ev-17",
+          "love-vs-career-ev-27",
+          "love-vs-career-ev-06"
+        ],
+        "citedEvents": [
+          {
+            "eventId": "love-vs-career-ev-17",
+            "contentId": "-1902864174227594017",
+            "sourceUrl": "https://www.zhihu.com/question/33843054/answer/1789429439",
+            "questionTitle": "和男朋友异地,双方都不愿意去对方城市,可是真的不想分,怎么破?",
+            "authorName": "奶盖红茶",
+            "authorBadge": "我所有的温柔，藏在我的关注里",
+            "votes": 41,
+            "stage": "第1年",
+            "stance": "stay",
+            "sentiment": "neutral",
+            "kind": "opinion",
+            "title": "她云南人 27岁 在…",
+            "quote": "她云南人 27岁 在杭州省级单位事业编 刚买了一辆小mini代步车 浙A绿牌",
+            "yearBucket": "y1",
+            "geneAffinity": [
+              "anchor"
+            ]
+          },
+          {
+            "eventId": "love-vs-career-ev-27",
+            "contentId": "-2265416084602782097",
+            "sourceUrl": "https://zhuanlan.zhihu.com/p/2003818903655171947",
+            "questionTitle": "替兄弟们试过了,失业异地,大多数人都很难熬过去吧",
+            "authorName": "青云",
+            "authorBadge": "道阻且长，行则将至。一个想躺躺不平的年轻人（目前是）",
+            "votes": 10,
+            "stage": "决定前",
+            "stance": "mixed",
+            "sentiment": "negative",
+            "kind": "experience",
+            "title": "先说说2024年的夏…",
+            "quote": "先说说2024年的夏天，那是我人生中最迷茫，也最自以为“有奔头”的日子。",
+            "yearBucket": "y0",
+            "geneAffinity": [
+              "regret",
+              "endurance"
+            ]
+          },
+          {
+            "eventId": "love-vs-career-ev-06",
+            "contentId": "-917502754795319482",
+            "sourceUrl": "https://www.zhihu.com/question/600385164/answer/3202883179",
+            "questionTitle": "要不要为了男朋友放弃公务员编?",
+            "authorName": "知乎用户wrgCgu",
+            "authorBadge": "知乎亲历答主",
+            "votes": 127,
+            "stage": "毕业/结局",
+            "stance": "mixed",
+            "sentiment": "neutral",
+            "kind": "experience",
+            "title": "25年我们想着是不是…",
+            "quote": "25年我们想着，是不是可以结婚了，十一期间我去见了他父母，一个月后，分手了。",
+            "yearBucket": "y5",
+            "geneAffinity": [
+              "endurance"
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "id": "p3-sb-go",
+            "label": "带着对等的筹码与爱人会师，开启新生活",
+            "subtext": "这一次谁也不用委屈，势均力敌地并肩",
+            "stance": "go",
+            "stampDelta": {
+              "savings": 10,
+              "passion": 16,
+              "timeline": 8,
+              "fallback": 12
+            },
+            "consequence": "你们在势均力敌的时刻牵手定居，少了很多当年的仓促与怨怼。",
+            "kanshanRoast": "势均力敌的相聚，甜度直接翻倍！",
+            "roastMood": "soften",
+            "nextSceneTag": "morning-window",
+            "citedEventIds": [
+              "love-vs-career-ev-16",
+              "love-vs-career-ev-20"
+            ]
+          },
+          {
+            "id": "p3-sb-stay",
+            "label": "专注经营自己的丰盛人生，静待同频的人",
+            "subtext": "不将就不焦虑，把自己活成最好的磁场",
+            "stance": "stay",
+            "stampDelta": {
+              "savings": 16,
+              "passion": 10,
+              "timeline": 10,
+              "fallback": 14
+            },
+            "consequence": "你越来越享受掌控自己生活的感觉，内心明亮而笃定。",
+            "kanshanRoast": "把自己活成光，从来不怕遇不到同行的人。",
+            "roastMood": "soften",
+            "nextSceneTag": "morning-window",
+            "citedEventIds": [
+              "love-vs-career-ev-11",
+              "love-vs-career-ev-17"
+            ]
+          }
+        ],
+        "slips": [
+          {
+            "id": "love-vs-career-p3-sb-s1",
+            "tag": "心气筹码",
+            "label": "用共同目标替代单方迁就",
+            "surfacePromise": "把小家的未来做成两个人的共创项目",
+            "xrayNote": "长久秘诀：好的伴侣会帮你把世界越走越宽，而不是越缩越小",
+            "stanceWeight": "go",
+            "previewSceneTag": "morning-window",
+            "hoverWhisper": "能一起把日子越过越宽敞，才叫真伴侣。",
+            "hoverMood": "soften",
+            "stampDelta": {
+              "savings": 8,
+              "passion": 14,
+              "timeline": 8,
+              "fallback": 10
+            },
+            "citedEventId": "love-vs-career-ev-21"
+          },
+          {
+            "id": "love-vs-career-p3-sb-s2",
+            "tag": "底气筹码",
+            "label": "无论已婚未婚，永不放弃赚钱能力",
+            "surfacePromise": "把职业生命力当成一辈子的护城河",
+            "xrayNote": "知乎高频共识：经济自主权是任何亲密关系里最稳的压舱石",
+            "stanceWeight": "stay",
+            "previewSceneTag": "night-desk",
+            "hoverWhisper": "卡里有钱、手上有活，心里才永远不慌。",
+            "hoverMood": "sip-tea",
+            "stampDelta": {
+              "savings": 16,
+              "passion": 4,
+              "timeline": 8,
+              "fallback": 14
+            },
+            "citedEventId": "love-vs-career-ev-25"
+          },
+          {
+            "id": "love-vs-career-p3-sb-s3",
+            "tag": "退路筹码",
+            "label": "诚实面对直觉，给彼此留出成长空间",
+            "surfacePromise": "既能亲密相拥，也能各自精彩",
+            "xrayNote": "成熟标志：不再把对方当成人生的唯一解药",
+            "stanceWeight": "bridge",
+            "previewSceneTag": "train-sunset",
+            "hoverWhisper": "最好的距离，是靠近时温暖、分开时各自闪耀。",
+            "hoverMood": "soften",
+            "stampDelta": {
+              "savings": 6,
+              "passion": 10,
+              "timeline": 8,
+              "fallback": 12
+            },
+            "citedEventId": "love-vs-career-ev-09"
+          }
+        ]
+      }
+    },
+    {
+      "pageIndex": 3,
+      "id": "page-4",
+      "stage": "之后",
+      "title": "第四幕 · 第五年的万家灯火与自由心",
+      "cardKind": "aftermath",
+      "sceneTag": "ending-morning",
+      "narrative": "第五年的傍晚，城市的灯火一盏盏亮起。无论是牵手走过晚风，还是独自把小家收拾得明朗温暖，你都已经学会了在爱与自我之间不再迷失。",
+      "kanshanComment": "爱情和事业从来不是天平的两端，真正能托住你的，永远是那个清醒又热烈的自己。",
+      "citedEventIds": [
+        "love-vs-career-ev-07",
+        "love-vs-career-ev-28",
+        "love-vs-career-ev-21"
+      ],
+      "citedEvents": [
+        {
+          "eventId": "love-vs-career-ev-07",
+          "contentId": "-8639285816457901347",
+          "sourceUrl": "https://zhuanlan.zhihu.com/p/37505089",
+          "questionTitle": "“当初嫁给爱情的你,现在幸福吗”,10个结婚多年的女人说了实话",
+          "authorName": "李弯湾",
+          "authorBadge": "为真理站台，为弱小发声。咨询微信：liwanwan52088",
+          "votes": 91,
+          "stage": "毕业/结局",
+          "stance": "go",
+          "sentiment": "neutral",
+          "kind": "experience",
+          "title": "结婚6年宝宝两岁我们…",
+          "quote": "结婚6年，宝宝两岁，我们感情虽然说不是一直很好，但是出现问题都及时的修补了。",
+          "yearBucket": "y5",
+          "geneAffinity": [
+            "leap"
+          ]
+        },
+        {
+          "eventId": "love-vs-career-ev-28",
+          "contentId": "-1569001859362284936",
+          "sourceUrl": "https://zhuanlan.zhihu.com/p/647087043",
+          "questionTitle": "为爱放弃offer?从“宛瑜文学”,看留学生的爱情观",
+          "authorName": "雅思天后刘薇",
+          "authorBadge": "英语教育专家，首批入驻京东人文馆的教育界人士。",
+          "votes": 7,
+          "stage": "第2-3年",
+          "stance": "go",
+          "sentiment": "neutral",
+          "kind": "experience",
+          "title": "谈起未来展博说的三年…",
+          "quote": "谈起未来，展博说的：“三年后，我应该已经结婚了。",
+          "yearBucket": "y3",
+          "geneAffinity": [
+            "leap"
+          ]
+        },
+        {
+          "eventId": "love-vs-career-ev-21",
+          "contentId": "-2490761770339005108",
+          "sourceUrl": "https://www.zhihu.com/question/647077122/answer/3431175727",
+          "questionTitle": "体制内工作三年多,该不该辞职结束异地结婚?",
+          "authorName": "公子品书",
+          "authorBadge": "法律职业资格证持证人",
+          "votes": 22,
+          "stage": "毕业/结局",
+          "stance": "go",
+          "sentiment": "neutral",
+          "kind": "experience",
+          "title": "所以不建议你为了所谓…",
+          "quote": "所以，不建议你为了所谓的爱情辞掉自己的编制工作和男朋友结婚。",
+          "yearBucket": "y5",
+          "geneAffinity": [
+            "leap"
+          ]
+        }
+      ],
+      "choices": [
+        {
+          "id": "p4-go",
+          "label": "珍惜眼前热气腾腾的陪伴，继续并肩看风景",
+          "subtext": "爱有回响，岁月温柔",
+          "stance": "go",
+          "stampDelta": {
+            "savings": 10,
+            "passion": 16,
+            "timeline": 10,
+            "fallback": 10
+          },
+          "consequence": "晚风拂过阳台，你觉得当年勇敢迈出的那一步，值了。",
+          "kanshanRoast": "把异地熬成日常的烟火，祝你们一直甜下去。",
+          "roastMood": "soften",
+          "nextSceneTag": "morning-window",
+          "citedEventIds": [
+            "love-vs-career-ev-21",
+            "love-vs-career-ev-22"
+          ]
+        },
+        {
+          "id": "p4-stay",
+          "label": "拥抱丰盈独立的自己，去赴下一场山海",
+          "subtext": "底气在手，爱与自由皆可期",
+          "stance": "stay",
+          "stampDelta": {
+            "savings": 14,
+            "passion": 12,
+            "timeline": 10,
+            "fallback": 14
+          },
+          "consequence": "你推开清晨的窗，知道自己的人生再也不会被谁轻易动摇。",
+          "kanshanRoast": "清醒、独立、眼里有光，这状态无敌了。",
+          "roastMood": "soften",
+          "nextSceneTag": "morning-window",
+          "citedEventIds": [
+            "love-vs-career-ev-24",
+            "love-vs-career-ev-25"
+          ]
+        }
+      ],
+      "slips": [
+        {
+          "id": "love-vs-career-p4-s1",
+          "tag": "心气筹码",
+          "label": "保持爱人的勇气，也保持清醒的边界",
+          "surfacePromise": "既不怕付出真心，也不迷失自我",
+          "xrayNote": "五年体悟：最高级的安全感，是『爱你，但我自己也很好』",
+          "stanceWeight": "go",
+          "previewSceneTag": "morning-window",
+          "hoverWhisper": "温柔且有锋芒，才是成年人最好的恋爱姿势。",
+          "hoverMood": "soften",
+          "stampDelta": {
+            "savings": 6,
+            "passion": 14,
+            "timeline": 10,
+            "fallback": 10
+          },
+          "citedEventId": "love-vs-career-ev-28"
+        },
+        {
+          "id": "love-vs-career-p4-s2",
+          "tag": "底气筹码",
+          "label": "守住事业与财务的终身独立",
+          "surfacePromise": "永远拥有说『不』和说『好』的底气",
+          "xrayNote": "现实智慧：独立不是拒绝亲密，而是让亲密更纯粹",
+          "stanceWeight": "stay",
+          "previewSceneTag": "night-desk",
+          "hoverWhisper": "纯粹的爱，往往建立在谁也不怕离开的底气上。",
+          "hoverMood": "sip-tea",
+          "stampDelta": {
+            "savings": 14,
+            "passion": 6,
+            "timeline": 10,
+            "fallback": 14
+          },
+          "citedEventId": "love-vs-career-ev-39"
+        },
+        {
+          "id": "love-vs-career-p4-s3",
+          "tag": "退路筹码",
+          "label": "感恩每一段经历教会自己的功课",
+          "surfacePromise": "向前看，把遗憾变成更懂爱的智慧",
+          "xrayNote": "终章寄语：每一趟列车都会把你送到更成熟的自己面前",
+          "stanceWeight": "bridge",
+          "previewSceneTag": "train-sunset",
+          "hoverWhisper": "走过的每一步都不算数白走。",
+          "hoverMood": "soften",
+          "stampDelta": {
+            "savings": 8,
+            "passion": 10,
+            "timeline": 10,
+            "fallback": 12
+          },
+          "citedEventId": "love-vs-career-ev-12"
+        }
+      ],
+      "stayBranch": {
+        "title": "第四幕 · 笃定丰盛的第五年",
+        "sceneTag": "ending-morning",
+        "narrative": "第五年，你在自己的事业轨道上已经游刃有余。回望当年那个高铁站台，你不后悔自己守住了底牌——因为只有站稳了的自己，才能接住真正长久的幸福。",
+        "kanshanComment": "先把自己活明白，剩下的故事都会顺理成章。",
+        "citedEventIds": [
+          "love-vs-career-ev-25",
+          "love-vs-career-ev-29",
+          "love-vs-career-ev-08"
+        ],
+        "citedEvents": [
+          {
+            "eventId": "love-vs-career-ev-25",
+            "contentId": "-6700989711909861043",
+            "sourceUrl": "https://www.zhihu.com/question/270067488/answer/351839655",
+            "questionTitle": "大学4年异地恋,研究生3年异地恋,最后成功了,是靠什么成功的?",
+            "authorName": "Mercy",
+            "authorBadge": "一只自动化的菜鸟",
+            "votes": 15,
+            "stage": "第1年",
+            "stance": "stay",
+            "sentiment": "neutral",
+            "kind": "experience",
+            "title": "在暑假刚开始投入考研…",
+            "quote": "在暑假刚开始投入考研的时候，她提出了分手，或许是怕耽误她考研吧，又或许真的就没有真正的爱过我吧。",
+            "yearBucket": "y1",
+            "geneAffinity": [
+              "anchor"
+            ]
+          },
+          {
+            "eventId": "love-vs-career-ev-29",
+            "contentId": "286321690316440186",
+            "sourceUrl": "https://www.zhihu.com/question/548599703/answer/2628987884",
+            "questionTitle": "公务员和爱情,如何选择才能不留遗憾?",
+            "authorName": "方小律",
+            "authorBadge": "南京航空航天大学 法律硕士",
+            "votes": 6,
+            "stage": "毕业/结局",
+            "stance": "mixed",
+            "sentiment": "neutral",
+            "kind": "experience",
+            "title": "15年我大学毕业当时…",
+            "quote": "15年，我大学毕业，当时面临者读研、公务员两项抉择。",
+            "yearBucket": "y5",
+            "geneAffinity": [
+              "endurance"
+            ]
+          },
+          {
+            "eventId": "love-vs-career-ev-08",
+            "contentId": "-584434659933997717",
+            "sourceUrl": "https://www.zhihu.com/question/413436297/answer/1444363368",
+            "questionTitle": "该不该为了男朋友放弃出国?",
+            "authorName": "洛苏",
+            "authorBadge": "文化研究博士",
+            "votes": 83,
+            "stage": "毕业/结局",
+            "stance": "stay",
+            "sentiment": "neutral",
+            "kind": "experience",
+            "title": "觉得自己是做出牺牲的…",
+            "quote": "觉得自己是做出牺牲的一方，因而也是更高尚的一方。",
+            "yearBucket": "y5",
+            "geneAffinity": [
+              "anchor"
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "id": "p4-sb-go",
+            "label": "敞开心扉，和同频的人一起书写下一章",
+            "subtext": "独立但不孤单，柔软而有力量",
+            "stance": "go",
+            "stampDelta": {
+              "savings": 10,
+              "passion": 16,
+              "timeline": 10,
+              "fallback": 12
+            },
+            "consequence": "这一次的相爱，没有任何一方需要交出自己。",
+            "kanshanRoast": "势均力敌的温柔，最动人。",
+            "roastMood": "soften",
+            "nextSceneTag": "morning-window",
+            "citedEventIds": [
+              "love-vs-career-ev-21",
+              "love-vs-career-ev-22"
+            ]
+          },
+          {
+            "id": "p4-sb-stay",
+            "label": "继续按自己的节奏过好热气腾腾的每一天",
+            "subtext": "自在从容，万物皆可期",
+            "stance": "stay",
+            "stampDelta": {
+              "savings": 16,
+              "passion": 10,
+              "timeline": 10,
+              "fallback": 14
+            },
+            "consequence": "你把自己的生活打理得像一本精致的画册。",
+            "kanshanRoast": "能把自己照顾得这么好，怎么走都是上上签。",
+            "roastMood": "soften",
+            "nextSceneTag": "morning-window",
+            "citedEventIds": [
+              "love-vs-career-ev-24",
+              "love-vs-career-ev-25"
+            ]
+          }
+        ],
+        "slips": [
+          {
+            "id": "love-vs-career-p4-sb-s1",
+            "tag": "心气筹码",
+            "label": "保持爱人的勇气，也保持清醒的边界",
+            "surfacePromise": "既不怕付出真心，也不迷失自我",
+            "xrayNote": "五年体悟：最高级的安全感，是『爱你，但我自己也很好』",
+            "stanceWeight": "go",
+            "previewSceneTag": "morning-window",
+            "hoverWhisper": "温柔且有锋芒，才是成年人最好的恋爱姿势。",
+            "hoverMood": "soften",
+            "stampDelta": {
+              "savings": 6,
+              "passion": 14,
+              "timeline": 10,
+              "fallback": 10
+            },
+            "citedEventId": "love-vs-career-ev-28"
+          },
+          {
+            "id": "love-vs-career-p4-sb-s2",
+            "tag": "底气筹码",
+            "label": "守住事业与财务的终身独立",
+            "surfacePromise": "永远拥有说『不』和说『好』的底气",
+            "xrayNote": "现实智慧：独立不是拒绝亲密，而是让亲密更纯粹",
+            "stanceWeight": "stay",
+            "previewSceneTag": "night-desk",
+            "hoverWhisper": "纯粹的爱，往往建立在谁也不怕离开的底气上。",
+            "hoverMood": "sip-tea",
+            "stampDelta": {
+              "savings": 14,
+              "passion": 6,
+              "timeline": 10,
+              "fallback": 14
+            },
+            "citedEventId": "love-vs-career-ev-39"
+          },
+          {
+            "id": "love-vs-career-p4-sb-s3",
+            "tag": "退路筹码",
+            "label": "感恩每一段经历教会自己的功课",
+            "surfacePromise": "向前看，把遗憾变成更懂爱的智慧",
+            "xrayNote": "终章寄语：每一趟列车都会把你送到更成熟的自己面前",
+            "stanceWeight": "bridge",
+            "previewSceneTag": "train-sunset",
+            "hoverWhisper": "走过的每一步都不算数白走。",
+            "hoverMood": "soften",
+            "stampDelta": {
+              "savings": 8,
+              "passion": 10,
+              "timeline": 10,
+              "fallback": 12
+            },
+            "citedEventId": "love-vs-career-ev-12"
+          }
+        ]
+      }
+    }
+  ],
+  "endings": [
+    {
+      "id": "ending-go",
+      "stance": "go",
+      "title": "把异地熬成灯火的奔赴者",
+      "subtitle": "你用勇气换来了朝夕相伴，也在新城市长出了自己的根",
+      "narrative": "你没有让漫长的异地耗尽真心，也没有在奔赴之后丢掉自己。在新城市重建事业与生活坐标的你，把当年的冒险走成了双向奔赴的温暖日常。",
+      "kanshanNote": "既敢为爱换一座城，又能把陌生的城活成主场，你真的很了不起。",
+      "matchRule": {
+        "minGoChoices": 3,
+        "maxGoChoices": 4
+      },
+      "sceneTag": "hometown-evening",
+      "closingQuoteEventId": "love-vs-career-ev-03",
+      "citedEventIds": [
+        "love-vs-career-ev-03",
+        "love-vs-career-ev-25"
+      ],
+      "citedEvents": [
+        {
+          "eventId": "love-vs-career-ev-03",
+          "contentId": "2309920080367982685",
+          "sourceUrl": "https://www.zhihu.com/question/516499860/answer/2348348757",
+          "questionTitle": "该不该为爱情放弃编制?",
+          "authorName": "曾经年少",
+          "authorBadge": "曾梦想仗剑走天涯，看一看世界的繁华。",
+          "votes": 159,
+          "stage": "之后",
+          "stance": "go",
+          "sentiment": "positive",
+          "kind": "experience",
+          "title": "要我说如果感情好完全…",
+          "quote": "要我说，如果感情好，完全可以放弃编制和男朋友开开心心在一起，人家还在省城呢。",
+          "yearBucket": "y5",
+          "geneAffinity": [
+            "leap",
+            "endurance"
+          ]
+        },
+        {
+          "eventId": "love-vs-career-ev-25",
+          "contentId": "-6700989711909861043",
+          "sourceUrl": "https://www.zhihu.com/question/270067488/answer/351839655",
+          "questionTitle": "大学4年异地恋,研究生3年异地恋,最后成功了,是靠什么成功的?",
+          "authorName": "Mercy",
+          "authorBadge": "一只自动化的菜鸟",
+          "votes": 15,
+          "stage": "第1年",
+          "stance": "stay",
+          "sentiment": "neutral",
+          "kind": "experience",
+          "title": "在暑假刚开始投入考研…",
+          "quote": "在暑假刚开始投入考研的时候，她提出了分手，或许是怕耽误她考研吧，又或许真的就没有真正的爱过我吧。",
+          "yearBucket": "y1",
+          "geneAffinity": [
+            "anchor"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ending-mixed",
+      "stance": "mixed",
+      "title": "势均力敌的双向共建者",
+      "subtitle": "你拒绝了单方面牺牲，用对等的底气走出了第三条路",
+      "narrative": "你没有在冲动里交出全部底牌，也没有用冷漠推开真心。通过共同规划、对等让步与持续成长，你们找到了让爱情和事业都能呼吸的黄金平衡点。",
+      "kanshanNote": "最好的关系从来不是谁吞掉谁，而是两棵树一起向阳生长。",
+      "matchRule": {
+        "minGoChoices": 2,
+        "maxGoChoices": 2
+      },
+      "sceneTag": "train-sunset",
+      "closingQuoteEventId": "love-vs-career-ev-02",
+      "citedEventIds": [
+        "love-vs-career-ev-02",
+        "love-vs-career-ev-26"
+      ],
+      "citedEvents": [
+        {
+          "eventId": "love-vs-career-ev-02",
+          "contentId": "4811344242183537340",
+          "sourceUrl": "https://www.zhihu.com/question/455875401/answer/1949565212",
+          "questionTitle": "女孩子们,你们会愿意为了爱人放弃自己稳定的教师编制去他的城市工作生活吗?",
+          "authorName": "17课代表",
+          "authorBadge": "知乎亲历答主",
+          "votes": 383,
+          "stage": "第1年",
+          "stance": "stay",
+          "sentiment": "negative",
+          "kind": "experience",
+          "title": "如果你们刚刚谈恋爱不…",
+          "quote": "如果你们刚刚谈恋爱不久，我建议你千万不要放弃现在的工作和生活，去他的城市，因为你大概率会后悔。",
+          "yearBucket": "y1",
+          "geneAffinity": [
+            "anchor",
+            "regret"
+          ]
+        },
+        {
+          "eventId": "love-vs-career-ev-26",
+          "contentId": "-3017004411656358629",
+          "sourceUrl": "https://www.zhihu.com/question/531171536/answer/2476017240",
+          "questionTitle": "该不该为了男朋友放弃事业编?",
+          "authorName": "肆惜",
+          "authorBadge": "北京理工大学 理学博士",
+          "votes": 13,
+          "stage": "之后",
+          "stance": "mixed",
+          "sentiment": "neutral",
+          "kind": "experience",
+          "title": "别说他现在每年35万…",
+          "quote": "别说他现在每年35万，就算是以后每年350万，这跟你又有什么直接关系呢？",
+          "yearBucket": "y5",
+          "geneAffinity": [
+            "endurance"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ending-stay",
+      "stance": "stay",
+      "title": "自带光源的独立掌舵人",
+      "subtitle": "你守住了自己的事业与土壤，活出了不被任何关系动摇的底气",
+      "narrative": "你听从了内心最清醒的声音，没有为了迎合谁而放弃自己的上升期。五年后，你手握丰厚的底气与开阔的眼界，知道真正的幸福从不需要靠委屈自己去换。",
+      "kanshanNote": "先成为完整的自己，再迎接任何风景——这条路永远不会亏待你。",
+      "matchRule": {
+        "minGoChoices": 0,
+        "maxGoChoices": 1
+      },
+      "sceneTag": "ending-morning",
+      "closingQuoteEventId": "love-vs-career-ev-08",
+      "citedEventIds": [
+        "love-vs-career-ev-08",
+        "love-vs-career-ev-27"
+      ],
+      "citedEvents": [
+        {
+          "eventId": "love-vs-career-ev-08",
+          "contentId": "-584434659933997717",
+          "sourceUrl": "https://www.zhihu.com/question/413436297/answer/1444363368",
+          "questionTitle": "该不该为了男朋友放弃出国?",
+          "authorName": "洛苏",
+          "authorBadge": "文化研究博士",
+          "votes": 83,
+          "stage": "毕业/结局",
+          "stance": "stay",
+          "sentiment": "neutral",
+          "kind": "experience",
+          "title": "觉得自己是做出牺牲的…",
+          "quote": "觉得自己是做出牺牲的一方，因而也是更高尚的一方。",
+          "yearBucket": "y5",
+          "geneAffinity": [
+            "anchor"
+          ]
+        },
+        {
+          "eventId": "love-vs-career-ev-27",
+          "contentId": "-2265416084602782097",
+          "sourceUrl": "https://zhuanlan.zhihu.com/p/2003818903655171947",
+          "questionTitle": "替兄弟们试过了,失业异地,大多数人都很难熬过去吧",
+          "authorName": "青云",
+          "authorBadge": "道阻且长，行则将至。一个想躺躺不平的年轻人（目前是）",
+          "votes": 10,
+          "stage": "决定前",
+          "stance": "mixed",
+          "sentiment": "negative",
+          "kind": "experience",
+          "title": "先说说2024年的夏…",
+          "quote": "先说说2024年的夏天，那是我人生中最迷茫，也最自以为“有奔头”的日子。",
+          "yearBucket": "y0",
+          "geneAffinity": [
+            "regret",
+            "endurance"
+          ]
+        }
+      ]
+    }
+  ],
+  "parallelEcho": {
+    "title": "殊途 · 同归：站台两端，都在学着如何既爱人又爱己",
+    "insight": "一个奔赴新城在烟火里重建坐标，一个守住土壤在独立里积蓄力量——五年后你们都懂了：爱情最怕单方委屈，最美是各自闪耀后的并肩。",
+    "kanshanGentleLine": "别把牺牲当筹码，也别因害怕而封心；带着自己的饭碗去爱人，走到哪边都不慌。",
+    "goEventId": "love-vs-career-ev-03",
+    "stayEventId": "love-vs-career-ev-02"
+  }
+}

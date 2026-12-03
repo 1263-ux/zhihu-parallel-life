@@ -1,0 +1,1240 @@
+{
+  "topicId": "marriage-vs-single",
+  "generatedAt": "2026-12-03T14:24:26.550Z",
+  "extractionStats": {
+    "rawExtractedTotal": 64,
+    "rawGatePassed": 64,
+    "shippedEventsCount": 64
+  },
+  "events": [
+    {
+      "eventId": "marriage-vs-single-ev-01",
+      "contentId": "-7491591363524115703",
+      "sourceUrl": "https://www.zhihu.com/question/1903228255584106027/answer/1915840870344810793",
+      "questionTitle": "大龄剩男后悔了吗?",
+      "authorName": "就叫个秀芝吧",
+      "authorBadge": "知乎亲历答主",
+      "votes": 6209,
+      "stage": "之后",
+      "stance": "mixed",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "就这样五千工资房租5…",
+      "quote": "就这样，五千工资，房租500，饭卡400，加上还上个月用的花呗500块，我每个月能存3500块。",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "endurance"
+      ]
+    },
+    {
+      "eventId": "marriage-vs-single-ev-02",
+      "contentId": "-3749019286795861564",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/138529337",
+      "questionTitle": "21条关于结婚、婚姻生活、背叛、离婚的建议,给未婚和已婚人士",
+      "authorName": "李弯湾",
+      "authorBadge": "为真理站台，为弱小发声。咨询微信：liwanwan52088",
+      "votes": 4668,
+      "stage": "毕业/结局",
+      "stance": "stay",
+      "sentiment": "neutral",
+      "kind": "opinion",
+      "title": "如果你觉得对方身上有…",
+      "quote": "如果你觉得对方身上有很多问题，不要指望你在结婚以后能改变他。",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "anchor"
+      ]
+    },
+    {
+      "eventId": "marriage-vs-single-ev-03",
+      "contentId": "1811265539284980908",
+      "sourceUrl": "https://www.zhihu.com/question/604406910/answer/3578097299",
+      "questionTitle": "匿名说一下你最近的烦恼吧?",
+      "authorName": "白川",
+      "authorBadge": "知乎亲历答主",
+      "votes": 4550,
+      "stage": "决定前",
+      "stance": "go",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "之前也有被介绍过相亲…",
+      "quote": "之前也有被介绍过相亲，就是自己一直不急，甚至想不婚。",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "leap"
+      ]
+    },
+    {
+      "eventId": "marriage-vs-single-ev-04",
+      "contentId": "7318755508698550806",
+      "sourceUrl": "https://www.zhihu.com/question/46955624/answer/631902442",
+      "questionTitle": "有多少女性是过了 35 岁还单身未婚的?生活状态如何?",
+      "authorName": "S小桔",
+      "authorBadge": "设计师",
+      "votes": 2051,
+      "stage": "之后",
+      "stance": "mixed",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "但过了40岁这些东西…",
+      "quote": "但过了40岁，这些东西带来的影响，就开始逐步体现在生活里。",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "endurance"
+      ]
+    },
+    {
+      "eventId": "marriage-vs-single-ev-05",
+      "contentId": "8932052384184578401",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/33327821",
+      "questionTitle": "他跟老婆约好丁克一辈子,60岁却在外面生了娃:婚姻从来都不是女人的铁饭碗",
+      "authorName": "有书",
+      "authorBadge": "你有多久没有读完一本书了？",
+      "votes": 1772,
+      "stage": "第1年",
+      "stance": "mixed",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "现年61岁的著名导演…",
+      "quote": "现年61岁的著名导演尔冬升，日前公布了自己当爸爸的喜讯。",
+      "yearBucket": "y1",
+      "geneAffinity": [
+        "endurance"
+      ]
+    },
+    {
+      "eventId": "marriage-vs-single-ev-06",
+      "contentId": "1022165757709048952",
+      "sourceUrl": "https://www.zhihu.com/question/384519656/answer/2901521465",
+      "questionTitle": "在北京有一套房是怎么样的体验?",
+      "authorName": "枪花骑士",
+      "authorBadge": "三轮女骑，分享骑摩托车有趣的事儿， 京A挎子，解锁更多北京。",
+      "votes": 938,
+      "stage": "决定前",
+      "stance": "mixed",
+      "sentiment": "negative",
+      "kind": "experience",
+      "title": "因为是外地户口中间社…",
+      "quote": "因为是外地户口，中间社保有中断，就需要重新累计5年时间，我基于符合买房资格的时间开始倒推看房。",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "regret",
+        "endurance"
+      ]
+    },
+    {
+      "eventId": "marriage-vs-single-ev-07",
+      "contentId": "4979096501199554587",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/2046174461771175028",
+      "questionTitle": "不结婚的代价,很多人没算清楚",
+      "authorName": "烛野",
+      "authorBadge": "请同志看我置顶文章学习认知三部曲",
+      "votes": 843,
+      "stage": "毕业/结局",
+      "stance": "stay",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "然后她说了一句让我很…",
+      "quote": "然后她说了一句让我很意外的话：\"我不是说每个人都应该结婚。",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "anchor"
+      ]
+    },
+    {
+      "eventId": "marriage-vs-single-ev-08",
+      "contentId": "-8278174451164133868",
+      "sourceUrl": "https://www.zhihu.com/question/293729439/answer/1005968180",
+      "questionTitle": "没有感情的婚姻会是怎样的结果?",
+      "authorName": "山中霸王",
+      "authorBadge": "我！要干翻的是这苍穹！",
+      "votes": 707,
+      "stage": "毕业/结局",
+      "stance": "mixed",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "我表姐今年25岁药店…",
+      "quote": "我表姐，今年25岁，药店工作，工资3000-3500差不多，市里没房子，乡下自造一小别墅",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "endurance"
+      ]
+    },
+    {
+      "eventId": "marriage-vs-single-ev-09",
+      "contentId": "-8787296462585580990",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/1943266787018904633",
+      "questionTitle": "那些30岁还不结婚的女生,后来过得怎么样了?",
+      "authorName": "韩Funnn",
+      "authorBadge": "爱吃爱玩爱生活的好物分享家~",
+      "votes": 685,
+      "stage": "第1年",
+      "stance": "mixed",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "老张家儿子刚过30岁…",
+      "quote": "老张家儿子刚过30岁生日，人家现在可是正经‘而立’了！",
+      "yearBucket": "y1",
+      "geneAffinity": [
+        "endurance"
+      ]
+    },
+    {
+      "eventId": "marriage-vs-single-ev-10",
+      "contentId": "-7551211709421011865",
+      "sourceUrl": "https://www.zhihu.com/question/1903228255584106027/answer/1927667433612744618",
+      "questionTitle": "大龄剩男后悔了吗?",
+      "authorName": "乔纳森·铁蛋",
+      "authorBadge": "知乎亲历答主",
+      "votes": 579,
+      "stage": "之后",
+      "stance": "mixed",
+      "sentiment": "negative",
+      "kind": "experience",
+      "title": "在我25-30岁左右…",
+      "quote": "在我25-30岁左右的时候，我的周围的环境一直再给我施加婚姻的压力，同时放大紧张情绪。",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "regret",
+        "endurance"
+      ]
+    },
+    {
+      "eventId": "marriage-vs-single-ev-11",
+      "contentId": "-2103414036500176678",
+      "sourceUrl": "https://www.zhihu.com/question/1994151716858372990/answer/2032105943664703408",
+      "questionTitle": "“为什么我看得上的男生,没有一个接受高彩礼”?",
+      "authorName": "也说",
+      "authorBadge": "一二三聊职场，四五六谈感情。",
+      "votes": 337,
+      "stage": "毕业/结局",
+      "stance": "stay",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "她看到的是我的闺蜜前…",
+      "quote": "她看到的是，我的闺蜜前几年结婚，还拿了22万的彩礼，如今轮到我，怎么18万都不愿意给？",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "anchor"
+      ]
+    },
+    {
+      "eventId": "marriage-vs-single-ev-12",
+      "contentId": "-4073832840532491936",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/161741242",
+      "questionTitle": "无解的婆媳关系",
+      "authorName": "浩子弟弟",
+      "authorBadge": "知乎亲历答主",
+      "votes": 284,
+      "stage": "毕业/结局",
+      "stance": "stay",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "结婚都是我自己操办的…",
+      "quote": "结婚都是我自己操办的（我家也出了一部分力）给了媳妇家8万多彩礼 ，没有三金 ，简简单单的接了婚。",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "anchor"
+      ]
+    },
+    {
+      "eventId": "marriage-vs-single-ev-13",
+      "contentId": "5678294179702163691",
+      "sourceUrl": "https://www.zhihu.com/question/1939228858940388340/answer/2020833150717141290",
+      "questionTitle": "单身存款多少可以躺平?",
+      "authorName": "无患子",
+      "authorBadge": "无忧无患",
+      "votes": 161,
+      "stage": "之后",
+      "stance": "mixed",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "曾经我以为要200万…",
+      "quote": "曾经我以为要200万300万，现在仔细算下来，可能100万就够。",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "endurance"
+      ]
+    },
+    {
+      "eventId": "marriage-vs-single-ev-14",
+      "contentId": "-5473950406207444847",
+      "sourceUrl": "https://www.zhihu.com/question/368593129/answer/1997987998617322534",
+      "questionTitle": "那些相亲结婚的人,后来怎么样了?",
+      "authorName": "安薄荷",
+      "authorBadge": "跟自己和解",
+      "votes": 104,
+      "stage": "毕业/结局",
+      "stance": "go",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "我们就是相亲认识太难…",
+      "quote": "我们就是相亲认识，太难了，千万别将就，过的一点都不开心，还不如单身生活。",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "leap"
+      ]
+    },
+    {
+      "eventId": "marriage-vs-single-ev-15",
+      "contentId": "4179128755680686484",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/456500499",
+      "questionTitle": "有多少女性是过了 35 岁还单身未婚的?生活状态如何?",
+      "authorName": "一座桥",
+      "authorBadge": "咨询和规划在公众号:刘恒易",
+      "votes": 104,
+      "stage": "之后",
+      "stance": "mixed",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "但只有我知道这条路不…",
+      "quote": "但只有我知道，这条路不是我主动选择的，回到20年前，我也从未想到过现在这个状况。",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "endurance"
+      ]
+    },
+    {
+      "eventId": "marriage-vs-single-ev-16",
+      "contentId": "-696294165756615675",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/1997704036598698896",
+      "questionTitle": "北京独生女:丁克十年,我后悔了",
+      "authorName": "网易看客",
+      "authorBadge": "看看这个荒诞而有趣的世界。公众号：pic163",
+      "votes": 87,
+      "stage": "毕业/结局",
+      "stance": "mixed",
+      "sentiment": "negative",
+      "kind": "opinion",
+      "title": "网上有许多数据在说不…",
+      "quote": "网上有许多数据在说，不同年龄丁克群体中的后悔率到达了10%、15%甚至45%。",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "regret",
+        "endurance"
+      ]
+    },
+    {
+      "eventId": "marriage-vs-single-ev-17",
+      "contentId": "4649675784969412159",
+      "sourceUrl": "https://www.zhihu.com/question/29538902/answer/2099116405828464804",
+      "questionTitle": "幸福的婚姻是什么样的?",
+      "authorName": "QQQ",
+      "authorBadge": "知乎亲历答主",
+      "votes": 78,
+      "stage": "第1年",
+      "stance": "mixed",
+      "sentiment": "neutral",
+      "kind": "opinion",
+      "title": "你去看看你身边那些结…",
+      "quote": "你去看看你身边那些结了婚5年、10年的人，有几个是真心实意觉得每天都很快乐的？",
+      "yearBucket": "y1",
+      "geneAffinity": [
+        "endurance"
+      ]
+    },
+    {
+      "eventId": "marriage-vs-single-ev-18",
+      "contentId": "4804238543655324413",
+      "sourceUrl": "https://www.zhihu.com/question/527925308/answer/2521103445",
+      "questionTitle": "不结婚不生育,一直独身到老,未来会很糟糕吗?",
+      "authorName": "李智点",
+      "authorBadge": "非常理智的李智点",
+      "votes": 56,
+      "stage": "第1年",
+      "stance": "stay",
+      "sentiment": "neutral",
+      "kind": "opinion",
+      "title": "30岁在家人的催促下…",
+      "quote": "30岁在家人的催促下相亲了很多女孩子",
+      "yearBucket": "y1",
+      "geneAffinity": [
+        "anchor"
+      ]
+    },
+    {
+      "eventId": "marriage-vs-single-ev-19",
+      "contentId": "8493475056405958578",
+      "sourceUrl": "https://www.zhihu.com/question/601477590/answer/3124507723",
+      "questionTitle": "如果一辈子不结婚,是不是很快乐?",
+      "authorName": "胡笨笨",
+      "authorBadge": "教师，爱好围棋、武术、心理学、历史。",
+      "votes": 51,
+      "stage": "毕业/结局",
+      "stance": "stay",
+      "sentiment": "neutral",
+      "kind": "opinion",
+      "title": "4.不结婚能省下50…",
+      "quote": "4.不结婚能省下50万-100万，放银行吃利息不香吗？",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "anchor"
+      ]
+    },
+    {
+      "eventId": "marriage-vs-single-ev-20",
+      "contentId": "-5994412916005471685",
+      "sourceUrl": "https://www.zhihu.com/question/13713439817/answer/116203367776",
+      "questionTitle": "女性生育,对前途和工作有影响吗?",
+      "authorName": "刘惊尘",
+      "authorBadge": "知乎亲历答主",
+      "votes": 37,
+      "stage": "决定前",
+      "stance": "stay",
+      "sentiment": "neutral",
+      "kind": "opinion",
+      "title": "某家庭财务软件分析发…",
+      "quote": "某家庭财务软件分析发现，生育后家庭风险投资比例下降至孕前的1/3，但教育类长期储蓄增长400%。",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "anchor"
+      ]
+    },
+    {
+      "eventId": "marriage-vs-single-ev-21",
+      "contentId": "7133702795174595035",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/406369018",
+      "questionTitle": "人生抉择——到底要不要当丁克?",
+      "authorName": "橙小陌Stella",
+      "authorBadge": "心理情感博主；985本硕",
+      "votes": 16,
+      "stage": "决定前",
+      "stance": "mixed",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "国内第一批丁克大多现…",
+      "quote": "国内第一批丁克大多现在50-60岁，更多的丁克才30-40岁，以及我们这些奔三的在考虑中的。",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "endurance"
+      ]
+    },
+    {
+      "eventId": "marriage-vs-single-ev-22",
+      "contentId": "5420385855381601103",
+      "sourceUrl": "https://www.zhihu.com/question/1914089591859807875/answer/2055078654317803481",
+      "questionTitle": "到底是迷迷糊糊的早婚好 还是明明白白的晚婚好?",
+      "authorName": "zyr",
+      "authorBadge": "不预测宿命，陪你用星盘看懂自己，走出情感困惑。",
+      "votes": 14,
+      "stage": "第2-3年",
+      "stance": "mixed",
+      "sentiment": "neutral",
+      "kind": "opinion",
+      "title": "激素退潮了你才发现婚…",
+      "quote": "激素退潮了，你才发现，婚姻里99%的鸡零狗碎，激素根本帮不上忙。",
+      "yearBucket": "y3",
+      "geneAffinity": [
+        "endurance"
+      ]
+    },
+    {
+      "eventId": "marriage-vs-single-ev-23",
+      "contentId": "7777172333590654252",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/709441209",
+      "questionTitle": "云南一30岁女生晒出自家162㎡的独居新房走红:干净治愈,原来一个人住这么爽",
+      "authorName": "美家手记",
+      "authorBadge": "为您分享最新最全的装修案例和知识，以及家居家电等好物推荐",
+      "votes": 13,
+      "stage": "第2-3年",
+      "stance": "go",
+      "sentiment": "negative",
+      "kind": "opinion",
+      "title": "如果你30岁没对象还…",
+      "quote": "如果你30岁，没对象，还单身独居，那么你会觉得难受吗？",
+      "yearBucket": "y3",
+      "geneAffinity": [
+        "leap",
+        "regret"
+      ]
+    },
+    {
+      "eventId": "marriage-vs-single-ev-24",
+      "contentId": "-1227089154643913026",
+      "sourceUrl": "https://www.zhihu.com/question/419219943/answer/1695737362",
+      "questionTitle": "如果你是一个年龄30+的单身女性,面对父母的催婚,是该选择匆匆结婚还是宁缺毋滥?",
+      "authorName": "有点甜",
+      "authorBadge": "自由",
+      "votes": 13,
+      "stage": "决定前",
+      "stance": "mixed",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "我和老公就是认识一个…",
+      "quote": "我和老公就是认识一个月结的婚，我32岁，他34岁。",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "endurance"
+      ]
+    },
+    {
+      "eventId": "marriage-vs-single-ev-25",
+      "contentId": "-4064015168110910379",
+      "sourceUrl": "https://www.zhihu.com/question/1960343430526931589/answer/1961223989700593487",
+      "questionTitle": "34岁,未婚未育,无车无房无存款,无工作,是不是完了…?",
+      "authorName": "晴佑",
+      "authorBadge": "知乎亲历答主",
+      "votes": 12,
+      "stage": "之后",
+      "stance": "mixed",
+      "sentiment": "neutral",
+      "kind": "opinion",
+      "title": "那会儿身上只有300…",
+      "quote": "那会儿身上只有3000块，独在异乡，家人毫无助力！",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "endurance"
+      ]
+    },
+    {
+      "eventId": "marriage-vs-single-ev-26",
+      "contentId": "-6654062286644445435",
+      "sourceUrl": "https://www.zhihu.com/question/2076200938185012499/answer/2076948744566727201",
+      "questionTitle": "年轻时坚定选择丁克的夫妻,到中年后反悔的概率真的很高吗?",
+      "authorName": "人形仙人掌",
+      "authorBadge": "你以为你以为的就是你以为的吗？",
+      "votes": 10,
+      "stage": "毕业/结局",
+      "stance": "stay",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "女儿18岁成年自己身…",
+      "quote": "女儿18岁成年，自己身患癌症，丈夫宁愿假造结婚证也要与第三者冷冻卵子生孩子……",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "anchor"
+      ]
+    },
+    {
+      "eventId": "marriage-vs-single-ev-27",
+      "contentId": "-1292010033976242030",
+      "sourceUrl": "https://www.zhihu.com/question/366452005/answer/2462539262",
+      "questionTitle": "本人女,93 的,被父母催婚催到快抑郁了,该怎么办?",
+      "authorName": "林下",
+      "authorBadge": "知乎亲历答主",
+      "votes": 9,
+      "stage": "第2-3年",
+      "stance": "go",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "如果你不为所动那就开…",
+      "quote": "如果你不为所动，那就开始苦情戏码，我们也是为了你好，想想我们老了，你还单身，谁来照顾你啊。",
+      "yearBucket": "y3",
+      "geneAffinity": [
+        "leap"
+      ]
+    },
+    {
+      "eventId": "marriage-vs-single-ev-28",
+      "contentId": "-6579315863476528543",
+      "sourceUrl": "https://www.zhihu.com/question/2046284139322675807/answer/2055581366876743112",
+      "questionTitle": "如果你一直单身,你准备怎么养老?",
+      "authorName": "作家许定基",
+      "authorBadge": "著有长篇小说，长篇纪实文学和散文随笔，报刊发表作品40万字，作品获奖2…",
+      "votes": 9,
+      "stage": "毕业/结局",
+      "stance": "mixed",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "他目标明确要在70岁…",
+      "quote": "他目标明确：要在70岁时，还有能自己上厕所、能自己上下楼的体魄。",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "endurance"
+      ]
+    },
+    {
+      "eventId": "marriage-vs-single-ev-29",
+      "contentId": "-8499145083766599006",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/2020421249570980593",
+      "questionTitle": "从丁克到高龄产妇:一个A8北京独生女的十年挣扎",
+      "authorName": "偶来观潮",
+      "authorBadge": "故人念我，千里寄书来",
+      "votes": 8,
+      "stage": "第1年",
+      "stance": "stay",
+      "sentiment": "positive",
+      "kind": "opinion",
+      "title": "饭饭化名今年37岁北…",
+      "quote": "饭饭（化名），今年37岁，北京人，家境不错，按咱们的话说，是A8家庭——有房有车没贷款，父母还能帮衬点。",
+      "yearBucket": "y1",
+      "geneAffinity": [
+        "anchor",
+        "endurance"
+      ]
+    },
+    {
+      "eventId": "marriage-vs-single-ev-30",
+      "contentId": "-7074590982784581664",
+      "sourceUrl": "https://www.zhihu.com/question/1962838603324424547/answer/1971181208332407950",
+      "questionTitle": "如何看待职场女性因生育导致职业发展受阻的普遍现象?",
+      "authorName": "青笺留香",
+      "authorBadge": "好好活着，就是上进！",
+      "votes": 7,
+      "stage": "毕业/结局",
+      "stance": "stay",
+      "sentiment": "neutral",
+      "kind": "opinion",
+      "title": "等她们发现26岁做不…",
+      "quote": "等她们发现26岁做不到年薪50万，就开始想着结婚了。",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "anchor"
+      ]
+    },
+    {
+      "eventId": "marriage-vs-single-ev-31",
+      "contentId": "-2252911804463144351",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/2039090434757091679",
+      "questionTitle": "谢谢你,我的爱人:三十年婚姻里的风雨与暖",
+      "authorName": "浅行静思",
+      "authorBadge": "喜欢分享，爱写短评，用阅读和写作记录自己的成长，寻觅人文世界里的温暖和…",
+      "votes": 7,
+      "stage": "第2-3年",
+      "stance": "mixed",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "2014年我的二哥意…",
+      "quote": "2014年，我的二哥意外离世，两位老人一夜之间白了头。",
+      "yearBucket": "y3",
+      "geneAffinity": [
+        "endurance"
+      ]
+    },
+    {
+      "eventId": "marriage-vs-single-ev-32",
+      "contentId": "7062204121445548538",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/2024603565314843513",
+      "questionTitle": "蝉鸣:晚婚有哪些害处?",
+      "authorName": "蝉鸣",
+      "authorBadge": "蝉虽弱，鸣不止；以史为镜，鸣醒人心",
+      "votes": 5,
+      "stage": "之后",
+      "stance": "go",
+      "sentiment": "neutral",
+      "kind": "opinion",
+      "title": "很多人都说晚婚好晚婚…",
+      "quote": "很多人都说晚婚好，晚婚自由、成熟、有钱有事业，可真等到年纪大了才发现，晚婚的坑。",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "leap"
+      ]
+    },
+    {
+      "eventId": "marriage-vs-single-ev-33",
+      "contentId": "6507471774104198447",
+      "sourceUrl": "https://www.zhihu.com/question/2075986138473428602/answer/2075999094917576586",
+      "questionTitle": "35岁以下,未婚未育,得子宫内膜癌,是什么体验和治疗之路?",
+      "authorName": "欢余",
+      "authorBadge": "迷茫跟成长中",
+      "votes": 5,
+      "stage": "毕业/结局",
+      "stance": "mixed",
+      "sentiment": "neutral",
+      "kind": "opinion",
+      "title": "9月3号病理结果出来…",
+      "quote": "9月3号病理结果出来了，8月24号的宫腔镜检查并未发现病灶，医生说可吃药治疗，并3个月后复查。",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "endurance"
+      ]
+    },
+    {
+      "eventId": "marriage-vs-single-ev-34",
+      "contentId": "1804795727304058353",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/1961242996172366107",
+      "questionTitle": "到点了就该结婚’:30岁的我,偏要按下人生的‘暂停键",
+      "authorName": "夏暖",
+      "authorBadge": "自愈｜学习｜成长 坚持做好一件小事",
+      "votes": 5,
+      "stage": "第1年",
+      "stance": "mixed",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "过去十年我国女性冻卵…",
+      "quote": "过去十年，我国女性冻卵咨询量增长12倍，越来越多30岁女性选择“把生育时钟握在自己手里”。",
+      "yearBucket": "y1",
+      "geneAffinity": [
+        "endurance"
+      ]
+    },
+    {
+      "eventId": "marriage-vs-single-ev-35",
+      "contentId": "7838539357556133610",
+      "sourceUrl": "https://www.zhihu.com/question/2072237027937067668/answer/2079525003477914131",
+      "questionTitle": "知乎上有没有40岁以上的不婚者,想看看不结婚年龄大的真实感受?",
+      "authorName": "赤犬2026",
+      "authorBadge": "脑子爱跳舞",
+      "votes": 4,
+      "stage": "之后",
+      "stance": "go",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "所以你问40岁以上的…",
+      "quote": "所以你问40岁以上的不婚者真实感受，我替她总结是这样——",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "leap"
+      ]
+    },
+    {
+      "eventId": "marriage-vs-single-ev-36",
+      "contentId": "191983689776070849",
+      "sourceUrl": "https://www.zhihu.com/question/2047589051859989016/answer/2073820526691276404",
+      "questionTitle": "无儿无女无老伴孤身一人如何度过晚年?",
+      "authorName": "金卫捷智慧养老",
+      "authorBadge": "专注智慧养老二十七年！守护银龄安康岁岁年年！",
+      "votes": 4,
+      "stage": "第2-3年",
+      "stance": "go",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "我在智慧养老行业做了…",
+      "quote": "我在智慧养老行业做了二十多年，见过太多独居老人。",
+      "yearBucket": "y3",
+      "geneAffinity": [
+        "leap"
+      ]
+    },
+    {
+      "eventId": "marriage-vs-single-ev-37",
+      "contentId": "-6106235373902164569",
+      "sourceUrl": "https://www.zhihu.com/question/21257106/answer/2111491464479896208",
+      "questionTitle": "在一线城市买了房,欠几百万的贷款,并且每个月还房贷的人,内心真实感受是什么样的?",
+      "authorName": "努力成为晞光",
+      "authorBadge": "知乎亲历答主",
+      "votes": 4,
+      "stage": "之后",
+      "stance": "mixed",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "现在失业了公积金能支…",
+      "quote": "现在失业了，公积金能支撑房贷17个月吧，自己积蓄不是很多，但也能支撑自己1.2年。",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "endurance"
+      ]
+    },
+    {
+      "eventId": "marriage-vs-single-ev-38",
+      "contentId": "-1796543170391132229",
+      "sourceUrl": "https://www.zhihu.com/question/2027500733486900850/answer/2027712197464265022",
+      "questionTitle": "如果现在选择了一辈子不结婚,以后会后悔吗?",
+      "authorName": "一时",
+      "authorBadge": "知乎亲历答主",
+      "votes": 3,
+      "stage": "毕业/结局",
+      "stance": "go",
+      "sentiment": "negative",
+      "kind": "experience",
+      "title": "因为我知道以我的性格…",
+      "quote": "因为我知道，以我的性格，勉强结婚，只会更痛苦，不如一个人，活得自在、清醒。",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "leap",
+        "regret"
+      ]
+    },
+    {
+      "eventId": "marriage-vs-single-ev-39",
+      "contentId": "6532772137647402628",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/2025517307342923279",
+      "questionTitle": "结了婚才懂:中国式婆媳关系,为何总有一道跨不过的坎?",
+      "authorName": "禾安玥",
+      "authorBadge": "喜欢自己，记录生活",
+      "votes": 3,
+      "stage": "毕业/结局",
+      "stance": "stay",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "我结婚3年没吵过架没…",
+      "quote": "我结婚3年，没吵过架、没红过脸，唯独跟婆婆，闹过的小别扭能装一箩筐。",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "anchor"
+      ]
+    },
+    {
+      "eventId": "marriage-vs-single-ev-40",
+      "contentId": "-6593629031819994520",
+      "sourceUrl": "https://www.zhihu.com/question/582407003/answer/2881349943",
+      "questionTitle": "如何看待经济学家任泽平提出的,建议我国法定结婚年龄降到18岁的言论?",
+      "authorName": "壹点灵",
+      "authorBadge": "严选2%咨询师入驻，硕博率超75%",
+      "votes": 2,
+      "stage": "毕业/结局",
+      "stance": "go",
+      "sentiment": "positive",
+      "kind": "opinion",
+      "title": "最终在25年后还能参…",
+      "quote": "最终在25年后还能参与最终调查的人数有403人（均为自由恋爱）。",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "leap",
+        "endurance"
+      ]
+    },
+    {
+      "eventId": "marriage-vs-single-ev-41",
+      "contentId": "8658346300709455579",
+      "sourceUrl": "https://www.zhihu.com/question/1986148273698935794/answer/1988882689378512950",
+      "questionTitle": "女性独立后,真的会变得更幸福吗?",
+      "authorName": "麻雀",
+      "authorBadge": "醉后不知天在水，满船清梦压星河。喜欢诗词。",
+      "votes": 2,
+      "stage": "决定前",
+      "stance": "go",
+      "sentiment": "positive",
+      "kind": "opinion",
+      "title": "经济独立收入自主财务…",
+      "quote": "经济独立：收入自主，财务决策自由（中国女性劳动参与率达68.3%，对GDP贡献41%）",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "leap",
+        "endurance"
+      ]
+    },
+    {
+      "eventId": "marriage-vs-single-ev-42",
+      "contentId": "2416607928573080725",
+      "sourceUrl": "https://www.zhihu.com/question/2013011874929727355/answer/2037113131961427016",
+      "questionTitle": "一个过了30岁没结婚的女人原因是什么?",
+      "authorName": "予你心安",
+      "authorBadge": "临床医务工作者，同时是普通家长｜分享育儿情感随笔，记录温和健身自律日常…",
+      "votes": 2,
+      "stage": "决定前",
+      "stance": "go",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "经济独立能自己赚钱买…",
+      "quote": "经济独立、能自己赚钱买车买房，精神也足够富足，一个人生活质量很高，不需要靠男人依附生存。",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "leap"
+      ]
+    },
+    {
+      "eventId": "marriage-vs-single-ev-43",
+      "contentId": "-4424136843813355980",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/682566099",
+      "questionTitle": "独自一人的春节,既自由,也无趣",
+      "authorName": "兮一",
+      "authorBadge": "成为你想成为的样子。",
+      "votes": 2,
+      "stage": "第1年",
+      "stance": "go",
+      "sentiment": "neutral",
+      "kind": "opinion",
+      "title": "这种感觉怎么说呢嗯……",
+      "quote": "这种感觉怎么说呢，嗯……既凄惨又自由，既精彩也无趣。",
+      "yearBucket": "y1",
+      "geneAffinity": [
+        "leap"
+      ]
+    },
+    {
+      "eventId": "marriage-vs-single-ev-44",
+      "contentId": "-6581754659805285596",
+      "sourceUrl": "https://www.zhihu.com/question/2047231391897800775/answer/2103864080578639480",
+      "questionTitle": "身边同龄人陆续结婚生子,自己单身会产生焦虑吗?",
+      "authorName": "当下",
+      "authorBadge": "人的三观完全能够重塑 开放型人格 有意识呼吸 心理学",
+      "votes": 2,
+      "stage": "之后",
+      "stance": "go",
+      "sentiment": "neutral",
+      "kind": "opinion",
+      "title": "你仔细想一想最开始的…",
+      "quote": "你仔细想一想，最开始的时候，你并没有觉得单身很可怕。",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "leap"
+      ]
+    },
+    {
+      "eventId": "marriage-vs-single-ev-45",
+      "contentId": "5446236179904227054",
+      "sourceUrl": "https://www.zhihu.com/question/441341432/answer/2095912333742707207",
+      "questionTitle": "有多少人结婚以后后悔的?",
+      "authorName": "阿语",
+      "authorBadge": "37岁中女，读书写字，专注女性成长 育儿亲子 两性关系处理 旅游定制师…",
+      "votes": 2,
+      "stage": "第1年",
+      "stance": "stay",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "因为这两个原因我在孩…",
+      "quote": "因为这两个原因，我在孩子2-4岁的时候，很多个深夜独自哭泣。",
+      "yearBucket": "y1",
+      "geneAffinity": [
+        "anchor"
+      ]
+    },
+    {
+      "eventId": "marriage-vs-single-ev-46",
+      "contentId": "-5771215555047528502",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/2038644275097941713",
+      "questionTitle": "为什么丁克承诺在婚姻里如此脆弱?从李大双到陈百祥,丁克争议背后藏着哪些不对等的代价?",
+      "authorName": "三戒写作",
+      "authorBadge": "知乎亲历答主",
+      "votes": 2,
+      "stage": "之后",
+      "stance": "stay",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "52岁的时候比较晚才…",
+      "quote": "52岁的时候比较晚才有了孩子，当年“一辈子不要孩子”的誓言就这么容易地过去了。",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "anchor"
+      ]
+    },
+    {
+      "eventId": "marriage-vs-single-ev-47",
+      "contentId": "-5906494313261020465",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/2009932943955599738",
+      "questionTitle": "独居的我,在福州极简过年,年夜饭花了不到60元(第8周复盘)",
+      "authorName": "沐萱一家",
+      "authorBadge": "高低也要写一部小说出来。",
+      "votes": 2,
+      "stage": "之后",
+      "stance": "stay",
+      "sentiment": "positive",
+      "kind": "experience",
+      "title": "这一年我选择极简过年…",
+      "quote": "这一年，我选择极简过年，不铺张、不浪费、不攀比，用不到60元，给自己一顿温暖又有仪式感的年夜饭。",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "anchor",
+        "endurance"
+      ]
+    },
+    {
+      "eventId": "marriage-vs-single-ev-48",
+      "contentId": "-7164437513366779082",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/531160835",
+      "questionTitle": "北漂十年,35岁“少女”靠自己买房:单身独居的生活不要太爽啊",
+      "authorName": "南海之楸",
+      "authorBadge": "专业室内设计师，分享优秀设计案例及装修、生活经验",
+      "votes": 1,
+      "stage": "毕业/结局",
+      "stance": "go",
+      "sentiment": "positive",
+      "kind": "experience",
+      "title": "北漂十年35岁少女靠…",
+      "quote": "北漂十年，35岁“少女”靠自己买房：单身独居的生活不要太爽啊",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "leap",
+        "endurance"
+      ]
+    },
+    {
+      "eventId": "marriage-vs-single-ev-49",
+      "contentId": "3327089199218271267",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/2052369645718475801",
+      "questionTitle": "被催婚催进围城,又被现实打败了。大龄剩男剩女结婚离婚难,资深湖南长沙离婚律师蒋阳媚律师分享几个实用建议",
+      "authorName": "长沙刘叔说法律",
+      "authorBadge": "交流分享18873313737（V同号）",
+      "votes": 1,
+      "stage": "毕业/结局",
+      "stance": "go",
+      "sentiment": "neutral",
+      "kind": "opinion",
+      "title": "2025年中国适婚单…",
+      "quote": "2025年，中国适婚单身人口突破2亿，独居成年人超过7700万。",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "leap"
+      ]
+    },
+    {
+      "eventId": "marriage-vs-single-ev-50",
+      "contentId": "-1810015208437323343",
+      "sourceUrl": "https://www.zhihu.com/question/2017407471107465371/answer/2017989603580200216",
+      "questionTitle": "女生经济独立后,为什么对婚姻越来越没兴趣?",
+      "authorName": "Yumyum",
+      "authorBadge": "流水不争先，争的是滔滔不绝",
+      "votes": 1,
+      "stage": "之后",
+      "stance": "go",
+      "sentiment": "positive",
+      "kind": "experience",
+      "title": "她更想要的是你懂我你…",
+      "quote": "她更想要的是：你懂我，你支持我，你让我更开心，你和我一起成长。",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "leap",
+        "endurance"
+      ]
+    },
+    {
+      "eventId": "marriage-vs-single-ev-51",
+      "contentId": "8984062728420057280",
+      "sourceUrl": "https://www.zhihu.com/question/2062647930989945113/answer/2062649863012201991",
+      "questionTitle": "身边朋友陆续恋爱结婚,自己单身会产生焦虑,怎么缓解内耗?",
+      "authorName": "星夜知心",
+      "authorBadge": "教师资格证持证人",
+      "votes": 1,
+      "stage": "第2-3年",
+      "stance": "go",
+      "sentiment": "negative",
+      "kind": "experience",
+      "title": "不知道从什么时候开始…",
+      "quote": "不知道从什么时候开始，我们慢慢陷入一种单身焦虑。",
+      "yearBucket": "y3",
+      "geneAffinity": [
+        "leap",
+        "regret"
+      ]
+    },
+    {
+      "eventId": "marriage-vs-single-ev-52",
+      "contentId": "577401154200804221",
+      "sourceUrl": "https://www.zhihu.com/question/2103782688972870376/answer/2104688420324894426",
+      "questionTitle": "奔四的年纪,依然单身,是什么体验?如何脱单?",
+      "authorName": "零点漫游",
+      "authorBadge": "不必急于求成，慢慢沉淀，那些默默付出的努力，终会在合适的时候开花结果。",
+      "votes": 1,
+      "stage": "决定前",
+      "stance": "go",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "我觉得人奔四还单身说…",
+      "quote": "我觉得人奔四还单身，说明他已经习惯独处，偶尔只会被孤单和旁人催促裹挟。",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "leap"
+      ]
+    },
+    {
+      "eventId": "marriage-vs-single-ev-53",
+      "contentId": "7361387565081340609",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/1958885667527440106",
+      "questionTitle": "我30岁后结婚,才发现婚姻最大的一个谎言",
+      "authorName": "辣子鸡丁儿",
+      "authorBadge": "此故事纯属虚构",
+      "votes": 1,
+      "stage": "决定前",
+      "stance": "stay",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "我觉得截止目前我人生…",
+      "quote": "我觉得截止目前我人生中最正确的决定之一就是在30岁之后才结婚。",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "anchor"
+      ]
+    },
+    {
+      "eventId": "marriage-vs-single-ev-54",
+      "contentId": "-1918682335150773108",
+      "sourceUrl": "https://www.zhihu.com/question/10194302296/answer/96891776157",
+      "questionTitle": "过年「催婚」被催到快抑郁了,怎么调适自己心态?有什么心理策略用来说服父母吗?",
+      "authorName": "云起时心理咨询",
+      "authorBadge": "中科院认证心理咨询师，企业心理咨询师，8年从业经历",
+      "votes": 1,
+      "stage": "毕业/结局",
+      "stance": "stay",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "去年除夕夜我表妹被催…",
+      "quote": "去年除夕夜，我表妹被催婚到躲进卫生间哭，家族群里还在刷屏“30岁不结婚就是心理变态”。",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "anchor"
+      ]
+    },
+    {
+      "eventId": "marriage-vs-single-ev-55",
+      "contentId": "4958764864346483064",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/2000102320545997016",
+      "questionTitle": "斯坦福经济学教授揭秘婚姻现代真相:为何“优质”单身女性更多?",
+      "authorName": "秦朔朋友圈",
+      "authorBadge": "由著名媒体人、财经观察家秦朔牵头创立的新媒体与专业服务品牌",
+      "votes": 1,
+      "stage": "之后",
+      "stance": "stay",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "一百多年前 75%的…",
+      "quote": "一百多年前， 75%的已婚夫妇生活在有自己孩子的家庭中。",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "anchor"
+      ]
+    },
+    {
+      "eventId": "marriage-vs-single-ev-56",
+      "contentId": "-2520483431850455035",
+      "sourceUrl": "https://www.zhihu.com/question/652477321/answer/3462165712",
+      "questionTitle": "为什么30岁了不想结婚?",
+      "authorName": "DJ马蹄莲",
+      "authorBadge": "会计专业技术资格证持证人",
+      "votes": 1,
+      "stage": "毕业/结局",
+      "stance": "stay",
+      "sentiment": "neutral",
+      "kind": "opinion",
+      "title": "心里一直无法忘记这个…",
+      "quote": "心里一直无法忘记这个人，所以到了30岁还是不想结婚。",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "anchor"
+      ]
+    },
+    {
+      "eventId": "marriage-vs-single-ev-57",
+      "contentId": "-1600793010903404351",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/2063910176755823043",
+      "questionTitle": "相亲两天花33万闪婚,38天后新娘提离婚",
+      "authorName": "淡漠",
+      "authorBadge": "知乎亲历答主",
+      "votes": 1,
+      "stage": "毕业/结局",
+      "stance": "stay",
+      "sentiment": "neutral",
+      "kind": "opinion",
+      "title": "2025年4月20日…",
+      "quote": "2025年4月20日，他在婚介安排下去贵阳相亲，4月22日就和对方领了结婚证。",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "anchor"
+      ]
+    },
+    {
+      "eventId": "marriage-vs-single-ev-58",
+      "contentId": "-6824368596834035837",
+      "sourceUrl": "https://www.zhihu.com/question/7763208183/answer/63160517020",
+      "questionTitle": "那些离婚后又复婚的和之后一直保持单身的,哪种过得更好些呢?",
+      "authorName": "商文晶",
+      "authorBadge": "知乎亲历答主",
+      "votes": 0,
+      "stage": "毕业/结局",
+      "stance": "go",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "离婚后一直保持单身的…",
+      "quote": "离婚后一直保持单身的，我可以理解为不婚主义者，比一般人多一些人生体验罢了。",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "leap"
+      ]
+    },
+    {
+      "eventId": "marriage-vs-single-ev-59",
+      "contentId": "5627448141199593990",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/2111071740533143167",
+      "questionTitle": "为什么越来越多女生开始享受单身状态?",
+      "authorName": "久恋",
+      "authorBadge": "观天之变执天之行",
+      "votes": 0,
+      "stage": "第2-3年",
+      "stance": "go",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "从前我们总觉得单身是…",
+      "quote": "从前我们总觉得，单身是没遇到合适的人，是一段等待爱情的空窗期。",
+      "yearBucket": "y3",
+      "geneAffinity": [
+        "leap"
+      ]
+    },
+    {
+      "eventId": "marriage-vs-single-ev-60",
+      "contentId": "-2825504155175989649",
+      "sourceUrl": "https://www.zhihu.com/question/490480326/answer/2152939534",
+      "questionTitle": "经济独立了,还需要婚姻吗?",
+      "authorName": "璐璐日译情",
+      "authorBadge": "在书影中，看他人故事，悟自己人生！",
+      "votes": 0,
+      "stage": "毕业/结局",
+      "stance": "stay",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "孙怡听后感慨地说我2…",
+      "quote": "孙怡听后感慨地说：“我24岁结婚时很多人质疑我结婚早。",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "anchor"
+      ]
+    },
+    {
+      "eventId": "marriage-vs-single-ev-61",
+      "contentId": "-3043741668914489700",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/2108879816506206172",
+      "questionTitle": "人到中年,我成了没朋友的人",
+      "authorName": "蓉儿本蓉",
+      "authorBadge": "评茶员职业资格证书持证人",
+      "votes": 0,
+      "stage": "毕业/结局",
+      "stance": "stay",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "事实上我25岁结婚很…",
+      "quote": "事实上，我25岁结婚，很长一段时间里，婚姻对我的工作、生活和社交影响不大。",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "anchor"
+      ]
+    },
+    {
+      "eventId": "marriage-vs-single-ev-62",
+      "contentId": "324317156218147681",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/2026616566922387701",
+      "questionTitle": "40+家庭养老:钱·住·健康全规划|写给夹心一代的长线安心篇",
+      "authorName": "xinyu 1314",
+      "authorBadge": "读书／瑜伽／冥想",
+      "votes": 0,
+      "stage": "决定前",
+      "stance": "stay",
+      "sentiment": "neutral",
+      "kind": "opinion",
+      "title": "其实40岁才是家庭养…",
+      "quote": "其实40岁，才是家庭养老布局的黄金窗口期。",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "anchor"
+      ]
+    },
+    {
+      "eventId": "marriage-vs-single-ev-63",
+      "contentId": "-7334086328933763647",
+      "sourceUrl": "https://www.zhihu.com/question/1904413390102856937/answer/2108844704922183468",
+      "questionTitle": "彩礼问题为什么吵得这么凶?",
+      "authorName": "飘逸的风",
+      "authorBadge": "只想简单的生活，一切都简单的好，不要太复杂了，太复杂了，让人太累",
+      "votes": 0,
+      "stage": "毕业/结局",
+      "stance": "stay",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "至于彩礼是各个地方都…",
+      "quote": "至于彩礼是各个地方都是不一样的，一朋友家的孩子几年前结婚，我问他，哥，你家儿子结婚，给了多少彩礼，他说给了3万8.",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "anchor"
+      ]
+    },
+    {
+      "eventId": "marriage-vs-single-ev-64",
+      "contentId": "-1081435225416319638",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/420698169",
+      "questionTitle": "经济独立之后还需要婚姻吗?",
+      "authorName": "泽良海豚婚家团队",
+      "authorBadge": "用温暖的法律 守护你的幸福",
+      "votes": 0,
+      "stage": "毕业/结局",
+      "stance": "stay",
+      "sentiment": "positive",
+      "kind": "experience",
+      "title": "我24岁结的婚很多人…",
+      "quote": "“我24岁结的婚，很多人都觉得我结婚太早了，但是我今年28岁，孩子4岁，会顿时觉得我的人生特别丰满，我感觉特别幸福。",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "anchor",
+        "endurance"
+      ]
+    }
+  ]
+}

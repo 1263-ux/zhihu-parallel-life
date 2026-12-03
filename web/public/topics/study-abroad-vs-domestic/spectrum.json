@@ -1,0 +1,983 @@
+{
+  "topicId": "study-abroad-vs-domestic",
+  "title": "出国留学 vs 国内读研 / 直接工作 · 声音光谱",
+  "honestDisclaimer": "基于知乎开放检索收集的 297 篇真实问答与文章（经逐字子串门禁核验提取 57 条亲历切面），按点赞排成声音光谱，不代表全量人群统计比例。",
+  "methodologyNote": "基于知乎开放检索收集的 297 篇真实问答与文章（经逐字子串门禁核验提取 57 条亲历切面），按点赞排成声音光谱，不代表全量人群统计比例。",
+  "corpusCount": 297,
+  "totalEvents": 57,
+  "minVotes": 0,
+  "medianVotes": 6,
+  "p90Votes": 330,
+  "maxVotes": 1244,
+  "whisperThreshold": 15,
+  "whisperCount": 37,
+  "whisperRatio": 0.649,
+  "survivorCount": 8,
+  "highVoteCount": 14,
+  "stanceCounts": {
+    "go": 16,
+    "stay": 21,
+    "mixed": 20
+  },
+  "stanceBreakdown": {
+    "go": 16,
+    "stay": 21,
+    "mixed": 20
+  },
+  "stanceRatios": {
+    "go": 0.281,
+    "stay": 0.368,
+    "mixed": 0.351
+  },
+  "kanshanCommentary": "在这 57 条逐字核验的真实声音里，最高赞达到 1244 赞，点赞中位数为 6 赞，其中 37 条（约 65%）来自 15 赞以下的安静角落。高赞回答往往凝结了破局者的表达，而几赞的低语里藏着日常琐碎、折损与真实的体温。",
+  "kanshanInsight": "在这 57 条逐字核验的真实声音里，最高赞达到 1244 赞，点赞中位数为 6 赞，其中 37 条（约 65%）来自 15 赞以下的安静角落。高赞回答往往凝结了破局者的表达，而几赞的低语里藏着日常琐碎、折损与真实的体温。",
+  "kanshanCommentaryMeta": {
+    "principle": "只评判证据，不评判选择",
+    "headline": "最高 1244 赞的光亮与 37 条低赞低语",
+    "observation": "在这 57 条逐字核验的真实声音里，最高赞达到 1244 赞，点赞中位数为 6 赞，其中 37 条（约 65%）来自 15 赞以下的安静角落。高赞回答往往凝结了破局者的表达，而几赞的低语里藏着日常琐碎、折损与真实的体温。",
+    "closingNote": "把两端的声音都听见，再去写你自己的那一页，就已经赢过了盲从。"
+  },
+  "highVoteSurvivors": [
+    {
+      "eventId": "study-abroad-vs-domestic-ev-01",
+      "contentId": "-8334863722810862845",
+      "sourceUrl": "https://www.zhihu.com/question/302774380/answer/533651718",
+      "questionTitle": "有哪些是你留学后才明白的道理?",
+      "authorName": "留学申请助手",
+      "authorBadge": "咨询公号【UNILINK留学申请】小助手: StuAus",
+      "votes": 1244,
+      "stage": "决定前",
+      "stance": "go",
+      "sentiment": "positive",
+      "kind": "opinion",
+      "title": "出国8年多从留学生到…",
+      "quote": "出国8年多，从留学生到留在澳洲生活工作，收获蛮多的。",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "leap",
+        "endurance"
+      ]
+    },
+    {
+      "eventId": "study-abroad-vs-domestic-ev-02",
+      "contentId": "3466988236074412381",
+      "sourceUrl": "https://www.zhihu.com/question/30215562/answer/2023841460928127575",
+      "questionTitle": "出国给你最大的感受是什么?",
+      "authorName": "认知离线",
+      "authorBadge": "Offline mind, online logic",
+      "votes": 1082,
+      "stage": "毕业/结局",
+      "stance": "go",
+      "sentiment": "positive",
+      "kind": "opinion",
+      "title": "浓缩成一句话来讲自由…",
+      "quote": "”浓缩成一句话来讲：自由、孤独，还有被迫加速的成长。",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "leap",
+        "endurance"
+      ]
+    },
+    {
+      "eventId": "study-abroad-vs-domestic-ev-03",
+      "contentId": "-3167923695738415560",
+      "sourceUrl": "https://www.zhihu.com/question/1976386985569559739/answer/2061803316921865750",
+      "questionTitle": "砸锅卖铁花200万送孩子出国留学,回来月薪6000,我跟孩子说就当见世面了,我是不是在自欺欺人?",
+      "authorName": "撑伞人",
+      "authorBadge": "职场问题和原生家庭疗愈答主 设计行业女性创一代 不谈空话，专门解决问题…",
+      "votes": 742,
+      "stage": "第1年",
+      "stance": "mixed",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "我的留学收益高达25…",
+      "quote": "我的留学收益高达25倍，且5年内收回成本，平均每年净增值192万。",
+      "yearBucket": "y1",
+      "geneAffinity": [
+        "endurance"
+      ]
+    },
+    {
+      "eventId": "study-abroad-vs-domestic-ev-04",
+      "contentId": "3223654904466297909",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/1889335924967580707",
+      "questionTitle": "四川18岁败家女,私自转走父亲300万积蓄后拉黑,与男友出国挥霍",
+      "authorName": "林鹿简科",
+      "authorBadge": "以笔为媒，以文会友，在知乎与你温暖相遇。",
+      "votes": 429,
+      "stage": "之后",
+      "stance": "mixed",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "他甚至将这300万存…",
+      "quote": "他甚至将这300万存入了柴薇名下的银行卡，但卡片和密码都由自己保管。",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "endurance"
+      ]
+    },
+    {
+      "eventId": "study-abroad-vs-domestic-ev-05",
+      "contentId": "-4590404618006219319",
+      "sourceUrl": "https://www.zhihu.com/question/22561145/answer/2419863116",
+      "questionTitle": "工作后有必要出国留学吗?",
+      "authorName": "周喵喵",
+      "authorBadge": "利兹大学 国际公司法硕士",
+      "votes": 427,
+      "stage": "决定前",
+      "stance": "mixed",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "我也只比题主小1岁而…",
+      "quote": "我也只比题主小1岁而已，曾经面临着和题主大哥一样的选择困境，作为已出国回来的老妹跟大家分享一下我的留学经历。",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "endurance"
+      ]
+    },
+    {
+      "eventId": "study-abroad-vs-domestic-ev-06",
+      "contentId": "-5019819430039725730",
+      "sourceUrl": "https://www.zhihu.com/question/1976386985569559739/answer/1978182923472615036",
+      "questionTitle": "砸锅卖铁花200万送孩子出国留学,回来月薪6000,我跟孩子说就当见世面了,我是不是在自欺欺人?",
+      "authorName": "Rainchester",
+      "authorBadge": "知势榜经济与管理领域影响力榜上榜答主",
+      "votes": 330,
+      "stage": "之后",
+      "stance": "mixed",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "同样的专业现在学费大…",
+      "quote": "同样的专业，现在学费大约是10年前2倍-3倍，租房和生活费是过去差不多3倍。",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "endurance"
+      ]
+    },
+    {
+      "eventId": "study-abroad-vs-domestic-ev-07",
+      "contentId": "-1697682142004390503",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/8720851505",
+      "questionTitle": "【25秋招】我和我的三年",
+      "authorName": "小炒又盖饭",
+      "authorBadge": "在校大学生",
+      "votes": 286,
+      "stage": "第2-3年",
+      "stance": "go",
+      "sentiment": "negative",
+      "kind": "experience",
+      "title": "也许22年毕业工作同…",
+      "quote": "也许22年毕业工作同学，已经获得了三年实践经验、薪水涨幅可观，我仍然不后悔。",
+      "yearBucket": "y3",
+      "geneAffinity": [
+        "leap",
+        "regret"
+      ]
+    },
+    {
+      "eventId": "study-abroad-vs-domestic-ev-08",
+      "contentId": "2678745789531045482",
+      "sourceUrl": "https://www.zhihu.com/question/20153338/answer/2531680417",
+      "questionTitle": "去新加坡留学的话需要什么条件?费用又是怎样的呢?",
+      "authorName": "April学姐",
+      "authorBadge": "香港中文大学 社会服务管理硕士",
+      "votes": 197,
+      "stage": "之后",
+      "stance": "mixed",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "然后我在留学申请前的…",
+      "quote": "然后我在留学申请前的绩点是3.88，按一百分换算就是83.78分，专业排名能进前50%吧。",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "endurance"
+      ]
+    }
+  ],
+  "quietWhispers": [
+    {
+      "eventId": "study-abroad-vs-domestic-ev-52",
+      "contentId": "972615433269184140",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/31196430236",
+      "questionTitle": "为什么很多中国籍留学生,回中国内地后,都不快乐?",
+      "authorName": "曼汉教育",
+      "authorBadge": "已认证机构号",
+      "votes": 0,
+      "stage": "之后",
+      "stance": "go",
+      "sentiment": "positive",
+      "kind": "opinion",
+      "title": "但是在国外30岁未婚…",
+      "quote": "但是在国外，30岁未婚、租着一套小公寓、养一条狗、自由职业是很常见的，或者说被认为是“正常”的。",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "leap",
+        "endurance"
+      ]
+    },
+    {
+      "eventId": "study-abroad-vs-domestic-ev-53",
+      "contentId": "-5016185116296307136",
+      "sourceUrl": "https://www.zhihu.com/question/1978057989761016999/answer/1986743397361399629",
+      "questionTitle": "25 岁工作两年,想辞职去日本读研,是冲动还是值得?",
+      "authorName": "毛豆豆",
+      "authorBadge": "日本语言学校保姆级攻略 maodd619",
+      "votes": 0,
+      "stage": "之后",
+      "stance": "go",
+      "sentiment": "positive",
+      "kind": "opinion",
+      "title": "如果咱们是想去体验一…",
+      "quote": "如果咱们是想去体验一下不同的文化、开阔眼界、学习知识，留学肯定是值得的。",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "leap",
+        "endurance"
+      ]
+    },
+    {
+      "eventId": "study-abroad-vs-domestic-ev-54",
+      "contentId": "-8012726627738304168",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/2064036689404768958",
+      "questionTitle": "我发现大部分人留学之前根本没算过账",
+      "authorName": "mimi学姐留学版",
+      "authorBadge": "知乎亲历答主",
+      "votes": 0,
+      "stage": "第2-3年",
+      "stance": "stay",
+      "sentiment": "neutral",
+      "kind": "opinion",
+      "title": "假设你国内本科毕业直…",
+      "quote": "假设你国内本科毕业直接工作，起薪6000（双非商科的实际水平），两年攒下来工资14.4万。",
+      "yearBucket": "y3",
+      "geneAffinity": [
+        "anchor"
+      ]
+    },
+    {
+      "eventId": "study-abroad-vs-domestic-ev-55",
+      "contentId": "-2572550698216480543",
+      "sourceUrl": "https://www.zhihu.com/question/1977331636052976615/answer/2063998215754609516",
+      "questionTitle": "花200多万送孩子出去留学,回来月薪不到一万,值得吗?",
+      "authorName": "阿白没醒",
+      "authorBadge": "知足常乐！开心且快乐，顺风顺水又顺心！",
+      "votes": 0,
+      "stage": "决定前",
+      "stance": "stay",
+      "sentiment": "neutral",
+      "kind": "opinion",
+      "title": "不计算薪资上涨通货膨…",
+      "quote": "不计算薪资上涨、通货膨胀，单纯回本需要近14年；如果月薪不足8000，回本周期直接拉长至20年以上。",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "anchor"
+      ]
+    },
+    {
+      "eventId": "study-abroad-vs-domestic-ev-56",
+      "contentId": "-690514652305967861",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/1888643115922981928",
+      "questionTitle": "考研二战 VS 留学,抉择的十字路口该何去何从?",
+      "authorName": "学翼国际CN",
+      "authorBadge": "咨询留学移民等问题，可私信沟通！专业老师，一对一免费解答~",
+      "votes": 0,
+      "stage": "第1年",
+      "stance": "stay",
+      "sentiment": "neutral",
+      "kind": "opinion",
+      "title": "2. 薪资竞争力海归…",
+      "quote": "2. 薪资竞争力：海归应届生起薪比国内高47%，且金融、科技等行业优先招聘有国际背景的候选人。",
+      "yearBucket": "y1",
+      "geneAffinity": [
+        "anchor"
+      ]
+    },
+    {
+      "eventId": "study-abroad-vs-domestic-ev-57",
+      "contentId": "745423667254411957",
+      "sourceUrl": "https://www.zhihu.com/question/654655948/answer/2076359088980615284",
+      "questionTitle": "国外的一年制硕士回来找工作怎么样?",
+      "authorName": "木玛留学指南",
+      "authorBadge": "所有留学问题都能帮你解决~",
+      "votes": 0,
+      "stage": "第2-3年",
+      "stance": "stay",
+      "sentiment": "negative",
+      "kind": "opinion",
+      "title": "普通家庭花50万读一…",
+      "quote": "普通家庭花50万读一年制硕士，回国难拿面试、找不到合适工作？",
+      "yearBucket": "y3",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ]
+    },
+    {
+      "eventId": "study-abroad-vs-domestic-ev-42",
+      "contentId": "-5634742414939711082",
+      "sourceUrl": "https://www.zhihu.com/question/2082931118383412727/answer/2090029309922693960",
+      "questionTitle": "请教各位大佬的主意,留还是走?如果润,哪一国?Ultranationalist勿扰?",
+      "authorName": "橘子不够酸",
+      "authorBadge": "乔治华盛顿大学 统计学硕士",
+      "votes": 1,
+      "stage": "之后",
+      "stance": "go",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "我当时的工作福利用正…",
+      "quote": "我当时的工作福利用正在润着来形容应该毫不为过：超长年假+居家+高薪。",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "leap"
+      ]
+    },
+    {
+      "eventId": "study-abroad-vs-domestic-ev-43",
+      "contentId": "5556792980499124504",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/1931657286461428506",
+      "questionTitle": "【西班牙留学】留学生崩溃瞬间自救指南:文化冲击/社交emo/语言卡壳时如何稳住心态?",
+      "authorName": "小桂",
+      "authorBadge": "助力西班牙留学！免费解答西班牙留学本硕博申学、非盈利移民问题",
+      "votes": 1,
+      "stage": "之后",
+      "stance": "go",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "我渐渐意识到留学的意…",
+      "quote": "我渐渐意识到，留学的意义不仅在于学习知识，更在于体验不同的生活方式。",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "leap"
+      ]
+    }
+  ],
+  "distribution": [
+    {
+      "eventId": "study-abroad-vs-domestic-ev-52",
+      "votes": 0,
+      "stance": "go",
+      "stage": "之后",
+      "sentiment": "positive",
+      "title": "但是在国外30岁未婚…",
+      "authorName": "曼汉教育",
+      "quote": "但是在国外，30岁未婚、租着一套小公寓、养一条狗、自由职业是很常见的，或者说被认为是“正常”的。",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/31196430236"
+    },
+    {
+      "eventId": "study-abroad-vs-domestic-ev-53",
+      "votes": 0,
+      "stance": "go",
+      "stage": "之后",
+      "sentiment": "positive",
+      "title": "如果咱们是想去体验一…",
+      "authorName": "毛豆豆",
+      "quote": "如果咱们是想去体验一下不同的文化、开阔眼界、学习知识，留学肯定是值得的。",
+      "sourceUrl": "https://www.zhihu.com/question/1978057989761016999/answer/1986743397361399629"
+    },
+    {
+      "eventId": "study-abroad-vs-domestic-ev-54",
+      "votes": 0,
+      "stance": "stay",
+      "stage": "第2-3年",
+      "sentiment": "neutral",
+      "title": "假设你国内本科毕业直…",
+      "authorName": "mimi学姐留学版",
+      "quote": "假设你国内本科毕业直接工作，起薪6000（双非商科的实际水平），两年攒下来工资14.4万。",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/2064036689404768958"
+    },
+    {
+      "eventId": "study-abroad-vs-domestic-ev-55",
+      "votes": 0,
+      "stance": "stay",
+      "stage": "决定前",
+      "sentiment": "neutral",
+      "title": "不计算薪资上涨通货膨…",
+      "authorName": "阿白没醒",
+      "quote": "不计算薪资上涨、通货膨胀，单纯回本需要近14年；如果月薪不足8000，回本周期直接拉长至20年以上。",
+      "sourceUrl": "https://www.zhihu.com/question/1977331636052976615/answer/2063998215754609516"
+    },
+    {
+      "eventId": "study-abroad-vs-domestic-ev-56",
+      "votes": 0,
+      "stance": "stay",
+      "stage": "第1年",
+      "sentiment": "neutral",
+      "title": "2. 薪资竞争力海归…",
+      "authorName": "学翼国际CN",
+      "quote": "2. 薪资竞争力：海归应届生起薪比国内高47%，且金融、科技等行业优先招聘有国际背景的候选人。",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/1888643115922981928"
+    },
+    {
+      "eventId": "study-abroad-vs-domestic-ev-57",
+      "votes": 0,
+      "stance": "stay",
+      "stage": "第2-3年",
+      "sentiment": "negative",
+      "title": "普通家庭花50万读一…",
+      "authorName": "木玛留学指南",
+      "quote": "普通家庭花50万读一年制硕士，回国难拿面试、找不到合适工作？",
+      "sourceUrl": "https://www.zhihu.com/question/654655948/answer/2076359088980615284"
+    },
+    {
+      "eventId": "study-abroad-vs-domestic-ev-42",
+      "votes": 1,
+      "stance": "go",
+      "stage": "之后",
+      "sentiment": "neutral",
+      "title": "我当时的工作福利用正…",
+      "authorName": "橘子不够酸",
+      "quote": "我当时的工作福利用正在润着来形容应该毫不为过：超长年假+居家+高薪。",
+      "sourceUrl": "https://www.zhihu.com/question/2082931118383412727/answer/2090029309922693960"
+    },
+    {
+      "eventId": "study-abroad-vs-domestic-ev-43",
+      "votes": 1,
+      "stance": "go",
+      "stage": "之后",
+      "sentiment": "neutral",
+      "title": "我渐渐意识到留学的意…",
+      "authorName": "小桂",
+      "quote": "我渐渐意识到，留学的意义不仅在于学习知识，更在于体验不同的生活方式。",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/1931657286461428506"
+    },
+    {
+      "eventId": "study-abroad-vs-domestic-ev-44",
+      "votes": 1,
+      "stance": "go",
+      "stage": "之后",
+      "sentiment": "positive",
+      "title": "西方社会盛行个人主义…",
+      "authorName": "逝水",
+      "quote": "西方社会盛行个人主义，对于每个人的独特性有很强的包容，并且整个社会趋向于开放自由。",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/721855738"
+    },
+    {
+      "eventId": "study-abroad-vs-domestic-ev-45",
+      "votes": 1,
+      "stance": "go",
+      "stage": "第1年",
+      "sentiment": "neutral",
+      "title": "吃得惯不惯其实也会直…",
+      "authorName": "新航道官方号",
+      "quote": "吃得惯不惯，其实也会直接影响留学体验。",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/2029637464969551877"
+    },
+    {
+      "eventId": "study-abroad-vs-domestic-ev-46",
+      "votes": 1,
+      "stance": "stay",
+      "stage": "决定前",
+      "sentiment": "neutral",
+      "title": "实际工作3-5年后海…",
+      "authorName": "艺术留学狗",
+      "quote": "实际工作3-5年后，海归的薪资溢价会从17%-30%扩大到30%-50%，真实回本速度会更快。",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/2078118967386825007"
+    },
+    {
+      "eventId": "study-abroad-vs-domestic-ev-47",
+      "votes": 1,
+      "stance": "stay",
+      "stage": "决定前",
+      "sentiment": "negative",
+      "title": "不用为了中签率去卷那…",
+      "authorName": "侨联国际",
+      "quote": "不用为了中签率去卷那个遥不可及的Level 4薪资，也没有10万美元的天价申请费焦虑。",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/2012198886467461694"
+    },
+    {
+      "eventId": "study-abroad-vs-domestic-ev-48",
+      "votes": 1,
+      "stance": "stay",
+      "stage": "第1年",
+      "sentiment": "neutral",
+      "title": "假设毕业后半年找不到…",
+      "authorName": "Linson",
+      "quote": "假设毕业后半年找不到工作，或者最后月薪只比国内毕业生高2000元，家庭是否仍然觉得这几十万花得起？",
+      "sourceUrl": "https://www.zhihu.com/question/2083149210963256412/answer/2083523122557366640"
+    },
+    {
+      "eventId": "study-abroad-vs-domestic-ev-49",
+      "votes": 1,
+      "stance": "stay",
+      "stage": "之后",
+      "sentiment": "neutral",
+      "title": "-国内硕士普遍3年1…",
+      "authorName": "留学那些事儿",
+      "quote": "-国内硕士普遍3年（1年课程+1年项目+1年论文）",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/1940097294839059148"
+    },
+    {
+      "eventId": "study-abroad-vs-domestic-ev-50",
+      "votes": 1,
+      "stance": "stay",
+      "stage": "毕业/结局",
+      "sentiment": "neutral",
+      "title": "跟国内35岁门槛不同…",
+      "authorName": "小阳说留学",
+      "quote": "跟国内“35岁门槛”不同，海外院校没有年龄歧视。",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/2055612627552827360"
+    },
+    {
+      "eventId": "study-abroad-vs-domestic-ev-51",
+      "votes": 1,
+      "stance": "stay",
+      "stage": "毕业/结局",
+      "sentiment": "positive",
+      "title": "一年几十万的学费加生…",
+      "authorName": "追逐梦想",
+      "quote": "一年几十万的学费加生活费，咬牙供出来了，回来发现找工作并不比国内毕业生轻松，薪资也未必高到哪去。",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/2080395042838135554"
+    },
+    {
+      "eventId": "study-abroad-vs-domestic-ev-36",
+      "votes": 2,
+      "stance": "stay",
+      "stage": "决定前",
+      "sentiment": "neutral",
+      "title": "我认识一个31岁去澳…",
+      "authorName": "邀山",
+      "quote": "我认识一个31岁去澳洲读第二个硕士的人，他之前在国内开留学培训机构。",
+      "sourceUrl": "https://www.zhihu.com/question/2032290606425297072/answer/2036909546241782202"
+    },
+    {
+      "eventId": "study-abroad-vs-domestic-ev-37",
+      "votes": 2,
+      "stance": "stay",
+      "stage": "第2-3年",
+      "sentiment": "neutral",
+      "title": "更残酷的是国内三年制…",
+      "authorName": "带刺的女人最美",
+      "quote": "更残酷的是，国内三年制硕士起薪仅比本科高18%，而英国一年制硕士薪资溢价高达53%。",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/28584235027"
+    },
+    {
+      "eventId": "study-abroad-vs-domestic-ev-38",
+      "votes": 2,
+      "stance": "stay",
+      "stage": "毕业/结局",
+      "sentiment": "neutral",
+      "title": "国内2026届高校毕…",
+      "authorName": "豆军Andy",
+      "quote": "国内2026届高校毕业生预计1270万人，硕士和海归都越来越多。",
+      "sourceUrl": "https://www.zhihu.com/question/1911749242004956849/answer/2068997789267317092"
+    },
+    {
+      "eventId": "study-abroad-vs-domestic-ev-39",
+      "votes": 2,
+      "stance": "mixed",
+      "stage": "第2-3年",
+      "sentiment": "neutral",
+      "title": "三年来家人朋友甚至陌…",
+      "authorName": "ryyTech",
+      "quote": "三年来，家人、朋友甚至陌生人的追问像循环播放的背景音：“花7年、300万留学，回来值吗？",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/1991938250101770223"
+    },
+    {
+      "eventId": "study-abroad-vs-domestic-ev-40",
+      "votes": 2,
+      "stance": "mixed",
+      "stage": "决定前",
+      "sentiment": "neutral",
+      "title": "・3年薪资收入按一线…",
+      "authorName": "好途工坊",
+      "quote": "・3年薪资收入(按一线城市8K/月算，约29万)",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/2042913885926191385"
+    },
+    {
+      "eventId": "study-abroad-vs-domestic-ev-41",
+      "votes": 2,
+      "stance": "mixed",
+      "stage": "毕业/结局",
+      "sentiment": "positive",
+      "title": "在吴老师的辅导下我于…",
+      "authorName": "留日教历史的老吴",
+      "quote": "在吴老师的辅导下，我于22年顺利进入一所旧帝大读研究生，1年后又通过了院试，如愿升入修士课程。",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/1927017207709302856"
+    },
+    {
+      "eventId": "study-abroad-vs-domestic-ev-33",
+      "votes": 3,
+      "stance": "mixed",
+      "stage": "第2-3年",
+      "sentiment": "neutral",
+      "title": "你花40万读一年回来…",
+      "authorName": "李乐贤",
+      "quote": "你花40万读一年，回来发现对口岗位月薪就1万出头，连房租都cover不了，这种“镀金”不如不镀。",
+      "sourceUrl": "https://www.zhihu.com/question/39920309/answer/2057787941796188246"
+    },
+    {
+      "eventId": "study-abroad-vs-domestic-ev-34",
+      "votes": 3,
+      "stance": "mixed",
+      "stage": "第1年",
+      "sentiment": "negative",
+      "title": "我曾经干了10年的猎…",
+      "authorName": "北美Athena",
+      "quote": "我曾经干了10年的猎头，说句大实话：海归回国找工作，难不难，不看你在哪儿念的书，看你手里有啥牌。",
+      "sourceUrl": "https://www.zhihu.com/question/659760707/answer/2047837527713882301"
+    },
+    {
+      "eventId": "study-abroad-vs-domestic-ev-35",
+      "votes": 3,
+      "stance": "mixed",
+      "stage": "第2-3年",
+      "sentiment": "neutral",
+      "title": "我身边一个朋友考了3…",
+      "authorName": "天启铭",
+      "quote": "我身边一个朋友考了3年研究生每次都差10多分，浪费了一年校园和两年毕业后的一共3年的时间。",
+      "sourceUrl": "https://www.zhihu.com/question/648901964/answer/3434713118"
+    },
+    {
+      "eventId": "study-abroad-vs-domestic-ev-30",
+      "votes": 5,
+      "stance": "stay",
+      "stage": "第2-3年",
+      "sentiment": "neutral",
+      "title": "后来是我拿到录取且坚…",
+      "authorName": "YaNg",
+      "quote": "后来是我拿到录取且坚决不参加国内高考家里才不情不愿地接受现实，就这样我踏上了留美之路。",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/1960799492547797251"
+    },
+    {
+      "eventId": "study-abroad-vs-domestic-ev-31",
+      "votes": 5,
+      "stance": "mixed",
+      "stage": "第2-3年",
+      "sentiment": "neutral",
+      "title": "2 自己慢慢去熬熬个…",
+      "authorName": "Lydia",
+      "quote": "2 自己慢慢去熬，熬个3-5年，条件好的能到中位数时薪",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/2060782614538105659"
+    },
+    {
+      "eventId": "study-abroad-vs-domestic-ev-32",
+      "votes": 5,
+      "stance": "mixed",
+      "stage": "毕业/结局",
+      "sentiment": "neutral",
+      "title": "我也想回国但国家不接…",
+      "authorName": "罗启航教育",
+      "quote": "“我也想回国，但国家不接纳我”，41岁女留学生，说出心路历程",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/1891171332810589067"
+    },
+    {
+      "eventId": "study-abroad-vs-domestic-ev-29",
+      "votes": 6,
+      "stance": "mixed",
+      "stage": "决定前",
+      "sentiment": "negative",
+      "title": "5年青春喂了狗研究生…",
+      "authorName": "字母榜",
+      "quote": "“5年青春喂了狗”，研究生论文预答辩结束后，李歌焦虑了。",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/367537448"
+    },
+    {
+      "eventId": "study-abroad-vs-domestic-ev-27",
+      "votes": 7,
+      "stance": "go",
+      "stage": "第1年",
+      "sentiment": "positive",
+      "title": "4.自我规划能力强的…",
+      "authorName": "熙诚高中学堂",
+      "quote": "4.自我规划能力强的人：学制给的自由越多，越需要自己排课表、找实习、控进度。",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/2101753914068578744"
+    },
+    {
+      "eventId": "study-abroad-vs-domestic-ev-28",
+      "votes": 7,
+      "stance": "mixed",
+      "stage": "毕业/结局",
+      "sentiment": "neutral",
+      "title": "但是在我毕业3年时那…",
+      "authorName": "阳光静梅",
+      "quote": "但是，在我毕业3年时，那时是21年，是完全不一样的感受。",
+      "sourceUrl": "https://www.zhihu.com/question/1981774378300629304/answer/1986548288787354008"
+    },
+    {
+      "eventId": "study-abroad-vs-domestic-ev-25",
+      "votes": 8,
+      "stance": "go",
+      "stage": "之后",
+      "sentiment": "neutral",
+      "title": "主体性觉醒独立成熟为…",
+      "authorName": "爱因斯坦",
+      "quote": "主体性觉醒，独立，成熟，为自己活，对自己负责，确定自己的人生方向，成为更好的自己。",
+      "sourceUrl": "https://www.zhihu.com/question/2028428988247287309/answer/2028838155806099385"
+    },
+    {
+      "eventId": "study-abroad-vs-domestic-ev-26",
+      "votes": 8,
+      "stance": "mixed",
+      "stage": "第2-3年",
+      "sentiment": "neutral",
+      "title": "后来我收到了博士录取…",
+      "authorName": "Dr EdwardLeeee",
+      "quote": "后来我收到了博士录取通知书，硕士毕业回国后，在2018年九月又回到了英国，开始我的博士学习。",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/692888493"
+    },
+    {
+      "eventId": "study-abroad-vs-domestic-ev-24",
+      "votes": 9,
+      "stance": "go",
+      "stage": "第2-3年",
+      "sentiment": "neutral",
+      "title": "我自己差不多67年前…",
+      "authorName": "Leooo",
+      "quote": "我自己，差不多6、7年前，在奥克兰实习过一段时间，想体验一下NZ的工作氛围，也是在所谓的大厂。",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/2072699285909534532"
+    },
+    {
+      "eventId": "study-abroad-vs-domestic-ev-22",
+      "votes": 11,
+      "stance": "stay",
+      "stage": "决定前",
+      "sentiment": "neutral",
+      "title": "先回答题主的问题我留…",
+      "authorName": "皇城根奶爸",
+      "quote": "先回答题主的问题，我留学一共花了家里50万，坐标英国，那时候英镑1比15。",
+      "sourceUrl": "https://www.zhihu.com/question/276413085/answer/46636607921"
+    },
+    {
+      "eventId": "study-abroad-vs-domestic-ev-23",
+      "votes": 11,
+      "stance": "stay",
+      "stage": "第2-3年",
+      "sentiment": "neutral",
+      "title": "三年的时间成本用30…",
+      "authorName": "凉山",
+      "quote": "三年的时间成本，用30-50%的薪资溢价来算，大概5-7年可以回本。",
+      "sourceUrl": "https://www.zhihu.com/question/2022597531692017629/answer/2022663171098384270"
+    },
+    {
+      "eventId": "study-abroad-vs-domestic-ev-21",
+      "votes": 12,
+      "stance": "go",
+      "stage": "第2-3年",
+      "sentiment": "positive",
+      "title": "这里就要感谢我的小伙…",
+      "authorName": "Snow",
+      "quote": "这里就要感谢我的小伙伴润色+修改，大写的牛，以至于我在严格限制了专业的北欧，也有机会从工科跨到了喜欢的商科学校。",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/344657181"
+    },
+    {
+      "eventId": "study-abroad-vs-domestic-ev-20",
+      "votes": 17,
+      "stance": "mixed",
+      "stage": "毕业/结局",
+      "sentiment": "neutral",
+      "title": "但我那时候不知道为什…",
+      "authorName": "阿may",
+      "quote": "但我那时候不知道为什么，对留学特别向往，磨了爸妈起码3个月，终于松口答应送我出去。",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/1961435092737036919"
+    },
+    {
+      "eventId": "study-abroad-vs-domestic-ev-19",
+      "votes": 18,
+      "stance": "stay",
+      "stage": "毕业/结局",
+      "sentiment": "neutral",
+      "title": "2014年我国内本科…",
+      "authorName": "德国留学小姐姐",
+      "quote": "2014年，我国内本科即将毕业，想出国留学。",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/1934969059134375153"
+    },
+    {
+      "eventId": "study-abroad-vs-domestic-ev-18",
+      "votes": 21,
+      "stance": "go",
+      "stage": "第2-3年",
+      "sentiment": "neutral",
+      "title": "・在3个月时间里累计…",
+      "authorName": "超级简历WonderCV",
+      "quote": "・在3个月时间里，累计播放量达到500w+，收获了点赞数50w+，粉丝增长了10w+。",
+      "sourceUrl": "https://www.zhihu.com/question/55655275/answer/2487927357"
+    },
+    {
+      "eventId": "study-abroad-vs-domestic-ev-17",
+      "votes": 36,
+      "stance": "mixed",
+      "stage": "毕业/结局",
+      "sentiment": "negative",
+      "title": "新东方教师岗绩效特别…",
+      "authorName": "长烟落日孤城闭",
+      "quote": "新东方教师岗，绩效特别严工作压力特别大，据说可以到手1万8，约了二面没结果，大概率不会去。",
+      "sourceUrl": "https://www.zhihu.com/question/298398266/answer/3252668860"
+    },
+    {
+      "eventId": "study-abroad-vs-domestic-ev-16",
+      "votes": 40,
+      "stance": "mixed",
+      "stage": "之后",
+      "sentiment": "neutral",
+      "title": "那是足足100万人要…",
+      "authorName": "远方青木",
+      "quote": "那是足足100万人要找高薪工作，而中国现在每年的出生人口才900万。",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/688580518"
+    },
+    {
+      "eventId": "study-abroad-vs-domestic-ev-15",
+      "votes": 44,
+      "stance": "stay",
+      "stage": "决定前",
+      "sentiment": "neutral",
+      "title": "国内研究生基本不花钱…",
+      "authorName": "蓝星冰木",
+      "quote": "国内研究生基本不花钱，我们一起算算，学硕3年专硕2年，普遍学费都是一年8000。",
+      "sourceUrl": "https://www.zhihu.com/question/581854643/answer/1897768911765758871"
+    },
+    {
+      "eventId": "study-abroad-vs-domestic-ev-14",
+      "votes": 62,
+      "stance": "mixed",
+      "stage": "第2-3年",
+      "sentiment": "neutral",
+      "title": "・后来兼职日本东京银…",
+      "authorName": "引路留学",
+      "quote": "・后来兼职日本东京银座的高级天妇罗店（天一）的厨房一个炸虾 1000日元，一个套餐1万日元。",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/33739141"
+    },
+    {
+      "eventId": "study-abroad-vs-domestic-ev-13",
+      "votes": 70,
+      "stance": "go",
+      "stage": "毕业/结局",
+      "sentiment": "positive",
+      "title": "在这个过程中我们的个…",
+      "authorName": "李梓源",
+      "quote": "在这个过程中，我们的个人能力也会得到相应的成长。",
+      "sourceUrl": "https://www.zhihu.com/question/548415009/answer/2684668141"
+    },
+    {
+      "eventId": "study-abroad-vs-domestic-ev-12",
+      "votes": 71,
+      "stance": "stay",
+      "stage": "毕业/结局",
+      "sentiment": "neutral",
+      "title": "我本科毕业是21年那…",
+      "authorName": "noobfps",
+      "quote": "我本科毕业是21年，那会国内经济其实有一个小反弹，比如房价最高点其实不在yq前18、19年，而在20、21年。",
+      "sourceUrl": "https://www.zhihu.com/question/24712316/answer/1954999408161720231"
+    },
+    {
+      "eventId": "study-abroad-vs-domestic-ev-11",
+      "votes": 132,
+      "stance": "stay",
+      "stage": "毕业/结局",
+      "sentiment": "positive",
+      "title": "基本上回国后就两种结…",
+      "authorName": "YaNg",
+      "quote": "基本上回国后就两种结果，一是家里直接给安排工作，但自己并不喜欢，二是自己找工作但是找不到满意的。",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/1908835334080397507"
+    },
+    {
+      "eventId": "study-abroad-vs-domestic-ev-10",
+      "votes": 152,
+      "stance": "stay",
+      "stage": "第2-3年",
+      "sentiment": "neutral",
+      "title": "老公早前从国内跳槽到…",
+      "authorName": "NTUHLY",
+      "quote": "老公早前从国内跳槽到南洋理工，我独自在国内把孩子带到半岁， 然后跟随老公脚步到新加坡打工。",
+      "sourceUrl": "https://www.zhihu.com/question/274185995/answer/1793369189"
+    },
+    {
+      "eventId": "study-abroad-vs-domestic-ev-09",
+      "votes": 178,
+      "stance": "go",
+      "stage": "第2-3年",
+      "sentiment": "positive",
+      "title": "值得一提的是经济情况…",
+      "authorName": "KnowYourself",
+      "quote": "值得一提的是，经济情况（42.20%）也是留学生产生负面情绪或心理困扰的重要原因之一。",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/231911883"
+    },
+    {
+      "eventId": "study-abroad-vs-domestic-ev-08",
+      "votes": 197,
+      "stance": "mixed",
+      "stage": "之后",
+      "sentiment": "neutral",
+      "title": "然后我在留学申请前的…",
+      "authorName": "April学姐",
+      "quote": "然后我在留学申请前的绩点是3.88，按一百分换算就是83.78分，专业排名能进前50%吧。",
+      "sourceUrl": "https://www.zhihu.com/question/20153338/answer/2531680417"
+    },
+    {
+      "eventId": "study-abroad-vs-domestic-ev-07",
+      "votes": 286,
+      "stance": "go",
+      "stage": "第2-3年",
+      "sentiment": "negative",
+      "title": "也许22年毕业工作同…",
+      "authorName": "小炒又盖饭",
+      "quote": "也许22年毕业工作同学，已经获得了三年实践经验、薪水涨幅可观，我仍然不后悔。",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/8720851505"
+    },
+    {
+      "eventId": "study-abroad-vs-domestic-ev-06",
+      "votes": 330,
+      "stance": "mixed",
+      "stage": "之后",
+      "sentiment": "neutral",
+      "title": "同样的专业现在学费大…",
+      "authorName": "Rainchester",
+      "quote": "同样的专业，现在学费大约是10年前2倍-3倍，租房和生活费是过去差不多3倍。",
+      "sourceUrl": "https://www.zhihu.com/question/1976386985569559739/answer/1978182923472615036"
+    },
+    {
+      "eventId": "study-abroad-vs-domestic-ev-05",
+      "votes": 427,
+      "stance": "mixed",
+      "stage": "决定前",
+      "sentiment": "neutral",
+      "title": "我也只比题主小1岁而…",
+      "authorName": "周喵喵",
+      "quote": "我也只比题主小1岁而已，曾经面临着和题主大哥一样的选择困境，作为已出国回来的老妹跟大家分享一下我的留学经历。",
+      "sourceUrl": "https://www.zhihu.com/question/22561145/answer/2419863116"
+    },
+    {
+      "eventId": "study-abroad-vs-domestic-ev-04",
+      "votes": 429,
+      "stance": "mixed",
+      "stage": "之后",
+      "sentiment": "neutral",
+      "title": "他甚至将这300万存…",
+      "authorName": "林鹿简科",
+      "quote": "他甚至将这300万存入了柴薇名下的银行卡，但卡片和密码都由自己保管。",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/1889335924967580707"
+    },
+    {
+      "eventId": "study-abroad-vs-domestic-ev-03",
+      "votes": 742,
+      "stance": "mixed",
+      "stage": "第1年",
+      "sentiment": "neutral",
+      "title": "我的留学收益高达25…",
+      "authorName": "撑伞人",
+      "quote": "我的留学收益高达25倍，且5年内收回成本，平均每年净增值192万。",
+      "sourceUrl": "https://www.zhihu.com/question/1976386985569559739/answer/2061803316921865750"
+    },
+    {
+      "eventId": "study-abroad-vs-domestic-ev-02",
+      "votes": 1082,
+      "stance": "go",
+      "stage": "毕业/结局",
+      "sentiment": "positive",
+      "title": "浓缩成一句话来讲自由…",
+      "authorName": "认知离线",
+      "quote": "”浓缩成一句话来讲：自由、孤独，还有被迫加速的成长。",
+      "sourceUrl": "https://www.zhihu.com/question/30215562/answer/2023841460928127575"
+    },
+    {
+      "eventId": "study-abroad-vs-domestic-ev-01",
+      "votes": 1244,
+      "stance": "go",
+      "stage": "决定前",
+      "sentiment": "positive",
+      "title": "出国8年多从留学生到…",
+      "authorName": "留学申请助手",
+      "quote": "出国8年多，从留学生到留在澳洲生活工作，收获蛮多的。",
+      "sourceUrl": "https://www.zhihu.com/question/302774380/answer/533651718"
+    }
+  ]
+}

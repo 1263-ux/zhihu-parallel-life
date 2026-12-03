@@ -1,0 +1,1395 @@
+{
+  "topicId": "marriage-vs-single",
+  "version": "2.0.0",
+  "stampLabels": {
+    "savings": "底气",
+    "passion": "心气",
+    "timeline": "时序",
+    "fallback": "退路"
+  },
+  "initialStamps": {
+    "savings": 70,
+    "passion": 68,
+    "timeline": 60,
+    "fallback": 66
+  },
+  "corpusStats": {
+    "rawAnswersCount": 280,
+    "verifiedEventsCount": 64,
+    "highVoteCount": 19,
+    "silentMajorityCount": 44
+  },
+  "fiveYearBaseline": {
+    "goCurve": [
+      62,
+      54,
+      68,
+      82
+    ],
+    "stayCurve": [
+      68,
+      72,
+      70,
+      76
+    ]
+  },
+  "pages": [
+    {
+      "pageIndex": 0,
+      "id": "page-1",
+      "stage": "决定前",
+      "title": "第一幕 · 春节饭桌上的催婚与三十岁生日夜",
+      "cardKind": "glimmer",
+      "sceneTag": "hometown-evening",
+      "narrative": "三十岁生日这天，客厅里亲戚发来的相亲简历还在不停弹出。一边是『条件门当户对、适合过日子』的稳妥选项，一边是独自点起香薰、连呼吸都无比松弛的小屋。",
+      "kanshanComment": "这页千万别听饭桌上的起哄——掀开折角看看，高赞里『一个人的绝顶自由』和低赞里『深夜发烧独自挂水』，都是最真实的切片。",
+      "citedEventIds": [
+        "marriage-vs-single-ev-01",
+        "marriage-vs-single-ev-21",
+        "marriage-vs-single-ev-03"
+      ],
+      "citedEvents": [
+        {
+          "eventId": "marriage-vs-single-ev-01",
+          "contentId": "-7491591363524115703",
+          "sourceUrl": "https://www.zhihu.com/question/1903228255584106027/answer/1915840870344810793",
+          "questionTitle": "大龄剩男后悔了吗?",
+          "authorName": "就叫个秀芝吧",
+          "authorBadge": "知乎亲历答主",
+          "votes": 6209,
+          "stage": "之后",
+          "stance": "mixed",
+          "sentiment": "neutral",
+          "kind": "experience",
+          "title": "就这样五千工资房租5…",
+          "quote": "就这样，五千工资，房租500，饭卡400，加上还上个月用的花呗500块，我每个月能存3500块。",
+          "yearBucket": "y5",
+          "geneAffinity": [
+            "endurance"
+          ]
+        },
+        {
+          "eventId": "marriage-vs-single-ev-21",
+          "contentId": "7133702795174595035",
+          "sourceUrl": "https://zhuanlan.zhihu.com/p/406369018",
+          "questionTitle": "人生抉择——到底要不要当丁克?",
+          "authorName": "橙小陌Stella",
+          "authorBadge": "心理情感博主；985本硕",
+          "votes": 16,
+          "stage": "决定前",
+          "stance": "mixed",
+          "sentiment": "neutral",
+          "kind": "experience",
+          "title": "国内第一批丁克大多现…",
+          "quote": "国内第一批丁克大多现在50-60岁，更多的丁克才30-40岁，以及我们这些奔三的在考虑中的。",
+          "yearBucket": "y0",
+          "geneAffinity": [
+            "endurance"
+          ]
+        },
+        {
+          "eventId": "marriage-vs-single-ev-03",
+          "contentId": "1811265539284980908",
+          "sourceUrl": "https://www.zhihu.com/question/604406910/answer/3578097299",
+          "questionTitle": "匿名说一下你最近的烦恼吧?",
+          "authorName": "白川",
+          "authorBadge": "知乎亲历答主",
+          "votes": 4550,
+          "stage": "决定前",
+          "stance": "go",
+          "sentiment": "neutral",
+          "kind": "experience",
+          "title": "之前也有被介绍过相亲…",
+          "quote": "之前也有被介绍过相亲，就是自己一直不急，甚至想不婚。",
+          "yearBucket": "y0",
+          "geneAffinity": [
+            "leap"
+          ]
+        }
+      ],
+      "choices": [
+        {
+          "id": "p1-go",
+          "label": "拒绝为了年龄将就，坚定开启高质量独身规划",
+          "subtext": "把原本用来迎合期待的精力，全用来丰盈自己",
+          "stance": "go",
+          "stampDelta": {
+            "savings": 12,
+            "passion": 16,
+            "timeline": 6,
+            "fallback": -6
+          },
+          "consequence": "你礼貌谢绝了凑合式的相亲局，认真为自己买齐了重疾险、体检套餐和喜欢的家具。",
+          "kanshanRoast": "把婚恋焦虑换成买保险和攒养老底气，这波人间清醒我服。",
+          "roastMood": "soften",
+          "nextSceneTag": "morning-window",
+          "citedEventIds": [
+            "marriage-vs-single-ev-03",
+            "marriage-vs-single-ev-14"
+          ]
+        },
+        {
+          "id": "p1-stay",
+          "label": "认真考察靠谱伴侣，用心共建两个人的温暖小家",
+          "subtext": "不是凑合打卡，而是寻找能并肩抵御风浪的队友",
+          "stance": "stay",
+          "stampDelta": {
+            "savings": -8,
+            "passion": 10,
+            "timeline": 8,
+            "fallback": 12
+          },
+          "consequence": "你不再只看表面条件，而是把三观、家务分工和财务透明度摊开聊了个明白。",
+          "kanshanRoast": "选队友比选公司还重要，把丑话说在领证前，稳！",
+          "roastMood": "sip-tea",
+          "nextSceneTag": "hometown-evening",
+          "citedEventIds": [
+            "marriage-vs-single-ev-02",
+            "marriage-vs-single-ev-07"
+          ]
+        }
+      ],
+      "slips": [
+        {
+          "id": "marriage-vs-single-p1-s1",
+          "tag": "心气筹码",
+          "label": "绝不因为『年纪到了』而降格将就",
+          "surfacePromise": "低质量的婚姻远不如高质量的独处",
+          "xrayNote": "知乎最高频共识：催你结婚的人，不会替你承担婚后一地鸡毛",
+          "stanceWeight": "go",
+          "previewSceneTag": "morning-window",
+          "hoverWhisper": "婚姻不是三十岁必须交卷的期末考试，别为了交白卷而乱抄答案。",
+          "hoverMood": "soften",
+          "stampDelta": {
+            "savings": 6,
+            "passion": 16,
+            "timeline": 4,
+            "fallback": 6
+          },
+          "citedEventId": "marriage-vs-single-ev-03"
+        },
+        {
+          "id": "marriage-vs-single-p1-s2",
+          "tag": "底气筹码",
+          "label": "算清婚前财产、医疗应急与养老底牌",
+          "surfacePromise": "无论结不结婚，先筑好只属于自己的安全网",
+          "xrayNote": "务实底座：独身需要更扎实的健康与财务规划，入婚同样需要清醒的财务边界",
+          "stanceWeight": "stay",
+          "previewSceneTag": "night-desk",
+          "hoverWhisper": "不管是一个人还是两个人，健康和存款都是头号安全感。",
+          "hoverMood": "sip-tea",
+          "stampDelta": {
+            "savings": 14,
+            "passion": 2,
+            "timeline": 6,
+            "fallback": 14
+          },
+          "citedEventId": "marriage-vs-single-ev-07"
+        },
+        {
+          "id": "marriage-vs-single-p1-s3",
+          "tag": "退路筹码",
+          "label": "保持开放心态：不封闭、不焦虑、不盲从",
+          "surfacePromise": "遇得到同频战友就牵手，遇不到就把自己活成风景",
+          "xrayNote": "松弛哲学：把主动权收回来，你才不会在任何一种生活里感到匮乏",
+          "stanceWeight": "bridge",
+          "previewSceneTag": "train-sunset",
+          "hoverWhisper": "既不怕孤单，也不怕去爱，这才是最飒的状态。",
+          "hoverMood": "soften",
+          "stampDelta": {
+            "savings": 6,
+            "passion": 10,
+            "timeline": 8,
+            "fallback": 12
+          },
+          "citedEventId": "marriage-vs-single-ev-03"
+        }
+      ]
+    },
+    {
+      "pageIndex": 1,
+      "id": "page-2",
+      "stage": "第1年",
+      "title": "第二幕 · 独居的松弛与突如其来的冷清时刻",
+      "cardKind": "twist",
+      "sceneTag": "crossroad-mist",
+      "narrative": "三十一岁这年，你可以说走就走去海边看日出，周末睡到自然醒不用看任何人脸色；但某个重感冒的雨夜，看着空荡荡的玄关，心里也会闪过一丝真实的脆响。",
+      "kanshanComment": "独身最怕的不是平时无聊，是脆弱那一刻有没有随时能叫来搭把手的人。",
+      "citedEventIds": [
+        "marriage-vs-single-ev-03",
+        "marriage-vs-single-ev-23"
+      ],
+      "citedEvents": [
+        {
+          "eventId": "marriage-vs-single-ev-03",
+          "contentId": "1811265539284980908",
+          "sourceUrl": "https://www.zhihu.com/question/604406910/answer/3578097299",
+          "questionTitle": "匿名说一下你最近的烦恼吧?",
+          "authorName": "白川",
+          "authorBadge": "知乎亲历答主",
+          "votes": 4550,
+          "stage": "决定前",
+          "stance": "go",
+          "sentiment": "neutral",
+          "kind": "experience",
+          "title": "之前也有被介绍过相亲…",
+          "quote": "之前也有被介绍过相亲，就是自己一直不急，甚至想不婚。",
+          "yearBucket": "y0",
+          "geneAffinity": [
+            "leap"
+          ]
+        },
+        {
+          "eventId": "marriage-vs-single-ev-23",
+          "contentId": "7777172333590654252",
+          "sourceUrl": "https://zhuanlan.zhihu.com/p/709441209",
+          "questionTitle": "云南一30岁女生晒出自家162㎡的独居新房走红:干净治愈,原来一个人住这么爽",
+          "authorName": "美家手记",
+          "authorBadge": "为您分享最新最全的装修案例和知识，以及家居家电等好物推荐",
+          "votes": 13,
+          "stage": "第2-3年",
+          "stance": "go",
+          "sentiment": "negative",
+          "kind": "opinion",
+          "title": "如果你30岁没对象还…",
+          "quote": "如果你30岁，没对象，还单身独居，那么你会觉得难受吗？",
+          "yearBucket": "y3",
+          "geneAffinity": [
+            "leap",
+            "regret"
+          ]
+        }
+      ],
+      "choices": [
+        {
+          "id": "p2-go",
+          "label": "主动搭建『同城好友互助圈 + 专业健康保障网』",
+          "subtext": "把血缘与婚姻之外的支持系统亲手建起来",
+          "stance": "go",
+          "stampDelta": {
+            "savings": 6,
+            "passion": 14,
+            "timeline": 8,
+            "fallback": 14
+          },
+          "consequence": "你和三位三观契合的朋友约定了紧急联系人与周末饭局，孤独感瞬间少了一大半。",
+          "kanshanRoast": "把养老和互助做成『好友合伙制』，这届年轻人太会过了！",
+          "roastMood": "soften",
+          "nextSceneTag": "morning-window",
+          "citedEventIds": [
+            "marriage-vs-single-ev-23",
+            "marriage-vs-single-ev-27"
+          ]
+        },
+        {
+          "id": "p2-stay",
+          "label": "向内沉淀独处能力，把事业和爱好做成精神锚点",
+          "subtext": "一个人也能把家过成热气腾腾的港湾",
+          "stance": "stay",
+          "stampDelta": {
+            "savings": 12,
+            "passion": 10,
+            "timeline": 8,
+            "fallback": 10
+          },
+          "consequence": "你在健身、阅读与理财里找到了极强的秩序感，再也不怕安静的夜晚。",
+          "kanshanRoast": "内心丰盛的人，独处从来不是寂寞，是充电。",
+          "roastMood": "sip-tea",
+          "nextSceneTag": "lab-lamp",
+          "citedEventIds": [
+            "marriage-vs-single-ev-11",
+            "marriage-vs-single-ev-12"
+          ]
+        }
+      ],
+      "slips": [
+        {
+          "id": "marriage-vs-single-p2-s1",
+          "tag": "心气筹码",
+          "label": "投资身体与长期热爱，让 35 岁比 25 岁更有活力",
+          "surfacePromise": "自律和好奇心，是抵御岁月焦虑最好的解药",
+          "xrayNote": "过来人体验：真正决定生活质量的，往往不是婚姻状态，而是精气神和健康",
+          "stanceWeight": "go",
+          "previewSceneTag": "morning-window",
+          "hoverWhisper": "练出一副好身板，走到四十岁都像刚开局。",
+          "hoverMood": "soften",
+          "stampDelta": {
+            "savings": 4,
+            "passion": 14,
+            "timeline": 10,
+            "fallback": 10
+          },
+          "citedEventId": "marriage-vs-single-ev-27"
+        },
+        {
+          "id": "marriage-vs-single-p2-s2",
+          "tag": "底气筹码",
+          "label": "提前配置稳健现金流与医疗保障",
+          "surfacePromise": "用确定的金融工具对冲未来的不确定性",
+          "xrayNote": "现实清醒：手上有房有粮有保险，面对催婚或变故都能淡定微笑",
+          "stanceWeight": "stay",
+          "previewSceneTag": "night-desk",
+          "hoverWhisper": "账户里的安全感，从来不会背叛你。",
+          "hoverMood": "sip-tea",
+          "stampDelta": {
+            "savings": 16,
+            "passion": 2,
+            "timeline": 8,
+            "fallback": 14
+          },
+          "citedEventId": "marriage-vs-single-ev-18"
+        },
+        {
+          "id": "marriage-vs-single-p2-s3",
+          "tag": "退路筹码",
+          "label": "经营深度友情与可信赖的应急联络人",
+          "surfacePromise": "独身不等于孤岛，温暖可以来自很多种关系",
+          "xrayNote": "生活样本：高质量独身者往往拥有极稳固的挚友与兴趣社群",
+          "stanceWeight": "bridge",
+          "previewSceneTag": "rain-convenience",
+          "hoverWhisper": "三五知己在城里，深夜喝茶有人陪，挺好。",
+          "hoverMood": "soften",
+          "stampDelta": {
+            "savings": 4,
+            "passion": 12,
+            "timeline": 8,
+            "fallback": 12
+          },
+          "citedEventId": "marriage-vs-single-ev-06"
+        }
+      ],
+      "stayBranch": {
+        "title": "第二幕 · 新婚第一年的磨合与烟火",
+        "sceneTag": "crossroad-mist",
+        "narrative": "步入婚姻的第一年，下班回家有热汤和互相吐槽的快乐，但也实打实迎来了两个原生家庭的习惯碰撞——牙膏怎么挤、过年回谁家、家务怎么分，桩桩件件都考验智慧。",
+        "kanshanComment": "婚姻不是童话结尾，是两个人组队打怪的正式开服。",
+        "citedEventIds": [
+          "marriage-vs-single-ev-12",
+          "marriage-vs-single-ev-24",
+          "marriage-vs-single-ev-04"
+        ],
+        "citedEvents": [
+          {
+            "eventId": "marriage-vs-single-ev-12",
+            "contentId": "-4073832840532491936",
+            "sourceUrl": "https://zhuanlan.zhihu.com/p/161741242",
+            "questionTitle": "无解的婆媳关系",
+            "authorName": "浩子弟弟",
+            "authorBadge": "知乎亲历答主",
+            "votes": 284,
+            "stage": "毕业/结局",
+            "stance": "stay",
+            "sentiment": "neutral",
+            "kind": "experience",
+            "title": "结婚都是我自己操办的…",
+            "quote": "结婚都是我自己操办的（我家也出了一部分力）给了媳妇家8万多彩礼 ，没有三金 ，简简单单的接了婚。",
+            "yearBucket": "y5",
+            "geneAffinity": [
+              "anchor"
+            ]
+          },
+          {
+            "eventId": "marriage-vs-single-ev-24",
+            "contentId": "-1227089154643913026",
+            "sourceUrl": "https://www.zhihu.com/question/419219943/answer/1695737362",
+            "questionTitle": "如果你是一个年龄30+的单身女性,面对父母的催婚,是该选择匆匆结婚还是宁缺毋滥?",
+            "authorName": "有点甜",
+            "authorBadge": "自由",
+            "votes": 13,
+            "stage": "决定前",
+            "stance": "mixed",
+            "sentiment": "neutral",
+            "kind": "experience",
+            "title": "我和老公就是认识一个…",
+            "quote": "我和老公就是认识一个月结的婚，我32岁，他34岁。",
+            "yearBucket": "y0",
+            "geneAffinity": [
+              "endurance"
+            ]
+          },
+          {
+            "eventId": "marriage-vs-single-ev-04",
+            "contentId": "7318755508698550806",
+            "sourceUrl": "https://www.zhihu.com/question/46955624/answer/631902442",
+            "questionTitle": "有多少女性是过了 35 岁还单身未婚的?生活状态如何?",
+            "authorName": "S小桔",
+            "authorBadge": "设计师",
+            "votes": 2051,
+            "stage": "之后",
+            "stance": "mixed",
+            "sentiment": "neutral",
+            "kind": "experience",
+            "title": "但过了40岁这些东西…",
+            "quote": "但过了40岁，这些东西带来的影响，就开始逐步体现在生活里。",
+            "yearBucket": "y5",
+            "geneAffinity": [
+              "endurance"
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "id": "p2-sb-go",
+            "label": "守住小家边界与个人独处空间，拒绝被家务和亲戚吞没",
+            "subtext": "结了婚也依然是完整的自己",
+            "stance": "go",
+            "stampDelta": {
+              "savings": 8,
+              "passion": 14,
+              "timeline": 6,
+              "fallback": 12
+            },
+            "consequence": "你们约定每周各留半天『纯个人自由时间』，感情反而比天天捆绑更甜蜜。",
+            "kanshanRoast": "婚后还能保住自己的呼吸空间，你们俩情商真高。",
+            "roastMood": "soften",
+            "nextSceneTag": "morning-window",
+            "citedEventIds": [
+              "marriage-vs-single-ev-23",
+              "marriage-vs-single-ev-27"
+            ]
+          },
+          {
+            "id": "p2-sb-stay",
+            "label": "建立透明家庭账本与清晰家务分工，把琐碎理顺",
+            "subtext": "用制度保护爱意，不靠情绪硬扛",
+            "stance": "stay",
+            "stampDelta": {
+              "savings": 14,
+              "passion": 6,
+              "timeline": 8,
+              "fallback": 12
+            },
+            "consequence": "财务与分工清清楚楚之后，家里 80% 的无谓争吵都自动消失了。",
+            "kanshanRoast": "能把家务和钱谈清楚的夫妻，已经跑赢一半婚姻了。",
+            "roastMood": "sip-tea",
+            "nextSceneTag": "hometown-evening",
+            "citedEventIds": [
+              "marriage-vs-single-ev-11",
+              "marriage-vs-single-ev-12"
+            ]
+          }
+        ],
+        "slips": [
+          {
+            "id": "marriage-vs-single-p2-sb-s1",
+            "tag": "心气筹码",
+            "label": "投资身体与长期热爱，让 35 岁比 25 岁更有活力",
+            "surfacePromise": "自律和好奇心，是抵御岁月焦虑最好的解药",
+            "xrayNote": "过来人体验：真正决定生活质量的，往往不是婚姻状态，而是精气神和健康",
+            "stanceWeight": "go",
+            "previewSceneTag": "morning-window",
+            "hoverWhisper": "练出一副好身板，走到四十岁都像刚开局。",
+            "hoverMood": "soften",
+            "stampDelta": {
+              "savings": 4,
+              "passion": 14,
+              "timeline": 10,
+              "fallback": 10
+            },
+            "citedEventId": "marriage-vs-single-ev-27"
+          },
+          {
+            "id": "marriage-vs-single-p2-sb-s2",
+            "tag": "底气筹码",
+            "label": "提前配置稳健现金流与医疗保障",
+            "surfacePromise": "用确定的金融工具对冲未来的不确定性",
+            "xrayNote": "现实清醒：手上有房有粮有保险，面对催婚或变故都能淡定微笑",
+            "stanceWeight": "stay",
+            "previewSceneTag": "night-desk",
+            "hoverWhisper": "账户里的安全感，从来不会背叛你。",
+            "hoverMood": "sip-tea",
+            "stampDelta": {
+              "savings": 16,
+              "passion": 2,
+              "timeline": 8,
+              "fallback": 14
+            },
+            "citedEventId": "marriage-vs-single-ev-18"
+          },
+          {
+            "id": "marriage-vs-single-p2-sb-s3",
+            "tag": "退路筹码",
+            "label": "经营深度友情与可信赖的应急联络人",
+            "surfacePromise": "独身不等于孤岛，温暖可以来自很多种关系",
+            "xrayNote": "生活样本：高质量独身者往往拥有极稳固的挚友与兴趣社群",
+            "stanceWeight": "bridge",
+            "previewSceneTag": "rain-convenience",
+            "hoverWhisper": "三五知己在城里，深夜喝茶有人陪，挺好。",
+            "hoverMood": "soften",
+            "stampDelta": {
+              "savings": 4,
+              "passion": 12,
+              "timeline": 8,
+              "fallback": 12
+            },
+            "citedEventId": "marriage-vs-single-ev-06"
+          }
+        ]
+      }
+    },
+    {
+      "pageIndex": 2,
+      "id": "page-3",
+      "stage": "第2-3年",
+      "title": "第三幕 · 同龄人分化与内心真正的笃定",
+      "cardKind": "reckoning",
+      "sceneTag": "train-sunset",
+      "narrative": "三十三岁，朋友圈彻底分成两个世界：一边晒娃晒学区房也吐槽鸡飞狗跳，一边晒滑雪晒旅行也偶尔感叹父母渐老。你终于不再羡慕任何人的滤镜，只看自己脚下的路。",
+      "kanshanComment": "到了三十三岁，谁过得好不好，全写在眼角松不松弛里，跟红本本无关。",
+      "citedEventIds": [
+        "marriage-vs-single-ev-05",
+        "marriage-vs-single-ev-25",
+        "marriage-vs-single-ev-32"
+      ],
+      "citedEvents": [
+        {
+          "eventId": "marriage-vs-single-ev-05",
+          "contentId": "8932052384184578401",
+          "sourceUrl": "https://zhuanlan.zhihu.com/p/33327821",
+          "questionTitle": "他跟老婆约好丁克一辈子,60岁却在外面生了娃:婚姻从来都不是女人的铁饭碗",
+          "authorName": "有书",
+          "authorBadge": "你有多久没有读完一本书了？",
+          "votes": 1772,
+          "stage": "第1年",
+          "stance": "mixed",
+          "sentiment": "neutral",
+          "kind": "experience",
+          "title": "现年61岁的著名导演…",
+          "quote": "现年61岁的著名导演尔冬升，日前公布了自己当爸爸的喜讯。",
+          "yearBucket": "y1",
+          "geneAffinity": [
+            "endurance"
+          ]
+        },
+        {
+          "eventId": "marriage-vs-single-ev-25",
+          "contentId": "-4064015168110910379",
+          "sourceUrl": "https://www.zhihu.com/question/1960343430526931589/answer/1961223989700593487",
+          "questionTitle": "34岁,未婚未育,无车无房无存款,无工作,是不是完了…?",
+          "authorName": "晴佑",
+          "authorBadge": "知乎亲历答主",
+          "votes": 12,
+          "stage": "之后",
+          "stance": "mixed",
+          "sentiment": "neutral",
+          "kind": "opinion",
+          "title": "那会儿身上只有300…",
+          "quote": "那会儿身上只有3000块，独在异乡，家人毫无助力！",
+          "yearBucket": "y5",
+          "geneAffinity": [
+            "endurance"
+          ]
+        },
+        {
+          "eventId": "marriage-vs-single-ev-32",
+          "contentId": "7062204121445548538",
+          "sourceUrl": "https://zhuanlan.zhihu.com/p/2024603565314843513",
+          "questionTitle": "蝉鸣:晚婚有哪些害处?",
+          "authorName": "蝉鸣",
+          "authorBadge": "蝉虽弱，鸣不止；以史为镜，鸣醒人心",
+          "votes": 5,
+          "stage": "之后",
+          "stance": "go",
+          "sentiment": "neutral",
+          "kind": "opinion",
+          "title": "很多人都说晚婚好晚婚…",
+          "quote": "很多人都说晚婚好，晚婚自由、成熟、有钱有事业，可真等到年纪大了才发现，晚婚的坑。",
+          "yearBucket": "y5",
+          "geneAffinity": [
+            "leap"
+          ]
+        }
+      ],
+      "choices": [
+        {
+          "id": "p3-go",
+          "label": "把省下的时间与精力倾注于事业跃迁与环球体验",
+          "subtext": "把『一个人』活成高配版人生样本",
+          "stance": "go",
+          "stampDelta": {
+            "savings": 16,
+            "passion": 14,
+            "timeline": 8,
+            "fallback": 12
+          },
+          "consequence": "你买下了完全按自己审美装修的小屋，父母来住了一周后，第一次不再催你相亲了。",
+          "kanshanRoast": "把日子过得这么亮堂，连催婚的亲戚都闭嘴点赞了。",
+          "roastMood": "soften",
+          "nextSceneTag": "morning-window",
+          "citedEventIds": [
+            "marriage-vs-single-ev-32",
+            "marriage-vs-single-ev-35"
+          ]
+        },
+        {
+          "id": "p3-stay",
+          "label": "对亲密关系保持从容开放，顺其自然不设死线",
+          "subtext": "不排斥真挚的相遇，也绝不降低灵魂的标准",
+          "stance": "stay",
+          "stampDelta": {
+            "savings": 10,
+            "passion": 12,
+            "timeline": 10,
+            "fallback": 12
+          },
+          "consequence": "当你彻底放下焦虑，反而以最舒展的姿态迎接生活给你的每一份惊喜。",
+          "kanshanRoast": "不拧巴的人，运气都不会太差。",
+          "roastMood": "soften",
+          "nextSceneTag": "train-sunset",
+          "citedEventIds": [
+            "marriage-vs-single-ev-18",
+            "marriage-vs-single-ev-19"
+          ]
+        }
+      ],
+      "slips": [
+        {
+          "id": "marriage-vs-single-p3-s1",
+          "tag": "心气筹码",
+          "label": "彻底和『社会时钟』和解，按自己的日历活",
+          "surfacePromise": "不再拿别人的进度条来焦虑自己",
+          "xrayNote": "三十岁后的自由：当你不在意别人的剧本，你的人生才真正开始",
+          "stanceWeight": "go",
+          "previewSceneTag": "train-sunset",
+          "hoverWhisper": "人生不是百米赛跑，没必要跟着哨声乱冲。",
+          "hoverMood": "soften",
+          "stampDelta": {
+            "savings": 8,
+            "passion": 14,
+            "timeline": 10,
+            "fallback": 10
+          },
+          "citedEventId": "marriage-vs-single-ev-36"
+        },
+        {
+          "id": "marriage-vs-single-p3-s2",
+          "tag": "底气筹码",
+          "label": "把父母健康与自己财务做成清晰长期方案",
+          "surfacePromise": "用行动安抚长辈担忧，证明自己完全托得住",
+          "xrayNote": "真实转折点：父母催婚往往是怕你孤苦无依，当你过得笃定丰盛，他们自然放心",
+          "stanceWeight": "stay",
+          "previewSceneTag": "night-desk",
+          "hoverWhisper": "当你足够稳，长辈的焦虑也就少了一大半。",
+          "hoverMood": "sip-tea",
+          "stampDelta": {
+            "savings": 14,
+            "passion": 6,
+            "timeline": 8,
+            "fallback": 14
+          },
+          "citedEventId": "marriage-vs-single-ev-26"
+        },
+        {
+          "id": "marriage-vs-single-p3-s3",
+          "tag": "退路筹码",
+          "label": "无论身处哪种状态，永远保留重新选择的能力",
+          "surfacePromise": "不把任何决定当成不可逆的牢笼",
+          "xrayNote": "终极底气：人生很长，三十五岁以后照样可以随时翻开新篇章",
+          "stanceWeight": "bridge",
+          "previewSceneTag": "morning-window",
+          "hoverWhisper": "永远别给自己贴死标签，未来的路宽着呢。",
+          "hoverMood": "soften",
+          "stampDelta": {
+            "savings": 8,
+            "passion": 10,
+            "timeline": 10,
+            "fallback": 12
+          },
+          "citedEventId": "marriage-vs-single-ev-09"
+        }
+      ],
+      "stayBranch": {
+        "title": "第三幕 · 婚姻深水区的并肩作战",
+        "sceneTag": "train-sunset",
+        "narrative": "婚后第三年，生活迎来更真实的考验——父母体检、房贷与育儿抉择接踵而至。你们在一次次并肩扛事里，从恋人真正变成了彼此托底的战友。",
+        "kanshanComment": "好的婚姻，是风浪来的时候，你知道身后一定有人帮你撑着伞。",
+        "citedEventIds": [
+          "marriage-vs-single-ev-19",
+          "marriage-vs-single-ev-26",
+          "marriage-vs-single-ev-06"
+        ],
+        "citedEvents": [
+          {
+            "eventId": "marriage-vs-single-ev-19",
+            "contentId": "8493475056405958578",
+            "sourceUrl": "https://www.zhihu.com/question/601477590/answer/3124507723",
+            "questionTitle": "如果一辈子不结婚,是不是很快乐?",
+            "authorName": "胡笨笨",
+            "authorBadge": "教师，爱好围棋、武术、心理学、历史。",
+            "votes": 51,
+            "stage": "毕业/结局",
+            "stance": "stay",
+            "sentiment": "neutral",
+            "kind": "opinion",
+            "title": "4.不结婚能省下50…",
+            "quote": "4.不结婚能省下50万-100万，放银行吃利息不香吗？",
+            "yearBucket": "y5",
+            "geneAffinity": [
+              "anchor"
+            ]
+          },
+          {
+            "eventId": "marriage-vs-single-ev-26",
+            "contentId": "-6654062286644445435",
+            "sourceUrl": "https://www.zhihu.com/question/2076200938185012499/answer/2076948744566727201",
+            "questionTitle": "年轻时坚定选择丁克的夫妻,到中年后反悔的概率真的很高吗?",
+            "authorName": "人形仙人掌",
+            "authorBadge": "你以为你以为的就是你以为的吗？",
+            "votes": 10,
+            "stage": "毕业/结局",
+            "stance": "stay",
+            "sentiment": "neutral",
+            "kind": "experience",
+            "title": "女儿18岁成年自己身…",
+            "quote": "女儿18岁成年，自己身患癌症，丈夫宁愿假造结婚证也要与第三者冷冻卵子生孩子……",
+            "yearBucket": "y5",
+            "geneAffinity": [
+              "anchor"
+            ]
+          },
+          {
+            "eventId": "marriage-vs-single-ev-06",
+            "contentId": "1022165757709048952",
+            "sourceUrl": "https://www.zhihu.com/question/384519656/answer/2901521465",
+            "questionTitle": "在北京有一套房是怎么样的体验?",
+            "authorName": "枪花骑士",
+            "authorBadge": "三轮女骑，分享骑摩托车有趣的事儿， 京A挎子，解锁更多北京。",
+            "votes": 938,
+            "stage": "决定前",
+            "stance": "mixed",
+            "sentiment": "negative",
+            "kind": "experience",
+            "title": "因为是外地户口中间社…",
+            "quote": "因为是外地户口，中间社保有中断，就需要重新累计5年时间，我基于符合买房资格的时间开始倒推看房。",
+            "yearBucket": "y0",
+            "geneAffinity": [
+              "regret",
+              "endurance"
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "id": "p3-sb-go",
+            "label": "夫妻坚持共同成长，在家庭之外依然保留各自光芒",
+            "subtext": "既是最好的战友，也是彼此欣赏的独立个体",
+            "stance": "go",
+            "stampDelta": {
+              "savings": 12,
+              "passion": 14,
+              "timeline": 8,
+              "fallback": 12
+            },
+            "consequence": "你们没有在柴米油盐里变得面目模糊，反而一起把小家的天花板抬高了。",
+            "kanshanRoast": "神仙队友说的就是你们这种互相托举的组合。",
+            "roastMood": "soften",
+            "nextSceneTag": "morning-window",
+            "citedEventIds": [
+              "marriage-vs-single-ev-32",
+              "marriage-vs-single-ev-35"
+            ]
+          },
+          {
+            "id": "p3-sb-stay",
+            "label": "稳扎稳打经营家庭底座，把父母与小家都安顿周全",
+            "subtext": "在热腾腾的烟火气里收获踏实的归属感",
+            "stance": "stay",
+            "stampDelta": {
+              "savings": 14,
+              "passion": 8,
+              "timeline": 10,
+              "fallback": 14
+            },
+            "consequence": "周末厨房里飘出的饭菜香，让你觉得所有的辛苦都有了温柔的落点。",
+            "kanshanRoast": "人间烟火气，最抚凡人心。",
+            "roastMood": "soften",
+            "nextSceneTag": "hometown-evening",
+            "citedEventIds": [
+              "marriage-vs-single-ev-18",
+              "marriage-vs-single-ev-19"
+            ]
+          }
+        ],
+        "slips": [
+          {
+            "id": "marriage-vs-single-p3-sb-s1",
+            "tag": "心气筹码",
+            "label": "彻底和『社会时钟』和解，按自己的日历活",
+            "surfacePromise": "不再拿别人的进度条来焦虑自己",
+            "xrayNote": "三十岁后的自由：当你不在意别人的剧本，你的人生才真正开始",
+            "stanceWeight": "go",
+            "previewSceneTag": "train-sunset",
+            "hoverWhisper": "人生不是百米赛跑，没必要跟着哨声乱冲。",
+            "hoverMood": "soften",
+            "stampDelta": {
+              "savings": 8,
+              "passion": 14,
+              "timeline": 10,
+              "fallback": 10
+            },
+            "citedEventId": "marriage-vs-single-ev-36"
+          },
+          {
+            "id": "marriage-vs-single-p3-sb-s2",
+            "tag": "底气筹码",
+            "label": "把父母健康与自己财务做成清晰长期方案",
+            "surfacePromise": "用行动安抚长辈担忧，证明自己完全托得住",
+            "xrayNote": "真实转折点：父母催婚往往是怕你孤苦无依，当你过得笃定丰盛，他们自然放心",
+            "stanceWeight": "stay",
+            "previewSceneTag": "night-desk",
+            "hoverWhisper": "当你足够稳，长辈的焦虑也就少了一大半。",
+            "hoverMood": "sip-tea",
+            "stampDelta": {
+              "savings": 14,
+              "passion": 6,
+              "timeline": 8,
+              "fallback": 14
+            },
+            "citedEventId": "marriage-vs-single-ev-26"
+          },
+          {
+            "id": "marriage-vs-single-p3-sb-s3",
+            "tag": "退路筹码",
+            "label": "无论身处哪种状态，永远保留重新选择的能力",
+            "surfacePromise": "不把任何决定当成不可逆的牢笼",
+            "xrayNote": "终极底气：人生很长，三十五岁以后照样可以随时翻开新篇章",
+            "stanceWeight": "bridge",
+            "previewSceneTag": "morning-window",
+            "hoverWhisper": "永远别给自己贴死标签，未来的路宽着呢。",
+            "hoverMood": "soften",
+            "stampDelta": {
+              "savings": 8,
+              "passion": 10,
+              "timeline": 10,
+              "fallback": 12
+            },
+            "citedEventId": "marriage-vs-single-ev-09"
+          }
+        ]
+      }
+    },
+    {
+      "pageIndex": 3,
+      "id": "page-4",
+      "stage": "之后",
+      "title": "第四幕 · 三十五岁清晨的温柔自洽",
+      "cardKind": "aftermath",
+      "sceneTag": "ending-morning",
+      "narrative": "三十五岁的清晨，阳光照在落地窗上。当年在春节饭桌上那个忐忑的自己，如今已经可以笑着倒一杯咖啡——因为你知道，无论是一个人还是两个人，你都把日子过成了自己喜欢的模样。",
+      "kanshanComment": "这辈子最重要的关系，永远是你和自己的关系。把这段关系处好了，怎么选都是好结局。",
+      "citedEventIds": [
+        "marriage-vs-single-ev-07",
+        "marriage-vs-single-ev-27",
+        "marriage-vs-single-ev-36"
+      ],
+      "citedEvents": [
+        {
+          "eventId": "marriage-vs-single-ev-07",
+          "contentId": "4979096501199554587",
+          "sourceUrl": "https://zhuanlan.zhihu.com/p/2046174461771175028",
+          "questionTitle": "不结婚的代价,很多人没算清楚",
+          "authorName": "烛野",
+          "authorBadge": "请同志看我置顶文章学习认知三部曲",
+          "votes": 843,
+          "stage": "毕业/结局",
+          "stance": "stay",
+          "sentiment": "neutral",
+          "kind": "experience",
+          "title": "然后她说了一句让我很…",
+          "quote": "然后她说了一句让我很意外的话：\"我不是说每个人都应该结婚。",
+          "yearBucket": "y5",
+          "geneAffinity": [
+            "anchor"
+          ]
+        },
+        {
+          "eventId": "marriage-vs-single-ev-27",
+          "contentId": "-1292010033976242030",
+          "sourceUrl": "https://www.zhihu.com/question/366452005/answer/2462539262",
+          "questionTitle": "本人女,93 的,被父母催婚催到快抑郁了,该怎么办?",
+          "authorName": "林下",
+          "authorBadge": "知乎亲历答主",
+          "votes": 9,
+          "stage": "第2-3年",
+          "stance": "go",
+          "sentiment": "neutral",
+          "kind": "experience",
+          "title": "如果你不为所动那就开…",
+          "quote": "如果你不为所动，那就开始苦情戏码，我们也是为了你好，想想我们老了，你还单身，谁来照顾你啊。",
+          "yearBucket": "y3",
+          "geneAffinity": [
+            "leap"
+          ]
+        },
+        {
+          "eventId": "marriage-vs-single-ev-36",
+          "contentId": "191983689776070849",
+          "sourceUrl": "https://www.zhihu.com/question/2047589051859989016/answer/2073820526691276404",
+          "questionTitle": "无儿无女无老伴孤身一人如何度过晚年?",
+          "authorName": "金卫捷智慧养老",
+          "authorBadge": "专注智慧养老二十七年！守护银龄安康岁岁年年！",
+          "votes": 4,
+          "stage": "第2-3年",
+          "stance": "go",
+          "sentiment": "neutral",
+          "kind": "experience",
+          "title": "我在智慧养老行业做了…",
+          "quote": "我在智慧养老行业做了二十多年，见过太多独居老人。",
+          "yearBucket": "y3",
+          "geneAffinity": [
+            "leap"
+          ]
+        }
+      ],
+      "choices": [
+        {
+          "id": "p4-go",
+          "label": "举杯敬自由丰盛的自己，继续奔赴下一程山海",
+          "subtext": "清风自来，万物皆可期",
+          "stance": "go",
+          "stampDelta": {
+            "savings": 12,
+            "passion": 16,
+            "timeline": 10,
+            "fallback": 12
+          },
+          "consequence": "你推开门，迎着晨光走进属于自己的明亮天地。",
+          "kanshanRoast": "把高质量独身活成教科书，给你颁一枚满星徽章！",
+          "roastMood": "soften",
+          "nextSceneTag": "morning-window",
+          "citedEventIds": [
+            "marriage-vs-single-ev-36",
+            "marriage-vs-single-ev-38"
+          ]
+        },
+        {
+          "id": "p4-stay",
+          "label": "拥抱眼前的温暖烟火，珍惜每一个平凡的好日子",
+          "subtext": "心安之处，即是归途",
+          "stance": "stay",
+          "stampDelta": {
+            "savings": 12,
+            "passion": 12,
+            "timeline": 10,
+            "fallback": 14
+          },
+          "consequence": "你在踏实与温柔里，迎来了人生最舒展的黄金十年。",
+          "kanshanRoast": "眼里有笑、心里有底，这日子过得真踏实。",
+          "roastMood": "soften",
+          "nextSceneTag": "morning-window",
+          "citedEventIds": [
+            "marriage-vs-single-ev-20",
+            "marriage-vs-single-ev-26"
+          ]
+        }
+      ],
+      "slips": [
+        {
+          "id": "marriage-vs-single-p4-s1",
+          "tag": "心气筹码",
+          "label": "忠于内心感受，不活在任何人的眼光里",
+          "surfacePromise": "把幸福的定义权牢牢握在自己手里",
+          "xrayNote": "五年终章：能坦然享受自己选择的人，自带最迷人的松弛感",
+          "stanceWeight": "go",
+          "previewSceneTag": "morning-window",
+          "hoverWhisper": "自己觉得舒服，比全世界都鼓掌更重要。",
+          "hoverMood": "soften",
+          "stampDelta": {
+            "savings": 8,
+            "passion": 14,
+            "timeline": 10,
+            "fallback": 10
+          },
+          "citedEventId": "marriage-vs-single-ev-41"
+        },
+        {
+          "id": "marriage-vs-single-p4-s2",
+          "tag": "底气筹码",
+          "label": "持续打理健康、财富与高质量社交圈",
+          "surfacePromise": "让未来的每十年都越活越从容",
+          "xrayNote": "长期主义：好日子从来不是靠运气撞出来的，是靠清醒规划出来的",
+          "stanceWeight": "stay",
+          "previewSceneTag": "night-desk",
+          "hoverWhisper": "把底牌越攒越厚，年纪越大越不怕。",
+          "hoverMood": "sip-tea",
+          "stampDelta": {
+            "savings": 14,
+            "passion": 6,
+            "timeline": 10,
+            "fallback": 14
+          },
+          "citedEventId": "marriage-vs-single-ev-39"
+        },
+        {
+          "id": "marriage-vs-single-p4-s3",
+          "tag": "退路筹码",
+          "label": "温柔拥抱变化，永远相信好戏在后头",
+          "surfacePromise": "三十五岁不过是人生盛夏的开始",
+          "xrayNote": "看山寄语：没有哪种活法是标准答案，只有适合你的答案",
+          "stanceWeight": "bridge",
+          "previewSceneTag": "train-sunset",
+          "hoverWhisper": "盛夏才刚开始呢，尽情享受你的下半场吧。",
+          "hoverMood": "soften",
+          "stampDelta": {
+            "savings": 8,
+            "passion": 12,
+            "timeline": 10,
+            "fallback": 12
+          },
+          "citedEventId": "marriage-vs-single-ev-12"
+        }
+      ],
+      "stayBranch": {
+        "title": "第四幕 · 烟火长明的三十五岁",
+        "sceneTag": "ending-morning",
+        "narrative": "三十五岁的傍晚，家里亮着一盏温暖的灯。回望当年没有仓促将就、而是认真挑选并经营的这段关系，你感谢那个既清醒又温柔的自己。",
+        "kanshanComment": "好的婚姻不是束缚，是让你在风雨里多了一件温暖的披风。",
+        "citedEventIds": [
+          "marriage-vs-single-ev-26",
+          "marriage-vs-single-ev-28",
+          "marriage-vs-single-ev-08"
+        ],
+        "citedEvents": [
+          {
+            "eventId": "marriage-vs-single-ev-26",
+            "contentId": "-6654062286644445435",
+            "sourceUrl": "https://www.zhihu.com/question/2076200938185012499/answer/2076948744566727201",
+            "questionTitle": "年轻时坚定选择丁克的夫妻,到中年后反悔的概率真的很高吗?",
+            "authorName": "人形仙人掌",
+            "authorBadge": "你以为你以为的就是你以为的吗？",
+            "votes": 10,
+            "stage": "毕业/结局",
+            "stance": "stay",
+            "sentiment": "neutral",
+            "kind": "experience",
+            "title": "女儿18岁成年自己身…",
+            "quote": "女儿18岁成年，自己身患癌症，丈夫宁愿假造结婚证也要与第三者冷冻卵子生孩子……",
+            "yearBucket": "y5",
+            "geneAffinity": [
+              "anchor"
+            ]
+          },
+          {
+            "eventId": "marriage-vs-single-ev-28",
+            "contentId": "-6579315863476528543",
+            "sourceUrl": "https://www.zhihu.com/question/2046284139322675807/answer/2055581366876743112",
+            "questionTitle": "如果你一直单身,你准备怎么养老?",
+            "authorName": "作家许定基",
+            "authorBadge": "著有长篇小说，长篇纪实文学和散文随笔，报刊发表作品40万字，作品获奖2…",
+            "votes": 9,
+            "stage": "毕业/结局",
+            "stance": "mixed",
+            "sentiment": "neutral",
+            "kind": "experience",
+            "title": "他目标明确要在70岁…",
+            "quote": "他目标明确：要在70岁时，还有能自己上厕所、能自己上下楼的体魄。",
+            "yearBucket": "y5",
+            "geneAffinity": [
+              "endurance"
+            ]
+          },
+          {
+            "eventId": "marriage-vs-single-ev-08",
+            "contentId": "-8278174451164133868",
+            "sourceUrl": "https://www.zhihu.com/question/293729439/answer/1005968180",
+            "questionTitle": "没有感情的婚姻会是怎样的结果?",
+            "authorName": "山中霸王",
+            "authorBadge": "我！要干翻的是这苍穹！",
+            "votes": 707,
+            "stage": "毕业/结局",
+            "stance": "mixed",
+            "sentiment": "neutral",
+            "kind": "experience",
+            "title": "我表姐今年25岁药店…",
+            "quote": "我表姐，今年25岁，药店工作，工资3000-3500差不多，市里没房子，乡下自造一小别墅",
+            "yearBucket": "y5",
+            "geneAffinity": [
+              "endurance"
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "id": "p4-sb-go",
+            "label": "和伴侣约定新的十年愿望清单，一起去看更大的世界",
+            "subtext": "相守不失热烈，日常亦有远方",
+            "stance": "go",
+            "stampDelta": {
+              "savings": 10,
+              "passion": 16,
+              "timeline": 10,
+              "fallback": 12
+            },
+            "consequence": "你们依然保有谈恋爱时的好奇心，日子越过越有滋味。",
+            "kanshanRoast": "既能过日子又能看星星，羡慕了！",
+            "roastMood": "soften",
+            "nextSceneTag": "train-sunset",
+            "citedEventIds": [
+              "marriage-vs-single-ev-36",
+              "marriage-vs-single-ev-38"
+            ]
+          },
+          {
+            "id": "p4-sb-stay",
+            "label": "守好这份难得的安稳与默契，细水长流",
+            "subtext": "人间至味，是清欢也是陪伴",
+            "stance": "stay",
+            "stampDelta": {
+              "savings": 14,
+              "passion": 10,
+              "timeline": 10,
+              "fallback": 14
+            },
+            "consequence": "晚饭后的散步里，你们聊着琐碎日常，觉得时间刚刚好。",
+            "kanshanRoast": "平淡里的长久默契，其实是最奢侈的浪漫。",
+            "roastMood": "soften",
+            "nextSceneTag": "morning-window",
+            "citedEventIds": [
+              "marriage-vs-single-ev-20",
+              "marriage-vs-single-ev-26"
+            ]
+          }
+        ],
+        "slips": [
+          {
+            "id": "marriage-vs-single-p4-sb-s1",
+            "tag": "心气筹码",
+            "label": "忠于内心感受，不活在任何人的眼光里",
+            "surfacePromise": "把幸福的定义权牢牢握在自己手里",
+            "xrayNote": "五年终章：能坦然享受自己选择的人，自带最迷人的松弛感",
+            "stanceWeight": "go",
+            "previewSceneTag": "morning-window",
+            "hoverWhisper": "自己觉得舒服，比全世界都鼓掌更重要。",
+            "hoverMood": "soften",
+            "stampDelta": {
+              "savings": 8,
+              "passion": 14,
+              "timeline": 10,
+              "fallback": 10
+            },
+            "citedEventId": "marriage-vs-single-ev-41"
+          },
+          {
+            "id": "marriage-vs-single-p4-sb-s2",
+            "tag": "底气筹码",
+            "label": "持续打理健康、财富与高质量社交圈",
+            "surfacePromise": "让未来的每十年都越活越从容",
+            "xrayNote": "长期主义：好日子从来不是靠运气撞出来的，是靠清醒规划出来的",
+            "stanceWeight": "stay",
+            "previewSceneTag": "night-desk",
+            "hoverWhisper": "把底牌越攒越厚，年纪越大越不怕。",
+            "hoverMood": "sip-tea",
+            "stampDelta": {
+              "savings": 14,
+              "passion": 6,
+              "timeline": 10,
+              "fallback": 14
+            },
+            "citedEventId": "marriage-vs-single-ev-39"
+          },
+          {
+            "id": "marriage-vs-single-p4-sb-s3",
+            "tag": "退路筹码",
+            "label": "温柔拥抱变化，永远相信好戏在后头",
+            "surfacePromise": "三十五岁不过是人生盛夏的开始",
+            "xrayNote": "看山寄语：没有哪种活法是标准答案，只有适合你的答案",
+            "stanceWeight": "bridge",
+            "previewSceneTag": "train-sunset",
+            "hoverWhisper": "盛夏才刚开始呢，尽情享受你的下半场吧。",
+            "hoverMood": "soften",
+            "stampDelta": {
+              "savings": 8,
+              "passion": 12,
+              "timeline": 10,
+              "fallback": 12
+            },
+            "citedEventId": "marriage-vs-single-ev-12"
+          }
+        ]
+      }
+    }
+  ],
+  "endings": [
+    {
+      "id": "ending-go",
+      "stance": "go",
+      "title": "清风自来的高质量独行者",
+      "subtitle": "你没有向年龄时钟低头，把一个人的日子过成了丰盛的诗",
+      "narrative": "你用扎实的财务规划、健康管理与挚友互助圈，击碎了外界关于独身的偏见。三十五岁的你眼里有光、脚下有风，活出了最舒展自在的人生样本。",
+      "kanshanNote": "不将就、不拧巴，能把独处过成盛宴的人，走到哪都自带底气。",
+      "matchRule": {
+        "minGoChoices": 3,
+        "maxGoChoices": 4
+      },
+      "sceneTag": "ending-morning",
+      "closingQuoteEventId": "marriage-vs-single-ev-03",
+      "citedEventIds": [
+        "marriage-vs-single-ev-03",
+        "marriage-vs-single-ev-24"
+      ],
+      "citedEvents": [
+        {
+          "eventId": "marriage-vs-single-ev-03",
+          "contentId": "1811265539284980908",
+          "sourceUrl": "https://www.zhihu.com/question/604406910/answer/3578097299",
+          "questionTitle": "匿名说一下你最近的烦恼吧?",
+          "authorName": "白川",
+          "authorBadge": "知乎亲历答主",
+          "votes": 4550,
+          "stage": "决定前",
+          "stance": "go",
+          "sentiment": "neutral",
+          "kind": "experience",
+          "title": "之前也有被介绍过相亲…",
+          "quote": "之前也有被介绍过相亲，就是自己一直不急，甚至想不婚。",
+          "yearBucket": "y0",
+          "geneAffinity": [
+            "leap"
+          ]
+        },
+        {
+          "eventId": "marriage-vs-single-ev-24",
+          "contentId": "-1227089154643913026",
+          "sourceUrl": "https://www.zhihu.com/question/419219943/answer/1695737362",
+          "questionTitle": "如果你是一个年龄30+的单身女性,面对父母的催婚,是该选择匆匆结婚还是宁缺毋滥?",
+          "authorName": "有点甜",
+          "authorBadge": "自由",
+          "votes": 13,
+          "stage": "决定前",
+          "stance": "mixed",
+          "sentiment": "neutral",
+          "kind": "experience",
+          "title": "我和老公就是认识一个…",
+          "quote": "我和老公就是认识一个月结的婚，我32岁，他34岁。",
+          "yearBucket": "y0",
+          "geneAffinity": [
+            "endurance"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ending-mixed",
+      "stance": "mixed",
+      "title": "松弛自洽的人生掌舵人",
+      "subtitle": "你不被催婚绑架也不封闭真心，按自己的节拍迎接丰盛",
+      "narrative": "你彻底拆掉了『30 岁必须怎样』的隐形闹钟。独处时能把生活打理得热气腾腾，相遇时也敢于坦诚去爱——你终于明白，幸福的底座永远是那个自洽的自己。",
+      "kanshanNote": "能独行也能相守，进退皆从容，这才是最高级的清醒。",
+      "matchRule": {
+        "minGoChoices": 2,
+        "maxGoChoices": 2
+      },
+      "sceneTag": "train-sunset",
+      "closingQuoteEventId": "marriage-vs-single-ev-02",
+      "citedEventIds": [
+        "marriage-vs-single-ev-02",
+        "marriage-vs-single-ev-25"
+      ],
+      "citedEvents": [
+        {
+          "eventId": "marriage-vs-single-ev-02",
+          "contentId": "-3749019286795861564",
+          "sourceUrl": "https://zhuanlan.zhihu.com/p/138529337",
+          "questionTitle": "21条关于结婚、婚姻生活、背叛、离婚的建议,给未婚和已婚人士",
+          "authorName": "李弯湾",
+          "authorBadge": "为真理站台，为弱小发声。咨询微信：liwanwan52088",
+          "votes": 4668,
+          "stage": "毕业/结局",
+          "stance": "stay",
+          "sentiment": "neutral",
+          "kind": "opinion",
+          "title": "如果你觉得对方身上有…",
+          "quote": "如果你觉得对方身上有很多问题，不要指望你在结婚以后能改变他。",
+          "yearBucket": "y5",
+          "geneAffinity": [
+            "anchor"
+          ]
+        },
+        {
+          "eventId": "marriage-vs-single-ev-25",
+          "contentId": "-4064015168110910379",
+          "sourceUrl": "https://www.zhihu.com/question/1960343430526931589/answer/1961223989700593487",
+          "questionTitle": "34岁,未婚未育,无车无房无存款,无工作,是不是完了…?",
+          "authorName": "晴佑",
+          "authorBadge": "知乎亲历答主",
+          "votes": 12,
+          "stage": "之后",
+          "stance": "mixed",
+          "sentiment": "neutral",
+          "kind": "opinion",
+          "title": "那会儿身上只有300…",
+          "quote": "那会儿身上只有3000块，独在异乡，家人毫无助力！",
+          "yearBucket": "y5",
+          "geneAffinity": [
+            "endurance"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ending-stay",
+      "stance": "stay",
+      "title": "烟火长明的温暖共建者",
+      "subtitle": "你没有盲目凑合，而是用清醒和边界经营出了真正的港湾",
+      "narrative": "你用透明的沟通、清晰的边界与彼此托举的诚意，避开了婚姻里最容易消耗人的暗礁。在万家灯火里，你们成了彼此最安心的战友和归途。",
+      "kanshanNote": "把婚姻经营成互相滋养的港湾，背后全是你的清醒与温柔。",
+      "matchRule": {
+        "minGoChoices": 0,
+        "maxGoChoices": 1
+      },
+      "sceneTag": "hometown-evening",
+      "closingQuoteEventId": "marriage-vs-single-ev-11",
+      "citedEventIds": [
+        "marriage-vs-single-ev-11",
+        "marriage-vs-single-ev-26"
+      ],
+      "citedEvents": [
+        {
+          "eventId": "marriage-vs-single-ev-11",
+          "contentId": "-2103414036500176678",
+          "sourceUrl": "https://www.zhihu.com/question/1994151716858372990/answer/2032105943664703408",
+          "questionTitle": "“为什么我看得上的男生,没有一个接受高彩礼”?",
+          "authorName": "也说",
+          "authorBadge": "一二三聊职场，四五六谈感情。",
+          "votes": 337,
+          "stage": "毕业/结局",
+          "stance": "stay",
+          "sentiment": "neutral",
+          "kind": "experience",
+          "title": "她看到的是我的闺蜜前…",
+          "quote": "她看到的是，我的闺蜜前几年结婚，还拿了22万的彩礼，如今轮到我，怎么18万都不愿意给？",
+          "yearBucket": "y5",
+          "geneAffinity": [
+            "anchor"
+          ]
+        },
+        {
+          "eventId": "marriage-vs-single-ev-26",
+          "contentId": "-6654062286644445435",
+          "sourceUrl": "https://www.zhihu.com/question/2076200938185012499/answer/2076948744566727201",
+          "questionTitle": "年轻时坚定选择丁克的夫妻,到中年后反悔的概率真的很高吗?",
+          "authorName": "人形仙人掌",
+          "authorBadge": "你以为你以为的就是你以为的吗？",
+          "votes": 10,
+          "stage": "毕业/结局",
+          "stance": "stay",
+          "sentiment": "neutral",
+          "kind": "experience",
+          "title": "女儿18岁成年自己身…",
+          "quote": "女儿18岁成年，自己身患癌症，丈夫宁愿假造结婚证也要与第三者冷冻卵子生孩子……",
+          "yearBucket": "y5",
+          "geneAffinity": [
+            "anchor"
+          ]
+        }
+      ]
+    }
+  ],
+  "parallelEcho": {
+    "title": "殊途 · 同归：三十五岁的松弛，从来与婚否无关",
+    "insight": "一个在自由丰盛的独处里活成风景，一个在彼此托举的烟火里筑起港湾——五年后你们都懂了：怕的从来不是单身或结婚，怕的是交出了自己。",
+    "kanshanGentleLine": "别让别人的时钟决定你的心率，无论牵手还是独行，过得舒展自洽就是赢家。",
+    "goEventId": "marriage-vs-single-ev-03",
+    "stayEventId": "marriage-vs-single-ev-02"
+  }
+}

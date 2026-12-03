@@ -1,0 +1,1401 @@
+{
+  "topicId": "study-abroad-vs-domestic",
+  "version": "2.0.0",
+  "stampLabels": {
+    "savings": "底气",
+    "passion": "心气",
+    "timeline": "时序",
+    "fallback": "退路"
+  },
+  "initialStamps": {
+    "savings": 62,
+    "passion": 70,
+    "timeline": 64,
+    "fallback": 60
+  },
+  "corpusStats": {
+    "rawAnswersCount": 297,
+    "verifiedEventsCount": 57,
+    "highVoteCount": 14,
+    "silentMajorityCount": 39
+  },
+  "fiveYearBaseline": {
+    "goCurve": [
+      62,
+      54,
+      68,
+      82
+    ],
+    "stayCurve": [
+      68,
+      72,
+      70,
+      76
+    ]
+  },
+  "pages": [
+    {
+      "pageIndex": 0,
+      "id": "page-1",
+      "stage": "决定前",
+      "title": "第一幕 · 五十万学费单与秋招倒计时",
+      "cardKind": "glimmer",
+      "sceneTag": "crossroad-mist",
+      "narrative": "邮箱里躺着海外名校的 Conditional Offer，餐桌上摆着父母默默攒了十年的定期存单。手机另一端，国内同届室友已经在晒大厂实习转正的薪资截图。",
+      "kanshanComment": "这笔账不止算汇率——掀开折角看看，高赞里『一生难忘的视野』和低赞里『月薪八千何时回本』，都是真话。",
+      "citedEventIds": [
+        "study-abroad-vs-domestic-ev-01",
+        "study-abroad-vs-domestic-ev-19"
+      ],
+      "citedEvents": [
+        {
+          "eventId": "study-abroad-vs-domestic-ev-01",
+          "contentId": "-8334863722810862845",
+          "sourceUrl": "https://www.zhihu.com/question/302774380/answer/533651718",
+          "questionTitle": "有哪些是你留学后才明白的道理?",
+          "authorName": "留学申请助手",
+          "authorBadge": "咨询公号【UNILINK留学申请】小助手: StuAus",
+          "votes": 1244,
+          "stage": "决定前",
+          "stance": "go",
+          "sentiment": "positive",
+          "kind": "opinion",
+          "title": "出国8年多从留学生到…",
+          "quote": "出国8年多，从留学生到留在澳洲生活工作，收获蛮多的。",
+          "yearBucket": "y0",
+          "geneAffinity": [
+            "leap",
+            "endurance"
+          ]
+        },
+        {
+          "eventId": "study-abroad-vs-domestic-ev-19",
+          "contentId": "1126127340168528795",
+          "sourceUrl": "https://zhuanlan.zhihu.com/p/1934969059134375153",
+          "questionTitle": "我的留德故事:蹉跎7年,退学回国 |德国留学真实采访",
+          "authorName": "德国留学小姐姐",
+          "authorBadge": "公众号“德国留学小姐姐”，定期直播分享，希望真的可以帮助到你",
+          "votes": 18,
+          "stage": "毕业/结局",
+          "stance": "stay",
+          "sentiment": "neutral",
+          "kind": "experience",
+          "title": "2014年我国内本科…",
+          "quote": "2014年，我国内本科即将毕业，想出国留学。",
+          "yearBucket": "y5",
+          "geneAffinity": [
+            "anchor"
+          ]
+        }
+      ],
+      "choices": [
+        {
+          "id": "p1-go",
+          "label": "签下留位费，背上行囊飞去地球另一端",
+          "subtext": "趁年轻无牵无挂，去亲眼看看另一种生活坐标",
+          "stance": "go",
+          "stampDelta": {
+            "savings": -20,
+            "passion": 18,
+            "timeline": -6,
+            "fallback": -8
+          },
+          "consequence": "你在机场安检口回头挥了挥手，把熟悉的时区留在了身后。",
+          "kanshanRoast": "五十万的机票都买了，落地记得把图书馆和超市打折区都摸透。",
+          "roastMood": "eye-roll",
+          "nextSceneTag": "pack-box",
+          "citedEventIds": [
+            "study-abroad-vs-domestic-ev-01",
+            "study-abroad-vs-domestic-ev-02"
+          ]
+        },
+        {
+          "id": "p1-stay",
+          "label": "婉拒海外 offer，留在国内先拿实战工龄",
+          "subtext": "不掏空家里家底，先用真工作攒下第一桶金",
+          "stance": "stay",
+          "stampDelta": {
+            "savings": 16,
+            "passion": -8,
+            "timeline": 10,
+            "fallback": 10
+          },
+          "consequence": "你把存单退回给父母，转身投进了热火朝天的国内秋招与业务实战。",
+          "kanshanRoast": "先自己赚出第一桶金，以后想去哪看世界，机票全用自己卡刷。",
+          "roastMood": "sip-tea",
+          "nextSceneTag": "night-desk",
+          "citedEventIds": [
+            "study-abroad-vs-domestic-ev-10",
+            "study-abroad-vs-domestic-ev-11"
+          ]
+        }
+      ],
+      "slips": [
+        {
+          "id": "study-abroad-vs-domestic-p1-s1",
+          "tag": "心气筹码",
+          "label": "用一年异乡独立彻底打破信息茧房",
+          "surfacePromise": "在全新语言和文化里重新认识自己",
+          "xrayNote": "高赞共识：真正改变人的往往不是课堂 PPT，而是独自扛过异国风雨的底气",
+          "stanceWeight": "go",
+          "previewSceneTag": "train-sunset",
+          "hoverWhisper": "走出舒适圈第一周可能会想家，但挺过去以后世界会大一圈。",
+          "hoverMood": "soften",
+          "stampDelta": {
+            "savings": -14,
+            "passion": 16,
+            "timeline": -4,
+            "fallback": 4
+          },
+          "citedEventId": "study-abroad-vs-domestic-ev-01"
+        },
+        {
+          "id": "study-abroad-vs-domestic-p1-s2",
+          "tag": "底气筹码",
+          "label": "守住家庭养老安全垫绝不负债留学",
+          "surfacePromise": "不让父母晚年为了自己的文凭提心吊胆",
+          "xrayNote": "低赞警示：如果这笔钱是全家最后的家底，回国后的薪资落差会变成巨大愧疚",
+          "stanceWeight": "stay",
+          "previewSceneTag": "night-desk",
+          "hoverWhisper": "算账最怕只算梦想不算退路，兜里留余粮才走得远。",
+          "hoverMood": "sip-tea",
+          "stampDelta": {
+            "savings": 16,
+            "passion": -6,
+            "timeline": 8,
+            "fallback": 12
+          },
+          "citedEventId": "study-abroad-vs-domestic-ev-11"
+        },
+        {
+          "id": "study-abroad-vs-domestic-p1-s3",
+          "tag": "退路筹码",
+          "label": "锁定奖学金/欧陆低学费或先工作再申",
+          "surfacePromise": "用时间换成本，把学费压进可控区间",
+          "xrayNote": "过来人妙招：攒两年钱再出去，心态和目标感比应届盲目出去强太多",
+          "stanceWeight": "bridge",
+          "previewSceneTag": "lab-lamp",
+          "hoverWhisper": "谁说留学只有应届一条路？攒够弹药再出发照样帅。",
+          "hoverMood": "soften",
+          "stampDelta": {
+            "savings": 8,
+            "passion": 8,
+            "timeline": 4,
+            "fallback": 12
+          },
+          "citedEventId": "study-abroad-vs-domestic-ev-03"
+        }
+      ]
+    },
+    {
+      "pageIndex": 1,
+      "id": "page-2",
+      "stage": "第1年",
+      "title": "第二幕 · 异国冬雨里的自炊锅与论文死线",
+      "cardKind": "twist",
+      "sceneTag": "campus-dusk",
+      "narrative": "异国他乡的第一个冬天下午四点就天黑了。一边要啃满屏全英文文献和小组作业，一边得盯着国内提前批秋招的时差面试，凌晨三点对着电脑讲自我介绍。",
+      "kanshanComment": "朋友圈里都是教堂夕阳，相册里才藏着发烧自己去药店和半夜改论文的狼狈。",
+      "citedEventIds": [
+        "study-abroad-vs-domestic-ev-03",
+        "study-abroad-vs-domestic-ev-21",
+        "study-abroad-vs-domestic-ev-07"
+      ],
+      "citedEvents": [
+        {
+          "eventId": "study-abroad-vs-domestic-ev-03",
+          "contentId": "-3167923695738415560",
+          "sourceUrl": "https://www.zhihu.com/question/1976386985569559739/answer/2061803316921865750",
+          "questionTitle": "砸锅卖铁花200万送孩子出国留学,回来月薪6000,我跟孩子说就当见世面了,我是不是在自欺欺人?",
+          "authorName": "撑伞人",
+          "authorBadge": "职场问题和原生家庭疗愈答主 设计行业女性创一代 不谈空话，专门解决问题…",
+          "votes": 742,
+          "stage": "第1年",
+          "stance": "mixed",
+          "sentiment": "neutral",
+          "kind": "experience",
+          "title": "我的留学收益高达25…",
+          "quote": "我的留学收益高达25倍，且5年内收回成本，平均每年净增值192万。",
+          "yearBucket": "y1",
+          "geneAffinity": [
+            "endurance"
+          ]
+        },
+        {
+          "eventId": "study-abroad-vs-domestic-ev-21",
+          "contentId": "6172891334084830236",
+          "sourceUrl": "https://zhuanlan.zhihu.com/p/344657181",
+          "questionTitle": "理想国:免学费/低学费国家(北欧&德国)留学DIY,高性价比留学",
+          "authorName": "Snow",
+          "authorBadge": "挪威岗位制博士在读",
+          "votes": 12,
+          "stage": "第2-3年",
+          "stance": "go",
+          "sentiment": "positive",
+          "kind": "experience",
+          "title": "这里就要感谢我的小伙…",
+          "quote": "这里就要感谢我的小伙伴润色+修改，大写的牛，以至于我在严格限制了专业的北欧，也有机会从工科跨到了喜欢的商科学校。",
+          "yearBucket": "y3",
+          "geneAffinity": [
+            "leap",
+            "endurance"
+          ]
+        },
+        {
+          "eventId": "study-abroad-vs-domestic-ev-07",
+          "contentId": "-1697682142004390503",
+          "sourceUrl": "https://zhuanlan.zhihu.com/p/8720851505",
+          "questionTitle": "【25秋招】我和我的三年",
+          "authorName": "小炒又盖饭",
+          "authorBadge": "在校大学生",
+          "votes": 286,
+          "stage": "第2-3年",
+          "stance": "go",
+          "sentiment": "negative",
+          "kind": "experience",
+          "title": "也许22年毕业工作同…",
+          "quote": "也许22年毕业工作同学，已经获得了三年实践经验、薪水涨幅可观，我仍然不后悔。",
+          "yearBucket": "y3",
+          "geneAffinity": [
+            "leap",
+            "regret"
+          ]
+        }
+      ],
+      "choices": [
+        {
+          "id": "p2-go",
+          "label": "主动破圈找海外实习与教授项目，拒绝混文凭",
+          "subtext": "把每一分学费都压榨成硬核履历与人脉",
+          "stance": "go",
+          "stampDelta": {
+            "savings": 4,
+            "passion": 14,
+            "timeline": -4,
+            "fallback": 10
+          },
+          "consequence": "你硬着头皮发了四十封套磁邮件，终于拿到了一段含金量极高的项目经历。",
+          "kanshanRoast": "把『一年水硕』硬生生读出硬核科研味，这波不亏！",
+          "roastMood": "soften",
+          "nextSceneTag": "lab-lamp",
+          "citedEventIds": [
+            "study-abroad-vs-domestic-ev-07",
+            "study-abroad-vs-domestic-ev-09"
+          ]
+        },
+        {
+          "id": "p2-stay",
+          "label": "紧盯国内秋招窗口，提前远程锁死保底 offer",
+          "subtext": "不恋战海外不确定性，把归国退路先铺平",
+          "stance": "stay",
+          "stampDelta": {
+            "savings": 10,
+            "passion": 2,
+            "timeline": 10,
+            "fallback": 12
+          },
+          "consequence": "你踩准了国内大厂海外专场的节点，毕业前半年就把归国去向定了下来。",
+          "kanshanRoast": "别人还在旅游打卡，你已经把回国工位占住了，机灵！",
+          "roastMood": "sip-tea",
+          "nextSceneTag": "rain-convenience",
+          "citedEventIds": [
+            "study-abroad-vs-domestic-ev-12",
+            "study-abroad-vs-domestic-ev-15"
+          ]
+        }
+      ],
+      "slips": [
+        {
+          "id": "study-abroad-vs-domestic-p2-s1",
+          "tag": "心气筹码",
+          "label": "走出华人舒适圈，真正融入当地体验",
+          "surfacePromise": "练出敢在任何场合开口表达的自信",
+          "xrayNote": "真实体验：哪怕只是独自搞定租房修水管，抗压能力也会飙升",
+          "stanceWeight": "go",
+          "previewSceneTag": "train-sunset",
+          "hoverWhisper": "能独立在陌生国度把日子过热乎，回来哪还有什么坎过不去。",
+          "hoverMood": "soften",
+          "stampDelta": {
+            "savings": 2,
+            "passion": 14,
+            "timeline": 4,
+            "fallback": 8
+          },
+          "citedEventId": "study-abroad-vs-domestic-ev-09"
+        },
+        {
+          "id": "study-abroad-vs-domestic-p2-s2",
+          "tag": "底气筹码",
+          "label": "严控生活开销，兼职或做助教补贴日常",
+          "surfacePromise": "减轻家里汇款压力，提前算清回本账",
+          "xrayNote": "务实经验：会记账的留学生，毕业后面对起薪落差时心态稳得多",
+          "stanceWeight": "stay",
+          "previewSceneTag": "rain-convenience",
+          "hoverWhisper": "自己做饭省下的钱，够多看两场音乐剧了。",
+          "hoverMood": "sip-tea",
+          "stampDelta": {
+            "savings": 12,
+            "passion": 4,
+            "timeline": 6,
+            "fallback": 8
+          },
+          "citedEventId": "study-abroad-vs-domestic-ev-19"
+        },
+        {
+          "id": "study-abroad-vs-domestic-p2-s3",
+          "tag": "退路筹码",
+          "label": "同步关注海归落户、选调与外企校招",
+          "surfacePromise": "把身份政策红利用到极致",
+          "xrayNote": "信息差红利：一线城市留学生落户与部分专项招聘，仍是实打实的加分项",
+          "stanceWeight": "bridge",
+          "previewSceneTag": "lab-lamp",
+          "hoverWhisper": "既然花了学费，政策红利一条都别漏掉。",
+          "hoverMood": "eye-roll",
+          "stampDelta": {
+            "savings": 6,
+            "passion": 6,
+            "timeline": 8,
+            "fallback": 12
+          },
+          "citedEventId": "study-abroad-vs-domestic-ev-06"
+        }
+      ],
+      "stayBranch": {
+        "title": "第二幕 · 国内职场第一年的工龄复利",
+        "sceneTag": "campus-dusk",
+        "narrative": "留守国内的第一年，你在真实业务里跌打滚爬，年底看着银行卡里自己攒下的第一笔六位数存款，和逐渐熟练的业务话术，却偶尔在刷到同学海外旅行照时心里微微一动。",
+        "kanshanComment": "早工作一年多攒的不仅是工资，还有对职场游戏规则的提前祛魅。",
+        "citedEventIds": [
+          "study-abroad-vs-domestic-ev-15",
+          "study-abroad-vs-domestic-ev-22",
+          "study-abroad-vs-domestic-ev-04"
+        ],
+        "citedEvents": [
+          {
+            "eventId": "study-abroad-vs-domestic-ev-15",
+            "contentId": "7920778947725244707",
+            "sourceUrl": "https://www.zhihu.com/question/581854643/answer/1897768911765758871",
+            "questionTitle": "国内考研和出国留学,我应该怎么选择?",
+            "authorName": "蓝星冰木",
+            "authorBadge": "去奔向更好未来！",
+            "votes": 44,
+            "stage": "决定前",
+            "stance": "stay",
+            "sentiment": "neutral",
+            "kind": "experience",
+            "title": "国内研究生基本不花钱…",
+            "quote": "国内研究生基本不花钱，我们一起算算，学硕3年专硕2年，普遍学费都是一年8000。",
+            "yearBucket": "y0",
+            "geneAffinity": [
+              "anchor"
+            ]
+          },
+          {
+            "eventId": "study-abroad-vs-domestic-ev-22",
+            "contentId": "-2118836136529551695",
+            "sourceUrl": "https://www.zhihu.com/question/276413085/answer/46636607921",
+            "questionTitle": "太羡慕你们这群出国留学的,出去花几十万,那你们回来能挣多少?",
+            "authorName": "皇城根奶爸",
+            "authorBadge": "英国海归，微软项目经理，裸辞，带俩娃，善唠嗑。",
+            "votes": 11,
+            "stage": "决定前",
+            "stance": "stay",
+            "sentiment": "neutral",
+            "kind": "experience",
+            "title": "先回答题主的问题我留…",
+            "quote": "先回答题主的问题，我留学一共花了家里50万，坐标英国，那时候英镑1比15。",
+            "yearBucket": "y0",
+            "geneAffinity": [
+              "anchor"
+            ]
+          },
+          {
+            "eventId": "study-abroad-vs-domestic-ev-04",
+            "contentId": "3223654904466297909",
+            "sourceUrl": "https://zhuanlan.zhihu.com/p/1889335924967580707",
+            "questionTitle": "四川18岁败家女,私自转走父亲300万积蓄后拉黑,与男友出国挥霍",
+            "authorName": "林鹿简科",
+            "authorBadge": "以笔为媒，以文会友，在知乎与你温暖相遇。",
+            "votes": 429,
+            "stage": "之后",
+            "stance": "mixed",
+            "sentiment": "neutral",
+            "kind": "experience",
+            "title": "他甚至将这300万存…",
+            "quote": "他甚至将这300万存入了柴薇名下的银行卡，但卡片和密码都由自己保管。",
+            "yearBucket": "y5",
+            "geneAffinity": [
+              "endurance"
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "id": "p2-sb-go",
+            "label": "攒够预算后申请在职/短期海外交流或二硕",
+            "subtext": "用自己赚的钱去圆看世界的梦",
+            "stance": "go",
+            "stampDelta": {
+              "savings": -8,
+              "passion": 14,
+              "timeline": 4,
+              "fallback": 8
+            },
+            "consequence": "花自己的钱订机票那一刻，你感到了前所未有的底气。",
+            "kanshanRoast": "自费看世界，腰板直得能撑起整片云。",
+            "roastMood": "soften",
+            "nextSceneTag": "train-sunset",
+            "citedEventIds": [
+              "study-abroad-vs-domestic-ev-07",
+              "study-abroad-vs-domestic-ev-09"
+            ]
+          },
+          {
+            "id": "p2-sb-stay",
+            "label": "趁应届红利全力冲刺核心项目与涨薪跳槽",
+            "subtext": "把三年工龄打磨成比学历更硬的通行证",
+            "stance": "stay",
+            "stampDelta": {
+              "savings": 14,
+              "passion": 4,
+              "timeline": 10,
+              "fallback": 10
+            },
+            "consequence": "当你拿下第一次实质性晋升时，学历筛选栏早已不再是你的绊脚石。",
+            "kanshanRoast": "市场最终还是认实战成绩单的，干得漂亮。",
+            "roastMood": "sip-tea",
+            "nextSceneTag": "night-desk",
+            "citedEventIds": [
+              "study-abroad-vs-domestic-ev-12",
+              "study-abroad-vs-domestic-ev-15"
+            ]
+          }
+        ],
+        "slips": [
+          {
+            "id": "study-abroad-vs-domestic-p2-sb-s1",
+            "tag": "心气筹码",
+            "label": "走出华人舒适圈，真正融入当地体验",
+            "surfacePromise": "练出敢在任何场合开口表达的自信",
+            "xrayNote": "真实体验：哪怕只是独自搞定租房修水管，抗压能力也会飙升",
+            "stanceWeight": "go",
+            "previewSceneTag": "train-sunset",
+            "hoverWhisper": "能独立在陌生国度把日子过热乎，回来哪还有什么坎过不去。",
+            "hoverMood": "soften",
+            "stampDelta": {
+              "savings": 2,
+              "passion": 14,
+              "timeline": 4,
+              "fallback": 8
+            },
+            "citedEventId": "study-abroad-vs-domestic-ev-09"
+          },
+          {
+            "id": "study-abroad-vs-domestic-p2-sb-s2",
+            "tag": "底气筹码",
+            "label": "严控生活开销，兼职或做助教补贴日常",
+            "surfacePromise": "减轻家里汇款压力，提前算清回本账",
+            "xrayNote": "务实经验：会记账的留学生，毕业后面对起薪落差时心态稳得多",
+            "stanceWeight": "stay",
+            "previewSceneTag": "rain-convenience",
+            "hoverWhisper": "自己做饭省下的钱，够多看两场音乐剧了。",
+            "hoverMood": "sip-tea",
+            "stampDelta": {
+              "savings": 12,
+              "passion": 4,
+              "timeline": 6,
+              "fallback": 8
+            },
+            "citedEventId": "study-abroad-vs-domestic-ev-19"
+          },
+          {
+            "id": "study-abroad-vs-domestic-p2-sb-s3",
+            "tag": "退路筹码",
+            "label": "同步关注海归落户、选调与外企校招",
+            "surfacePromise": "把身份政策红利用到极致",
+            "xrayNote": "信息差红利：一线城市留学生落户与部分专项招聘，仍是实打实的加分项",
+            "stanceWeight": "bridge",
+            "previewSceneTag": "lab-lamp",
+            "hoverWhisper": "既然花了学费，政策红利一条都别漏掉。",
+            "hoverMood": "eye-roll",
+            "stampDelta": {
+              "savings": 6,
+              "passion": 6,
+              "timeline": 8,
+              "fallback": 12
+            },
+            "citedEventId": "study-abroad-vs-domestic-ev-06"
+          }
+        ]
+      }
+    },
+    {
+      "pageIndex": 2,
+      "id": "page-3",
+      "stage": "第2-3年",
+      "title": "第三幕 · 归国起薪落差与长期眼界兑现",
+      "cardKind": "reckoning",
+      "sceneTag": "office-rain",
+      "narrative": "第三年，海归光环在简历初筛之外已经完全褪色。有人感叹『五十万学费靠月薪一万要攒十年』，也有人在跨国业务与独立生活里悄然长出了更宽的坐标系。",
+      "kanshanComment": "把留学当成短期理财产品一定会失望，把它当成长期人生底色才会慢慢回甘。",
+      "citedEventIds": [
+        "study-abroad-vs-domestic-ev-05",
+        "study-abroad-vs-domestic-ev-23",
+        "study-abroad-vs-domestic-ev-13"
+      ],
+      "citedEvents": [
+        {
+          "eventId": "study-abroad-vs-domestic-ev-05",
+          "contentId": "-4590404618006219319",
+          "sourceUrl": "https://www.zhihu.com/question/22561145/answer/2419863116",
+          "questionTitle": "工作后有必要出国留学吗?",
+          "authorName": "周喵喵",
+          "authorBadge": "利兹大学 国际公司法硕士",
+          "votes": 427,
+          "stage": "决定前",
+          "stance": "mixed",
+          "sentiment": "neutral",
+          "kind": "experience",
+          "title": "我也只比题主小1岁而…",
+          "quote": "我也只比题主小1岁而已，曾经面临着和题主大哥一样的选择困境，作为已出国回来的老妹跟大家分享一下我的留学经历。",
+          "yearBucket": "y0",
+          "geneAffinity": [
+            "endurance"
+          ]
+        },
+        {
+          "eventId": "study-abroad-vs-domestic-ev-23",
+          "contentId": "128924167570272647",
+          "sourceUrl": "https://www.zhihu.com/question/2022597531692017629/answer/2022663171098384270",
+          "questionTitle": "工作三年还是读研三年?",
+          "authorName": "凉山",
+          "authorBadge": "来自山河四省某个小县城的读书人",
+          "votes": 11,
+          "stage": "第2-3年",
+          "stance": "stay",
+          "sentiment": "neutral",
+          "kind": "opinion",
+          "title": "三年的时间成本用30…",
+          "quote": "三年的时间成本，用30-50%的薪资溢价来算，大概5-7年可以回本。",
+          "yearBucket": "y3",
+          "geneAffinity": [
+            "anchor"
+          ]
+        },
+        {
+          "eventId": "study-abroad-vs-domestic-ev-13",
+          "contentId": "-9084280460395896727",
+          "sourceUrl": "https://www.zhihu.com/question/548415009/answer/2684668141",
+          "questionTitle": "现在大学生这么热衷于考研,上一个普通的研究生,真不如三年工作成长大吗?",
+          "authorName": "李梓源",
+          "authorBadge": "考研话题下的优秀答主",
+          "votes": 70,
+          "stage": "毕业/结局",
+          "stance": "go",
+          "sentiment": "positive",
+          "kind": "experience",
+          "title": "在这个过程中我们的个…",
+          "quote": "在这个过程中，我们的个人能力也会得到相应的成长。",
+          "yearBucket": "y5",
+          "geneAffinity": [
+            "leap",
+            "endurance"
+          ]
+        }
+      ],
+      "choices": [
+        {
+          "id": "p3-go",
+          "label": "切入出海业务或跨国团队，把语言与跨文化变现",
+          "subtext": "把当年花出去的学费变成职场稀缺溢价",
+          "stance": "go",
+          "stampDelta": {
+            "savings": 14,
+            "passion": 14,
+            "timeline": 4,
+            "fallback": 10
+          },
+          "consequence": "在全英文客户谈判桌上，你第一次真切感受到那段海外岁月正在发光。",
+          "kanshanRoast": "这下谁再说『水硕没用』，你直接把出海大单甩桌上。",
+          "roastMood": "soften",
+          "nextSceneTag": "morning-window",
+          "citedEventIds": [
+            "study-abroad-vs-domestic-ev-13",
+            "study-abroad-vs-domestic-ev-18"
+          ]
+        },
+        {
+          "id": "p3-stay",
+          "label": "放下名校光环，脚踏实地深耕本土核心业务",
+          "subtext": "不靠标签吃饭，靠业绩重新定义自己",
+          "stance": "stay",
+          "stampDelta": {
+            "savings": 12,
+            "passion": 6,
+            "timeline": 8,
+            "fallback": 12
+          },
+          "consequence": "脱掉滤镜之后，你反而比同龄人更平静、更笃定地走出了自己的节奏。",
+          "kanshanRoast": "放得下光环的人，才真正配得上高处的风景。",
+          "roastMood": "sip-tea",
+          "nextSceneTag": "night-desk",
+          "citedEventIds": [
+            "study-abroad-vs-domestic-ev-19",
+            "study-abroad-vs-domestic-ev-22"
+          ]
+        }
+      ],
+      "slips": [
+        {
+          "id": "study-abroad-vs-domestic-p3-s1",
+          "tag": "心气筹码",
+          "label": "用跨文化视野寻找出海与远程新机会",
+          "surfacePromise": "把眼光放到全球市场而不只盯着单城内卷",
+          "xrayNote": "新趋势：出海电商、全球化 SaaS 与跨国业务正在重新给双语人才定价",
+          "stanceWeight": "go",
+          "previewSceneTag": "train-sunset",
+          "hoverWhisper": "换一张更大的地图找位置，很多内卷自然就解开了。",
+          "hoverMood": "soften",
+          "stampDelta": {
+            "savings": 10,
+            "passion": 12,
+            "timeline": 4,
+            "fallback": 10
+          },
+          "citedEventId": "study-abroad-vs-domestic-ev-21"
+        },
+        {
+          "id": "study-abroad-vs-domestic-p3-s2",
+          "tag": "底气筹码",
+          "label": "戒掉学历比较焦虑，专注现金流与技能树",
+          "surfacePromise": "工作三年后，没人再问你本科或硕士在哪读",
+          "xrayNote": "职场真相：学历只管第一道门，后面全看你能不能解决复杂问题",
+          "stanceWeight": "stay",
+          "previewSceneTag": "night-desk",
+          "hoverWhisper": "简历上最亮眼的那一行，永远是你亲手做成过的事。",
+          "hoverMood": "sip-tea",
+          "stampDelta": {
+            "savings": 14,
+            "passion": 4,
+            "timeline": 8,
+            "fallback": 10
+          },
+          "citedEventId": "study-abroad-vs-domestic-ev-30"
+        },
+        {
+          "id": "study-abroad-vs-domestic-p3-s3",
+          "tag": "退路筹码",
+          "label": "保留随时切换国内外职业选项的弹性",
+          "surfacePromise": "不被单一叙事绑架，去留皆由自己定义",
+          "xrayNote": "长期视角：见过世界之后再选择留下，和没见过世界被迫留下，内心完全不同",
+          "stanceWeight": "bridge",
+          "previewSceneTag": "morning-window",
+          "hoverWhisper": "手握选择权，比选了哪一边更重要。",
+          "hoverMood": "soften",
+          "stampDelta": {
+            "savings": 6,
+            "passion": 10,
+            "timeline": 8,
+            "fallback": 12
+          },
+          "citedEventId": "study-abroad-vs-domestic-ev-09"
+        }
+      ],
+      "stayBranch": {
+        "title": "第三幕 · 职场第三年的能力壁垒",
+        "sceneTag": "office-rain",
+        "narrative": "留守国内的第三年，你已经成了独当一面的资深员工，而当年出国的同学刚回国适应职场节奏。你们在咖啡馆重逢，发现彼此手里握着截然不同的筹码。",
+        "kanshanComment": "没有谁真的占了全部便宜——早出发的攒了筹码，远行过的攒了视野。",
+        "citedEventIds": [
+          "study-abroad-vs-domestic-ev-22",
+          "study-abroad-vs-domestic-ev-24",
+          "study-abroad-vs-domestic-ev-06"
+        ],
+        "citedEvents": [
+          {
+            "eventId": "study-abroad-vs-domestic-ev-22",
+            "contentId": "-2118836136529551695",
+            "sourceUrl": "https://www.zhihu.com/question/276413085/answer/46636607921",
+            "questionTitle": "太羡慕你们这群出国留学的,出去花几十万,那你们回来能挣多少?",
+            "authorName": "皇城根奶爸",
+            "authorBadge": "英国海归，微软项目经理，裸辞，带俩娃，善唠嗑。",
+            "votes": 11,
+            "stage": "决定前",
+            "stance": "stay",
+            "sentiment": "neutral",
+            "kind": "experience",
+            "title": "先回答题主的问题我留…",
+            "quote": "先回答题主的问题，我留学一共花了家里50万，坐标英国，那时候英镑1比15。",
+            "yearBucket": "y0",
+            "geneAffinity": [
+              "anchor"
+            ]
+          },
+          {
+            "eventId": "study-abroad-vs-domestic-ev-24",
+            "contentId": "-8626294330077665261",
+            "sourceUrl": "https://zhuanlan.zhihu.com/p/2072699285909534532",
+            "questionTitle": "新西兰找不到工作,真不怪留学生不努力",
+            "authorName": "Leooo",
+            "authorBadge": "知乎亲历答主",
+            "votes": 9,
+            "stage": "第2-3年",
+            "stance": "go",
+            "sentiment": "neutral",
+            "kind": "experience",
+            "title": "我自己差不多67年前…",
+            "quote": "我自己，差不多6、7年前，在奥克兰实习过一段时间，想体验一下NZ的工作氛围，也是在所谓的大厂。",
+            "yearBucket": "y3",
+            "geneAffinity": [
+              "leap"
+            ]
+          },
+          {
+            "eventId": "study-abroad-vs-domestic-ev-06",
+            "contentId": "-5019819430039725730",
+            "sourceUrl": "https://www.zhihu.com/question/1976386985569559739/answer/1978182923472615036",
+            "questionTitle": "砸锅卖铁花200万送孩子出国留学,回来月薪6000,我跟孩子说就当见世面了,我是不是在自欺欺人?",
+            "authorName": "Rainchester",
+            "authorBadge": "知势榜经济与管理领域影响力榜上榜答主",
+            "votes": 330,
+            "stage": "之后",
+            "stance": "mixed",
+            "sentiment": "neutral",
+            "kind": "experience",
+            "title": "同样的专业现在学费大…",
+            "quote": "同样的专业，现在学费大约是10年前2倍-3倍，租房和生活费是过去差不多3倍。",
+            "yearBucket": "y5",
+            "geneAffinity": [
+              "endurance"
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "id": "p3-sb-go",
+            "label": "趁外语和业务双过硬，争取外派或出海机会",
+            "subtext": "拿着公司发的薪水去看更大的世界",
+            "stance": "go",
+            "stampDelta": {
+              "savings": 14,
+              "passion": 14,
+              "timeline": 6,
+              "fallback": 10
+            },
+            "consequence": "你没有花家里一分学费，却凭本事坐上了飞往海外分公司的航班。",
+            "kanshanRoast": "公费看世界，这才是隐藏终极赢家路线吧！",
+            "roastMood": "soften",
+            "nextSceneTag": "train-sunset",
+            "citedEventIds": [
+              "study-abroad-vs-domestic-ev-13",
+              "study-abroad-vs-domestic-ev-18"
+            ]
+          },
+          {
+            "id": "p3-sb-stay",
+            "label": "继续在本土核心赛道深耕，攒足置业与抗风险底气",
+            "subtext": "早三年积累的复利开始肉眼可见地拉开差距",
+            "stance": "stay",
+            "stampDelta": {
+              "savings": 16,
+              "passion": 4,
+              "timeline": 10,
+              "fallback": 12
+            },
+            "consequence": "银行卡里的数字和父母舒展的眉头，证明了你当年的克制无比清醒。",
+            "kanshanRoast": "稳扎稳打也是顶级的浪漫。",
+            "roastMood": "sip-tea",
+            "nextSceneTag": "morning-window",
+            "citedEventIds": [
+              "study-abroad-vs-domestic-ev-19",
+              "study-abroad-vs-domestic-ev-22"
+            ]
+          }
+        ],
+        "slips": [
+          {
+            "id": "study-abroad-vs-domestic-p3-sb-s1",
+            "tag": "心气筹码",
+            "label": "用跨文化视野寻找出海与远程新机会",
+            "surfacePromise": "把眼光放到全球市场而不只盯着单城内卷",
+            "xrayNote": "新趋势：出海电商、全球化 SaaS 与跨国业务正在重新给双语人才定价",
+            "stanceWeight": "go",
+            "previewSceneTag": "train-sunset",
+            "hoverWhisper": "换一张更大的地图找位置，很多内卷自然就解开了。",
+            "hoverMood": "soften",
+            "stampDelta": {
+              "savings": 10,
+              "passion": 12,
+              "timeline": 4,
+              "fallback": 10
+            },
+            "citedEventId": "study-abroad-vs-domestic-ev-21"
+          },
+          {
+            "id": "study-abroad-vs-domestic-p3-sb-s2",
+            "tag": "底气筹码",
+            "label": "戒掉学历比较焦虑，专注现金流与技能树",
+            "surfacePromise": "工作三年后，没人再问你本科或硕士在哪读",
+            "xrayNote": "职场真相：学历只管第一道门，后面全看你能不能解决复杂问题",
+            "stanceWeight": "stay",
+            "previewSceneTag": "night-desk",
+            "hoverWhisper": "简历上最亮眼的那一行，永远是你亲手做成过的事。",
+            "hoverMood": "sip-tea",
+            "stampDelta": {
+              "savings": 14,
+              "passion": 4,
+              "timeline": 8,
+              "fallback": 10
+            },
+            "citedEventId": "study-abroad-vs-domestic-ev-30"
+          },
+          {
+            "id": "study-abroad-vs-domestic-p3-sb-s3",
+            "tag": "退路筹码",
+            "label": "保留随时切换国内外职业选项的弹性",
+            "surfacePromise": "不被单一叙事绑架，去留皆由自己定义",
+            "xrayNote": "长期视角：见过世界之后再选择留下，和没见过世界被迫留下，内心完全不同",
+            "stanceWeight": "bridge",
+            "previewSceneTag": "morning-window",
+            "hoverWhisper": "手握选择权，比选了哪一边更重要。",
+            "hoverMood": "soften",
+            "stampDelta": {
+              "savings": 6,
+              "passion": 10,
+              "timeline": 8,
+              "fallback": 12
+            },
+            "citedEventId": "study-abroad-vs-domestic-ev-09"
+          }
+        ]
+      }
+    },
+    {
+      "pageIndex": 3,
+      "id": "page-4",
+      "stage": "之后",
+      "title": "第四幕 · 第五年的世界地图与内心坐标",
+      "cardKind": "aftermath",
+      "sceneTag": "ending-morning",
+      "narrative": "第五年，当年纠结得整夜睡不着的那道选择题，早已沉淀成你性格里的底色。你终于明白，世界很大，但安放自己的地方永远在心里。",
+      "kanshanComment": "无论护照盖了多少章，能把眼前的日子过踏实的人，在哪都是赢家。",
+      "citedEventIds": [
+        "study-abroad-vs-domestic-ev-07",
+        "study-abroad-vs-domestic-ev-25",
+        "study-abroad-vs-domestic-ev-21"
+      ],
+      "citedEvents": [
+        {
+          "eventId": "study-abroad-vs-domestic-ev-07",
+          "contentId": "-1697682142004390503",
+          "sourceUrl": "https://zhuanlan.zhihu.com/p/8720851505",
+          "questionTitle": "【25秋招】我和我的三年",
+          "authorName": "小炒又盖饭",
+          "authorBadge": "在校大学生",
+          "votes": 286,
+          "stage": "第2-3年",
+          "stance": "go",
+          "sentiment": "negative",
+          "kind": "experience",
+          "title": "也许22年毕业工作同…",
+          "quote": "也许22年毕业工作同学，已经获得了三年实践经验、薪水涨幅可观，我仍然不后悔。",
+          "yearBucket": "y3",
+          "geneAffinity": [
+            "leap",
+            "regret"
+          ]
+        },
+        {
+          "eventId": "study-abroad-vs-domestic-ev-25",
+          "contentId": "-2921434350098177335",
+          "sourceUrl": "https://www.zhihu.com/question/2028428988247287309/answer/2028838155806099385",
+          "questionTitle": "出国留学给你最大的感受是什么?",
+          "authorName": "爱因斯坦",
+          "authorBadge": "万物颜色只静观",
+          "votes": 8,
+          "stage": "之后",
+          "stance": "go",
+          "sentiment": "neutral",
+          "kind": "experience",
+          "title": "主体性觉醒独立成熟为…",
+          "quote": "主体性觉醒，独立，成熟，为自己活，对自己负责，确定自己的人生方向，成为更好的自己。",
+          "yearBucket": "y5",
+          "geneAffinity": [
+            "leap"
+          ]
+        },
+        {
+          "eventId": "study-abroad-vs-domestic-ev-21",
+          "contentId": "6172891334084830236",
+          "sourceUrl": "https://zhuanlan.zhihu.com/p/344657181",
+          "questionTitle": "理想国:免学费/低学费国家(北欧&德国)留学DIY,高性价比留学",
+          "authorName": "Snow",
+          "authorBadge": "挪威岗位制博士在读",
+          "votes": 12,
+          "stage": "第2-3年",
+          "stance": "go",
+          "sentiment": "positive",
+          "kind": "experience",
+          "title": "这里就要感谢我的小伙…",
+          "quote": "这里就要感谢我的小伙伴润色+修改，大写的牛，以至于我在严格限制了专业的北欧，也有机会从工科跨到了喜欢的商科学校。",
+          "yearBucket": "y3",
+          "geneAffinity": [
+            "leap",
+            "endurance"
+          ]
+        }
+      ],
+      "choices": [
+        {
+          "id": "p4-go",
+          "label": "带着开阔的视野，继续探索更自由的人生版图",
+          "subtext": "世界是旷野，不是单行道",
+          "stance": "go",
+          "stampDelta": {
+            "savings": 10,
+            "passion": 16,
+            "timeline": 8,
+            "fallback": 10
+          },
+          "consequence": "你知道自己随时有重新出发的勇气，也有扎根一处的温柔。",
+          "kanshanRoast": "见过大风大浪，又守得住一碗热汤，满分！",
+          "roastMood": "soften",
+          "nextSceneTag": "morning-window",
+          "citedEventIds": [
+            "study-abroad-vs-domestic-ev-21",
+            "study-abroad-vs-domestic-ev-24"
+          ]
+        },
+        {
+          "id": "p4-stay",
+          "label": "把五年攒下的丰厚底气，变成给家人的安稳承诺",
+          "subtext": "踏实前行，自有清风",
+          "stance": "stay",
+          "stampDelta": {
+            "savings": 14,
+            "passion": 8,
+            "timeline": 10,
+            "fallback": 12
+          },
+          "consequence": "你在熟悉的城市里过上了松弛而笃定的生活。",
+          "kanshanRoast": "不负家人也不负自己，这一局走得真漂亮。",
+          "roastMood": "soften",
+          "nextSceneTag": "morning-window",
+          "citedEventIds": [
+            "study-abroad-vs-domestic-ev-23",
+            "study-abroad-vs-domestic-ev-30"
+          ]
+        }
+      ],
+      "slips": [
+        {
+          "id": "study-abroad-vs-domestic-p4-s1",
+          "tag": "心气筹码",
+          "label": "把看过的世界变成面对生活的松弛感",
+          "surfacePromise": "不再用单一标准丈量成功",
+          "xrayNote": "五年顿悟：允许人生有不同解法，是远行送给人的最大礼物",
+          "stanceWeight": "go",
+          "previewSceneTag": "morning-window",
+          "hoverWhisper": "心里装得下旷野，眼前就不会只剩焦虑。",
+          "hoverMood": "soften",
+          "stampDelta": {
+            "savings": 6,
+            "passion": 14,
+            "timeline": 8,
+            "fallback": 10
+          },
+          "citedEventId": "study-abroad-vs-domestic-ev-27"
+        },
+        {
+          "id": "study-abroad-vs-domestic-p4-s2",
+          "tag": "底气筹码",
+          "label": "珍惜时间复利与家庭安全网",
+          "surfacePromise": "稳步积累，把主动权攥在自己手里",
+          "xrayNote": "务实真相：没有透支未来的人生，容错率总是高出一截",
+          "stanceWeight": "stay",
+          "previewSceneTag": "night-desk",
+          "hoverWhisper": "高容错率就是成年人最好的护身符。",
+          "hoverMood": "sip-tea",
+          "stampDelta": {
+            "savings": 14,
+            "passion": 6,
+            "timeline": 10,
+            "fallback": 12
+          },
+          "citedEventId": "study-abroad-vs-domestic-ev-38"
+        },
+        {
+          "id": "study-abroad-vs-domestic-p4-s3",
+          "tag": "退路筹码",
+          "label": "保持终身开放，哪里适合就在哪里扎根",
+          "surfacePromise": "不执着于出国或留守的标签",
+          "xrayNote": "终章共识：走出去是为了更清楚地知道自己要什么",
+          "stanceWeight": "bridge",
+          "previewSceneTag": "train-sunset",
+          "hoverWhisper": "世界这么大，你随时有资格选最舒服的活法。",
+          "hoverMood": "soften",
+          "stampDelta": {
+            "savings": 8,
+            "passion": 10,
+            "timeline": 10,
+            "fallback": 12
+          },
+          "citedEventId": "study-abroad-vs-domestic-ev-12"
+        }
+      ],
+      "stayBranch": {
+        "title": "第四幕 · 扎根本土的第五年丰收",
+        "sceneTag": "ending-morning",
+        "narrative": "第五年，你用自己赚的钱带父母完成了第一次长途旅行。当年没有透支家底的决定，换来了如今全家的从容与体面。",
+        "kanshanComment": "有时候，不急着走远，是为了让身边的人也能一起走得稳。",
+        "citedEventIds": [
+          "study-abroad-vs-domestic-ev-30",
+          "study-abroad-vs-domestic-ev-26",
+          "study-abroad-vs-domestic-ev-08"
+        ],
+        "citedEvents": [
+          {
+            "eventId": "study-abroad-vs-domestic-ev-30",
+            "contentId": "4911984104114446473",
+            "sourceUrl": "https://zhuanlan.zhihu.com/p/1960799492547797251",
+            "questionTitle": "我最骄傲和最正确的选择就是决定留美",
+            "authorName": "YaNg",
+            "authorBadge": "已经成功上岸的绿卡持有者，分享各种上岸方式和留美经历和心得",
+            "votes": 5,
+            "stage": "第2-3年",
+            "stance": "stay",
+            "sentiment": "neutral",
+            "kind": "experience",
+            "title": "后来是我拿到录取且坚…",
+            "quote": "后来是我拿到录取且坚决不参加国内高考家里才不情不愿地接受现实，就这样我踏上了留美之路。",
+            "yearBucket": "y3",
+            "geneAffinity": [
+              "anchor"
+            ]
+          },
+          {
+            "eventId": "study-abroad-vs-domestic-ev-26",
+            "contentId": "-2841642961484171955",
+            "sourceUrl": "https://zhuanlan.zhihu.com/p/692888493",
+            "questionTitle": "努力,是路,是梦:一个留学生逆风翻盘的真实成长故事",
+            "authorName": "Dr EdwardLeeee",
+            "authorBadge": "爱丁堡大学 语言学与英语语言博士",
+            "votes": 8,
+            "stage": "第2-3年",
+            "stance": "mixed",
+            "sentiment": "neutral",
+            "kind": "experience",
+            "title": "后来我收到了博士录取…",
+            "quote": "后来我收到了博士录取通知书，硕士毕业回国后，在2018年九月又回到了英国，开始我的博士学习。",
+            "yearBucket": "y3",
+            "geneAffinity": [
+              "endurance"
+            ]
+          },
+          {
+            "eventId": "study-abroad-vs-domestic-ev-08",
+            "contentId": "2678745789531045482",
+            "sourceUrl": "https://www.zhihu.com/question/20153338/answer/2531680417",
+            "questionTitle": "去新加坡留学的话需要什么条件?费用又是怎样的呢?",
+            "authorName": "April学姐",
+            "authorBadge": "香港中文大学 社会服务管理硕士",
+            "votes": 197,
+            "stage": "之后",
+            "stance": "mixed",
+            "sentiment": "neutral",
+            "kind": "experience",
+            "title": "然后我在留学申请前的…",
+            "quote": "然后我在留学申请前的绩点是3.88，按一百分换算就是83.78分，专业排名能进前50%吧。",
+            "yearBucket": "y5",
+            "geneAffinity": [
+              "endurance"
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "id": "p4-sb-go",
+            "label": "给自己放个间隔月，去当年向往的城市慢慢走一圈",
+            "subtext": "不带焦虑地看世界，风景反而更美",
+            "stance": "go",
+            "stampDelta": {
+              "savings": 4,
+              "passion": 16,
+              "timeline": 8,
+              "fallback": 10
+            },
+            "consequence": "原来当年向往的远方，换一种更轻盈的方式照样抵达了。",
+            "kanshanRoast": "你看，兜兜转转，想看的风景一处都没落下。",
+            "roastMood": "soften",
+            "nextSceneTag": "train-sunset",
+            "citedEventIds": [
+              "study-abroad-vs-domestic-ev-21",
+              "study-abroad-vs-domestic-ev-24"
+            ]
+          },
+          {
+            "id": "p4-sb-stay",
+            "label": "继续在本土核心赛道稳步向前",
+            "subtext": "时间站在长期主义者这边",
+            "stance": "stay",
+            "stampDelta": {
+              "savings": 16,
+              "passion": 8,
+              "timeline": 10,
+              "fallback": 12
+            },
+            "consequence": "你已经不需要靠任何头衔来证明自己的价值。",
+            "kanshanRoast": "底气长在自己身上，比什么镀金都靠谱。",
+            "roastMood": "soften",
+            "nextSceneTag": "morning-window",
+            "citedEventIds": [
+              "study-abroad-vs-domestic-ev-23",
+              "study-abroad-vs-domestic-ev-30"
+            ]
+          }
+        ],
+        "slips": [
+          {
+            "id": "study-abroad-vs-domestic-p4-sb-s1",
+            "tag": "心气筹码",
+            "label": "把看过的世界变成面对生活的松弛感",
+            "surfacePromise": "不再用单一标准丈量成功",
+            "xrayNote": "五年顿悟：允许人生有不同解法，是远行送给人的最大礼物",
+            "stanceWeight": "go",
+            "previewSceneTag": "morning-window",
+            "hoverWhisper": "心里装得下旷野，眼前就不会只剩焦虑。",
+            "hoverMood": "soften",
+            "stampDelta": {
+              "savings": 6,
+              "passion": 14,
+              "timeline": 8,
+              "fallback": 10
+            },
+            "citedEventId": "study-abroad-vs-domestic-ev-27"
+          },
+          {
+            "id": "study-abroad-vs-domestic-p4-sb-s2",
+            "tag": "底气筹码",
+            "label": "珍惜时间复利与家庭安全网",
+            "surfacePromise": "稳步积累，把主动权攥在自己手里",
+            "xrayNote": "务实真相：没有透支未来的人生，容错率总是高出一截",
+            "stanceWeight": "stay",
+            "previewSceneTag": "night-desk",
+            "hoverWhisper": "高容错率就是成年人最好的护身符。",
+            "hoverMood": "sip-tea",
+            "stampDelta": {
+              "savings": 14,
+              "passion": 6,
+              "timeline": 10,
+              "fallback": 12
+            },
+            "citedEventId": "study-abroad-vs-domestic-ev-38"
+          },
+          {
+            "id": "study-abroad-vs-domestic-p4-sb-s3",
+            "tag": "退路筹码",
+            "label": "保持终身开放，哪里适合就在哪里扎根",
+            "surfacePromise": "不执着于出国或留守的标签",
+            "xrayNote": "终章共识：走出去是为了更清楚地知道自己要什么",
+            "stanceWeight": "bridge",
+            "previewSceneTag": "train-sunset",
+            "hoverWhisper": "世界这么大，你随时有资格选最舒服的活法。",
+            "hoverMood": "soften",
+            "stampDelta": {
+              "savings": 8,
+              "passion": 10,
+              "timeline": 10,
+              "fallback": 12
+            },
+            "citedEventId": "study-abroad-vs-domestic-ev-12"
+          }
+        ]
+      }
+    }
+  ],
+  "endings": [
+    {
+      "id": "ending-go",
+      "stance": "go",
+      "title": "跨越时区的旷野旅人",
+      "subtitle": "你把异乡的风雨，酿成了陪伴一生的独立与开阔",
+      "narrative": "那段独自面对陌生语言与冬雨的日子，早已超出了文凭本身的标价。你用真实的跨文化能力在更大的地图上找到了位置，也收获了一颗不再轻易慌张的心。",
+      "kanshanNote": "有些风景确实要花真金白银和孤单去换，而你把它换成了真正的底气。",
+      "matchRule": {
+        "minGoChoices": 3,
+        "maxGoChoices": 4
+      },
+      "sceneTag": "campus-dusk",
+      "closingQuoteEventId": "study-abroad-vs-domestic-ev-01",
+      "citedEventIds": [
+        "study-abroad-vs-domestic-ev-01",
+        "study-abroad-vs-domestic-ev-22"
+      ],
+      "citedEvents": [
+        {
+          "eventId": "study-abroad-vs-domestic-ev-01",
+          "contentId": "-8334863722810862845",
+          "sourceUrl": "https://www.zhihu.com/question/302774380/answer/533651718",
+          "questionTitle": "有哪些是你留学后才明白的道理?",
+          "authorName": "留学申请助手",
+          "authorBadge": "咨询公号【UNILINK留学申请】小助手: StuAus",
+          "votes": 1244,
+          "stage": "决定前",
+          "stance": "go",
+          "sentiment": "positive",
+          "kind": "opinion",
+          "title": "出国8年多从留学生到…",
+          "quote": "出国8年多，从留学生到留在澳洲生活工作，收获蛮多的。",
+          "yearBucket": "y0",
+          "geneAffinity": [
+            "leap",
+            "endurance"
+          ]
+        },
+        {
+          "eventId": "study-abroad-vs-domestic-ev-22",
+          "contentId": "-2118836136529551695",
+          "sourceUrl": "https://www.zhihu.com/question/276413085/answer/46636607921",
+          "questionTitle": "太羡慕你们这群出国留学的,出去花几十万,那你们回来能挣多少?",
+          "authorName": "皇城根奶爸",
+          "authorBadge": "英国海归，微软项目经理，裸辞，带俩娃，善唠嗑。",
+          "votes": 11,
+          "stage": "决定前",
+          "stance": "stay",
+          "sentiment": "neutral",
+          "kind": "experience",
+          "title": "先回答题主的问题我留…",
+          "quote": "先回答题主的问题，我留学一共花了家里50万，坐标英国，那时候英镑1比15。",
+          "yearBucket": "y0",
+          "geneAffinity": [
+            "anchor"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ending-mixed",
+      "stance": "mixed",
+      "title": "算清账本的清醒借道人",
+      "subtitle": "你既没有盲目透支家底，也没有放弃向外看世界的可能",
+      "narrative": "你在理想与现实之间找到了最精妙的支点——该务实时稳守现金流，该破圈时果断借力出海。你证明了看世界和过好眼前的日子，从来不是非此即彼。",
+      "kanshanNote": "头脑清醒、脚下有风，你把一道最容易踩坑的选择题答成了高分范本。",
+      "matchRule": {
+        "minGoChoices": 2,
+        "maxGoChoices": 2
+      },
+      "sceneTag": "train-sunset",
+      "closingQuoteEventId": "study-abroad-vs-domestic-ev-02",
+      "citedEventIds": [
+        "study-abroad-vs-domestic-ev-02",
+        "study-abroad-vs-domestic-ev-23"
+      ],
+      "citedEvents": [
+        {
+          "eventId": "study-abroad-vs-domestic-ev-02",
+          "contentId": "3466988236074412381",
+          "sourceUrl": "https://www.zhihu.com/question/30215562/answer/2023841460928127575",
+          "questionTitle": "出国给你最大的感受是什么?",
+          "authorName": "认知离线",
+          "authorBadge": "Offline mind, online logic",
+          "votes": 1082,
+          "stage": "毕业/结局",
+          "stance": "go",
+          "sentiment": "positive",
+          "kind": "opinion",
+          "title": "浓缩成一句话来讲自由…",
+          "quote": "”浓缩成一句话来讲：自由、孤独，还有被迫加速的成长。",
+          "yearBucket": "y5",
+          "geneAffinity": [
+            "leap",
+            "endurance"
+          ]
+        },
+        {
+          "eventId": "study-abroad-vs-domestic-ev-23",
+          "contentId": "128924167570272647",
+          "sourceUrl": "https://www.zhihu.com/question/2022597531692017629/answer/2022663171098384270",
+          "questionTitle": "工作三年还是读研三年?",
+          "authorName": "凉山",
+          "authorBadge": "来自山河四省某个小县城的读书人",
+          "votes": 11,
+          "stage": "第2-3年",
+          "stance": "stay",
+          "sentiment": "neutral",
+          "kind": "opinion",
+          "title": "三年的时间成本用30…",
+          "quote": "三年的时间成本，用30-50%的薪资溢价来算，大概5-7年可以回本。",
+          "yearBucket": "y3",
+          "geneAffinity": [
+            "anchor"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ending-stay",
+      "stance": "stay",
+      "title": "早攒复利的本土深耕者",
+      "subtitle": "你守住了家庭安全垫，用三年实战工龄赢回了从容",
+      "narrative": "你没有为面子和从众掏空家底，而是早早踏入真实职场积累现金流与硬实力。五年后回头看，你不仅稳稳托起了家庭，还凭自己的本事赢得了随时出发看世界的自由。",
+      "kanshanNote": "用自己赚的钱去买未来，是成年人最酷的独立宣言。",
+      "matchRule": {
+        "minGoChoices": 0,
+        "maxGoChoices": 1
+      },
+      "sceneTag": "ending-morning",
+      "closingQuoteEventId": "study-abroad-vs-domestic-ev-12",
+      "citedEventIds": [
+        "study-abroad-vs-domestic-ev-12",
+        "study-abroad-vs-domestic-ev-24"
+      ],
+      "citedEvents": [
+        {
+          "eventId": "study-abroad-vs-domestic-ev-12",
+          "contentId": "-2310395035554800388",
+          "sourceUrl": "https://www.zhihu.com/question/24712316/answer/1954999408161720231",
+          "questionTitle": "你有什么至今想起来后怕的事情?",
+          "authorName": "noobfps",
+          "authorBadge": "知乎亲历答主",
+          "votes": 71,
+          "stage": "毕业/结局",
+          "stance": "stay",
+          "sentiment": "neutral",
+          "kind": "experience",
+          "title": "我本科毕业是21年那…",
+          "quote": "我本科毕业是21年，那会国内经济其实有一个小反弹，比如房价最高点其实不在yq前18、19年，而在20、21年。",
+          "yearBucket": "y5",
+          "geneAffinity": [
+            "anchor"
+          ]
+        },
+        {
+          "eventId": "study-abroad-vs-domestic-ev-24",
+          "contentId": "-8626294330077665261",
+          "sourceUrl": "https://zhuanlan.zhihu.com/p/2072699285909534532",
+          "questionTitle": "新西兰找不到工作,真不怪留学生不努力",
+          "authorName": "Leooo",
+          "authorBadge": "知乎亲历答主",
+          "votes": 9,
+          "stage": "第2-3年",
+          "stance": "go",
+          "sentiment": "neutral",
+          "kind": "experience",
+          "title": "我自己差不多67年前…",
+          "quote": "我自己，差不多6、7年前，在奥克兰实习过一段时间，想体验一下NZ的工作氛围，也是在所谓的大厂。",
+          "yearBucket": "y3",
+          "geneAffinity": [
+            "leap"
+          ]
+        }
+      ]
+    }
+  ],
+  "parallelEcho": {
+    "title": "殊途 · 同归：护照与工龄，都是人生的尺子",
+    "insight": "一个在异国冬雨里学会独自扛事，一个在本土职场里早早攒下底气——五年后你们在同一间咖啡馆坐下，其实都在各自的路径里长成了更从容的大人。",
+    "kanshanGentleLine": "别把留学神化，也别把留守贬低；量力而行、为自己负责，哪条路都能走出好风景。",
+    "goEventId": "study-abroad-vs-domestic-ev-01",
+    "stayEventId": "study-abroad-vs-domestic-ev-10"
+  }
+}

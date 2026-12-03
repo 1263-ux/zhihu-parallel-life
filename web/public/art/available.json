@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-03T13:59:46.189Z",
+  "syncedAt": "2026-12-03T14:28:14.786Z",
   "artFiles": [
     "bgm-warm-sketchbook.wav",
     "campus-dusk.jpg",
@@ -102,7 +102,10 @@
   "topicDirs": [
     "bigtech-to-phd",
     "civil-service-vs-private",
+    "love-vs-career",
+    "marriage-vs-single",
     "pivot-to-ai",
+    "startup-vs-stable",
     "study-abroad-vs-domestic",
     "tier1-vs-hometown"
   ]

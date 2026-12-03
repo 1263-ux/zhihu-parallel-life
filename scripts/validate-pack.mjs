@@ -699,6 +699,9 @@ export function validateIndexFile() {
     "civil-service-vs-private",
     "pivot-to-ai",
     "study-abroad-vs-domestic",
+    "love-vs-career",
+    "startup-vs-stable",
+    "marriage-vs-single",
   ];
   for (const id of expectedIds) {
     if (!idx.topics.some((t) => t.id === id)) {

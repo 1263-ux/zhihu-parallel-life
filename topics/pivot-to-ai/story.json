@@ -1,0 +1,1397 @@
+{
+  "topicId": "pivot-to-ai",
+  "version": "2.0.0",
+  "stampLabels": {
+    "savings": "底气",
+    "passion": "心气",
+    "timeline": "时序",
+    "fallback": "退路"
+  },
+  "initialStamps": {
+    "savings": 66,
+    "passion": 68,
+    "timeline": 60,
+    "fallback": 62
+  },
+  "corpusStats": {
+    "rawAnswersCount": 281,
+    "verifiedEventsCount": 61,
+    "highVoteCount": 11,
+    "silentMajorityCount": 44
+  },
+  "fiveYearBaseline": {
+    "goCurve": [
+      62,
+      54,
+      68,
+      82
+    ],
+    "stayCurve": [
+      68,
+      72,
+      70,
+      76
+    ]
+  },
+  "pages": [
+    {
+      "pageIndex": 0,
+      "id": "page-1",
+      "stage": "决定前",
+      "title": "第一幕 · 深夜教程与原岗天花板",
+      "cardKind": "glimmer",
+      "sceneTag": "office-rain",
+      "narrative": "下班后的书桌摊开着大模型教程与行业研报，原岗位的年终奖已经连续两年原地踏步。朋友圈里不断刷出转行 AI 涨薪的喜报，也夹杂着零基础海投石沉大海的叹息。",
+      "kanshanComment": "别急着交两万块培训费——掀开折角看看，高赞风口故事和低赞求职实录，讲的可是同一张入场券。",
+      "citedEventIds": [
+        "pivot-to-ai-ev-01",
+        "pivot-to-ai-ev-18",
+        "pivot-to-ai-ev-03"
+      ],
+      "citedEvents": [
+        {
+          "eventId": "pivot-to-ai-ev-01",
+          "contentId": "8146104268619025918",
+          "sourceUrl": "https://www.zhihu.com/question/2004938442837092198/answer/2081047107495114524",
+          "questionTitle": "你看好超级个体,一人公司(OPC)吗?为什么?",
+          "authorName": "迷宝不迷糊",
+          "authorBadge": "电子游戏行业 从业人员",
+          "votes": 489,
+          "stage": "第1年",
+          "stance": "mixed",
+          "sentiment": "neutral",
+          "kind": "experience",
+          "title": "前阵子一个校友联系我…",
+          "quote": "前阵子一个校友联系我，让我帮忙支持某日护大厂的员工嘉年华活动。",
+          "yearBucket": "y1",
+          "geneAffinity": [
+            "endurance"
+          ]
+        },
+        {
+          "eventId": "pivot-to-ai-ev-18",
+          "contentId": "-2526302420032411447",
+          "sourceUrl": "https://www.zhihu.com/question/658849159/answer/1959655121647559511",
+          "questionTitle": "纯外行如何入门人工智能行业?",
+          "authorName": "悠米职场达人说",
+          "authorBadge": "职场上努力提升自己比指望他人要可靠（部分内容来源于投稿）",
+          "votes": 17,
+          "stage": "决定前",
+          "stance": "mixed",
+          "sentiment": "neutral",
+          "kind": "opinion",
+          "title": "普通本科土木→工程公…",
+          "quote": "普通本科土木→工程公司技术员2年→现AI算法工程师（薪资翻2倍+双休）",
+          "yearBucket": "y0",
+          "geneAffinity": [
+            "endurance"
+          ]
+        },
+        {
+          "eventId": "pivot-to-ai-ev-03",
+          "contentId": "-1414606878967784355",
+          "sourceUrl": "https://www.zhihu.com/question/1912733764003537711/answer/1945531086986773428",
+          "questionTitle": "现在大厂大模型岗位卡本科学历严重么?",
+          "authorName": "CodeCrafter",
+          "authorBadge": "一个朴实的技术人",
+          "votes": 255,
+          "stage": "决定前",
+          "stance": "go",
+          "sentiment": "neutral",
+          "kind": "opinion",
+          "title": "大厂大模型薪资一般是…",
+          "quote": "大厂大模型薪资一般是市场顶的，候选人里硕士比例经常超过80%。",
+          "yearBucket": "y0",
+          "geneAffinity": [
+            "leap"
+          ]
+        }
+      ],
+      "choices": [
+        {
+          "id": "p1-go",
+          "label": "全力切入 AI 赛道，拿三个月做出可演示作品",
+          "subtext": "把业余时间甚至积蓄押在技术迁徙上",
+          "stance": "go",
+          "stampDelta": {
+            "savings": -14,
+            "passion": 16,
+            "timeline": -8,
+            "fallback": -8
+          },
+          "consequence": "你建起第一个开源 Demo 仓库，把简历重心全面改写成 AI 应用方向。",
+          "kanshanRoast": "把下班刷短视频的时间全换成调接口和看报错日志，这股狠劲先给你记一功。",
+          "roastMood": "soften",
+          "nextSceneTag": "lab-lamp",
+          "citedEventIds": [
+            "pivot-to-ai-ev-03",
+            "pivot-to-ai-ev-06"
+          ]
+        },
+        {
+          "id": "p1-stay",
+          "label": "先守住原行业基本盘，在老业务里偷偷接入 AI",
+          "subtext": "不断薪不裸辞，把新技术当成现岗外挂",
+          "stance": "stay",
+          "stampDelta": {
+            "savings": 12,
+            "passion": -6,
+            "timeline": 8,
+            "fallback": 10
+          },
+          "consequence": "你没有盲目离职，而是先用大模型把部门最繁琐的周报和文档流自动跑通了。",
+          "kanshanRoast": "不交智商税、先拿老板的业务练手——这波稳健操作我给满分。",
+          "roastMood": "sip-tea",
+          "nextSceneTag": "night-desk",
+          "citedEventIds": [
+            "pivot-to-ai-ev-12",
+            "pivot-to-ai-ev-13"
+          ]
+        }
+      ],
+      "slips": [
+        {
+          "id": "pivot-to-ai-p1-s1",
+          "tag": "心气筹码",
+          "label": "做出能跑起来的真实 AI 作品集",
+          "surfacePromise": "用 GitHub 与线上 Demo 替代空泛简历",
+          "xrayNote": "实录提醒：只背概念和提示词模板，一面技术深挖就会原形毕露",
+          "stanceWeight": "go",
+          "previewSceneTag": "lab-lamp",
+          "hoverWhisper": "真跑出能用的小工具，比花钱买十张结业证书都管用。",
+          "hoverMood": "soften",
+          "stampDelta": {
+            "savings": -10,
+            "passion": 14,
+            "timeline": -4,
+            "fallback": 4
+          },
+          "citedEventId": "pivot-to-ai-ev-03"
+        },
+        {
+          "id": "pivot-to-ai-p1-s2",
+          "tag": "底气筹码",
+          "label": "保住原岗现金流与社保不断档",
+          "surfacePromise": "边打工边转型，用月薪兜底试错期",
+          "xrayNote": "低赞痛点：裸辞空窗半年没拿到 offer，心态比余额先崩",
+          "stanceWeight": "stay",
+          "previewSceneTag": "night-desk",
+          "hoverWhisper": "卡里有粮心不慌，裸辞冲风口前先算算房租能撑几个月。",
+          "hoverMood": "sip-tea",
+          "stampDelta": {
+            "savings": 14,
+            "passion": -6,
+            "timeline": 6,
+            "fallback": 10
+          },
+          "citedEventId": "pivot-to-ai-ev-13"
+        },
+        {
+          "id": "pivot-to-ai-p1-s3",
+          "tag": "退路筹码",
+          "label": "锁定「原行业领域知识 + AI」的交叉位",
+          "surfacePromise": "不和科班硕士硬卷底层模型，专打垂直场景",
+          "xrayNote": "清醒共识：懂业务又会落地工具的人，比纯调参新人更稀缺",
+          "stanceWeight": "bridge",
+          "previewSceneTag": "rain-convenience",
+          "hoverWhisper": "田忌赛马懂不懂？拿你五年行业经验去降维打纯工具人。",
+          "hoverMood": "eye-roll",
+          "stampDelta": {
+            "savings": 4,
+            "passion": 8,
+            "timeline": 4,
+            "fallback": 12
+          },
+          "citedEventId": "pivot-to-ai-ev-03"
+        }
+      ]
+    },
+    {
+      "pageIndex": 1,
+      "id": "page-2",
+      "stage": "第1年",
+      "title": "第二幕 · 简历石沉大海与第一笔正反馈",
+      "cardKind": "twist",
+      "sceneTag": "library-lamp",
+      "narrative": "转型第一年最磨人的不是学不会代码，而是投出去五十份简历只换来三个已读不回。模型几乎每个月都在迭代，昨天刚啃完的框架今天就被新版本取代。",
+      "kanshanComment": "第一年淘汰的从来不是智商，是在『已读不回』里能不能扛住自我怀疑。",
+      "citedEventIds": [
+        "pivot-to-ai-ev-03",
+        "pivot-to-ai-ev-20",
+        "pivot-to-ai-ev-08"
+      ],
+      "citedEvents": [
+        {
+          "eventId": "pivot-to-ai-ev-03",
+          "contentId": "-1414606878967784355",
+          "sourceUrl": "https://www.zhihu.com/question/1912733764003537711/answer/1945531086986773428",
+          "questionTitle": "现在大厂大模型岗位卡本科学历严重么?",
+          "authorName": "CodeCrafter",
+          "authorBadge": "一个朴实的技术人",
+          "votes": 255,
+          "stage": "决定前",
+          "stance": "go",
+          "sentiment": "neutral",
+          "kind": "opinion",
+          "title": "大厂大模型薪资一般是…",
+          "quote": "大厂大模型薪资一般是市场顶的，候选人里硕士比例经常超过80%。",
+          "yearBucket": "y0",
+          "geneAffinity": [
+            "leap"
+          ]
+        },
+        {
+          "eventId": "pivot-to-ai-ev-20",
+          "contentId": "5509628365789152461",
+          "sourceUrl": "https://www.zhihu.com/question/644833269/answer/1988541957232956172",
+          "questionTitle": "都说程序员35岁一道坎,根本原因是什么?",
+          "authorName": "九戒之歌",
+          "authorBadge": "大龄坚持MBA考研人，为梦想背水一战",
+          "votes": 11,
+          "stage": "第1年",
+          "stance": "go",
+          "sentiment": "neutral",
+          "kind": "opinion",
+          "title": "它就是知乎知学堂的A…",
+          "quote": "它就是知乎知学堂的AI大模型应用开发实战课：跨越35岁鸿沟的工程学方法。",
+          "yearBucket": "y1",
+          "geneAffinity": [
+            "leap"
+          ]
+        },
+        {
+          "eventId": "pivot-to-ai-ev-08",
+          "contentId": "1710178215567005992",
+          "sourceUrl": "https://www.zhihu.com/question/651408997/answer/2108254536653599022",
+          "questionTitle": "现在的AI这么火,有什么副业项目是可以利用AI来赚钱的吗?",
+          "authorName": "会飞的胖哒君",
+          "authorBadge": "公众号【胖哒小屋】，原创音乐人，新媒体行业从业者。 如果世界太危险，只…",
+          "votes": 73,
+          "stage": "第1年",
+          "stance": "go",
+          "sentiment": "neutral",
+          "kind": "opinion",
+          "title": "那胖哒作为一个有5年…",
+          "quote": "那胖哒作为一个有5年副业经验的人，尝试过的副业少数也有十几种了。",
+          "yearBucket": "y1",
+          "geneAffinity": [
+            "leap"
+          ]
+        }
+      ],
+      "choices": [
+        {
+          "id": "p2-go",
+          "label": "咬牙啃下真实业务落地项目，死磕工程细节",
+          "subtext": "从玩票调接口升级为能扛生产流量的系统",
+          "stance": "go",
+          "stampDelta": {
+            "savings": -8,
+            "passion": 14,
+            "timeline": -4,
+            "fallback": 6
+          },
+          "consequence": "你在连续熬了三个周末后，把检索准确率和响应速度真正做到了可用线以上。",
+          "kanshanRoast": "从『会写提示词』进化到『能排查线上延迟』，你总算摸到真门槛了。",
+          "roastMood": "soften",
+          "nextSceneTag": "lab-lamp",
+          "citedEventIds": [
+            "pivot-to-ai-ev-08",
+            "pivot-to-ai-ev-09"
+          ]
+        },
+        {
+          "id": "p2-stay",
+          "label": "暂停盲目海投，转做行业 AI 内部推进人",
+          "subtext": "用熟悉的人脉与业务语境换取落地话语权",
+          "stance": "stay",
+          "stampDelta": {
+            "savings": 10,
+            "passion": 4,
+            "timeline": 8,
+            "fallback": 10
+          },
+          "consequence": "你把原本要辞职去干的事，变成了公司内部的新增提效项目。",
+          "kanshanRoast": "把外部焦虑转成内部绩效，这招借力打力相当老道。",
+          "roastMood": "sip-tea",
+          "nextSceneTag": "night-desk",
+          "citedEventIds": [
+            "pivot-to-ai-ev-14",
+            "pivot-to-ai-ev-17"
+          ]
+        }
+      ],
+      "slips": [
+        {
+          "id": "pivot-to-ai-p2-s1",
+          "tag": "心气筹码",
+          "label": "深挖一个垂直场景做到极致",
+          "surfacePromise": "不再追着每个新热点跑，专攻一处痛点",
+          "xrayNote": "一线经验：什么都追的结果往往是什么都停在 Hello World",
+          "stanceWeight": "go",
+          "previewSceneTag": "lab-lamp",
+          "hoverWhisper": "新模型每周都在发，但客户要的永远是稳定省钱。",
+          "hoverMood": "soften",
+          "stampDelta": {
+            "savings": 4,
+            "passion": 12,
+            "timeline": 4,
+            "fallback": 6
+          },
+          "citedEventId": "pivot-to-ai-ev-09"
+        },
+        {
+          "id": "pivot-to-ai-p2-s2",
+          "tag": "底气筹码",
+          "label": "拒绝高价速成班，只用开源文档与实干",
+          "surfacePromise": "省下几万元学费，把真金白银留在账户里",
+          "xrayNote": "真实反馈：多数几万块的训练营教的内容，官网文档早就免费写清了",
+          "stanceWeight": "stay",
+          "previewSceneTag": "rain-convenience",
+          "hoverWhisper": "省下的两万块学费，够你买好几年算力和 API 额度了。",
+          "hoverMood": "eye-roll",
+          "stampDelta": {
+            "savings": 14,
+            "passion": 2,
+            "timeline": 6,
+            "fallback": 8
+          },
+          "citedEventId": "pivot-to-ai-ev-21"
+        },
+        {
+          "id": "pivot-to-ai-p2-s3",
+          "tag": "退路筹码",
+          "label": "建立个人技术笔记与公开输出",
+          "surfacePromise": "用持续复盘吸引同行与内推机会",
+          "xrayNote": "长期复利：把踩坑过程写清楚，往往比群发简历更容易拿到面试",
+          "stanceWeight": "bridge",
+          "previewSceneTag": "morning-window",
+          "hoverWhisper": "把踩过的坑写成路标，机会自己会顺着网线找过来。",
+          "hoverMood": "soften",
+          "stampDelta": {
+            "savings": 4,
+            "passion": 10,
+            "timeline": 6,
+            "fallback": 10
+          },
+          "citedEventId": "pivot-to-ai-ev-06"
+        }
+      ],
+      "stayBranch": {
+        "title": "第二幕 · 留守本行的静水深流与效率暗战",
+        "sceneTag": "library-lamp",
+        "narrative": "留守原岗位的第一年，你看着跳去 AI 创业公司的老同事每天发加班动态，自己则靠自动化脚本把原本三天的报表缩到两小时。安稳是真的，但偶尔也会问自己是不是错过了浪潮。",
+        "kanshanComment": "别人都在追风口时，把老本行用新工具重做一遍，其实也在悄悄换赛道。",
+        "citedEventIds": [
+          "pivot-to-ai-ev-17",
+          "pivot-to-ai-ev-21",
+          "pivot-to-ai-ev-04"
+        ],
+        "citedEvents": [
+          {
+            "eventId": "pivot-to-ai-ev-17",
+            "contentId": "4363435663733650201",
+            "sourceUrl": "https://www.zhihu.com/question/2038411932424725710/answer/2107755563044151507",
+            "questionTitle": "ai大概还要多久就可以取代程序员了?",
+            "authorName": "时代之",
+            "authorBadge": "教师资格证持证人",
+            "votes": 29,
+            "stage": "之后",
+            "stance": "stay",
+            "sentiment": "negative",
+            "kind": "opinion",
+            "title": "2025年全球科技行…",
+            "quote": "2025年全球科技行业裁员超过二十四万人，其中相当一部分被明确归因于AI与自动化。",
+            "yearBucket": "y5",
+            "geneAffinity": [
+              "anchor",
+              "regret"
+            ]
+          },
+          {
+            "eventId": "pivot-to-ai-ev-21",
+            "contentId": "6375720884946294159",
+            "sourceUrl": "https://zhuanlan.zhihu.com/p/2064328165506527690",
+            "questionTitle": "为什么我极度不建议普通人花钱报市面上的AI课程?大部分都是无效收割",
+            "authorName": "辨途",
+            "authorBadge": "每天都学习吗",
+            "votes": 11,
+            "stage": "决定前",
+            "stance": "stay",
+            "sentiment": "negative",
+            "kind": "opinion",
+            "title": "不是AI没用是很多课…",
+            "quote": "不是AI没用，是很多课，纯粹就是靠制造焦虑割韭菜。",
+            "yearBucket": "y0",
+            "geneAffinity": [
+              "anchor",
+              "regret"
+            ]
+          },
+          {
+            "eventId": "pivot-to-ai-ev-04",
+            "contentId": "-4616094654279556177",
+            "sourceUrl": "https://www.zhihu.com/question/265041005/answer/2020629392863293877",
+            "questionTitle": "非计算机专业学生如何转行 AI,并找到算法 offer?",
+            "authorName": "啦啦啦啦",
+            "authorBadge": "广西大学 机械硕士",
+            "votes": 249,
+            "stage": "毕业/结局",
+            "stance": "mixed",
+            "sentiment": "neutral",
+            "kind": "experience",
+            "title": "那个阶段我真的怀疑过…",
+            "quote": "那个阶段我真的怀疑过自己，是不是就不是学AI的料？",
+            "yearBucket": "y5",
+            "geneAffinity": [
+              "endurance"
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "id": "p2-sb-go",
+            "label": "趁手里有业务案例，尝试跨去头部科技公司 AI 岗",
+            "subtext": "带着真实 ROI 数据重新敲门",
+            "stance": "go",
+            "stampDelta": {
+              "savings": -6,
+              "passion": 14,
+              "timeline": -4,
+              "fallback": 4
+            },
+            "consequence": "这一次面试官不再问你是不是零基础，而是直接追问你的落地数据。",
+            "kanshanRoast": "带着真业绩去谈跨界，腰杆子明显硬多了吧？",
+            "roastMood": "soften",
+            "nextSceneTag": "pack-box",
+            "citedEventIds": [
+              "pivot-to-ai-ev-08",
+              "pivot-to-ai-ev-09"
+            ]
+          },
+          {
+            "id": "p2-sb-stay",
+            "label": "继续在本行做深，把提效成果变成晋升筹码",
+            "subtext": "稳稳拿下核心骨干位与年终奖",
+            "stance": "stay",
+            "stampDelta": {
+              "savings": 14,
+              "passion": -4,
+              "timeline": 8,
+              "fallback": 10
+            },
+            "consequence": "季度复盘会上，你成了部门唯一能把 AI 讲成业务收益的人。",
+            "kanshanRoast": "不跟风裸辞照样吃到了技术红利，这笔账算得挺明白。",
+            "roastMood": "sip-tea",
+            "nextSceneTag": "night-desk",
+            "citedEventIds": [
+              "pivot-to-ai-ev-14",
+              "pivot-to-ai-ev-17"
+            ]
+          }
+        ],
+        "slips": [
+          {
+            "id": "pivot-to-ai-p2-sb-s1",
+            "tag": "心气筹码",
+            "label": "深挖一个垂直场景做到极致",
+            "surfacePromise": "不再追着每个新热点跑，专攻一处痛点",
+            "xrayNote": "一线经验：什么都追的结果往往是什么都停在 Hello World",
+            "stanceWeight": "go",
+            "previewSceneTag": "lab-lamp",
+            "hoverWhisper": "新模型每周都在发，但客户要的永远是稳定省钱。",
+            "hoverMood": "soften",
+            "stampDelta": {
+              "savings": 4,
+              "passion": 12,
+              "timeline": 4,
+              "fallback": 6
+            },
+            "citedEventId": "pivot-to-ai-ev-09"
+          },
+          {
+            "id": "pivot-to-ai-p2-sb-s2",
+            "tag": "底气筹码",
+            "label": "拒绝高价速成班，只用开源文档与实干",
+            "surfacePromise": "省下几万元学费，把真金白银留在账户里",
+            "xrayNote": "真实反馈：多数几万块的训练营教的内容，官网文档早就免费写清了",
+            "stanceWeight": "stay",
+            "previewSceneTag": "rain-convenience",
+            "hoverWhisper": "省下的两万块学费，够你买好几年算力和 API 额度了。",
+            "hoverMood": "eye-roll",
+            "stampDelta": {
+              "savings": 14,
+              "passion": 2,
+              "timeline": 6,
+              "fallback": 8
+            },
+            "citedEventId": "pivot-to-ai-ev-21"
+          },
+          {
+            "id": "pivot-to-ai-p2-sb-s3",
+            "tag": "退路筹码",
+            "label": "建立个人技术笔记与公开输出",
+            "surfacePromise": "用持续复盘吸引同行与内推机会",
+            "xrayNote": "长期复利：把踩坑过程写清楚，往往比群发简历更容易拿到面试",
+            "stanceWeight": "bridge",
+            "previewSceneTag": "morning-window",
+            "hoverWhisper": "把踩过的坑写成路标，机会自己会顺着网线找过来。",
+            "hoverMood": "soften",
+            "stampDelta": {
+              "savings": 4,
+              "passion": 10,
+              "timeline": 6,
+              "fallback": 10
+            },
+            "citedEventId": "pivot-to-ai-ev-06"
+          }
+        ]
+      }
+    },
+    {
+      "pageIndex": 2,
+      "id": "page-3",
+      "stage": "第2-3年",
+      "title": "第三幕 · 泡沫退潮后的真刀真枪",
+      "cardKind": "reckoning",
+      "sceneTag": "crossroad-mist",
+      "narrative": "第三年，靠概念融资的套壳团队倒了一批，留下的公司开始严苛考核商业闭环与真实成本。无论是跨行者还是留守者，都站到了同一条分水岭前。",
+      "kanshanComment": "潮水退去最快的时候，才会看清你手里握的是真本事还是旧船票。",
+      "citedEventIds": [
+        "pivot-to-ai-ev-05",
+        "pivot-to-ai-ev-22",
+        "pivot-to-ai-ev-10"
+      ],
+      "citedEvents": [
+        {
+          "eventId": "pivot-to-ai-ev-05",
+          "contentId": "-3648986349848350628",
+          "sourceUrl": "https://zhuanlan.zhihu.com/p/2017248432310417070",
+          "questionTitle": "拿下AI Agent 工程师高薪岗,从模型调用到商业项目落地,完整路线一次讲清～",
+          "authorName": "AI技能研究所",
+          "authorBadge": "已认证机构号",
+          "votes": 200,
+          "stage": "毕业/结局",
+          "stance": "mixed",
+          "sentiment": "neutral",
+          "kind": "opinion",
+          "title": "你会发现公司问的越来…",
+          "quote": "你会发现公司问的越来越少是“你会不会训练模型”，问的越来越多的反而是",
+          "yearBucket": "y5",
+          "geneAffinity": [
+            "endurance"
+          ]
+        },
+        {
+          "eventId": "pivot-to-ai-ev-22",
+          "contentId": "1278020271866542902",
+          "sourceUrl": "https://www.zhihu.com/question/1976303856762778435/answer/2111067368440980770",
+          "questionTitle": "算法的门槛为什么那么高,怎么对算法祛魅?",
+          "authorName": "陈轩而已",
+          "authorBadge": "南京理工大学 计算机技术硕士",
+          "votes": 9,
+          "stage": "第2-3年",
+          "stance": "mixed",
+          "sentiment": "neutral",
+          "kind": "experience",
+          "title": "2026年我司的大模…",
+          "quote": "2026年，我司的大模型岗位门槛已经是985硕博起步了。",
+          "yearBucket": "y3",
+          "geneAffinity": [
+            "endurance"
+          ]
+        },
+        {
+          "eventId": "pivot-to-ai-ev-10",
+          "contentId": "4478561759628970277",
+          "sourceUrl": "https://zhuanlan.zhihu.com/p/1996553751302001038",
+          "questionTitle": "普通人用AI做副业,一个月能赚多少?35个粉丝变现3875元实例全流程步骤,可抄作业!",
+          "authorName": "田中水滴",
+          "authorBadge": "互联网人性玩家，公众号：田子曾",
+          "votes": 58,
+          "stage": "第1年",
+          "stance": "go",
+          "sentiment": "neutral",
+          "kind": "experience",
+          "title": "我这个号35个粉丝用…",
+          "quote": "我这个号35个粉丝，用AI做小红书已经变现3875元，就是当做一个副业做，投入的时间精力不多。",
+          "yearBucket": "y1",
+          "geneAffinity": [
+            "leap"
+          ]
+        }
+      ],
+      "choices": [
+        {
+          "id": "p3-go",
+          "label": "向「AI 产品 + 业务增长」全链路进阶",
+          "subtext": "不只做工具执行者，开始对商业结果负责",
+          "stance": "go",
+          "stampDelta": {
+            "savings": 12,
+            "passion": 12,
+            "timeline": -4,
+            "fallback": 8
+          },
+          "consequence": "你扛下了从需求定义到交付复购的全流程，终于在新赛道站稳脚跟。",
+          "kanshanRoast": "能替公司真金白银赚回成本的人，从来不怕技术换代。",
+          "roastMood": "soften",
+          "nextSceneTag": "morning-window",
+          "citedEventIds": [
+            "pivot-to-ai-ev-10",
+            "pivot-to-ai-ev-19"
+          ]
+        },
+        {
+          "id": "p3-stay",
+          "label": "回归稳健大平台，把 AI 能力沉淀为方法论",
+          "subtext": "告别小团队过山车，换取可预期的发展曲线",
+          "stance": "stay",
+          "stampDelta": {
+            "savings": 14,
+            "passion": 2,
+            "timeline": 8,
+            "fallback": 12
+          },
+          "consequence": "你避开了初创团队裁员潮，在成熟业务线里稳步接管了智能化小组。",
+          "kanshanRoast": "看过风浪再选稳锚，和没出过海就躺平，心境完全是两回事。",
+          "roastMood": "sip-tea",
+          "nextSceneTag": "night-desk",
+          "citedEventIds": [
+            "pivot-to-ai-ev-21",
+            "pivot-to-ai-ev-23"
+          ]
+        }
+      ],
+      "slips": [
+        {
+          "id": "pivot-to-ai-p3-s1",
+          "tag": "心气筹码",
+          "label": "盯紧真实 ROI 而非炫技参数",
+          "surfacePromise": "用降本增效的硬数字说话",
+          "xrayNote": "行业实感：泡沫退潮后，老板只为能省钱或能赚钱的流程买单",
+          "stanceWeight": "go",
+          "previewSceneTag": "lab-lamp",
+          "hoverWhisper": "炫酷演示只值三分钟掌声，省下三十万成本才值年终奖。",
+          "hoverMood": "soften",
+          "stampDelta": {
+            "savings": 10,
+            "passion": 10,
+            "timeline": 4,
+            "fallback": 8
+          },
+          "citedEventId": "pivot-to-ai-ev-20"
+        },
+        {
+          "id": "pivot-to-ai-p3-s2",
+          "tag": "底气筹码",
+          "label": "留足 12 个月抗周期生活储备金",
+          "surfacePromise": "哪怕公司架构调整也不至于被迫贱卖自己",
+          "xrayNote": "低赞忠告：技术风口变化快，手有余粮才敢挑好团队",
+          "stanceWeight": "stay",
+          "previewSceneTag": "night-desk",
+          "hoverWhisper": "风口越热的地方，冬天来得越突然，备件厚羽绒服不亏。",
+          "hoverMood": "sip-tea",
+          "stampDelta": {
+            "savings": 16,
+            "passion": -2,
+            "timeline": 6,
+            "fallback": 12
+          },
+          "citedEventId": "pivot-to-ai-ev-42"
+        },
+        {
+          "id": "pivot-to-ai-p3-s3",
+          "tag": "退路筹码",
+          "label": "保持跨界人脉与开源社区连接",
+          "surfacePromise": "不把自己锁死在单一公司内部系统里",
+          "xrayNote": "老兵经验：能带走的个人口碑与作品，才是真正的铁饭碗",
+          "stanceWeight": "bridge",
+          "previewSceneTag": "train-sunset",
+          "hoverWhisper": "工牌早晚会还回去，留在外面世界的名字才是你的。",
+          "hoverMood": "soften",
+          "stampDelta": {
+            "savings": 4,
+            "passion": 10,
+            "timeline": 6,
+            "fallback": 12
+          },
+          "citedEventId": "pivot-to-ai-ev-09"
+        }
+      ],
+      "stayBranch": {
+        "title": "第三幕 · 行业洗牌期里的隐形护城河",
+        "sceneTag": "crossroad-mist",
+        "narrative": "第三年，老行业里不会用新工具的岗位开始缩编，而你既懂一线业务流程、又能自己搭自动化工作流，反而在震荡期成了团队里最难被替代的那个人。",
+        "kanshanComment": "最稳的护城河，从来不是死守旧技能，而是让旧经验长出新翅膀。",
+        "citedEventIds": [
+          "pivot-to-ai-ev-23",
+          "pivot-to-ai-ev-06"
+        ],
+        "citedEvents": [
+          {
+            "eventId": "pivot-to-ai-ev-23",
+            "contentId": "9030640857843467709",
+            "sourceUrl": "https://zhuanlan.zhihu.com/p/2059033612998160537",
+            "questionTitle": "我用AI搞副业一年,踩了5个大坑,交了两万学费换来的血泪教训",
+            "authorName": "AI帮助手",
+            "authorBadge": "知乎亲历答主",
+            "votes": 8,
+            "stage": "毕业/结局",
+            "stance": "stay",
+            "sentiment": "neutral",
+            "kind": "experience",
+            "title": "现在回头看AI培训课…",
+            "quote": "现在回头看，AI培训课90%都是信息差生意。",
+            "yearBucket": "y5",
+            "geneAffinity": [
+              "anchor"
+            ]
+          },
+          {
+            "eventId": "pivot-to-ai-ev-06",
+            "contentId": "-2236703898121043720",
+            "sourceUrl": "https://www.zhihu.com/question/15608452195/answer/2009700909702223410",
+            "questionTitle": "985硕只为了就业,纯语言大模型LLM、多模态大模型、生成式模型AIGC选那条路好?",
+            "authorName": "笙囧同学",
+            "authorBadge": "中国科学院大学 计算机技术硕士在读",
+            "votes": 195,
+            "stage": "之后",
+            "stance": "go",
+            "sentiment": "neutral",
+            "kind": "experience",
+            "title": "谁在招 几乎所有大中…",
+            "quote": "谁在招： 几乎所有大中型公司都在招，因为现在每个公司都想把大模型接入自己的业务",
+            "yearBucket": "y5",
+            "geneAffinity": [
+              "leap"
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "id": "p3-sb-go",
+            "label": "趁口碑成型，接起行业 AI 转型顾问与独立项目",
+            "subtext": "打开工资单之外的第二收入曲线",
+            "stance": "go",
+            "stampDelta": {
+              "savings": 14,
+              "passion": 12,
+              "timeline": -4,
+              "fallback": 10
+            },
+            "consequence": "你开始用自己熟悉的行业语言，帮其他传统企业跑通智能化改造。",
+            "kanshanRoast": "懂行话又懂工具，这碗复合饭比纯卷算法香多了。",
+            "roastMood": "soften",
+            "nextSceneTag": "train-sunset",
+            "citedEventIds": [
+              "pivot-to-ai-ev-10",
+              "pivot-to-ai-ev-19"
+            ]
+          },
+          {
+            "id": "p3-sb-stay",
+            "label": "扎根核心管理岗，带团队完成数字化升级",
+            "subtext": "用稳健晋升兑现多年积累",
+            "stance": "stay",
+            "stampDelta": {
+              "savings": 14,
+              "passion": 4,
+              "timeline": 8,
+              "fallback": 12
+            },
+            "consequence": "你没有离开熟悉的领域，却把自己的职业寿命硬生生拉长了一个时代。",
+            "kanshanRoast": "稳稳把周期熬过去，也是真本事。",
+            "roastMood": "sip-tea",
+            "nextSceneTag": "morning-window",
+            "citedEventIds": [
+              "pivot-to-ai-ev-21",
+              "pivot-to-ai-ev-23"
+            ]
+          }
+        ],
+        "slips": [
+          {
+            "id": "pivot-to-ai-p3-sb-s1",
+            "tag": "心气筹码",
+            "label": "盯紧真实 ROI 而非炫技参数",
+            "surfacePromise": "用降本增效的硬数字说话",
+            "xrayNote": "行业实感：泡沫退潮后，老板只为能省钱或能赚钱的流程买单",
+            "stanceWeight": "go",
+            "previewSceneTag": "lab-lamp",
+            "hoverWhisper": "炫酷演示只值三分钟掌声，省下三十万成本才值年终奖。",
+            "hoverMood": "soften",
+            "stampDelta": {
+              "savings": 10,
+              "passion": 10,
+              "timeline": 4,
+              "fallback": 8
+            },
+            "citedEventId": "pivot-to-ai-ev-20"
+          },
+          {
+            "id": "pivot-to-ai-p3-sb-s2",
+            "tag": "底气筹码",
+            "label": "留足 12 个月抗周期生活储备金",
+            "surfacePromise": "哪怕公司架构调整也不至于被迫贱卖自己",
+            "xrayNote": "低赞忠告：技术风口变化快，手有余粮才敢挑好团队",
+            "stanceWeight": "stay",
+            "previewSceneTag": "night-desk",
+            "hoverWhisper": "风口越热的地方，冬天来得越突然，备件厚羽绒服不亏。",
+            "hoverMood": "sip-tea",
+            "stampDelta": {
+              "savings": 16,
+              "passion": -2,
+              "timeline": 6,
+              "fallback": 12
+            },
+            "citedEventId": "pivot-to-ai-ev-42"
+          },
+          {
+            "id": "pivot-to-ai-p3-sb-s3",
+            "tag": "退路筹码",
+            "label": "保持跨界人脉与开源社区连接",
+            "surfacePromise": "不把自己锁死在单一公司内部系统里",
+            "xrayNote": "老兵经验：能带走的个人口碑与作品，才是真正的铁饭碗",
+            "stanceWeight": "bridge",
+            "previewSceneTag": "train-sunset",
+            "hoverWhisper": "工牌早晚会还回去，留在外面世界的名字才是你的。",
+            "hoverMood": "soften",
+            "stampDelta": {
+              "savings": 4,
+              "passion": 10,
+              "timeline": 6,
+              "fallback": 12
+            },
+            "citedEventId": "pivot-to-ai-ev-09"
+          }
+        ]
+      }
+    },
+    {
+      "pageIndex": 3,
+      "id": "page-4",
+      "stage": "之后",
+      "title": "第四幕 · 第五年的清晨与不再焦虑的简历",
+      "cardKind": "aftermath",
+      "sceneTag": "ending-morning",
+      "narrative": "第五年的清晨，AI 已经像水电一样融进了每一张办公桌。回头再看当年那个焦虑到失眠的夜晚，真正改变命运的不是某一个神秘名词，而是你敢于重塑自己的那股韧劲。",
+      "kanshanComment": "到了第五年你会发现：所有工具都会过时，只有持续学习的手感会一直陪着你。",
+      "citedEventIds": [
+        "pivot-to-ai-ev-07",
+        "pivot-to-ai-ev-24",
+        "pivot-to-ai-ev-20"
+      ],
+      "citedEvents": [
+        {
+          "eventId": "pivot-to-ai-ev-07",
+          "contentId": "527567383054468671",
+          "sourceUrl": "https://www.zhihu.com/question/2103087123729487210/answer/2103646445731690000",
+          "questionTitle": "传统影视人转做 AI 是种什么体验?最难跨过去的是哪一关?",
+          "authorName": "剑桥折刀",
+          "authorBadge": "编剧话题下的优秀答主",
+          "votes": 76,
+          "stage": "毕业/结局",
+          "stance": "mixed",
+          "sentiment": "neutral",
+          "kind": "opinion",
+          "title": "让他重新拾起创作者虚…",
+          "quote": "让他重新拾起创作者虚怀若谷的状态，这个就洗掉80%的人。",
+          "yearBucket": "y5",
+          "geneAffinity": [
+            "endurance"
+          ]
+        },
+        {
+          "eventId": "pivot-to-ai-ev-24",
+          "contentId": "5622966397949676384",
+          "sourceUrl": "https://zhuanlan.zhihu.com/p/2014744873098572339",
+          "questionTitle": "如果不是AI专业的,我要怎么转到AI岗位",
+          "authorName": "知乎用户ruoNEZ",
+          "authorBadge": "知乎亲历答主",
+          "votes": 7,
+          "stage": "第1年",
+          "stance": "mixed",
+          "sentiment": "neutral",
+          "kind": "experience",
+          "title": "他用自己12年的工艺…",
+          "quote": "他用自己12年的“工艺经验”去指导算法团队，告诉他们怎么增加抗模糊处理。",
+          "yearBucket": "y1",
+          "geneAffinity": [
+            "endurance"
+          ]
+        },
+        {
+          "eventId": "pivot-to-ai-ev-20",
+          "contentId": "5509628365789152461",
+          "sourceUrl": "https://www.zhihu.com/question/644833269/answer/1988541957232956172",
+          "questionTitle": "都说程序员35岁一道坎,根本原因是什么?",
+          "authorName": "九戒之歌",
+          "authorBadge": "大龄坚持MBA考研人，为梦想背水一战",
+          "votes": 11,
+          "stage": "第1年",
+          "stance": "go",
+          "sentiment": "neutral",
+          "kind": "opinion",
+          "title": "它就是知乎知学堂的A…",
+          "quote": "它就是知乎知学堂的AI大模型应用开发实战课：跨越35岁鸿沟的工程学方法。",
+          "yearBucket": "y1",
+          "geneAffinity": [
+            "leap"
+          ]
+        }
+      ],
+      "choices": [
+        {
+          "id": "p4-go",
+          "label": "继续站在前沿探索下一代人机协作形态",
+          "subtext": "保持好奇心，把跨界活成一种长期能力",
+          "stance": "go",
+          "stampDelta": {
+            "savings": 8,
+            "passion": 16,
+            "timeline": 6,
+            "fallback": 8
+          },
+          "consequence": "你合上旧笔记本，已经不再害怕下一波技术浪潮何时到来。",
+          "kanshanRoast": "从零基础摸黑过河到游刃有余，这趟船票你赚回来了。",
+          "roastMood": "soften",
+          "nextSceneTag": "morning-window",
+          "citedEventIds": [
+            "pivot-to-ai-ev-20",
+            "pivot-to-ai-ev-27"
+          ]
+        },
+        {
+          "id": "p4-stay",
+          "label": "把节奏调回舒展，深耕属于自己的稳态阵地",
+          "subtext": "不再被热搜牵着鼻子走，按自己的日历生活",
+          "stance": "stay",
+          "stampDelta": {
+            "savings": 14,
+            "passion": 8,
+            "timeline": 10,
+            "fallback": 12
+          },
+          "consequence": "你在熟悉的行业与全新的工具之间找到了最舒服的平衡点。",
+          "kanshanRoast": "不被焦虑赶着跑，就已经跑赢大多数人了。",
+          "roastMood": "soften",
+          "nextSceneTag": "morning-window",
+          "citedEventIds": [
+            "pivot-to-ai-ev-32",
+            "pivot-to-ai-ev-42"
+          ]
+        }
+      ],
+      "slips": [
+        {
+          "id": "pivot-to-ai-p4-s1",
+          "tag": "心气筹码",
+          "label": "把技术焦虑换成解决真问题的乐趣",
+          "surfacePromise": "不再为新名词恐慌，只关心能否帮人省力",
+          "xrayNote": "五年复盘：真正走出来的人，都在工具之外找到了长期热爱",
+          "stanceWeight": "go",
+          "previewSceneTag": "morning-window",
+          "hoverWhisper": "当你不再怕被替代，工具就真的成了你的翅膀。",
+          "hoverMood": "soften",
+          "stampDelta": {
+            "savings": 6,
+            "passion": 14,
+            "timeline": 8,
+            "fallback": 8
+          },
+          "citedEventId": "pivot-to-ai-ev-29"
+        },
+        {
+          "id": "pivot-to-ai-p4-s2",
+          "tag": "底气筹码",
+          "label": "复盘五年资产与能力复利",
+          "surfacePromise": "把每一次折腾都沉淀成可迁移的筹码",
+          "xrayNote": "现实底座：无论走哪条路，现金流与可验证作品都是最硬的底牌",
+          "stanceWeight": "stay",
+          "previewSceneTag": "night-desk",
+          "hoverWhisper": "账本一翻，底气十足，晚上睡觉都踏实。",
+          "hoverMood": "sip-tea",
+          "stampDelta": {
+            "savings": 14,
+            "passion": 6,
+            "timeline": 8,
+            "fallback": 12
+          },
+          "citedEventId": "pivot-to-ai-ev-45"
+        },
+        {
+          "id": "pivot-to-ai-p4-s3",
+          "tag": "退路筹码",
+          "label": "给未来留出随时再转型的弹性",
+          "surfacePromise": "不把自己绑定在任何单一红利上",
+          "xrayNote": "终章感悟：人生没有一劳永逸的铁饭碗，但有越练越强的适应力",
+          "stanceWeight": "bridge",
+          "previewSceneTag": "train-sunset",
+          "hoverWhisper": "能随时重开一局的人，走到哪一幕都不会输。",
+          "hoverMood": "soften",
+          "stampDelta": {
+            "savings": 8,
+            "passion": 10,
+            "timeline": 10,
+            "fallback": 12
+          },
+          "citedEventId": "pivot-to-ai-ev-12"
+        }
+      ],
+      "stayBranch": {
+        "title": "第四幕 · 老树新枝的第五年清晨",
+        "sceneTag": "ending-morning",
+        "narrative": "第五年，你依然在自己深耕多年的领域里，但工作方式早已焕然一新。那些年没有盲目裸辞的克制，和从未停止拥抱新工具的清醒，共同托起了此刻的从容。",
+        "kanshanComment": "不必逃离原本的人生，也能在原地打开一扇新窗。",
+        "citedEventIds": [
+          "pivot-to-ai-ev-42",
+          "pivot-to-ai-ev-25",
+          "pivot-to-ai-ev-08"
+        ],
+        "citedEvents": [
+          {
+            "eventId": "pivot-to-ai-ev-42",
+            "contentId": "-4794248032313854855",
+            "sourceUrl": "https://zhuanlan.zhihu.com/p/2045192321440953166",
+            "questionTitle": "从“学AI”到“训AI”,我踩过的坑比你的代码行数还多——一份真诚的AI培训避坑指南+实战路径",
+            "authorName": "大栗子",
+            "authorBadge": "且以优雅过一生",
+            "votes": 1,
+            "stage": "第2-3年",
+            "stance": "stay",
+            "sentiment": "negative",
+            "kind": "opinion",
+            "title": "文章略长但保证你看完…",
+            "quote": "文章略长，但保证你看完能省下至少5000块的试错成本和无数个焦虑到凌晨两点的夜晚。",
+            "yearBucket": "y3",
+            "geneAffinity": [
+              "anchor",
+              "regret"
+            ]
+          },
+          {
+            "eventId": "pivot-to-ai-ev-25",
+            "contentId": "2684990274089591795",
+            "sourceUrl": "https://zhuanlan.zhihu.com/p/2023328968225333807",
+            "questionTitle": "AI时代的职场阴影:不是被裁员了,而是被炼化了",
+            "authorName": "黑企鹅",
+            "authorBadge": "20万+媒体人社群，传播创造价值",
+            "votes": 7,
+            "stage": "之后",
+            "stance": "mixed",
+            "sentiment": "neutral",
+            "kind": "experience",
+            "title": "另一位程序员更狠直接…",
+            "quote": "另一位程序员更狠，直接说自己的编程工作90%都交给AI了，他现在每天的主要任务是：",
+            "yearBucket": "y5",
+            "geneAffinity": [
+              "endurance"
+            ]
+          },
+          {
+            "eventId": "pivot-to-ai-ev-08",
+            "contentId": "1710178215567005992",
+            "sourceUrl": "https://www.zhihu.com/question/651408997/answer/2108254536653599022",
+            "questionTitle": "现在的AI这么火,有什么副业项目是可以利用AI来赚钱的吗?",
+            "authorName": "会飞的胖哒君",
+            "authorBadge": "公众号【胖哒小屋】，原创音乐人，新媒体行业从业者。 如果世界太危险，只…",
+            "votes": 73,
+            "stage": "第1年",
+            "stance": "go",
+            "sentiment": "neutral",
+            "kind": "opinion",
+            "title": "那胖哒作为一个有5年…",
+            "quote": "那胖哒作为一个有5年副业经验的人，尝试过的副业少数也有十几种了。",
+            "yearBucket": "y1",
+            "geneAffinity": [
+              "leap"
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "id": "p4-sb-go",
+            "label": "把这套「传统行业 + AI」打法做成独立产品或课程",
+            "subtext": "把十年经验放大给更多人看见",
+            "stance": "go",
+            "stampDelta": {
+              "savings": 12,
+              "passion": 14,
+              "timeline": 6,
+              "fallback": 10
+            },
+            "consequence": "你的经验第一次突破了单一公司的围墙。",
+            "kanshanRoast": "厚积薄发说的就是你这种人。",
+            "roastMood": "soften",
+            "nextSceneTag": "morning-window",
+            "citedEventIds": [
+              "pivot-to-ai-ev-20",
+              "pivot-to-ai-ev-27"
+            ]
+          },
+          {
+            "id": "p4-sb-stay",
+            "label": "守好生活与工作的黄金边界，细水长流",
+            "subtext": "收入稳健，夜晚真正属于自己和家人",
+            "stance": "stay",
+            "stampDelta": {
+              "savings": 14,
+              "passion": 8,
+              "timeline": 10,
+              "fallback": 12
+            },
+            "consequence": "你关掉电脑，窗外的晨光正好落在手冲咖啡杯沿。",
+            "kanshanRoast": "稳稳的幸福，外加一点随时能出发的底气，挺好。",
+            "roastMood": "soften",
+            "nextSceneTag": "morning-window",
+            "citedEventIds": [
+              "pivot-to-ai-ev-32",
+              "pivot-to-ai-ev-42"
+            ]
+          }
+        ],
+        "slips": [
+          {
+            "id": "pivot-to-ai-p4-sb-s1",
+            "tag": "心气筹码",
+            "label": "把技术焦虑换成解决真问题的乐趣",
+            "surfacePromise": "不再为新名词恐慌，只关心能否帮人省力",
+            "xrayNote": "五年复盘：真正走出来的人，都在工具之外找到了长期热爱",
+            "stanceWeight": "go",
+            "previewSceneTag": "morning-window",
+            "hoverWhisper": "当你不再怕被替代，工具就真的成了你的翅膀。",
+            "hoverMood": "soften",
+            "stampDelta": {
+              "savings": 6,
+              "passion": 14,
+              "timeline": 8,
+              "fallback": 8
+            },
+            "citedEventId": "pivot-to-ai-ev-29"
+          },
+          {
+            "id": "pivot-to-ai-p4-sb-s2",
+            "tag": "底气筹码",
+            "label": "复盘五年资产与能力复利",
+            "surfacePromise": "把每一次折腾都沉淀成可迁移的筹码",
+            "xrayNote": "现实底座：无论走哪条路，现金流与可验证作品都是最硬的底牌",
+            "stanceWeight": "stay",
+            "previewSceneTag": "night-desk",
+            "hoverWhisper": "账本一翻，底气十足，晚上睡觉都踏实。",
+            "hoverMood": "sip-tea",
+            "stampDelta": {
+              "savings": 14,
+              "passion": 6,
+              "timeline": 8,
+              "fallback": 12
+            },
+            "citedEventId": "pivot-to-ai-ev-45"
+          },
+          {
+            "id": "pivot-to-ai-p4-sb-s3",
+            "tag": "退路筹码",
+            "label": "给未来留出随时再转型的弹性",
+            "surfacePromise": "不把自己绑定在任何单一红利上",
+            "xrayNote": "终章感悟：人生没有一劳永逸的铁饭碗，但有越练越强的适应力",
+            "stanceWeight": "bridge",
+            "previewSceneTag": "train-sunset",
+            "hoverWhisper": "能随时重开一局的人，走到哪一幕都不会输。",
+            "hoverMood": "soften",
+            "stampDelta": {
+              "savings": 8,
+              "passion": 10,
+              "timeline": 10,
+              "fallback": 12
+            },
+            "citedEventId": "pivot-to-ai-ev-12"
+          }
+        ]
+      }
+    }
+  ],
+  "endings": [
+    {
+      "id": "ending-go",
+      "stance": "go",
+      "title": "浪潮里的跨界造船人",
+      "subtitle": "你用真刀真枪的项目，为自己换来了一张全新赛道的船票",
+      "narrative": "你没有停留在围观和焦虑里，而是亲手穿过简历石沉大海与框架迭代的迷雾，在 AI 应用的真实土壤里扎下了根。回望当年那个深夜，庆幸自己没有只停在收藏夹里。",
+      "kanshanNote": "敢在半路推翻旧简历重新练级的人，手里攥着的是最难被时代淘汰的勇气。",
+      "matchRule": {
+        "minGoChoices": 3,
+        "maxGoChoices": 4
+      },
+      "sceneTag": "ending-morning",
+      "closingQuoteEventId": "pivot-to-ai-ev-03",
+      "citedEventIds": [
+        "pivot-to-ai-ev-03",
+        "pivot-to-ai-ev-21"
+      ],
+      "citedEvents": [
+        {
+          "eventId": "pivot-to-ai-ev-03",
+          "contentId": "-1414606878967784355",
+          "sourceUrl": "https://www.zhihu.com/question/1912733764003537711/answer/1945531086986773428",
+          "questionTitle": "现在大厂大模型岗位卡本科学历严重么?",
+          "authorName": "CodeCrafter",
+          "authorBadge": "一个朴实的技术人",
+          "votes": 255,
+          "stage": "决定前",
+          "stance": "go",
+          "sentiment": "neutral",
+          "kind": "opinion",
+          "title": "大厂大模型薪资一般是…",
+          "quote": "大厂大模型薪资一般是市场顶的，候选人里硕士比例经常超过80%。",
+          "yearBucket": "y0",
+          "geneAffinity": [
+            "leap"
+          ]
+        },
+        {
+          "eventId": "pivot-to-ai-ev-21",
+          "contentId": "6375720884946294159",
+          "sourceUrl": "https://zhuanlan.zhihu.com/p/2064328165506527690",
+          "questionTitle": "为什么我极度不建议普通人花钱报市面上的AI课程?大部分都是无效收割",
+          "authorName": "辨途",
+          "authorBadge": "每天都学习吗",
+          "votes": 11,
+          "stage": "决定前",
+          "stance": "stay",
+          "sentiment": "negative",
+          "kind": "opinion",
+          "title": "不是AI没用是很多课…",
+          "quote": "不是AI没用，是很多课，纯粹就是靠制造焦虑割韭菜。",
+          "yearBucket": "y0",
+          "geneAffinity": [
+            "anchor",
+            "regret"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ending-mixed",
+      "stance": "mixed",
+      "title": "老树新枝的复合型破局者",
+      "subtitle": "你没有抛弃过去五年的积累，而是给旧赛道装上了新引擎",
+      "narrative": "你既没有盲目交智商税裸辞，也没有固守陈规拒绝变化。把老本行的业务洞察和新工具的效率杠杆拧成一股绳，走出了最抗风浪的中间路线。",
+      "kanshanNote": "不盲从风口、也不拒绝浪潮，这手『跨界嫁接』打得最稳也最聪明。",
+      "matchRule": {
+        "minGoChoices": 2,
+        "maxGoChoices": 2
+      },
+      "sceneTag": "library-lamp",
+      "closingQuoteEventId": "pivot-to-ai-ev-02",
+      "citedEventIds": [
+        "pivot-to-ai-ev-02",
+        "pivot-to-ai-ev-22"
+      ],
+      "citedEvents": [
+        {
+          "eventId": "pivot-to-ai-ev-02",
+          "contentId": "-4761686372096479571",
+          "sourceUrl": "https://zhuanlan.zhihu.com/p/1915522230047188150",
+          "questionTitle": "6000字长文:一份来自2025届的大模型/搜广推秋招经验总结",
+          "authorName": "Cyril-KI",
+          "authorBadge": "Hungry And Humble",
+          "votes": 357,
+          "stage": "之后",
+          "stance": "mixed",
+          "sentiment": "neutral",
+          "kind": "experience",
+          "title": "我硕士研究方向偏GN…",
+          "quote": "我硕士研究方向偏GNN，也以一作身份发表了多篇A和一篇B。",
+          "yearBucket": "y5",
+          "geneAffinity": [
+            "endurance"
+          ]
+        },
+        {
+          "eventId": "pivot-to-ai-ev-22",
+          "contentId": "1278020271866542902",
+          "sourceUrl": "https://www.zhihu.com/question/1976303856762778435/answer/2111067368440980770",
+          "questionTitle": "算法的门槛为什么那么高,怎么对算法祛魅?",
+          "authorName": "陈轩而已",
+          "authorBadge": "南京理工大学 计算机技术硕士",
+          "votes": 9,
+          "stage": "第2-3年",
+          "stance": "mixed",
+          "sentiment": "neutral",
+          "kind": "experience",
+          "title": "2026年我司的大模…",
+          "quote": "2026年，我司的大模型岗位门槛已经是985硕博起步了。",
+          "yearBucket": "y3",
+          "geneAffinity": [
+            "endurance"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ending-stay",
+      "stance": "stay",
+      "title": "深水区里的清醒守夜人",
+      "subtitle": "你避开了虚火与泡沫，在熟悉的领域里守住了现金流与体面",
+      "narrative": "你冷静算清了机会成本与试错代价，没有被铺天盖地的焦虑文案裹挟。你在自己最擅长的阵地里稳扎稳打，顺手用新技术解放了双手，活出了不被热搜左右的从容。",
+      "kanshanNote": "看清热闹再决定不凑热闹，本身就是一种极高级的清醒。",
+      "matchRule": {
+        "minGoChoices": 0,
+        "maxGoChoices": 1
+      },
+      "sceneTag": "office-rain",
+      "closingQuoteEventId": "pivot-to-ai-ev-14",
+      "citedEventIds": [
+        "pivot-to-ai-ev-14",
+        "pivot-to-ai-ev-23"
+      ],
+      "citedEvents": [
+        {
+          "eventId": "pivot-to-ai-ev-14",
+          "contentId": "8267076115433081713",
+          "sourceUrl": "https://zhuanlan.zhihu.com/p/2035670615110181073",
+          "questionTitle": "DeepSeek一口气招了30多个岗位,最低学历要求是",
+          "authorName": "梯度更新专家",
+          "authorBadge": "计算机技术与软件专业技术资格证持证人",
+          "votes": 38,
+          "stage": "毕业/结局",
+          "stance": "stay",
+          "sentiment": "neutral",
+          "kind": "opinion",
+          "title": "根据公开信息Deep…",
+          "quote": "根据公开信息，DeepSeek整个团队超七成是本硕学历，超七成不到30岁。",
+          "yearBucket": "y5",
+          "geneAffinity": [
+            "anchor"
+          ]
+        },
+        {
+          "eventId": "pivot-to-ai-ev-23",
+          "contentId": "9030640857843467709",
+          "sourceUrl": "https://zhuanlan.zhihu.com/p/2059033612998160537",
+          "questionTitle": "我用AI搞副业一年,踩了5个大坑,交了两万学费换来的血泪教训",
+          "authorName": "AI帮助手",
+          "authorBadge": "知乎亲历答主",
+          "votes": 8,
+          "stage": "毕业/结局",
+          "stance": "stay",
+          "sentiment": "neutral",
+          "kind": "experience",
+          "title": "现在回头看AI培训课…",
+          "quote": "现在回头看，AI培训课90%都是信息差生意。",
+          "yearBucket": "y5",
+          "geneAffinity": [
+            "anchor"
+          ]
+        }
+      ]
+    }
+  ],
+  "parallelEcho": {
+    "title": "殊途 · 同归：工具会旧，手感常新",
+    "insight": "一个跨进全新赛道在报错与迭代里重生，一个留在老本行用新工具撬动效率——五年后回头看，真正值钱的从来不是风口标签，而是敢于重塑自己的能力。",
+    "kanshanGentleLine": "别被『来不来得及』吓住，只要你动手做出第一个真实作品，就已经跑在 90% 只会收藏教程的人前面了。",
+    "goEventId": "pivot-to-ai-ev-03",
+    "stayEventId": "pivot-to-ai-ev-12"
+  }
+}

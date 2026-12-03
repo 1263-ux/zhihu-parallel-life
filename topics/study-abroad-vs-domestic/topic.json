@@ -1,45 +1,47 @@
 {
   "id": "study-abroad-vs-domestic",
-  "tier": "showcase",
-  "playable": false,
+  "tier": "light",
+  "playable": true,
   "title": "出国留学 vs 国内读研 / 直接工作",
-  "subtitle": "几十万投入换来的视野、身份与回国求职真实落差",
+  "subtitle": "掏空积蓄换一张海外文凭，还是留守本土早攒三年工龄",
   "tags": [
-    "出国留学",
-    "国内读研",
+    "留学抉择",
+    "投入产出",
     "海归求职",
-    "教育投资"
+    "异乡成长"
   ],
   "keywords": [
     "留学",
-    "出国",
     "海归",
-    "一年硕",
-    "考研",
+    "水硕",
+    "出国",
     "读研",
-    "直接工作",
-    "学费"
-  ],
-  "sampleDilemmas": [
-    "普通中产家庭掏空60万送我出国读一年制硕士，回国能回本吗？",
-    "二战考研、申请海外硕士还是直接秋招工作，哪条路更不后悔？"
+    "雅思",
+    "托福",
+    "学费",
+    "秋招",
+    "回国",
+    "QS"
   ],
   "stances": {
-    "go": "远航开眼派 · 把留学视为人生体验与全球视野投资",
-    "stay": "本土深耕派 · 省下高额学费在国内积累实战履历",
-    "mixed": "精算匹配派 · 依预算量力而行不动家庭底线资金"
-  },
-  "initialStamps": {
-    "savings": 3,
-    "passion": 4,
-    "timeline": 3,
-    "fallback": 3
+    "go": "远行看世界派 · 用异乡独立与国际视野换取人生增量",
+    "stay": "本土务实派 · 算清 ROI 与秋招红利，不透支家庭积蓄",
+    "mixed": "精算借道派 · 盯紧低成本高回报项目，绝不为面子买单"
   },
   "coverScene": "train-sunset",
   "sceneTags": [
     "train-sunset",
     "campus-dusk",
+    "office-rain",
     "crossroad-mist",
     "ending-morning"
-  ]
+  ],
+  "sampleDilemmas": [
+    "普通中产家庭，拿到了英国一年制硕士 offer，花掉家里五十万到底值不值？",
+    "双非本科想靠留学逆袭 QS 前百，还是留在国内直接工作攒三年实战经验？",
+    "纠结出国看世界还是国内考研上岸，怕花了大钱回国照样卷不过本土应届生。"
+  ],
+  "corpusCount": 297,
+  "eventCount": 57,
+  "generatedAt": "2026-12-03T14:24:26.294Z"
 }

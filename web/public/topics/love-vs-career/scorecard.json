@@ -1,0 +1,98 @@
+{
+  "topicId": "love-vs-career",
+  "tier": "light",
+  "playable": true,
+  "validatedAt": "2026-12-03T14:24:26.761Z",
+  "overallPass": true,
+  "passedAll": true,
+  "gates": {
+    "G0": {
+      "pass": true,
+      "passed": true,
+      "corpusCount": 292,
+      "minRequired": 20,
+      "distinctSources": 258,
+      "distinctQuestions": 258,
+      "lowVoteLe20Count": 240,
+      "highVoteGe50Count": 35,
+      "minVotes": 0,
+      "medianVotes": 1,
+      "maxVotes": 2987,
+      "details": []
+    },
+    "G1": {
+      "pass": true,
+      "rawExtractedTotal": 65,
+      "rawGatePassed": 65,
+      "rawGatePassRate": 1,
+      "shippedEventsCount": 65,
+      "shippedVerbatimRate": 1,
+      "shippedLiteralSubstringRate": 1,
+      "stagesCovered": 5,
+      "stageCounts": {
+        "决定前": 9,
+        "第1年": 17,
+        "第2-3年": 6,
+        "毕业/结局": 20,
+        "之后": 13
+      },
+      "stanceCounts": {
+        "go": 22,
+        "stay": 23,
+        "mixed": 20
+      },
+      "stanceRatios": {
+        "go": 0.338,
+        "stay": 0.354,
+        "mixed": 0.308
+      },
+      "details": [],
+      "passed": true,
+      "verifiedEvents": 65,
+      "passRate": 1,
+      "goRatio": 0.338,
+      "stayRatio": 0.354
+    },
+    "G2": {
+      "pass": true,
+      "pageCount": 4,
+      "choicesPerPage": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "trajectoriesSimulated": 16,
+      "reachableEndingsCount": 3,
+      "reachablePathsByEnding": {
+        "ending-go": 5,
+        "ending-mixed": 6,
+        "ending-stay": 5
+      },
+      "allCitedEventsExist": true,
+      "citesBothHighAndLowVotes": true,
+      "judgeZeroFabricatedQuotes": true,
+      "judgeZeroPreachyVerdicts": true,
+      "spectrumValid": true,
+      "assetsValid": true,
+      "judgeViolations": [],
+      "details": [],
+      "passed": true,
+      "pages": 4,
+      "reachableEndings": 3,
+      "judgeViolationsCount": 0
+    },
+    "G3": {
+      "pass": true,
+      "allUrlsValidZhihu": true,
+      "zeroUtmParams": true,
+      "zeroAuthorImpersonation": true,
+      "zeroSecrets": true,
+      "zeroFakePopulationStats": true,
+      "violations": [],
+      "passed": true,
+      "cleanUrls": true,
+      "nonImpersonation": true
+    }
+  }
+}
