@@ -10,6 +10,7 @@ animated clips (6.0s = 144 frames, seamless cyclical loop) in `media/flow/` & `w
 - Vivid watercolor weather & world motion (zipping train-window poles & clouds, gliding street
   headlights in rain, tumbling golden ginkgo leaves, curling steam plumes, lamp light cones & dust motes)
 """
+import concurrent.futures
 import glob
 import json
 import math
@@ -137,16 +138,128 @@ def blend_rgba_onto_rgb_f32(frame_f32: np.ndarray, overlay_img: Image.Image) -> 
     return frame_f32 * (1.0 - alpha) + ov[:, :, :3] * alpha
 
 
-def render_scene(scene_id: str, src_filename: str):
+# Dynamic motion preset registry for all 18 new choice-specific v6 scenes
+NEW_SCENE_PRESETS = {
+    "phd-a1-stay": {
+        "motion": "write_left",
+        "glow": (785, 365, 160, 130, (255, 208, 125), 0.24),
+        "steam": (815, 445, 62, 0.44),
+        "twinkle": [(645, 290), (705, 255), (765, 235), (840, 275), (670, 340)],
+    },
+    "phd-a2-stay": {
+        "motion": "walk",
+        "glow": (620, 210, 220, 175, (255, 226, 158), 0.24),
+        "leaves": ("ginkgo", 14, 150, 740),
+    },
+    "phd-a2-go": {
+        "motion": "desk_focus",
+        "glow": (395, 295, 180, 145, (255, 208, 128), 0.28),
+        "motes": (250, 480, 14),
+        "dawn": (680, 195, 210, 140),
+    },
+    "phd-a3-stay": {
+        "motion": "calm_sit",
+        "glow": (475, 180, 200, 155, (255, 214, 136), 0.28),
+        "steam": (475, 435, 76, 0.54),
+    },
+    "phd-a3-go": {
+        "motion": "breeze_stand",
+        "glow": (520, 190, 235, 185, (255, 226, 148), 0.28),
+        "leaves": ("ginkgo", 24, 120, 780),
+    },
+    "t1h-a0-stay": {
+        "motion": "write_center",
+        "glow": (460, 300, 165, 135, (255, 206, 124), 0.26),
+        "rain": (110, 420, 32),
+        "twinkle": [(185, 255), (245, 225), (310, 275), (365, 240)],
+    },
+    "t1h-a1-stay": {
+        "motion": "desk_focus",
+        "glow": (440, 320, 170, 135, (255, 205, 125), 0.24),
+        "twinkle": [(175, 210), (245, 185), (320, 245), (710, 205), (780, 235), (820, 295)],
+        "car_light": (160, 365, 240),
+    },
+    "t1h-a1-go": {
+        "motion": "breeze_room",
+        "glow": (520, 220, 235, 180, (255, 228, 152), 0.28),
+        "steam": (615, 445, 68, 0.48),
+        "motes": (280, 520, 16),
+    },
+    "t1h-a2-go": {
+        "motion": "walk",
+        "glow": (490, 250, 220, 165, (255, 204, 120), 0.28),
+        "twinkle": [(260, 215), (390, 195), (565, 205), (695, 225)],
+        "motes": (240, 490, 12),
+    },
+    "t1h-a3-go": {
+        "motion": "walk",
+        "glow": (480, 240, 250, 160, (255, 194, 138), 0.28),
+        "twinkle": [(215, 345), (305, 355), (415, 340), (545, 350), (655, 345), (745, 355)],
+        "water_glint": True,
+    },
+    "cvp-a0-stay": {
+        "motion": "write_center",
+        "glow": (495, 210, 230, 175, (255, 232, 168), 0.24),
+        "motes": (240, 510, 15),
+    },
+    "cvp-a0-go": {
+        "motion": "write_center",
+        "glow": (455, 285, 185, 145, (255, 210, 120), 0.30),
+        "motes": (260, 480, 14),
+        "twinkle": [(220, 165), (275, 145), (705, 160), (755, 190)],
+    },
+    "cvp-a1-stay": {
+        "motion": "desk_focus",
+        "glow": (495, 315, 180, 140, (255, 208, 128), 0.24),
+        "steam": (365, 455, 66, 0.48),
+        "twinkle": [(655, 235), (735, 250), (800, 270)],
+    },
+    "cvp-a1-go": {
+        "motion": "calm_sit",
+        "glow": (510, 225, 220, 175, (255, 230, 162), 0.24),
+        "steam": (370, 450, 68, 0.48),
+        "motes": (280, 480, 12),
+    },
+    "cvp-a2-stay": {
+        "motion": "breeze_stand",
+        "glow": (540, 215, 235, 170, (255, 232, 172), 0.22),
+        "clouds": True,
+    },
+    "cvp-a2-go": {
+        "motion": "cycle",
+        "glow": (535, 205, 240, 180, (255, 218, 138), 0.28),
+        "leaves": ("ginkgo", 24, 140, 760),
+    },
+    "cvp-a3-stay": {
+        "motion": "walk",
+        "glow": (510, 210, 250, 180, (255, 230, 160), 0.26),
+        "clouds": True,
+        "motes": (220, 520, 14),
+    },
+    "cvp-a3-go": {
+        "motion": "calm_sit",
+        "glow": (495, 215, 235, 180, (255, 224, 146), 0.28),
+        "steam": (480, 445, 74, 0.52),
+        "motes": (260, 500, 14),
+    },
+}
+
+
+def render_scene(scene_id: str, src_filename: str, force: bool = False):
     src_path = ASSETS_DIR / src_filename
     if not src_path.exists():
         raise FileNotFoundError(f"Missing {src_path}")
 
+    out_flow = FLOW_DIR / f"{scene_id}.mp4"
+    out_pub = PUB_FLOW_DIR / f"{scene_id}.mp4"
+    if not force and out_flow.exists() and out_flow.stat().st_size > 50_000 and out_pub.exists():
+        print(f"SKIP existing MP4: {out_flow.name}")
+        return
+
     pil_src = Image.open(src_path).convert("RGB").resize((W, H), Image.Resampling.LANCZOS)
     base_rgb_f32 = np.asarray(pil_src, dtype=np.float32)
 
-    out_flow = FLOW_DIR / f"{scene_id}.mp4"
-    out_pub = PUB_FLOW_DIR / f"{scene_id}.mp4"
+    preset = NEW_SCENE_PRESETS.get(scene_id)
 
     # Precompute localized deformation masks per scene
     masks = {}
@@ -178,6 +291,10 @@ def render_scene(scene_id: str, src_filename: str):
         masks["person"] = make_gaussian_blob(635, 435, 118, 178)
         masks["win_left"] = make_gaussian_blob(365, 295, 68, 168)
         masks["outside"] = make_gaussian_blob(485, 265, 98, 148)
+    elif preset is not None:
+        masks["subject"] = make_gaussian_blob(500, 395, 130, 180)
+        masks["hand"] = make_gaussian_blob(430, 420, 75, 60)
+        masks["bg_top"] = make_gaussian_blob(480, 185, 280, 130)
 
     ffmpeg_cmd = [
         FFMPEG_BIN,
@@ -278,6 +395,35 @@ def render_scene(scene_id: str, src_filename: str):
             dx -= masks["person"] * (push * 5.2)
             dy += masks["person"] * (c1 * 4.2)
             dx += masks["outside"] * (s1 * 6.5)
+
+        elif preset is not None:
+            mtype = preset.get("motion", "calm_sit")
+            if mtype == "walk":
+                dx += masks["subject"] * (math.sin(2.0 * theta) * 6.2)
+                dy += masks["subject"] * (abs(math.sin(2.0 * theta)) * 8.0 - 4.0)
+                dx += masks["bg_top"] * (s1 * 7.5)
+            elif mtype == "cycle":
+                dx += masks["subject"] * (s2 * 5.2)
+                dy += masks["subject"] * (math.sin(3.0 * theta) * 4.6)
+                dx += masks["bg_top"] * (s1 * 12.0)
+            elif mtype in ("write_left", "write_center"):
+                dx += masks["hand"] * (math.sin(3.0 * theta) * 9.5)
+                dy += masks["hand"] * (math.cos(6.0 * theta) * 3.5)
+                dy += masks["subject"] * (s1 * 4.2)
+            elif mtype == "desk_focus":
+                dx += masks["subject"] * (s1 * 5.0)
+                dy += masks["subject"] * (c1 * 4.0)
+            elif mtype == "breeze_room":
+                dx += masks["bg_top"] * (s1 * 9.5 + s2 * 2.5)
+                dy += masks["subject"] * (s1 * 4.0)
+            elif mtype == "breeze_stand":
+                dx += masks["bg_top"] * (s1 * 8.5)
+                dx += masks["subject"] * (s1 * 4.2)
+                dy += masks["subject"] * (c1 * 3.8)
+            else:
+                dx += masks["subject"] * (s1 * 4.2)
+                dy += masks["subject"] * (c1 * 3.6)
+                dx += masks["bg_top"] * (s1 * 5.5)
 
         frame_f32 = remap_bilinear(base_rgb_f32, BASE_X - dx, BASE_Y - dy)
 
@@ -432,6 +578,81 @@ def render_scene(scene_id: str, src_filename: str):
             draw_steam_plume(ImageDraw.Draw(soft_ov, "RGBA"), 342, 502, (u * 2.0) % 1.0, height_px=76, opacity=0.52)
             soft_ov = soft_ov.filter(ImageFilter.GaussianBlur(radius=3.0))
 
+        elif preset is not None:
+            if "glow" in preset:
+                gx, gy, grx, gry, gcol, gbase = preset["glow"]
+                frame_f32 = add_soft_glow(frame_f32, gx, gy, grx, gry, gcol, gbase + 0.14 * (0.5 + 0.5 * s2))
+            if "dawn" in preset:
+                dx0, dy0, drx, dry = preset["dawn"]
+                frame_f32 = add_soft_glow(frame_f32, dx0, dy0, drx, dry, (255, 196, 178), 0.18 + 0.14 * (0.5 + 0.5 * s1))
+            if "car_light" in preset:
+                cx0, cy0, span = preset["car_light"]
+                car_p = (u * 1.0) % 1.0
+                frame_f32 = add_soft_glow(
+                    frame_f32,
+                    cx0 + car_p * span,
+                    cy0 - car_p * 14,
+                    54,
+                    32,
+                    (255, 224, 150),
+                    math.sin(car_p * math.pi) * 0.30,
+                )
+            if "rain" in preset:
+                rx_min, rx_max, count = preset["rain"]
+                for i in range(count):
+                    speed = 2 if i % 2 == 0 else 3
+                    p = (u * speed + i * 0.063) % 1.0
+                    rx = rx_min + ((i * 37) % max(40, rx_max - rx_min)) - p * 26
+                    ry = 76 + p * 375
+                    al = math.sin(p * math.pi) * 0.56
+                    if al > 0.08:
+                        sharp_draw.line([(rx, ry), (rx - 7, ry + 36)], fill=(215, 234, 252, int(al * 255)), width=2 if i % 3 == 0 else 1)
+            if "leaves" in preset:
+                _, count, lx_min, lx_max = preset["leaves"]
+                for i in range(count):
+                    p = (u * (1.0 if i % 2 == 0 else 2.0) + i * (1.0 / count)) % 1.0
+                    lx = lx_min + ((i * 47) % max(80, lx_max - lx_min)) - p * 165 + math.sin(theta * 2 + i) * 24
+                    ly = 50 + p * 575
+                    ang = p * 255 + i * 22
+                    al = math.sin(p * math.pi) * 0.88
+                    color = (244, 188, 56) if i % 2 == 0 else (230, 156, 42)
+                    draw_ginkgo_leaf(sharp_draw, lx, ly, 10.5 + (i % 4) * 2.4, ang, color, al)
+            if "twinkle" in preset:
+                for idx_t, (tx, ty) in enumerate(preset["twinkle"]):
+                    tw = 0.30 + 0.70 * (0.5 + 0.5 * math.sin(2.0 * theta + idx_t * 1.3))
+                    r = 2.2 + tw * 2.4
+                    sharp_draw.ellipse([tx - r, ty - r, tx + r, ty + r], fill=(255, 240, 198, int(tw * 215)))
+            if "motes" in preset:
+                mx_min, mx_max, mcount = preset["motes"]
+                for m_i in range(mcount):
+                    mp = (u + m_i / float(mcount)) % 1.0
+                    mx = mx_min + ((m_i * 41) % max(60, mx_max - mx_min)) + math.sin(theta + m_i) * 20
+                    my = 490 - mp * 240
+                    al = math.sin(mp * math.pi) * 0.68
+                    r = 2.2 + (m_i % 2) * 1.3
+                    sharp_draw.ellipse([mx - r, my - r, mx + r, my + r], fill=(255, 232, 165, int(al * 255)))
+            if preset.get("water_glint"):
+                for g_i in range(14):
+                    gp = (u * 2.0 + g_i * 0.071) % 1.0
+                    gx = 170 + ((g_i * 53) % 610) + math.sin(theta + g_i) * 10
+                    gy = 415 + ((g_i * 19) % 105)
+                    al = math.sin(gp * math.pi) * 0.52
+                    if al > 0.08:
+                        w_bar = 14 + (g_i % 3) * 8
+                        sharp_draw.line([(gx - w_bar, gy), (gx + w_bar, gy)], fill=(255, 230, 178, int(al * 255)), width=2)
+            if preset.get("clouds"):
+                for c_i in range(3):
+                    cp = (u + c_i * 0.333) % 1.0
+                    cx = 160 + cp * 640
+                    cy = 155 + c_i * 38
+                    al = math.sin(cp * math.pi) * 0.16
+                    frame_f32 = add_soft_glow(frame_f32, cx, cy, 130, 42, (255, 252, 244), al)
+            if "steam" in preset:
+                sx, sy, sh, sop = preset["steam"]
+                soft_ov = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+                draw_steam_plume(ImageDraw.Draw(soft_ov, "RGBA"), sx, sy, (u * 2.0) % 1.0, height_px=sh, opacity=sop)
+                soft_ov = soft_ov.filter(ImageFilter.GaussianBlur(radius=3.0))
+
         if soft_ov is not None:
             frame_f32 = blend_rgba_onto_rgb_f32(frame_f32, soft_ov)
         frame_f32 = blend_rgba_onto_rgb_f32(frame_f32, sharp_ov)
@@ -449,6 +670,12 @@ def render_scene(scene_id: str, src_filename: str):
     print(f"OK Rendered 24fps seamless animated MP4: {out_flow.name} ({out_flow.stat().st_size // 1024} KB)")
 
 
+def _render_worker(item):
+    sid, fname = item
+    render_scene(sid, fname)
+    return sid
+
+
 def main():
     scenes = [
         ("cover-ginkgo", "cover-ginkgo.v6.jpg"),
@@ -458,18 +685,46 @@ def main():
         ("rain-convenience", "rain-convenience.v6.jpg"),
         ("train-sunset", "train-sunset.v6.jpg"),
         ("morning-window", "morning-window.v6.jpg"),
+        # 18 choice-specific v6 scenes (3 playable topics x 8 choices total)
+        ("phd-a1-stay", "phd-a1-stay.v6.jpg"),
+        ("phd-a2-stay", "phd-a2-stay.v6.jpg"),
+        ("phd-a2-go", "phd-a2-go.v6.jpg"),
+        ("phd-a3-stay", "phd-a3-stay.v6.jpg"),
+        ("phd-a3-go", "phd-a3-go.v6.jpg"),
+        ("t1h-a0-stay", "t1h-a0-stay.v6.jpg"),
+        ("t1h-a1-stay", "t1h-a1-stay.v6.jpg"),
+        ("t1h-a1-go", "t1h-a1-go.v6.jpg"),
+        ("t1h-a2-go", "t1h-a2-go.v6.jpg"),
+        ("t1h-a3-go", "t1h-a3-go.v6.jpg"),
+        ("cvp-a0-stay", "cvp-a0-stay.v6.jpg"),
+        ("cvp-a0-go", "cvp-a0-go.v6.jpg"),
+        ("cvp-a1-stay", "cvp-a1-stay.v6.jpg"),
+        ("cvp-a1-go", "cvp-a1-go.v6.jpg"),
+        ("cvp-a2-stay", "cvp-a2-stay.v6.jpg"),
+        ("cvp-a2-go", "cvp-a2-go.v6.jpg"),
+        ("cvp-a3-stay", "cvp-a3-stay.v6.jpg"),
+        ("cvp-a3-go", "cvp-a3-go.v6.jpg"),
     ]
-    for sid, fname in scenes:
-        render_scene(sid, fname)
+    workers = min(6, max(1, (os.cpu_count() or 4)))
+    with concurrent.futures.ProcessPoolExecutor(max_workers=workers) as ex:
+        list(ex.map(_render_worker, scenes))
 
-    avail_path = ROOT / "web" / "public" / "art" / "available.json"
+    pub_art_dir = ROOT / "web" / "public" / "art"
+    avail_path = pub_art_dir / "available.json"
     if avail_path.exists():
         data = json.loads(avail_path.read_text(encoding="utf-8"))
+        data["artFiles"] = sorted(
+            f.name
+            for f in pub_art_dir.iterdir()
+            if f.is_file() and f.suffix.lower() in (".jpg", ".png", ".webp", ".svg", ".wav", ".mp3")
+        )
         data["flowFiles"] = sorted(
             f.name for f in PUB_FLOW_DIR.iterdir() if f.suffix.lower() in (".mp4", ".webm")
         )
         avail_path.write_text(json.dumps(data, indent=2), encoding="utf-8")
-        print(f"Synced available.json flowFiles ({len(data['flowFiles'])} MP4 animations)")
+        print(
+            f"Synced available.json ({len(data['artFiles'])} artFiles, {len(data['flowFiles'])} MP4 animations)"
+        )
 
 
 if __name__ == "__main__":

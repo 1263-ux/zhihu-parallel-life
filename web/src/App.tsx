@@ -341,7 +341,7 @@ export const App: React.FC = () => {
         pageIndex,
         pageTitle: currentPage.title,
         stage: currentPage.stage,
-        sceneTag: activePageSceneTag,
+        sceneTag: chosenScene,
         nextSceneTag: chosenScene,
         choiceId: choice.id,
         label: choice.label,

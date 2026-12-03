@@ -273,6 +273,30 @@ function pickShowdownQuotes(
   return { stayQuote: stayLow, goQuote: goHigh };
 }
 
+const TOPIC_ACT_SCENE_MAP: Record<
+  string,
+  Array<{ stay: string; go: string }>
+> = {
+  "bigtech-to-phd": [
+    { stay: "night-desk", go: "pack-box" },
+    { stay: "phd-a1-stay", go: "lab-lamp" },
+    { stay: "phd-a2-stay", go: "phd-a2-go" },
+    { stay: "phd-a3-stay", go: "phd-a3-go" },
+  ],
+  "tier1-vs-hometown": [
+    { stay: "t1h-a0-stay", go: "train-sunset" },
+    { stay: "t1h-a1-stay", go: "t1h-a1-go" },
+    { stay: "rain-convenience", go: "t1h-a2-go" },
+    { stay: "morning-window", go: "t1h-a3-go" },
+  ],
+  "civil-service-vs-private": [
+    { stay: "cvp-a0-stay", go: "cvp-a0-go" },
+    { stay: "cvp-a1-stay", go: "cvp-a1-go" },
+    { stay: "cvp-a2-stay", go: "cvp-a2-go" },
+    { stay: "cvp-a3-stay", go: "cvp-a3-go" },
+  ],
+};
+
 export function getParallelActBundle(
   pack: TopicPack,
   story: StoryGraph,
@@ -289,13 +313,17 @@ export function getParallelActBundle(
     ? sb.choices.find((c) => c.stance === "stay") ?? sb.choices[1] ?? stayChoiceFromMain
     : stayChoiceFromMain;
 
-  const stayScene =
-    pageIndex === 0
+  const exactScenePair = TOPIC_ACT_SCENE_MAP[pack.topic.id]?.[pageIndex];
+
+  const stayScene = exactScenePair
+    ? toCanonicalSceneTag(exactScenePair.stay)
+    : pageIndex === 0
       ? toCanonicalSceneTag(stayChoice.nextSceneTag || "night-desk")
       : toCanonicalSceneTag(sb?.v5SceneTag || sb?.sceneTag || stayChoice.nextSceneTag || "rain-convenience");
 
-  const goScene =
-    pageIndex === 0
+  const goScene = exactScenePair
+    ? toCanonicalSceneTag(exactScenePair.go)
+    : pageIndex === 0
       ? toCanonicalSceneTag(goChoice.nextSceneTag || "pack-box")
       : toCanonicalSceneTag(rawPage.v5SceneTag || goChoice.nextSceneTag || rawPage.sceneTag || "lab-lamp");
 
@@ -322,6 +350,9 @@ export function getParallelActBundle(
 
   const stayIsHigh = stayQuote.votes >= goQuote.votes;
 
+  const resolvedStayScene = stayScene === goScene ? "night-desk" : stayScene;
+  const resolvedGoScene = goScene === stayScene ? "pack-box" : goScene;
+
   return {
     pageIndex,
     stage: rawPage.stage,
@@ -331,8 +362,8 @@ export function getParallelActBundle(
       badge: "🌧️ 冷蓝世界 · 留守的你",
       worldTitle: pageIndex === 0 ? "留守 · 握紧当下的确定性" : `留守线 · ${stayTitle}`,
       shortStatus: stayNarrative,
-      sceneTag: stayScene === goScene ? "night-desk" : stayScene,
-      choice: stayChoice,
+      sceneTag: resolvedStayScene,
+      choice: { ...stayChoice, nextSceneTag: resolvedStayScene },
       quote: stayQuote,
       quoteRoleLabel: stayIsHigh
         ? `🔥 ${stayQuote.votes}赞 · 高赞过来人警钟`
@@ -344,8 +375,8 @@ export function getParallelActBundle(
       badge: "🍂 暖金世界 · 出发的你",
       worldTitle: pageIndex === 0 ? "出发 · 奔赴未曾走过的旷野" : `出发线 · ${goTitle}`,
       shortStatus: goNarrative,
-      sceneTag: goScene === stayScene ? "pack-box" : goScene,
-      choice: goChoice,
+      sceneTag: resolvedGoScene,
+      choice: { ...goChoice, nextSceneTag: resolvedGoScene },
       quote: goQuote,
       quoteRoleLabel: !stayIsHigh
         ? `🔥 ${goQuote.votes}赞 · 高赞幸存者锋芒`
