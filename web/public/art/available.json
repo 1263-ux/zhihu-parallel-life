@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-02T06:32:46.777Z",
+  "syncedAt": "2026-12-03T09:06:02.124Z",
   "artFiles": [
     "bgm-warm-sketchbook.wav",
     "campus-dusk.jpg",
@@ -36,7 +36,9 @@
     "rain-convenience.wash.jpg",
     "train-sunset.jpg",
     "train-sunset.strokes.json",
-    "train-sunset.wash.jpg"
+    "train-sunset.wash.jpg",
+    "v6",
+    "v6-preview"
   ],
   "flowFiles": [],
   "topicDirs": [

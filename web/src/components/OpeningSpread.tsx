@@ -1,26 +1,36 @@
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import type { CompanionCharacterConfig } from "../config/character";
+import {
+  resolveHeroSplitImage,
+  resolveV6SceneImage,
+  type ProtagonistGender,
+} from "../lib/artRegistry";
 import type { AuthMeResponse, TopicSummary } from "../types/domain";
-import { AliveSketchScene } from "./AliveSketchScene";
+import { KanshanPortrait } from "./KanshanPortrait";
 
 const WHISPER_PROMPTS = [
   {
     text: "30岁在大厂天天熬夜，要不要裸辞去读博？",
     topicId: "bigtech-to-phd",
+    tag: "大厂 vs 读博",
   },
   {
     text: "在深圳攒不下首付，该不该回省会老家？",
     topicId: "tier1-vs-hometown",
+    tag: "一线 vs 老家",
   },
   {
     text: "应届生手握大厂offer和老家选调，怎么选？",
     topicId: "civil-service-vs-private",
+    tag: "考公 vs 私企",
   },
 ];
 
 interface OpeningSpreadProps {
   topics: TopicSummary[];
   selectedTopicId: string;
+  gender: ProtagonistGender;
+  onSelectGender: (gender: ProtagonistGender) => void;
   onSelectTopic: (topicId: string) => void;
   onStartJourney: (dilemmaText: string, preferredTopicId?: string) => void;
   isStarting: boolean;
@@ -34,6 +44,8 @@ interface OpeningSpreadProps {
 export const OpeningSpread: React.FC<OpeningSpreadProps> = ({
   topics,
   selectedTopicId,
+  gender,
+  onSelectGender,
   onSelectTopic,
   onStartJourney,
   isStarting,
@@ -45,10 +57,21 @@ export const OpeningSpread: React.FC<OpeningSpreadProps> = ({
 }) => {
   const [lineInput, setLineInput] = useState("");
   const [colophonOpen, setColophonOpen] = useState(false);
+  const [splitPct, setSplitPct] = useState(50);
+  const [dragging, setDragging] = useState(false);
+  const stageRef = useRef<HTMLDivElement | null>(null);
 
   const playableTopics = topics.filter((t) => t.playable !== false && t.tier !== "showcase");
   const activeTopic =
     playableTopics.find((t) => t.id === selectedTopicId) ?? playableTopics[0];
+
+  const updateSplitFromClientX = (clientX: number) => {
+    const el = stageRef.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    const raw = ((clientX - rect.left) / rect.width) * 100;
+    setSplitPct(Math.max(16, Math.min(84, raw)));
+  };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -60,76 +83,287 @@ export const OpeningSpread: React.FC<OpeningSpreadProps> = ({
     onStartJourney(effective, trimmed ? undefined : activeTopic?.id);
   };
 
+  const heroSrc = `./${resolveHeroSplitImage(gender)}`;
+  const stayPreviewSrc = `./${resolveV6SceneImage("night-desk", gender)}`;
+  const goPreviewSrc = `./${resolveV6SceneImage("lab-lamp", gender)}`;
+  const showInteractiveDual = Math.abs(splitPct - 50) > 4;
+
   return (
     <div
       className="ink-bloom-enter"
       data-testid="zero-chrome-cover"
       style={{
-        minHeight: "calc(100vh - 64px)",
+        minHeight: "calc(100vh - 56px)",
         display: "flex",
         flexDirection: "column",
         alignItems: "center",
         justifyContent: "center",
         position: "relative",
-        padding: "16px 16px 48px",
+        gap: 18,
+        padding: "8px 0 42px",
       }}
     >
-      {/* Centered Single Cotton-Paper Title Page (Florence / Paper minimalist layout) */}
+      {/* Top Quiet Masthead + Protagonist Gender Seal Selector */}
       <div
         style={{
           width: "100%",
-          maxWidth: 660,
+          maxWidth: 1020,
           display: "flex",
-          flexDirection: "column",
           alignItems: "center",
-          textAlign: "center",
+          justifyContent: "space-between",
+          gap: 12,
+          flexWrap: "wrap",
         }}
       >
-        <div
-          style={{
-            fontFamily: "var(--font-serif)",
-            fontSize: 13,
-            letterSpacing: 4,
-            color: "#968676",
-            marginBottom: 6,
-          }}
-        >
-          如果当初 · 知乎平行人生
+        <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+          <span className="brand-seal">平行</span>
+          <div>
+            <div
+              style={{
+                fontFamily: "var(--font-serif)",
+                fontSize: 16,
+                fontWeight: 700,
+                color: "#3B3128",
+                letterSpacing: 1.5,
+              }}
+            >
+              如果当初 · 知乎平行人生
+            </div>
+            <div style={{ fontSize: 12, color: "#8E7E6E" }}>
+              拖动画面中央的命运分割线，窥见两条同时活着的人生
+            </div>
+          </div>
         </div>
 
-        {/* Borderless Live-Sketching Human Protagonist Vignette */}
-        <div style={{ width: "100%", maxWidth: 520, margin: "4px auto 14px" }}>
-          <AliveSketchScene sceneTag="night-desk" borderless height={275} />
+        {/* Gender Selector (他 / 她) */}
+        <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+          <span style={{ fontSize: 12.5, color: "#7C6D5F", fontFamily: "var(--font-serif)" }}>
+            主角视角
+          </span>
+          <div className="v6-gender-pill" data-testid="gender-selector">
+            <button
+              type="button"
+              data-testid="gender-btn-she"
+              className={`v6-gender-btn ${gender === "she" ? "is-active" : ""}`}
+              onClick={() => onSelectGender("she")}
+            >
+              她 · 绘本女主
+            </button>
+            <button
+              type="button"
+              data-testid="gender-btn-he"
+              className={`v6-gender-btn ${gender === "he" ? "is-active" : ""}`}
+              onClick={() => onSelectGender("he")}
+            >
+              他 · 绘本男主
+            </button>
+          </div>
         </div>
+      </div>
 
-        {/* Single Ruled Pencil-Baseline Prompt */}
-        <form
-          onSubmit={handleSubmit}
-          style={{ width: "100%", maxWidth: 620, marginTop: 4 }}
-        >
-          <label
-            htmlFor="opening-line-input"
+      {/* Cinema-Grade Interactive Cold-Warm Split-Screen Watercolor Canvas */}
+      <div
+        ref={stageRef}
+        className="v6-split-stage"
+        style={{
+          maxWidth: 1020,
+          height: "clamp(320px, 49vh, 470px)",
+          cursor: dragging ? "ew-resize" : "default",
+        }}
+        onPointerMove={(e) => {
+          if (dragging) updateSplitFromClientX(e.clientX);
+        }}
+        onPointerUp={() => setDragging(false)}
+        onPointerLeave={() => setDragging(false)}
+      >
+        {/* Base Layer: Warm Go World (or centered hero painting when divider is near 50%) */}
+        <div className="v6-split-layer">
+          <img
+            src={showInteractiveDual ? goPreviewSrc : heroSrc}
+            alt="暖金出发世界"
+            className="v6-split-img flow-media-kenburns"
             style={{
-              display: "block",
-              fontFamily: "var(--font-serif)",
-              fontSize: 22,
-              fontWeight: 600,
-              color: "#3B3128",
-              letterSpacing: 0.5,
-              marginBottom: 18,
+              filter: splitPct > 65 ? "brightness(0.84) saturate(0.88)" : "brightness(1)",
+            }}
+          />
+        </div>
+
+        {/* Clipped Left Layer: Cool Stay World revealed by draggable Fate Divider */}
+        {showInteractiveDual && (
+          <div
+            className="v6-split-layer"
+            style={{
+              clipPath: `inset(0 ${(100 - splitPct).toFixed(2)}% 0 0)`,
+              zIndex: 2,
             }}
           >
-            写下你此刻最想写的一句话
-          </label>
+            <img
+              src={stayPreviewSrc}
+              alt="冷蓝留守世界"
+              className="v6-split-img flow-media-kenburns"
+              style={{
+                filter: splitPct < 35 ? "brightness(0.82)" : "brightness(1)",
+              }}
+            />
+          </div>
+        )}
+
+        {/* Ambient Rain Streaks on Cool Left Side */}
+        <div
+          style={{
+            position: "absolute",
+            inset: 0,
+            clipPath: `inset(0 ${(100 - splitPct).toFixed(2)}% 0 0)`,
+            pointerEvents: "none",
+            zIndex: 3,
+          }}
+        >
+          {[10, 22, 35, 44].map((leftPct, i) => (
+            <span
+              key={leftPct}
+              className="ambient-rain"
+              style={{
+                left: `${leftPct}%`,
+                top: `${(i * 17) % 35}%`,
+                animationDelay: `${i * 0.45}s`,
+              }}
+            />
+          ))}
+        </div>
+
+        {/* Ambient Golden Ginkgo Petals on Warm Right Side */}
+        <div
+          style={{
+            position: "absolute",
+            inset: 0,
+            clipPath: `inset(0 0 0 ${splitPct.toFixed(2)}%)`,
+            pointerEvents: "none",
+            zIndex: 3,
+          }}
+        >
+          {[58, 70, 82, 91].map((leftPct, i) => (
+            <span
+              key={leftPct}
+              className="ambient-petal"
+              style={{
+                left: `${leftPct}%`,
+                top: `${8 + i * 11}%`,
+                width: 10,
+                height: 8,
+                background: "rgba(235, 184, 78, 0.78)",
+                animationDelay: `${i * 1.2}s`,
+              }}
+            />
+          ))}
+        </div>
+
+        {/* Soft gradient vignette */}
+        <div
+          style={{
+            position: "absolute",
+            inset: 0,
+            zIndex: 3,
+            pointerEvents: "none",
+            background:
+              "linear-gradient(180deg, rgba(24,22,20,0.16) 0%, rgba(24,22,20,0) 35%, rgba(24,22,20,0.42) 100%)",
+          }}
+        />
+
+        {/* World Labels */}
+        <div className="v6-world-badge is-stay">
+          🌧 留守世界 · 现实与确定性
+        </div>
+        <div className="v6-world-badge is-go">
+          🍂 出发世界 · 远方与未知筹码
+        </div>
+
+        {/* Draggable Fate Divider */}
+        <div
+          className="v6-fate-divider"
+          style={{ left: `${splitPct}%` }}
+          onPointerDown={(e) => {
+            e.currentTarget.setPointerCapture(e.pointerId);
+            setDragging(true);
+            updateSplitFromClientX(e.clientX);
+          }}
+        >
+          <div
+            className={`v6-fate-handle ${dragging ? "is-dragging" : ""}`}
+            title="左右拖动，窥见两个平行世界"
+          >
+            ⇄
+          </div>
+        </div>
+
+        {/* Bottom Caption Strip inside the Canvas */}
+        <div
+          style={{
+            position: "absolute",
+            left: 20,
+            right: 20,
+            bottom: 16,
+            zIndex: 5,
+            display: "flex",
+            alignItems: "flex-end",
+            justifyContent: "space-between",
+            gap: 12,
+            pointerEvents: "none",
+          }}
+        >
+          <div
+            style={{
+              fontFamily: "var(--font-serif)",
+              color: "#FFFDF8",
+              textShadow: "0 2px 12px rgba(20, 16, 12, 0.65)",
+            }}
+          >
+            <div style={{ fontSize: 12, opacity: 0.85, letterSpacing: 1.8 }}>
+              BASED ON REAL ZHIHU STORIES · 100% 逐字真话校验
+            </div>
+            <div style={{ fontSize: 22, fontWeight: 700, marginTop: 3 }}>
+              如果当初选了另一边，此刻的{gender === "he" ? "他" : "她"}过得好吗？
+            </div>
+          </div>
 
           <div
             style={{
               display: "flex",
               alignItems: "center",
+              gap: 8,
+              background: "rgba(255, 253, 248, 0.9)",
+              padding: "6px 12px 6px 8px",
+              borderRadius: 999,
+              boxShadow: "0 6px 18px rgba(24, 18, 12, 0.25)",
+            }}
+          >
+            <KanshanPortrait mood="sip-tea" size={32} />
+            <span style={{ fontSize: 12, color: "#3B3128", fontFamily: "var(--font-serif)" }}>
+              高赞在晒翻盘，沉默大多数在算账本
+            </span>
+          </div>
+        </div>
+      </div>
+
+      {/* Warm Cotton-Paper Prompt Card anchored right below the cinema stage */}
+      <div
+        style={{
+          width: "100%",
+          maxWidth: 1020,
+          background: "rgba(255, 253, 248, 0.94)",
+          border: "1px solid var(--paper-border)",
+          borderRadius: 20,
+          padding: "20px 24px",
+          boxShadow: "0 14px 36px rgba(59, 49, 40, 0.08)",
+        }}
+      >
+        <form onSubmit={handleSubmit}>
+          <div
+            style={{
+              display: "flex",
+              alignItems: "center",
               gap: 12,
-              borderBottom: "1.5px solid #BCAE99",
-              padding: "6px 4px 10px",
-              transition: "border-color 0.25s ease",
+              borderBottom: "1.5px solid #C8B9A3",
+              paddingBottom: 10,
             }}
           >
             <input
@@ -138,7 +372,7 @@ export const OpeningSpread: React.FC<OpeningSpreadProps> = ({
               type="text"
               value={lineInput}
               onChange={(e) => setLineInput(e.target.value)}
-              placeholder="一句犹豫、一声叹息，或一个还没敢做的决定…"
+              placeholder="写下你此刻放不下的人生岔路口（例如：30岁大厂裸辞读博值吗？留深圳还是回老家？）"
               disabled={isStarting}
               style={{
                 flex: 1,
@@ -147,7 +381,7 @@ export const OpeningSpread: React.FC<OpeningSpreadProps> = ({
                 background: "transparent",
                 outline: "none",
                 fontFamily: "var(--font-serif)",
-                fontSize: 15.5,
+                fontSize: 16,
                 color: "#3B3128",
                 padding: "4px 2px",
               }}
@@ -157,117 +391,68 @@ export const OpeningSpread: React.FC<OpeningSpreadProps> = ({
               type="submit"
               data-testid="start-story-btn"
               disabled={isStarting}
-              style={{
-                appearance: "none",
-                border: "none",
-                background: lineInput.trim() ? "#3B3128" : "rgba(59, 49, 40, 0.86)",
-                color: "#FAF6EE",
-                fontFamily: "var(--font-serif)",
-                fontSize: 14.5,
-                fontWeight: 600,
-                padding: "8px 18px",
-                borderRadius: 999,
-                cursor: isStarting ? "wait" : "pointer",
-                flexShrink: 0,
-                transition: "transform 0.18s ease, opacity 0.18s ease",
-              }}
+              className="v6-stamp-cta"
+              style={{ flexShrink: 0, padding: "10px 22px" }}
             >
-              {isStarting ? "研墨中…" : "翻开 →"}
+              {isStarting ? "调取真答档案…" : "拉开命运分割线 →"}
             </button>
           </div>
         </form>
 
-        {/* 3 Quiet Borderless Margin Whispers */}
+        {/* Quick Whisper Prompts */}
         <div
           style={{
-            marginTop: 22,
+            marginTop: 14,
             display: "flex",
-            flexDirection: "column",
             alignItems: "center",
-            gap: 8,
+            justifyContent: "space-between",
+            gap: 10,
+            flexWrap: "wrap",
           }}
         >
-          {WHISPER_PROMPTS.map((item, idx) => (
+          <div style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center" }}>
+            <span style={{ fontSize: 12, color: "#968676" }}>或者直接试玩：</span>
+            {WHISPER_PROMPTS.map((item, idx) => (
+              <button
+                key={idx}
+                type="button"
+                data-testid={`sample-chip-${idx}`}
+                disabled={isStarting}
+                onClick={() => {
+                  setLineInput(item.text);
+                  onSelectTopic(item.topicId);
+                  onStartJourney(item.text, item.topicId);
+                }}
+                className="ghost-pill-btn"
+                style={{ fontSize: 12.5, padding: "5px 12px" }}
+              >
+                <strong style={{ color: "#3B3128", marginRight: 5 }}>{item.tag}</strong>
+                <span style={{ color: "#7C6D5F" }}>“{item.text.slice(0, 14)}…”</span>
+              </button>
+            ))}
+          </div>
+
+          <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
             <button
-              key={idx}
               type="button"
-              data-testid={`sample-chip-${idx}`}
-              disabled={isStarting}
-              onClick={() => {
-                setLineInput(item.text);
-                onSelectTopic(item.topicId);
-                onStartJourney(item.text, item.topicId);
-              }}
-              style={{
-                appearance: "none",
-                border: "none",
-                background: "transparent",
-                padding: "3px 8px",
-                fontFamily: "var(--font-serif)",
-                fontSize: 13.5,
-                color: "#857566",
-                cursor: "pointer",
-                transition: "color 0.18s ease, transform 0.18s ease",
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.color = "#3B3128";
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.color = "#857566";
-              }}
+              onClick={onToggleSound}
+              data-testid="sound-mute-toggle"
+              className="ghost-pill-btn"
+              style={{ fontSize: 12, padding: "4px 10px" }}
             >
-              “{item.text}”
+              {soundMuted ? "🔇 静音" : "🔔 声场开启"}
             </button>
-          ))}
+            <button
+              type="button"
+              onClick={() => setColophonOpen((v) => !v)}
+              data-testid="scorecard-drawer-toggle"
+              className="ghost-pill-btn"
+              style={{ fontSize: 12, padding: "4px 10px" }}
+            >
+              创作手记 · ⓘ
+            </button>
+          </div>
         </div>
-      </div>
-
-      {/* Subtle Colophon Corner Link (keeps cover 100% clean while preserving judge controls) */}
-      <div
-        style={{
-          position: "fixed",
-          right: 22,
-          bottom: 18,
-          zIndex: 20,
-          display: "flex",
-          alignItems: "center",
-          gap: 12,
-        }}
-      >
-        <button
-          type="button"
-          onClick={onToggleSound}
-          data-testid="sound-mute-toggle"
-          style={{
-            appearance: "none",
-            border: "none",
-            background: "transparent",
-            fontSize: 12,
-            color: "#968676",
-            opacity: 0.65,
-            cursor: "pointer",
-          }}
-        >
-          {soundMuted ? "🔇 静音" : "🔔 轻音"}
-        </button>
-
-        <button
-          type="button"
-          onClick={() => setColophonOpen((v) => !v)}
-          data-testid="scorecard-drawer-toggle"
-          style={{
-            appearance: "none",
-            border: "none",
-            background: "transparent",
-            fontFamily: "var(--font-serif)",
-            fontSize: 12.5,
-            color: "#8E7E6E",
-            opacity: 0.68,
-            cursor: "pointer",
-          }}
-        >
-          创作手记 · ⓘ
-        </button>
       </div>
 
       {/* Colophon Modal: Topic Selector + G0-G3 Scorecard + Character IP Switch + OAuth */}
@@ -316,10 +501,9 @@ export const OpeningSpread: React.FC<OpeningSpreadProps> = ({
             </div>
 
             <p style={{ fontSize: 13, lineHeight: 1.65, color: "#6D5E50", marginTop: 0 }}>
-              每一册绘本的引用均来自知乎公开真实回答，经 100% 原文子串校验与独立裁判防幻觉核验。你可以直接在扉页写下任意一句话，也可以从下方直接翻阅指定议题包：
+              每一幕的知乎亲历原话均来自真实公开回答，经 100% 原文子串门禁与独立裁判核验。可直接翻阅指定议题：
             </p>
 
-            {/* Direct Topic Switcher */}
             <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 16 }}>
               {playableTopics.map((t) => {
                 const active = t.id === activeTopic?.id;
@@ -348,7 +532,6 @@ export const OpeningSpread: React.FC<OpeningSpreadProps> = ({
               })}
             </div>
 
-            {/* G0-G3 Scorecard Ledger */}
             <div
               style={{
                 padding: "12px 14px",
@@ -412,7 +595,6 @@ export const OpeningSpread: React.FC<OpeningSpreadProps> = ({
               })}
             </div>
 
-            {/* Portability & Auth Footer */}
             <div
               style={{
                 display: "flex",

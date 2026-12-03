@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { OpeningSpread } from "./components/OpeningSpread";
 import { ScrapbookEnding } from "./components/ScrapbookEnding";
 import { StorySpread } from "./components/StorySpread";
+import { SurvivorBetCard } from "./components/SurvivorBetCard";
 import { getActiveCharacter } from "./config/character";
 import { FALLBACK_PACKS, FALLBACK_TOPICS_LIST } from "./data/fallbackPacks";
 import {
@@ -16,6 +17,7 @@ import {
   ensureArtInventory,
   resolvePaperTextureFile,
   toCanonicalSceneTag,
+  type ProtagonistGender,
 } from "./lib/artRegistry";
 import { isSoundMuted, setSoundMuted } from "./lib/soundEngine";
 import {
@@ -39,7 +41,7 @@ import type {
 import { VideoStudioCore, VideoStudioModal } from "./video/VideoStudioModal";
 import { decodeReplayHash } from "./video/shareCodec";
 
-type ActPhase = "opening" | "story" | "ending" | "replay-theater";
+type ActPhase = "opening" | "bet" | "story" | "ending" | "replay-theater";
 
 function clampStamp(n: number): number {
   return Math.max(8, Math.min(98, Math.round(n)));
@@ -110,6 +112,13 @@ export const App: React.FC = () => {
   );
 
   const [useAltCharacter, setUseAltCharacter] = useState(false);
+  const [gender, setGender] = useState<ProtagonistGender>("she");
+  const [initialStampsSnapshot, setInitialStampsSnapshot] = useState<StampValues>({
+    savings: 68,
+    passion: 66,
+    timeline: 62,
+    fallback: 65,
+  });
   const character = useMemo(
     () => getActiveCharacter(useAltCharacter),
     [useAltCharacter],
@@ -246,12 +255,13 @@ export const App: React.FC = () => {
         setPersona(dilemmaRes.persona);
 
         setPageIndex(0);
+        setInitialStampsSnapshot(initStamps);
         setStamps(initStamps);
         setLastDelta(null);
         setPulseTick(0);
         setHistory([]);
         setFlippedEventIds([]);
-        setAct("story");
+        setAct("bet");
       } finally {
         setIsStarting(false);
       }
@@ -262,6 +272,32 @@ export const App: React.FC = () => {
   const handleRecordFlip = useCallback((ids: string[]) => {
     setFlippedEventIds((prev) => Array.from(new Set([...prev, ...ids])));
   }, []);
+
+  const handleRewindToPage = useCallback(
+    (targetIdx: number) => {
+      const trimmed = history.slice(0, targetIdx);
+      let rebuilt = { ...initialStampsSnapshot };
+      for (const h of trimmed) {
+        const pg = storyGraph.pages[h.pageIndex];
+        const ch = pg?.choices.find((c) => c.id === h.choiceId);
+        if (ch) {
+          const d = scaleDeltaIfSmall(ch.stampDelta);
+          rebuilt = {
+            savings: clampStamp(rebuilt.savings + d.savings),
+            passion: clampStamp(rebuilt.passion + d.passion),
+            timeline: clampStamp(rebuilt.timeline + d.timeline),
+            fallback: clampStamp(rebuilt.fallback + d.fallback),
+          };
+        }
+      }
+      setHistory(trimmed);
+      setStamps(rebuilt);
+      setLastDelta(null);
+      setPageIndex(targetIdx);
+      setAct("story");
+    },
+    [history, initialStampsSnapshot, storyGraph.pages],
+  );
 
   const resolvedCurrentPage = useMemo(() => {
     const rawPage = storyGraph.pages[pageIndex];
@@ -467,6 +503,15 @@ export const App: React.FC = () => {
 
               <button
                 type="button"
+                onClick={() => setGender((g) => (g === "she" ? "he" : "she"))}
+                className="ghost-pill-btn"
+                data-testid="topbar-gender-toggle"
+              >
+                主角视角：{gender === "he" ? "他" : "她"}
+              </button>
+
+              <button
+                type="button"
                 onClick={handleToggleSound}
                 className="ghost-pill-btn"
                 data-testid="topbar-sound-toggle"
@@ -505,11 +550,13 @@ export const App: React.FC = () => {
           </div>
         )}
 
-        {/* Act 0: Zero-Chrome Minimalist Opening Spread */}
+        {/* Act 0: Cinema Cold-Warm Split-Screen Opening Cover */}
         {act === "opening" && (
           <OpeningSpread
             topics={topics}
             selectedTopicId={selectedTopicId}
+            gender={gender}
+            onSelectGender={setGender}
             onSelectTopic={setSelectedTopicId}
             onStartJourney={(text, prefId) => void handleStartJourney(text, prefId)}
             isStarting={isStarting}
@@ -521,12 +568,25 @@ export const App: React.FC = () => {
           />
         )}
 
-        {/* Act 1: 4-Page Live-Sketched Picture Book + 3-Pick-2 Stamp Sacrifice */}
+        {/* Act 0.5: Survivor Bias Bet Card */}
+        {act === "bet" && (
+          <SurvivorBetCard
+            pack={activePack}
+            userOpeningLine={userOpeningLine}
+            gender={gender}
+            onEnterStory={() => setAct("story")}
+            onBack={handleResetToCover}
+          />
+        )}
+
+        {/* Act 1: Cold-Warm Split-Screen + Fate Divider + Clash Voices + Reality Slice */}
         {act === "story" && resolvedCurrentPage && (
           <StorySpread
+            pack={activePack}
             topicTitle={activePack.topic.title}
             userOpeningLine={userOpeningLine}
             sourceNotice={sourceNotice}
+            gender={gender}
             page={resolvedCurrentPage}
             activeSceneTag={activePageSceneTag}
             totalPages={storyGraph.pages.length}
@@ -541,11 +601,12 @@ export const App: React.FC = () => {
           />
         )}
 
-        {/* Act 2: Open Double-Page `人生手账` (`ScrapbookEnding`) */}
+        {/* Act 2: Dual Parallel Phone Lockscreen + Scrapbook Ending + Timeline Rewind */}
         {act === "ending" && (
           <ScrapbookEnding
             pack={activePack}
             userOpeningLine={userOpeningLine}
+            gender={gender}
             ending={ending}
             parallelEcho={storyGraph.parallelEcho}
             stamps={stamps}
@@ -554,6 +615,7 @@ export const App: React.FC = () => {
             character={character}
             useAltCharacter={useAltCharacter}
             onOpenVideoStudio={() => setStudioOpen(true)}
+            onRewindToPage={handleRewindToPage}
             onRestart={handleResetToCover}
           />
         )}

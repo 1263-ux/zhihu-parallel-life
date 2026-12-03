@@ -341,29 +341,74 @@ export function getSceneStrokePackSync(sceneTag?: string): SceneStrokePack {
   return cachedInventory.strokePacks[canonical] ?? BUILTIN_STROKE_PACKS["night-desk"];
 }
 
+export type ProtagonistGender = "he" | "she";
+
+export function resolveHeroSplitImage(gender: ProtagonistGender = "she"): string {
+  return gender === "he" ? "art/v6/hero-split-he.jpg" : "art/v6/hero-split-she.jpg";
+}
+
 /**
- * Resolves the line-free wet watercolor wash image for `<AliveSketchScene />`,
- * preferring `<canonicalTag>.wash.jpg` and gracefully falling back to legacy `.jpg`.
+ * Resolves cinema-grade v6 hand-painted watercolor artwork (gender-aware where applicable).
  */
-export function resolveSceneWashFile(sceneTag?: string): string {
+export function resolveV6SceneImage(
+  sceneTag?: string,
+  gender: ProtagonistGender = "she",
+): string {
+  const raw = (sceneTag || "").toLowerCase();
+  if (raw === "hero-split" || raw === "cover-ginkgo") {
+    return resolveHeroSplitImage(gender);
+  }
+  if (raw === "hometown-evening") {
+    return "art/v6/hometown-evening.jpg";
+  }
   const canonical = toCanonicalSceneTag(sceneTag);
-  const washCandidate = `${canonical}.wash.jpg`;
-  if (cachedInventory.artFiles.has(washCandidate)) {
-    return `art/${washCandidate}`;
+  switch (canonical) {
+    case "night-desk":
+      return gender === "he"
+        ? "art/v6/stay-office-rain-he.jpg"
+        : "art/v6/stay-office-rain-she.jpg";
+    case "lab-lamp":
+      return gender === "he"
+        ? "art/v6/go-campus-dusk-he.jpg"
+        : "art/v6/go-campus-dusk-she.jpg";
+    case "pack-box":
+      return "art/v6/pack-box.jpg";
+    case "rain-convenience":
+      return "art/v6/rain-convenience.jpg";
+    case "train-sunset":
+      return "art/v6/train-sunset.jpg";
+    case "morning-window":
+      return "art/v6/ending-morning-desk.jpg";
+    default:
+      return gender === "he"
+        ? "art/v6/stay-office-rain-he.jpg"
+        : "art/v6/stay-office-rain-she.jpg";
   }
-  const washPng = `${canonical}.wash.png`;
-  if (cachedInventory.artFiles.has(washPng)) {
-    return `art/${washPng}`;
+}
+
+export function getKanshanWatercolorSpritePosition(mood?: RoastMood): string {
+  switch (mood) {
+    case "eye-roll":
+      return "100% 0%";
+    case "sigh":
+      return "0% 100%";
+    case "soften":
+      return "100% 100%";
+    case "sip-tea":
+    default:
+      return "0% 0%";
   }
-  const directJpg = `${canonical}.jpg`;
-  if (cachedInventory.artFiles.has(directJpg)) {
-    return `art/${directJpg}`;
-  }
-  const legacy = V5_TO_LEGACY_FALLBACK_JPG[canonical] || "cover-ginkgo.jpg";
-  if (cachedInventory.artFiles.has(legacy)) {
-    return `art/${legacy}`;
-  }
-  return "art/cover-ginkgo.jpg";
+}
+
+/**
+ * Resolves the watercolor illustration image for `<AliveSketchScene />` & Remotion video,
+ * preferring v6 cinema-grade watercolor paintings.
+ */
+export function resolveSceneWashFile(
+  sceneTag?: string,
+  gender: ProtagonistGender = "she",
+): string {
+  return resolveV6SceneImage(sceneTag, gender);
 }
 
 export function resolveSceneRasterFile(sceneTag?: string): string {

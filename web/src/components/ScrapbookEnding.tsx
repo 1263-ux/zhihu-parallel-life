@@ -1,7 +1,7 @@
 import React, { useMemo, useState } from "react";
 import type { CompanionCharacterConfig } from "../config/character";
 import { askMentorVoices } from "../lib/api";
-import { resolveKanshanMoodSticker } from "../lib/artRegistry";
+import { resolveV6SceneImage, type ProtagonistGender } from "../lib/artRegistry";
 import { playPageFlipSound } from "../lib/soundEngine";
 import { ensureEventAuthorDisplay } from "../lib/v5Enricher";
 import type {
@@ -14,6 +14,7 @@ import type {
   TopicPack,
 } from "../types/domain";
 import { AliveSketchRenderer } from "./AliveSketchScene";
+import { KanshanPortrait } from "./KanshanPortrait";
 import { StampHeader } from "./StampHeader";
 
 const WASHI_COLORS = [
@@ -26,6 +27,7 @@ const WASHI_COLORS = [
 interface ScrapbookEndingProps {
   pack: TopicPack;
   userOpeningLine: string;
+  gender: ProtagonistGender;
   ending: StoryEnding;
   parallelEcho?: ParallelEcho;
   stamps: StampValues;
@@ -34,12 +36,14 @@ interface ScrapbookEndingProps {
   character: CompanionCharacterConfig;
   useAltCharacter: boolean;
   onOpenVideoStudio: () => void;
+  onRewindToPage?: (pageIndex: number) => void;
   onRestart: () => void;
 }
 
 export const ScrapbookEnding: React.FC<ScrapbookEndingProps> = ({
   pack,
   userOpeningLine,
+  gender,
   ending,
   parallelEcho,
   stamps,
@@ -48,6 +52,7 @@ export const ScrapbookEnding: React.FC<ScrapbookEndingProps> = ({
   character,
   useAltCharacter,
   onOpenVideoStudio,
+  onRewindToPage,
   onRestart,
 }) => {
   const [flippedMap, setFlippedMap] = useState<Record<number, boolean>>({});
@@ -65,7 +70,20 @@ export const ScrapbookEnding: React.FC<ScrapbookEndingProps> = ({
     setFlippedMap((prev) => ({ ...prev, [idx]: !prev[idx] }));
   };
 
-  const softenSticker = resolveKanshanMoodSticker("soften", useAltCharacter);
+  const yourPhoneBg = `./${resolveV6SceneImage(
+    ending.stance === "stay" ? "night-desk" : "lab-lamp",
+    gender,
+  )}`;
+  const altPhoneBg = `./${resolveV6SceneImage(
+    ending.stance === "stay" ? "lab-lamp" : "night-desk",
+    gender,
+  )}`;
+  const altEvent =
+    ending.stance === "stay"
+      ? parallelEcho?.goEvent || pack.events.find((e) => e.stance === "go")
+      : parallelEcho?.stayEvent || pack.events.find((e) => e.stance === "stay");
+  const yourEvent =
+    ending.citedEvents[0] || history[history.length - 1]?.primaryEvent || pack.events[0];
 
   const displaySpectrumPoints = useMemo(() => {
     const pts = pack.spectrum.points;
@@ -158,6 +176,151 @@ export const ScrapbookEnding: React.FC<ScrapbookEndingProps> = ({
         </div>
       </div>
 
+      {/* v6 Showstopper: 3 Years Later Dual Parallel Phone Lockscreen Comparison + Timeline Rewind */}
+      <div
+        style={{
+          background: "rgba(255, 253, 248, 0.94)",
+          border: "1px solid var(--paper-border)",
+          borderRadius: 22,
+          padding: "22px 24px",
+          boxShadow: "0 14px 36px rgba(59, 49, 40, 0.08)",
+          display: "flex",
+          flexDirection: "column",
+          gap: 18,
+        }}
+      >
+        <div
+          style={{
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+            flexWrap: "wrap",
+            gap: 10,
+          }}
+        >
+          <div>
+            <div style={{ fontSize: 11.5, letterSpacing: 2, color: "#9C6514", fontWeight: 700 }}>
+              3 YEARS LATER · 同一天深夜的手机锁屏对照
+            </div>
+            <h2
+              style={{
+                margin: "4px 0 0",
+                fontFamily: "var(--font-serif)",
+                fontSize: 20,
+                color: "#3B3128",
+              }}
+            >
+              你走完的人生 vs 平行宇宙里选了另一边的{gender === "he" ? "他" : "她"}
+            </h2>
+          </div>
+
+          {onRewindToPage && history.length > 0 && (
+            <div style={{ display: "flex", alignItems: "center", gap: 6, flexWrap: "wrap" }}>
+              <span style={{ fontSize: 12, color: "#8E7E6E" }}>时光回溯改选：</span>
+              {history.map((h, idx) => (
+                <button
+                  key={h.pageIndex}
+                  type="button"
+                  onClick={() => onRewindToPage(idx)}
+                  className="ghost-pill-btn"
+                  style={{ fontSize: 12, padding: "4px 10px" }}
+                >
+                  ↺ 第{idx + 1}幕·{h.stage}
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+
+        <div className="v6-dual-phones">
+          <div
+            className="v6-phone-shell"
+            style={{
+              backgroundImage: `linear-gradient(180deg, rgba(20,24,30,0.45) 0%, rgba(20,24,30,0.72) 100%), url(${yourPhoneBg})`,
+              backgroundSize: "cover",
+              backgroundPosition: "center",
+            }}
+          >
+            <div style={{ textAlign: "center" }}>
+              <div style={{ fontSize: 11.5, letterSpacing: 1.4, opacity: 0.88 }}>
+                ✦ 你亲手走完的这一边
+              </div>
+              <div style={{ fontSize: 44, fontWeight: 300, letterSpacing: 2, marginTop: 4 }}>
+                23:42
+              </div>
+              <div style={{ fontSize: 12.5, opacity: 0.9 }}>第 3 年 · 秋分 · {ending.title}</div>
+            </div>
+
+            <div style={{ display: "flex", flexDirection: "column", gap: 9 }}>
+              <div className="v6-phone-notif">
+                <div style={{ fontSize: 11, color: "#7C6D5F", fontWeight: 700, marginBottom: 3 }}>
+                  📱 现实切片 · 刚刚
+                </div>
+                <div style={{ fontFamily: "var(--font-serif)", fontSize: 13, lineHeight: 1.55 }}>
+                  {ending.narrative.slice(0, 88)}
+                  {ending.narrative.length > 88 ? "…" : ""}
+                </div>
+              </div>
+              {yourEvent && (
+                <div className="v6-phone-notif">
+                  <div style={{ fontSize: 11, color: "#9C6514", fontWeight: 700, marginBottom: 3 }}>
+                    知乎同路人 · {ensureEventAuthorDisplay(yourEvent)}（{yourEvent.votes}赞）
+                  </div>
+                  <div style={{ fontFamily: "var(--font-serif)", fontSize: 12.5, lineHeight: 1.5 }}>
+                    “{yourEvent.quote.slice(0, 68)}
+                    {yourEvent.quote.length > 68 ? "…" : ""}”
+                  </div>
+                </div>
+              )}
+            </div>
+          </div>
+
+          <div
+            className="v6-phone-shell"
+            style={{
+              backgroundImage: `linear-gradient(180deg, rgba(38,28,18,0.42) 0%, rgba(24,20,16,0.74) 100%), url(${altPhoneBg})`,
+              backgroundSize: "cover",
+              backgroundPosition: "center",
+            }}
+          >
+            <div style={{ textAlign: "center" }}>
+              <div style={{ fontSize: 11.5, letterSpacing: 1.4, color: "#F4CE7C" }}>
+                ✦ 如果当初选了另一边 · 平行宇宙的你
+              </div>
+              <div style={{ fontSize: 44, fontWeight: 300, letterSpacing: 2, marginTop: 4 }}>
+                23:42
+              </div>
+              <div style={{ fontSize: 12.5, opacity: 0.9 }}>
+                第 3 年 · 同一场夜雨 · 另一条路
+              </div>
+            </div>
+
+            <div style={{ display: "flex", flexDirection: "column", gap: 9 }}>
+              <div className="v6-phone-notif">
+                <div style={{ fontSize: 11, color: "#4B697E", fontWeight: 700, marginBottom: 3 }}>
+                  🌙 平行回声 · 刚刚
+                </div>
+                <div style={{ fontFamily: "var(--font-serif)", fontSize: 13, lineHeight: 1.55 }}>
+                  {parallelEcho?.insight ||
+                    "那边的你也在深夜刷着知乎，偶尔会想：如果当年没做那个决定，现在会不会更轻松一点？"}
+                </div>
+              </div>
+              {altEvent && (
+                <div className="v6-phone-notif">
+                  <div style={{ fontSize: 11, color: "#4B697E", fontWeight: 700, marginBottom: 3 }}>
+                    知乎亲历原话 · {ensureEventAuthorDisplay(altEvent)}（{altEvent.votes}赞）
+                  </div>
+                  <div style={{ fontFamily: "var(--font-serif)", fontSize: 12.5, lineHeight: 1.5 }}>
+                    “{altEvent.quote.slice(0, 68)}
+                    {altEvent.quote.length > 68 ? "…" : ""}”
+                  </div>
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      </div>
+
       {/* Double-Page Open Journal (`人生手账`) */}
       <div className="book-spread">
         {/* Left Journal Page: 4 Washi-Taped 3D Polaroid Cards */}
@@ -235,6 +398,7 @@ export const ScrapbookEnding: React.FC<ScrapbookEndingProps> = ({
                       <div style={{ borderRadius: 10, overflow: "hidden", marginBottom: 10 }}>
                         <AliveSketchRenderer
                           sceneTag={h.nextSceneTag || h.sceneTag}
+                          gender={gender}
                           timeSec={2.0}
                           height={132}
                         />
@@ -568,13 +732,12 @@ export const ScrapbookEnding: React.FC<ScrapbookEndingProps> = ({
                 alignItems: "flex-start",
               }}
             >
-              {softenSticker && (
-                <img
-                  src={`./${softenSticker}`}
-                  alt={character.name}
-                  style={{ width: 48, height: 48, objectFit: "contain", flexShrink: 0 }}
-                />
-              )}
+              <KanshanPortrait
+                mood="soften"
+                size={54}
+                useAltCharacter={useAltCharacter}
+                altLabel={character.name}
+              />
               <div>
                 <div
                   style={{
