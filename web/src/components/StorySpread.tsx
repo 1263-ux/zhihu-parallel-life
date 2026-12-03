@@ -16,12 +16,19 @@ import type {
   VerifiedEvent,
 } from "../types/domain";
 import { KanshanPortrait } from "./KanshanPortrait";
-import { StampHeader } from "./StampHeader";
+import {
+  IconAlert,
+  IconLeaf,
+  IconQuoteHigh,
+  IconQuoteSilent,
+  IconRain,
+  IconSliceKind,
+  IconSplit,
+} from "./v7/LineIcons";
 
 interface DerivedSlice {
   kind: "wechat" | "email" | "sms-bill" | "medical";
   badge: string;
-  sender: string;
   timestamp: string;
   headline: string;
   body: string;
@@ -37,9 +44,8 @@ function deriveRealitySlice(
   if (isGo && stageIdx % 2 === 1) {
     return {
       kind: "email",
-      badge: "📧 平行来信 · 真实切片",
-      sender: "新世界收件箱",
-      timestamp: `${page.stage} · 凌晨 00:48`,
+      badge: "平行来信 · 现实切片",
+      timestamp: `${page.stage} · 00:48`,
       headline: choice.label,
       body:
         choice.consequence ||
@@ -50,8 +56,7 @@ function deriveRealitySlice(
   if (!isGo && stageIdx % 2 === 1) {
     return {
       kind: "sms-bill",
-      badge: "💳 现实账本 · 深夜提醒",
-      sender: "手机通知 · 现实侧",
+      badge: "现实账本 · 深夜提醒",
       timestamp: `${page.stage} · 23:19`,
       headline: choice.label,
       body:
@@ -63,8 +68,7 @@ function deriveRealitySlice(
   if (choice.stampDelta.passion < 0 || choice.stampDelta.savings < 0) {
     return {
       kind: "medical",
-      badge: "🧾 深夜备忘录 · 现实回响",
-      sender: "备忘录 · 置顶",
+      badge: "深夜备忘 · 现实回响",
       timestamp: `${page.stage} · 01:35`,
       headline: choice.label,
       body:
@@ -75,14 +79,13 @@ function deriveRealitySlice(
   }
   return {
     kind: "wechat",
-    badge: "💬 微信消息 · 同路人回声",
-    sender: "老朋友",
+    badge: "同路人回声 · 手机通知",
     timestamp: `${page.stage} · 21:06`,
     headline: choice.label,
     body:
       choice.consequence ||
       linkedEvent?.quote ||
-      "“最近还好吗？看你朋友圈发得越来越少了，有空出来喝一杯。”",
+      "最近还好吗？看你朋友圈发得越来越少了，有空出来坐坐。",
   };
 }
 
@@ -103,24 +106,32 @@ interface StorySpreadProps {
   useAltCharacter: boolean;
   onChoose: (choice: StoryChoice) => void;
   onRecordFlip: (eventIds: string[]) => void;
+  onOpenParallelChat: () => void;
+  onOpenLedger: () => void;
+  onResetToCover: () => void;
 }
 
+/**
+ * Direction D (Makoto Shinkai Luminous Film) Full-Bleed 100vh Split-Screen Stage:
+ * Zero white SaaS cards, zero emojis, matte-black cinema letterbox bars, draggable golden light rift,
+ * floating smoked-glass dialogue, real Zhihu High-Vote vs Silent-Majority clash, & Direction C reality slice.
+ */
 export const StorySpread: React.FC<StorySpreadProps> = ({
   pack,
   topicTitle,
   userOpeningLine,
-  sourceNotice,
   gender,
   page,
   activeSceneTag,
   totalPages,
   stamps,
-  lastDelta,
-  pulseTick,
   character,
   useAltCharacter,
   onChoose,
   onRecordFlip,
+  onOpenParallelChat,
+  onOpenLedger,
+  onResetToCover,
 }) => {
   const [hoveredChoiceId, setHoveredChoiceId] = useState<string | null>(null);
   const [selectedChoice, setSelectedChoice] = useState<StoryChoice | null>(null);
@@ -146,8 +157,7 @@ export const StorySpread: React.FC<StorySpreadProps> = ({
   const staySceneSrc = useMemo(() => {
     const tag = stayChoice?.nextSceneTag || (page.pageIndex % 2 === 0 ? "night-desk" : "rain-convenience");
     const canon = toCanonicalSceneTag(tag);
-    const coolTag =
-      canon === "lab-lamp" || canon === "morning-window" ? "night-desk" : tag;
+    const coolTag = canon === "lab-lamp" || canon === "morning-window" ? "night-desk" : tag;
     return `./${resolveV6SceneImage(coolTag, gender)}`;
   }, [stayChoice, page.pageIndex, gender]);
 
@@ -159,8 +169,8 @@ export const StorySpread: React.FC<StorySpreadProps> = ({
         ? page.pageIndex === 0
           ? "lab-lamp"
           : page.pageIndex === 1
-            ? "pack-box"
-            : "train-sunset"
+            ? "train-sunset"
+            : "pack-box"
         : tag;
     return `./${resolveV6SceneImage(warmTag, gender)}`;
   }, [goChoice, activeSceneTag, page.pageIndex, gender]);
@@ -196,11 +206,11 @@ export const StorySpread: React.FC<StorySpreadProps> = ({
   }, [page.citedEvents, page.pageIndex, pack.events]);
 
   const crisisAlert = useMemo(() => {
-    const pairs: Array<{ key: keyof StampValues; label: string; val: number }> = [
-      { key: "savings", label: "现金底气", val: stamps.savings },
-      { key: "passion", label: "心力热爱", val: stamps.passion },
-      { key: "timeline", label: "时间窗口", val: stamps.timeline },
-      { key: "fallback", label: "退路弹性", val: stamps.fallback },
+    const pairs: Array<{ label: string; val: number }> = [
+      { label: "现金底气", val: stamps.savings },
+      { label: "心力热爱", val: stamps.passion },
+      { label: "时间窗口", val: stamps.timeline },
+      { label: "退路弹性", val: stamps.fallback },
     ];
     const lowest = pairs.sort((a, b) => a.val - b.val)[0];
     if (!lowest || lowest.val > 36) return null;
@@ -214,12 +224,6 @@ export const StorySpread: React.FC<StorySpreadProps> = ({
       author: lowVoteEv ? ensureEventAuthorDisplay(lowVoteEv) : "知乎亲历者",
     };
   }, [stamps, pack.events, clashVoices.silent]);
-
-  const hoveredChoice = useMemo(
-    () => page.choices.find((c) => c.id === hoveredChoiceId) ?? null,
-    [page.choices, hoveredChoiceId],
-  );
-  const previewDelta = (hoveredChoice ?? selectedChoice)?.stampDelta ?? null;
 
   const selectedLinkedEvent = useMemo(() => {
     if (!selectedChoice) return undefined;
@@ -279,559 +283,528 @@ export const StorySpread: React.FC<StorySpreadProps> = ({
 
   const ghostLine =
     activeSide === "stay"
-      ? `平行宇宙里选择出发的${gender === "he" ? "他" : "她"}：${goChoice?.subtext || goChoice?.label || "正背着行李走进新世界的黄昏"}`
-      : `平行宇宙里选择留守的${gender === "he" ? "他" : "她"}：${stayChoice?.subtext || stayChoice?.label || "正坐在雨夜工位盯着未保存的文档"}`;
+      ? `平行宇宙里选择出发的${gender === "he" ? "他" : "她"}：${goChoice?.subtext || goChoice?.label || "正迎着黄昏走向另一座城"}`
+      : `平行宇宙里选择留守的${gender === "he" ? "他" : "她"}：${stayChoice?.subtext || stayChoice?.label || "正坐在雨夜玻璃窗前盯着未发出的消息"}`;
+
+  const stampItems = [
+    { label: "底气", val: stamps.savings, color: "#E8BE68" },
+    { label: "心力", val: stamps.passion, color: "#D9866F" },
+    { label: "时序", val: stamps.timeline, color: "#85AAC4" },
+    { label: "退路", val: stamps.fallback, color: "#8FB094" },
+  ];
 
   return (
     <div
-      className="ink-bloom-enter"
-      style={{ display: "flex", flexDirection: "column", gap: 16 }}
+      ref={stageRef}
+      className="cinema-stage-full ink-bloom-enter"
+      data-testid="v6-story-split-stage"
+      style={{ cursor: dragging ? "ew-resize" : "default" }}
+      onPointerMove={(e) => {
+        if (dragging) updateSplitFromClientX(e.clientX);
+      }}
+      onPointerUp={() => setDragging(false)}
+      onPointerLeave={() => setDragging(false)}
     >
-      <div
-        style={{
-          background: "rgba(255, 253, 248, 0.9)",
-          border: "1px solid var(--paper-border)",
-          borderRadius: 18,
-          padding: "12px 18px",
-          display: "flex",
-          flexDirection: "column",
-          gap: 10,
-        }}
-      >
-        <div
+      {/* Full-Bleed Right Warm World (Go) */}
+      <div className="v6-split-layer" style={{ zIndex: 0 }}>
+        <img
+          src={goSceneSrc}
+          alt="出发世界"
+          className="cinema-bg-img flow-media-kenburns"
           style={{
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "space-between",
-            gap: 10,
-            flexWrap: "wrap",
+            filter: activeSide === "stay" ? "brightness(0.55) saturate(0.75)" : "brightness(0.95)",
           }}
-        >
-          <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
-            <span
-              style={{
-                fontFamily: "var(--font-serif)",
-                fontWeight: 700,
-                fontSize: 15.5,
-                color: "#3B3128",
-              }}
-            >
-              《{topicTitle}》
-            </span>
-            <span
-              style={{
-                fontSize: 12.5,
-                padding: "2px 10px",
-                borderRadius: 999,
-                background: "#F5EFE2",
-                color: "#7C5B2B",
-                fontFamily: "var(--font-serif)",
-                fontWeight: 600,
-              }}
-            >
-              第 {page.pageIndex + 1} / {totalPages} 幕 · {page.stage}
-            </span>
-            {userOpeningLine && (
-              <span style={{ fontSize: 12.5, color: "#8E7E6E", fontFamily: "var(--font-serif)" }}>
-                “{userOpeningLine.slice(0, 28)}
-                {userOpeningLine.length > 28 ? "…" : ""}”
-              </span>
-            )}
-          </div>
-          {sourceNotice && (
-            <span style={{ fontSize: 11.5, color: "#6D5E50" }}>{sourceNotice}</span>
-          )}
-        </div>
-
-        <StampHeader
-          stamps={stamps}
-          lastDelta={lastDelta}
-          previewDelta={previewDelta}
-          pulseTick={pulseTick}
         />
       </div>
 
-      {crisisAlert && (
-        <div
-          className="ink-bloom-enter"
-          style={{
-            padding: "11px 16px",
-            borderRadius: 14,
-            background: "linear-gradient(135deg, #FDF2EE 0%, #FBE6DF 100%)",
-            border: "1.5px solid #D9866F",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "space-between",
-            gap: 12,
-            flexWrap: "wrap",
-          }}
-        >
-          <div style={{ fontSize: 13, color: "#7A2F1F", fontFamily: "var(--font-serif)" }}>
-            <strong>⚠ 现实临界预警 · {crisisAlert.label}仅剩 {crisisAlert.val}</strong>
-            {crisisAlert.quote && (
-              <span style={{ marginLeft: 8, color: "#5E3228" }}>
-                知乎过来人（{crisisAlert.author}）曾提醒：“{crisisAlert.quote.slice(0, 48)}…”
-              </span>
-            )}
-          </div>
-        </div>
-      )}
-
+      {/* Full-Bleed Left Cool World (Stay), clipped by Luminous Golden Light Rift */}
       <div
-        ref={stageRef}
-        className="v6-split-stage"
-        data-testid="v6-story-split-stage"
-        style={{ height: "clamp(280px, 42vh, 390px)", cursor: dragging ? "ew-resize" : "default" }}
-        onPointerMove={(e) => {
-          if (dragging) updateSplitFromClientX(e.clientX);
-        }}
-        onPointerUp={() => setDragging(false)}
-        onPointerLeave={() => setDragging(false)}
+        className="v6-split-layer"
+        style={{ clipPath: `inset(0 ${(100 - splitPct).toFixed(2)}% 0 0)`, zIndex: 1 }}
       >
-        <div className="v6-split-layer">
-          <img
-            src={goSceneSrc}
-            alt="出发世界"
-            className="v6-split-img flow-media-kenburns"
+        <img
+          src={staySceneSrc}
+          alt="留守世界"
+          className="cinema-bg-img flow-media-kenburns"
+          style={{
+            filter: activeSide === "go" ? "brightness(0.55) saturate(0.75)" : "brightness(0.95)",
+          }}
+        />
+      </div>
+
+      {/* Rain & Golden Particles */}
+      <div
+        style={{
+          position: "absolute",
+          inset: 0,
+          clipPath: `inset(0 ${(100 - splitPct).toFixed(2)}% 0 0)`,
+          pointerEvents: "none",
+          zIndex: 2,
+        }}
+      >
+        {[12, 26, 39].map((leftPct, i) => (
+          <span
+            key={leftPct}
+            className="ambient-rain"
+            style={{ left: `${leftPct}%`, top: `${i * 15}%`, animationDelay: `${i * 0.45}s` }}
+          />
+        ))}
+      </div>
+      <div
+        style={{
+          position: "absolute",
+          inset: 0,
+          clipPath: `inset(0 0 0 ${splitPct.toFixed(2)}%)`,
+          pointerEvents: "none",
+          zIndex: 2,
+        }}
+      >
+        {[60, 74, 87].map((leftPct, i) => (
+          <span
+            key={leftPct}
+            className="ambient-petal"
             style={{
-              filter:
-                activeSide === "stay"
-                  ? "brightness(0.68) saturate(0.75) blur(1px)"
-                  : "brightness(1.02)",
+              left: `${leftPct}%`,
+              top: `${12 + i * 11}%`,
+              width: 9,
+              height: 7,
+              background: "rgba(244, 198, 96, 0.8)",
+              animationDelay: `${i * 1.2}s`,
             }}
           />
-        </div>
+        ))}
+      </div>
 
-        <div
-          className="v6-split-layer"
-          style={{ clipPath: `inset(0 ${(100 - splitPct).toFixed(2)}% 0 0)`, zIndex: 2 }}
-        >
-          <img
-            src={staySceneSrc}
-            alt="留守世界"
-            className="v6-split-img flow-media-kenburns"
-            style={{
-              filter:
-                activeSide === "go"
-                  ? "brightness(0.68) saturate(0.75) blur(1px)"
-                  : "brightness(1.02)",
-            }}
-          />
-        </div>
+      {/* Cinematic Scrim */}
+      <div className="cinema-scrim-bottom" />
 
-        <div
-          style={{
-            position: "absolute",
-            inset: 0,
-            clipPath: `inset(0 ${(100 - splitPct).toFixed(2)}% 0 0)`,
-            pointerEvents: "none",
-            zIndex: 3,
-          }}
-        >
-          {[12, 26, 38].map((leftPct, i) => (
-            <span
-              key={leftPct}
-              className="ambient-rain"
-              style={{ left: `${leftPct}%`, top: `${i * 15}%`, animationDelay: `${i * 0.5}s` }}
-            />
-          ))}
-        </div>
-
-        <div
-          style={{
-            position: "absolute",
-            inset: 0,
-            clipPath: `inset(0 0 0 ${splitPct.toFixed(2)}%)`,
-            pointerEvents: "none",
-            zIndex: 3,
-          }}
-        >
-          {[62, 76, 88].map((leftPct, i) => (
-            <span
-              key={leftPct}
-              className="ambient-petal"
-              style={{
-                left: `${leftPct}%`,
-                top: `${10 + i * 12}%`,
-                width: 9,
-                height: 7,
-                background: "rgba(235, 184, 78, 0.78)",
-                animationDelay: `${i * 1.3}s`,
-              }}
-            />
-          ))}
-        </div>
-
-        <div className="v6-world-badge is-stay">
-          🌧 留守侧 · {stayChoice?.label.slice(0, 14) || "守住当下"}
-        </div>
-        <div className="v6-world-badge is-go">
-          🍂 出发侧 · {goChoice?.label.slice(0, 14) || "转身启程"}
-        </div>
-
-        <div
-          className="v6-ghost-strip"
-          style={{
-            left: activeSide === "go" ? 16 : undefined,
-            right: activeSide === "go" ? undefined : 16,
-          }}
-        >
-          <div style={{ fontSize: 10.5, letterSpacing: 1.2, color: "#F2CA74", marginBottom: 2 }}>
-            ✦ 平行宇宙同日切片
-          </div>
-          {ghostLine}
-        </div>
-
-        <div
-          className="v6-fate-divider"
-          style={{ left: `${splitPct}%` }}
-          onPointerDown={(e) => {
-            e.currentTarget.setPointerCapture(e.pointerId);
-            setDragging(true);
-            updateSplitFromClientX(e.clientX);
-          }}
-        >
-          <div
-            className={`v6-fate-handle ${dragging ? "is-dragging" : ""}`}
-            title="拖动分割线，感受两个世界的重心倾斜"
-          >
-            ⇄
-          </div>
+      {/* Draggable Glowing Golden Rift */}
+      <div
+        className="v6-fate-divider"
+        style={{ left: `${splitPct}%`, zIndex: 5 }}
+        onPointerDown={(e) => {
+          e.currentTarget.setPointerCapture(e.pointerId);
+          setDragging(true);
+          updateSplitFromClientX(e.clientX);
+        }}
+      >
+        <div className={`v6-fate-handle ${dragging ? "is-dragging" : ""}`} title="拖动光隙预览两个平行世界">
+          <IconSplit size={18} color="#2C241D" />
         </div>
       </div>
 
-      <div
-        style={{
-          background: "rgba(255, 253, 248, 0.96)",
-          border: "1px solid var(--paper-border)",
-          borderRadius: 22,
-          padding: "22px 26px",
-          boxShadow: "0 16px 40px rgba(59, 49, 40, 0.08)",
-          display: "flex",
-          flexDirection: "column",
-          gap: 18,
-        }}
-      >
-        <div>
-          <h2
-            data-testid="story-page-title"
-            style={{
-              margin: "0 0 8px",
-              fontFamily: "var(--font-serif)",
-              fontSize: 22,
-              lineHeight: 1.38,
-              color: "#3B3128",
-            }}
-          >
-            {page.title}
-          </h2>
-          <p
-            style={{
-              margin: 0,
-              fontFamily: "var(--font-serif)",
-              fontSize: 15.5,
-              lineHeight: 1.82,
-              color: "#43382E",
-            }}
-          >
-            {page.narrative}
-          </p>
+      {/* TOP MATTE-BLACK CINEMA LETTERBOX BAR */}
+      <header className="cinema-letterbox-bar">
+        <div style={{ display: "flex", alignItems: "center", gap: 14, flexWrap: "wrap" }}>
+          <button type="button" onClick={onResetToCover} className="cinema-ghost-link">
+            ← 扉页
+          </button>
+          <span style={{ fontFamily: "var(--font-serif)", fontSize: 15, color: "#FAF5EC", fontWeight: 700 }}>
+            《{topicTitle}》
+          </span>
+          <span className="cinema-kicker" style={{ color: "#E8BE68" }}>
+            ACT 0{page.pageIndex + 1} / 0{totalPages} · {page.stage}
+          </span>
         </div>
 
-        {(clashVoices.survivor || clashVoices.silent) && (
-          <div className="v6-clash-grid" data-testid="clash-voices-grid">
-            {clashVoices.survivor && (
-              <div
-                style={{
-                  padding: "12px 15px",
-                  borderRadius: 14,
-                  background: "#FDF7EA",
-                  border: "1px solid #EBD4A7",
-                  display: "flex",
-                  flexDirection: "column",
-                  justifyContent: "space-between",
-                  gap: 6,
-                }}
-              >
-                <div>
-                  <div
-                    style={{
-                      display: "flex",
-                      justifyContent: "space-between",
-                      alignItems: "center",
-                      fontSize: 11.5,
-                      color: "#9C6514",
-                      fontWeight: 700,
-                      marginBottom: 5,
-                    }}
-                  >
-                    <span>🔥 高赞亲历声 · {ensureEventAuthorDisplay(clashVoices.survivor)}</span>
-                    <span>{clashVoices.survivor.votes} 赞</span>
-                  </div>
-                  <div style={{ fontFamily: "var(--font-serif)", fontSize: 13.5, lineHeight: 1.62, color: "#3B3128" }}>
-                    “{clashVoices.survivor.quote}”
-                  </div>
-                </div>
-                <a
-                  href={clashVoices.survivor.sourceUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  style={{ fontSize: 11.5, color: "#9C6514", textDecoration: "none", alignSelf: "flex-end" }}
-                >
-                  查看知乎原答 ↗
-                </a>
+        {/* Hairline 4-Stamp Meters inside Letterbox */}
+        <div className="cinema-stamp-bar">
+          {stampItems.map((st) => (
+            <div key={st.label} className="cinema-stamp-meter">
+              <span>{st.label}</span>
+              <div className="cinema-stamp-track">
+                <div
+                  style={{
+                    width: `${st.val}%`,
+                    height: "100%",
+                    background: st.val <= 36 ? "#D96652" : st.color,
+                    transition: "width 0.45s ease",
+                  }}
+                />
               </div>
-            )}
+              <span style={{ fontSize: 11, color: st.val <= 36 ? "#F08C7A" : "#ABA090" }}>{st.val}</span>
+            </div>
+          ))}
 
-            {clashVoices.silent && (
-              <div
-                style={{
-                  padding: "12px 15px",
-                  borderRadius: 14,
-                  background: "#F1F5F8",
-                  border: "1px solid #CBD8E2",
-                  display: "flex",
-                  flexDirection: "column",
-                  justifyContent: "space-between",
-                  gap: 6,
-                }}
-              >
-                <div>
-                  <div
-                    style={{
-                      display: "flex",
-                      justifyContent: "space-between",
-                      alignItems: "center",
-                      fontSize: 11.5,
-                      color: "#4B697E",
-                      fontWeight: 700,
-                      marginBottom: 5,
-                    }}
-                  >
-                    <span>🕯️ 沉默大多数 · {ensureEventAuthorDisplay(clashVoices.silent)}</span>
-                    <span>{clashVoices.silent.votes} 赞</span>
-                  </div>
-                  <div style={{ fontFamily: "var(--font-serif)", fontSize: 13.5, lineHeight: 1.62, color: "#3B3128" }}>
-                    “{clashVoices.silent.quote}”
-                  </div>
-                </div>
-                <a
-                  href={clashVoices.silent.sourceUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  style={{ fontSize: 11.5, color: "#4B697E", textDecoration: "none", alignSelf: "flex-end" }}
-                >
-                  查看知乎原答 ↗
-                </a>
-              </div>
-            )}
+          <button
+            type="button"
+            data-testid="story-open-parallel-chat"
+            onClick={onOpenParallelChat}
+            className="cinema-ghost-link"
+            style={{ borderColor: "rgba(232, 190, 104, 0.55)", color: "#F5D996" }}
+          >
+            连线 3 年后的自己
+          </button>
+          <button type="button" onClick={onOpenLedger} className="cinema-ghost-link">
+            账本馆
+          </button>
+        </div>
+      </header>
+
+      {/* Mid-Screen Floating World Labels + Crisis Strip + Ghost Line */}
+      <div
+        style={{
+          position: "relative",
+          zIndex: 6,
+          padding: "16px 32px 0",
+          display: "flex",
+          flexDirection: "column",
+          gap: 10,
+          pointerEvents: "none",
+        }}
+      >
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12 }}>
+          <div
+            style={{
+              display: "inline-flex",
+              alignItems: "center",
+              gap: 6,
+              padding: "5px 12px",
+              borderRadius: 999,
+              background: "rgba(18, 28, 42, 0.68)",
+              border: "1px solid rgba(145, 186, 218, 0.35)",
+              fontSize: 12,
+              color: "#D8E8F4",
+            }}
+          >
+            <IconRain size={13} />
+            <span>留守侧 · {stayChoice?.label.slice(0, 14)}</span>
           </div>
-        )}
+
+          <div
+            style={{
+              display: "inline-flex",
+              alignItems: "center",
+              gap: 6,
+              padding: "5px 12px",
+              borderRadius: 999,
+              background: "rgba(62, 42, 18, 0.68)",
+              border: "1px solid rgba(232, 190, 104, 0.42)",
+              fontSize: 12,
+              color: "#FCEAC4",
+            }}
+          >
+            <IconLeaf size={13} />
+            <span>出发侧 · {goChoice?.label.slice(0, 14)}</span>
+          </div>
+        </div>
 
         <div
           style={{
-            display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))",
-            gap: 12,
+            alignSelf: activeSide === "go" ? "flex-start" : "flex-end",
+            maxWidth: 460,
+            padding: "8px 14px",
+            borderRadius: 10,
+            background: "rgba(14, 15, 20, 0.68)",
+            backdropFilter: "blur(10px)",
+            border: "1px solid rgba(255, 248, 232, 0.16)",
+            fontSize: 12,
+            color: "#E4D9C7",
+            fontFamily: "var(--font-serif)",
           }}
         >
-          {page.choices.map((ch, idx) => {
-            const isSelected = selectedChoice?.id === ch.id;
-            const isStay = ch.stance === "stay";
-            return (
-              <button
-                key={ch.id}
-                type="button"
-                data-testid={`choice-btn-${idx}`}
-                onClick={() => handleSelectChoice(ch)}
-                onMouseEnter={() => setHoveredChoiceId(ch.id)}
-                onMouseLeave={() =>
-                  setHoveredChoiceId((cur) => (cur === ch.id ? null : cur))
-                }
-                className={`choice-btn stance-${ch.stance}`}
-                style={{
-                  borderColor: isSelected
-                    ? isStay
-                      ? "#567B94"
-                      : "#C98D26"
-                    : undefined,
-                  borderWidth: isSelected ? 2 : 1,
-                  background: isSelected
-                    ? isStay
-                      ? "#EAF2F7"
-                      : "#FDF4E0"
-                    : undefined,
-                  opacity: selectedChoice && !isSelected ? 0.62 : 1,
-                }}
-              >
-                <span
-                  style={{
-                    fontSize: 11,
-                    fontWeight: 700,
-                    color: isStay ? "#4B697E" : "#9C6514",
-                    letterSpacing: 0.8,
-                  }}
-                >
-                  {isStay ? "🌧 偏向留守侧" : "🍂 偏向出发侧"}
-                </span>
-                <span
-                  style={{
-                    fontFamily: "var(--font-serif)",
-                    fontWeight: 700,
-                    fontSize: 15.5,
-                    color: "#3B3128",
-                  }}
-                >
-                  {idx === 0 ? "A. " : "B. "}
-                  {ch.label}
-                </span>
-                {ch.subtext && (
-                  <span style={{ fontSize: 12.5, color: "#6D5E50" }}>{ch.subtext}</span>
-                )}
-              </button>
-            );
-          })}
+          <span style={{ color: "#E8BE68", marginRight: 6 }}>平行同日切片 ·</span>
+          {ghostLine}
         </div>
 
-        {selectedChoice && realitySlice && (
+        {crisisAlert && (
           <div
-            className="ink-bloom-enter"
             style={{
-              display: "grid",
-              gridTemplateColumns: "minmax(0, 1.05fr) minmax(0, 0.95fr)",
-              gap: 16,
-              alignItems: "stretch",
+              alignSelf: "center",
+              padding: "8px 16px",
+              borderRadius: 999,
+              background: "rgba(128, 36, 26, 0.78)",
+              border: "1px solid rgba(240, 140, 122, 0.55)",
+              color: "#FFEAE6",
+              fontSize: 12.5,
+              display: "inline-flex",
+              alignItems: "center",
+              gap: 8,
             }}
           >
-            <div className={`v6-slice-card kind-${realitySlice.kind}`} data-testid="reality-slice-card">
-              <div
+            <IconAlert size={14} />
+            <span>
+              现实临界预警：{crisisAlert.label}仅剩 {crisisAlert.val}
+              {crisisAlert.quote ? ` · 知乎过来人（${crisisAlert.author}）提醒：“${crisisAlert.quote.slice(0, 32)}…”` : ""}
+            </span>
+          </div>
+        )}
+      </div>
+
+      {/* BOTTOM FLOATING CINEMA SUBTITLE & DECISION DOCK */}
+      <div className="cinema-subtitle-dock" style={{ marginTop: "auto", paddingBottom: 18 }}>
+        <div
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            gap: 14,
+            background: "rgba(14, 15, 20, 0.72)",
+            backdropFilter: "blur(18px)",
+            WebkitBackdropFilter: "blur(18px)",
+            border: "1px solid rgba(232, 190, 104, 0.24)",
+            borderRadius: 18,
+            padding: "20px 24px",
+          }}
+        >
+          {/* Narrative Beat */}
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 16, flexWrap: "wrap" }}>
+            <div style={{ flex: 1, minWidth: 280 }}>
+              <h2
+                data-testid="story-page-title"
                 style={{
-                  display: "flex",
-                  justifyContent: "space-between",
-                  alignItems: "center",
-                  fontSize: 11.5,
-                  color: "#7C6D5F",
-                  marginBottom: 8,
-                }}
-              >
-                <strong style={{ color: "#3B3128" }}>{realitySlice.badge}</strong>
-                <span>{realitySlice.timestamp}</span>
-              </div>
-              <div
-                style={{
+                  margin: "0 0 6px",
                   fontFamily: "var(--font-serif)",
-                  fontWeight: 700,
-                  fontSize: 15,
-                  color: "#3B3128",
-                  marginBottom: 6,
+                  fontSize: 21,
+                  color: "#FAF5EC",
                 }}
               >
-                {realitySlice.headline}
-              </div>
+                {page.title}
+              </h2>
+              <p
+                style={{
+                  margin: 0,
+                  fontFamily: "var(--font-serif)",
+                  fontSize: 14.5,
+                  lineHeight: 1.78,
+                  color: "#DDD1BF",
+                }}
+              >
+                {page.narrative}
+              </p>
+            </div>
+            {userOpeningLine && (
               <div
                 style={{
+                  maxWidth: 260,
+                  fontSize: 12,
+                  color: "#B6A998",
+                  borderLeft: "1.5px solid rgba(232,190,104,0.5)",
+                  paddingLeft: 10,
                   fontFamily: "var(--font-serif)",
-                  fontSize: 13.5,
-                  lineHeight: 1.65,
-                  color: "#4B4036",
+                  lineHeight: 1.55,
                 }}
               >
-                {realitySlice.body}
+                你的初心：“{userOpeningLine.slice(0, 36)}
+                {userOpeningLine.length > 36 ? "…" : ""}”
               </div>
-              {crowdRatioPct !== null && (
+            )}
+          </div>
+
+          {/* Real Zhihu Clash Voices Strip */}
+          {(clashVoices.survivor || clashVoices.silent) && (
+            <div className="v6-clash-grid" data-testid="clash-voices-grid">
+              {clashVoices.survivor && (
                 <div
                   style={{
-                    marginTop: 12,
-                    paddingTop: 10,
-                    borderTop: "1px dashed rgba(150, 134, 118, 0.35)",
+                    padding: "10px 14px",
+                    borderRadius: 12,
+                    background: "rgba(232, 190, 104, 0.08)",
+                    border: "1px solid rgba(232, 190, 104, 0.28)",
                   }}
                 >
-                  <div
-                    style={{
-                      display: "flex",
-                      justifyContent: "space-between",
-                      fontSize: 11.5,
-                      color: "#6D5E50",
-                      marginBottom: 5,
-                    }}
-                  >
-                    <span>同路人选择分布（基于知乎真实样本）</span>
-                    <strong style={{ color: "#3B3128" }}>你与 {crowdRatioPct}% 的人选了同一边</strong>
+                  <div style={{ display: "flex", justifyContent: "space-between", fontSize: 11, color: "#E8BE68", marginBottom: 4 }}>
+                    <span style={{ display: "inline-flex", alignItems: "center", gap: 5 }}>
+                      <IconQuoteHigh size={12} />
+                      高赞亲历者 · {ensureEventAuthorDisplay(clashVoices.survivor)}
+                    </span>
+                    <a
+                      href={clashVoices.survivor.sourceUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      style={{ color: "#E8BE68", textDecoration: "none" }}
+                    >
+                      {clashVoices.survivor.votes} 赞 · 原答 ↗
+                    </a>
                   </div>
-                  <div
-                    style={{
-                      height: 6,
-                      borderRadius: 999,
-                      background: "rgba(110, 140, 160, 0.2)",
-                      overflow: "hidden",
-                    }}
-                  >
-                    <div
-                      style={{
-                        width: `${crowdRatioPct}%`,
-                        height: "100%",
-                        borderRadius: 999,
-                        background:
-                          selectedChoice.stance === "stay" ? "#6E8CA0" : "#D9A441",
-                        transition: "width 0.55s ease",
-                      }}
-                    />
+                  <div style={{ fontFamily: "var(--font-serif)", fontSize: 13, lineHeight: 1.58, color: "#F3ECE0" }}>
+                    “{clashVoices.survivor.quote}”
+                  </div>
+                </div>
+              )}
+
+              {clashVoices.silent && (
+                <div
+                  style={{
+                    padding: "10px 14px",
+                    borderRadius: 12,
+                    background: "rgba(133, 170, 196, 0.08)",
+                    border: "1px solid rgba(133, 170, 196, 0.28)",
+                  }}
+                >
+                  <div style={{ display: "flex", justifyContent: "space-between", fontSize: 11, color: "#9CC0D9", marginBottom: 4 }}>
+                    <span style={{ display: "inline-flex", alignItems: "center", gap: 5 }}>
+                      <IconQuoteSilent size={12} />
+                      沉默大多数 · {ensureEventAuthorDisplay(clashVoices.silent)}
+                    </span>
+                    <a
+                      href={clashVoices.silent.sourceUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      style={{ color: "#9CC0D9", textDecoration: "none" }}
+                    >
+                      {clashVoices.silent.votes} 赞 · 原答 ↗
+                    </a>
+                  </div>
+                  <div style={{ fontFamily: "var(--font-serif)", fontSize: 13, lineHeight: 1.58, color: "#E8EEF3" }}>
+                    “{clashVoices.silent.quote}”
                   </div>
                 </div>
               )}
             </div>
+          )}
 
+          {/* Two Smoked-Glass Choice Pills */}
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: 12 }}>
+            {page.choices.map((ch, idx) => {
+              const isSelected = selectedChoice?.id === ch.id;
+              const isStay = ch.stance === "stay";
+              return (
+                <button
+                  key={ch.id}
+                  type="button"
+                  data-testid={`choice-btn-${idx}`}
+                  onClick={() => handleSelectChoice(ch)}
+                  onMouseEnter={() => setHoveredChoiceId(ch.id)}
+                  onMouseLeave={() => setHoveredChoiceId((cur) => (cur === ch.id ? null : cur))}
+                  className={`cinema-pill-glass ${isStay ? "is-stay" : "is-go"} ${isSelected ? "is-selected" : ""}`}
+                  style={{ opacity: selectedChoice && !isSelected ? 0.56 : 1 }}
+                >
+                  <span style={{ fontSize: 11, letterSpacing: 1.2, color: isStay ? "#9CC0D9" : "#E8BE68" }}>
+                    {isStay ? "PATH A · 偏向留守侧" : "PATH B · 偏向出发侧"}
+                  </span>
+                  <span style={{ fontFamily: "var(--font-serif)", fontWeight: 700, fontSize: 15.5 }}>
+                    {ch.label}
+                  </span>
+                  {ch.subtext && (
+                    <span style={{ fontSize: 12, color: "#BEB3A3" }}>{ch.subtext}</span>
+                  )}
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Selected Feedback: Direction C Reality Slice + Hand-Painted Liu Kanshan + Crowd Ratio + Confirm CTA */}
+          {selectedChoice && realitySlice && (
             <div
-              data-testid="kanshan-roast-bubble"
+              className="ink-bloom-enter"
               style={{
-                padding: "14px 16px",
-                borderRadius: 16,
-                background: character.surfaceTint,
-                border: `1.5px solid ${character.borderTint}`,
-                display: "flex",
-                flexDirection: "column",
-                justifyContent: "space-between",
-                gap: 12,
+                display: "grid",
+                gridTemplateColumns: "minmax(0, 1.08fr) minmax(0, 0.92fr)",
+                gap: 14,
+                paddingTop: 4,
               }}
             >
-              <div style={{ display: "flex", alignItems: "flex-start", gap: 12 }}>
-                <KanshanPortrait
-                  mood={selectedChoice.roastMood}
-                  size={60}
-                  useAltCharacter={useAltCharacter}
-                  altLabel={character.name}
-                />
-                <div style={{ flex: 1 }}>
-                  <div style={{ fontSize: 11.5, color: "#8E7E6E", marginBottom: 4 }}>
-                    {character.name} · 嘴硬心软旁白
-                  </div>
-                  <div
-                    style={{
-                      fontFamily: "var(--font-serif)",
-                      fontSize: 14.5,
-                      lineHeight: 1.62,
-                      color: "#3B3128",
-                    }}
-                  >
-                    “{selectedChoice.kanshanRoast || page.kanshanComment}”
-                  </div>
+              <div
+                data-testid="reality-slice-card"
+                style={{
+                  padding: "13px 16px",
+                  borderRadius: 12,
+                  background: "rgba(255, 250, 240, 0.06)",
+                  border: "1px solid rgba(232, 190, 104, 0.28)",
+                }}
+              >
+                <div style={{ display: "flex", justifyContent: "space-between", fontSize: 11, color: "#E8BE68", marginBottom: 6 }}>
+                  <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
+                    <IconSliceKind kind={realitySlice.kind} size={13} />
+                    {realitySlice.badge}
+                  </span>
+                  <span style={{ color: "#ABA090" }}>{realitySlice.timestamp}</span>
                 </div>
+                <div style={{ fontFamily: "var(--font-serif)", fontSize: 13.5, lineHeight: 1.65, color: "#EFE6D8" }}>
+                  {realitySlice.body}
+                </div>
+                {crowdRatioPct !== null && (
+                  <div style={{ marginTop: 10 }}>
+                    <div style={{ display: "flex", justifyContent: "space-between", fontSize: 11, color: "#B8AB99", marginBottom: 4 }}>
+                      <span>知乎同路人倾向统计</span>
+                      <span style={{ color: "#FAF5EC" }}>你与 {crowdRatioPct}% 的同路人站在一边</span>
+                    </div>
+                    <div style={{ height: 4, borderRadius: 999, background: "rgba(255,250,240,0.14)", overflow: "hidden" }}>
+                      <div
+                        style={{
+                          width: `${crowdRatioPct}%`,
+                          height: "100%",
+                          background: selectedChoice.stance === "stay" ? "#85AAC4" : "#E8BE68",
+                          transition: "width 0.5s ease",
+                        }}
+                      />
+                    </div>
+                  </div>
+                )}
               </div>
 
-              <div style={{ display: "flex", justifyContent: "flex-end" }}>
-                <button
-                  type="button"
-                  data-testid="roast-continue-btn"
-                  onClick={handleConfirmNextPage}
-                  className="v6-stamp-cta"
-                >
-                  {isLastPage ? "盖章封存 · 揭开 3 年后平行对照 →" : "落章确认 · 迈入下一年 →"}
-                </button>
+              <div
+                data-testid="kanshan-roast-bubble"
+                style={{
+                  padding: "13px 16px",
+                  borderRadius: 12,
+                  background: "rgba(232, 190, 104, 0.08)",
+                  border: "1px solid rgba(232, 190, 104, 0.34)",
+                  display: "flex",
+                  flexDirection: "column",
+                  justifyContent: "space-between",
+                  gap: 10,
+                }}
+              >
+                <div style={{ display: "flex", gap: 12, alignItems: "flex-start" }}>
+                  <KanshanPortrait
+                    mood={selectedChoice.roastMood}
+                    size={54}
+                    useAltCharacter={useAltCharacter}
+                    altLabel={character.name}
+                  />
+                  <div>
+                    <div style={{ fontSize: 11, color: "#E8BE68", marginBottom: 3 }}>
+                      {character.name} · 嘴硬心软点评
+                    </div>
+                    <div style={{ fontFamily: "var(--font-serif)", fontSize: 13.5, lineHeight: 1.6, color: "#FAF5EC" }}>
+                      “{selectedChoice.kanshanRoast || page.kanshanComment}”
+                    </div>
+                  </div>
+                </div>
+
+                <div style={{ display: "flex", justifyContent: "flex-end" }}>
+                  <button
+                    type="button"
+                    data-testid="roast-continue-btn"
+                    onClick={handleConfirmNextPage}
+                    className="cinema-gold-cta"
+                    style={{ padding: "9px 20px", fontSize: 13.5 }}
+                  >
+                    {isLastPage ? "封存抉择 · 揭晓 3 年后平行档案 →" : "落定这一年 · 迈入下一幕 →"}
+                  </button>
+                </div>
               </div>
             </div>
-          </div>
-        )}
+          )}
+        </div>
       </div>
+
+      {/* BOTTOM MATTE-BLACK CINEMA TIMELINE SCRUB BAR */}
+      <footer className="cinema-letterbox-footer">
+        <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+          {Array.from({ length: totalPages }).map((_, i) => (
+            <span
+              key={i}
+              style={{
+                width: i === page.pageIndex ? 30 : 12,
+                height: 3,
+                borderRadius: 999,
+                background:
+                  i < page.pageIndex
+                    ? "#E8BE68"
+                    : i === page.pageIndex
+                      ? "#FAF5EC"
+                      : "rgba(255,248,232,0.22)",
+              }}
+            />
+          ))}
+          <span className="cinema-kicker" style={{ marginLeft: 4 }}>
+            SCENE 0{page.pageIndex + 1} · {page.stage}
+          </span>
+        </div>
+        <span className="cinema-kicker">拖动中央金色光隙，实时对比两个平行世界</span>
+      </footer>
     </div>
   );
 };

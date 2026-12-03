@@ -7,6 +7,14 @@ import {
 } from "../lib/artRegistry";
 import type { AuthMeResponse, TopicSummary } from "../types/domain";
 import { KanshanPortrait } from "./KanshanPortrait";
+import {
+  IconArchive,
+  IconCompass,
+  IconLeaf,
+  IconRain,
+  IconSound,
+  IconSplit,
+} from "./v7/LineIcons";
 
 const WHISPER_PROMPTS = [
   {
@@ -30,8 +38,12 @@ interface OpeningSpreadProps {
   topics: TopicSummary[];
   selectedTopicId: string;
   gender: ProtagonistGender;
+  codexCount: number;
   onSelectGender: (gender: ProtagonistGender) => void;
   onSelectTopic: (topicId: string) => void;
+  onStartQuiz: () => void;
+  onOpenCodex: () => void;
+  onOpenLedger: () => void;
   onStartJourney: (dilemmaText: string, preferredTopicId?: string) => void;
   isStarting: boolean;
   character: CompanionCharacterConfig;
@@ -45,8 +57,12 @@ export const OpeningSpread: React.FC<OpeningSpreadProps> = ({
   topics,
   selectedTopicId,
   gender,
+  codexCount,
   onSelectGender,
   onSelectTopic,
+  onStartQuiz,
+  onOpenCodex,
+  onOpenLedger,
   onStartJourney,
   isStarting,
   character,
@@ -56,9 +72,11 @@ export const OpeningSpread: React.FC<OpeningSpreadProps> = ({
   auth,
 }) => {
   const [lineInput, setLineInput] = useState("");
+  const [directInputOpen, setDirectInputOpen] = useState(false);
   const [colophonOpen, setColophonOpen] = useState(false);
   const [splitPct, setSplitPct] = useState(50);
   const [dragging, setDragging] = useState(false);
+  const [parallax, setParallax] = useState({ x: 0, y: 0 });
   const stageRef = useRef<HTMLDivElement | null>(null);
 
   const playableTopics = topics.filter((t) => t.playable !== false && t.tier !== "showcase");
@@ -70,7 +88,7 @@ export const OpeningSpread: React.FC<OpeningSpreadProps> = ({
     if (!el) return;
     const rect = el.getBoundingClientRect();
     const raw = ((clientX - rect.left) / rect.width) * 100;
-    setSplitPct(Math.max(16, Math.min(84, raw)));
+    setSplitPct(Math.max(14, Math.min(86, raw)));
   };
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -88,538 +106,499 @@ export const OpeningSpread: React.FC<OpeningSpreadProps> = ({
   const goPreviewSrc = `./${resolveV6SceneImage("lab-lamp", gender)}`;
   const showInteractiveDual = Math.abs(splitPct - 50) > 4;
 
+  const imgParallaxStyle: React.CSSProperties = {
+    transform: `scale(1.06) translate3d(${(parallax.x * -10).toFixed(1)}px, ${(parallax.y * -7).toFixed(1)}px, 0)`,
+    transition: dragging ? "none" : "transform 0.45s cubic-bezier(0.22, 1, 0.36, 1)",
+  };
+
   return (
     <div
-      className="ink-bloom-enter"
+      ref={stageRef}
+      className="cinema-stage-full ink-bloom-enter"
       data-testid="zero-chrome-cover"
-      style={{
-        minHeight: "calc(100vh - 56px)",
-        display: "flex",
-        flexDirection: "column",
-        alignItems: "center",
-        justifyContent: "center",
-        position: "relative",
-        gap: 18,
-        padding: "8px 0 42px",
+      style={{ cursor: dragging ? "ew-resize" : "default" }}
+      onPointerMove={(e) => {
+        if (dragging) {
+          updateSplitFromClientX(e.clientX);
+        } else if (stageRef.current) {
+          const rect = stageRef.current.getBoundingClientRect();
+          const nx = (e.clientX - rect.left) / rect.width - 0.5;
+          const ny = (e.clientY - rect.top) / rect.height - 0.5;
+          setParallax({ x: nx, y: ny });
+        }
+      }}
+      onPointerUp={() => setDragging(false)}
+      onPointerLeave={() => {
+        setDragging(false);
+        setParallax({ x: 0, y: 0 });
       }}
     >
-      {/* Top Quiet Masthead + Protagonist Gender Seal Selector */}
+      {/* Full-Bleed Base Layer */}
+      <div className="v6-split-layer" style={{ zIndex: 0 }}>
+        <img
+          src={showInteractiveDual ? goPreviewSrc : heroSrc}
+          alt="暖金出发世界"
+          className="cinema-bg-img"
+          style={imgParallaxStyle}
+        />
+      </div>
+
+      {/* Interactive Left Cool World revealed when dragging Fate Divider */}
+      {showInteractiveDual && (
+        <div
+          className="v6-split-layer"
+          style={{ clipPath: `inset(0 ${(100 - splitPct).toFixed(2)}% 0 0)`, zIndex: 1 }}
+        >
+          <img
+            src={stayPreviewSrc}
+            alt="冷蓝留守世界"
+            className="cinema-bg-img"
+            style={imgParallaxStyle}
+          />
+        </div>
+      )}
+
+      {/* Atmospheric Rain Streaks (Cool Left) */}
       <div
         style={{
-          width: "100%",
-          maxWidth: 1020,
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "space-between",
-          gap: 12,
-          flexWrap: "wrap",
+          position: "absolute",
+          inset: 0,
+          clipPath: `inset(0 ${(100 - splitPct).toFixed(2)}% 0 0)`,
+          pointerEvents: "none",
+          zIndex: 2,
         }}
       >
-        <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-          <span className="brand-seal">平行</span>
+        {[8, 18, 29, 39, 46].map((leftPct, i) => (
+          <span
+            key={leftPct}
+            className="ambient-rain"
+            style={{ left: `${leftPct}%`, top: `${(i * 17) % 45}%`, animationDelay: `${i * 0.42}s` }}
+          />
+        ))}
+      </div>
+
+      {/* Atmospheric Golden Ginkgo Petals (Warm Right) */}
+      <div
+        style={{
+          position: "absolute",
+          inset: 0,
+          clipPath: `inset(0 0 0 ${splitPct.toFixed(2)}%)`,
+          pointerEvents: "none",
+          zIndex: 2,
+        }}
+      >
+        {[56, 68, 79, 89].map((leftPct, i) => (
+          <span
+            key={leftPct}
+            className="ambient-petal"
+            style={{
+              left: `${leftPct}%`,
+              top: `${8 + i * 12}%`,
+              width: 10,
+              height: 8,
+              background: "rgba(235, 184, 78, 0.78)",
+              animationDelay: `${i * 1.25}s`,
+            }}
+          />
+        ))}
+      </div>
+
+      {/* Cinematic Vignette */}
+      <div className="cinema-scrim-bottom" />
+
+      {/* Draggable Glowing Fate Divider */}
+      <div
+        className="v6-fate-divider"
+        style={{ left: `${splitPct}%`, zIndex: 5 }}
+        onPointerDown={(e) => {
+          e.currentTarget.setPointerCapture(e.pointerId);
+          setDragging(true);
+          updateSplitFromClientX(e.clientX);
+        }}
+      >
+        <div
+          className={`v6-fate-handle ${dragging ? "is-dragging" : ""}`}
+          title="左右拖动命运分割线"
+        >
+          <IconSplit size={18} color="#2C241D" />
+        </div>
+      </div>
+
+      {/* TOP MATTE-BLACK CINEMA LETTERBOX BAR */}
+      <header className="cinema-letterbox-bar">
+        <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+          <span
+            style={{
+              width: 28,
+              height: 28,
+              borderRadius: 6,
+              border: "1px solid rgba(232, 190, 104, 0.72)",
+              color: "#E8BE68",
+              display: "inline-flex",
+              alignItems: "center",
+              justifyContent: "center",
+              fontFamily: "var(--font-serif)",
+              fontSize: 12,
+              fontWeight: 700,
+              background: "rgba(18, 17, 16, 0.5)",
+            }}
+          >
+            初
+          </span>
           <div>
-            <div
-              style={{
-                fontFamily: "var(--font-serif)",
-                fontSize: 16,
-                fontWeight: 700,
-                color: "#3B3128",
-                letterSpacing: 1.5,
-              }}
-            >
+            <div style={{ fontFamily: "var(--font-serif)", fontSize: 15, letterSpacing: 2.2, color: "#FAF5EC" }}>
               如果当初 · 知乎平行人生
             </div>
-            <div style={{ fontSize: 12, color: "#8E7E6E" }}>
-              拖动画面中央的命运分割线，窥见两条同时活着的人生
+            <div className="cinema-kicker" style={{ fontSize: 10, marginTop: 2 }}>
+              966 VERIFIED ZHIHU STORIES · PERSONALITY × 5-YEAR FORECAST
             </div>
           </div>
         </div>
 
-        {/* Gender Selector (他 / 她) */}
-        <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-          <span style={{ fontSize: 12.5, color: "#7C6D5F", fontFamily: "var(--font-serif)" }}>
-            主角视角
-          </span>
-          <div className="v6-gender-pill" data-testid="gender-selector">
+        <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
+          {/* Gender Toggle (他 / 她) */}
+          <div
+            data-testid="gender-selector"
+            style={{
+              display: "inline-flex",
+              background: "rgba(18, 17, 16, 0.55)",
+              border: "1px solid rgba(232, 190, 104, 0.3)",
+              borderRadius: 999,
+              padding: 3,
+              backdropFilter: "blur(10px)",
+            }}
+          >
             <button
               type="button"
               data-testid="gender-btn-she"
-              className={`v6-gender-btn ${gender === "she" ? "is-active" : ""}`}
               onClick={() => onSelectGender("she")}
+              className={`cinema-tab-btn ${gender === "she" ? "is-active" : ""}`}
+              style={{ padding: "5px 12px", fontSize: 12 }}
             >
-              她 · 绘本女主
+              她 · 视角
             </button>
             <button
               type="button"
               data-testid="gender-btn-he"
-              className={`v6-gender-btn ${gender === "he" ? "is-active" : ""}`}
               onClick={() => onSelectGender("he")}
+              className={`cinema-tab-btn ${gender === "he" ? "is-active" : ""}`}
+              style={{ padding: "5px 12px", fontSize: 12 }}
             >
-              他 · 绘本男主
+              他 · 视角
             </button>
           </div>
-        </div>
-      </div>
 
-      {/* Cinema-Grade Interactive Cold-Warm Split-Screen Watercolor Canvas */}
-      <div
-        ref={stageRef}
-        className="v6-split-stage"
-        style={{
-          maxWidth: 1020,
-          height: "clamp(320px, 49vh, 470px)",
-          cursor: dragging ? "ew-resize" : "default",
-        }}
-        onPointerMove={(e) => {
-          if (dragging) updateSplitFromClientX(e.clientX);
-        }}
-        onPointerUp={() => setDragging(false)}
-        onPointerLeave={() => setDragging(false)}
-      >
-        {/* Base Layer: Warm Go World (or centered hero painting when divider is near 50%) */}
-        <div className="v6-split-layer">
-          <img
-            src={showInteractiveDual ? goPreviewSrc : heroSrc}
-            alt="暖金出发世界"
-            className="v6-split-img flow-media-kenburns"
-            style={{
-              filter: splitPct > 65 ? "brightness(0.84) saturate(0.88)" : "brightness(1)",
-            }}
-          />
-        </div>
-
-        {/* Clipped Left Layer: Cool Stay World revealed by draggable Fate Divider */}
-        {showInteractiveDual && (
-          <div
-            className="v6-split-layer"
-            style={{
-              clipPath: `inset(0 ${(100 - splitPct).toFixed(2)}% 0 0)`,
-              zIndex: 2,
-            }}
+          <button
+            type="button"
+            onClick={onOpenLedger}
+            data-testid="open-ledger-btn"
+            className="cinema-ghost-link"
           >
-            <img
-              src={stayPreviewSrc}
-              alt="冷蓝留守世界"
-              className="v6-split-img flow-media-kenburns"
-              style={{
-                filter: splitPct < 35 ? "brightness(0.82)" : "brightness(1)",
-              }}
-            />
-          </div>
-        )}
+            <span>真实人生账本馆</span>
+          </button>
 
-        {/* Ambient Rain Streaks on Cool Left Side */}
-        <div
-          style={{
-            position: "absolute",
-            inset: 0,
-            clipPath: `inset(0 ${(100 - splitPct).toFixed(2)}% 0 0)`,
-            pointerEvents: "none",
-            zIndex: 3,
-          }}
-        >
-          {[10, 22, 35, 44].map((leftPct, i) => (
-            <span
-              key={leftPct}
-              className="ambient-rain"
-              style={{
-                left: `${leftPct}%`,
-                top: `${(i * 17) % 35}%`,
-                animationDelay: `${i * 0.45}s`,
-              }}
-            />
-          ))}
-        </div>
-
-        {/* Ambient Golden Ginkgo Petals on Warm Right Side */}
-        <div
-          style={{
-            position: "absolute",
-            inset: 0,
-            clipPath: `inset(0 0 0 ${splitPct.toFixed(2)}%)`,
-            pointerEvents: "none",
-            zIndex: 3,
-          }}
-        >
-          {[58, 70, 82, 91].map((leftPct, i) => (
-            <span
-              key={leftPct}
-              className="ambient-petal"
-              style={{
-                left: `${leftPct}%`,
-                top: `${8 + i * 11}%`,
-                width: 10,
-                height: 8,
-                background: "rgba(235, 184, 78, 0.78)",
-                animationDelay: `${i * 1.2}s`,
-              }}
-            />
-          ))}
-        </div>
-
-        {/* Soft gradient vignette */}
-        <div
-          style={{
-            position: "absolute",
-            inset: 0,
-            zIndex: 3,
-            pointerEvents: "none",
-            background:
-              "linear-gradient(180deg, rgba(24,22,20,0.16) 0%, rgba(24,22,20,0) 35%, rgba(24,22,20,0.42) 100%)",
-          }}
-        />
-
-        {/* World Labels */}
-        <div className="v6-world-badge is-stay">
-          🌧 留守世界 · 现实与确定性
-        </div>
-        <div className="v6-world-badge is-go">
-          🍂 出发世界 · 远方与未知筹码
-        </div>
-
-        {/* Draggable Fate Divider */}
-        <div
-          className="v6-fate-divider"
-          style={{ left: `${splitPct}%` }}
-          onPointerDown={(e) => {
-            e.currentTarget.setPointerCapture(e.pointerId);
-            setDragging(true);
-            updateSplitFromClientX(e.clientX);
-          }}
-        >
-          <div
-            className={`v6-fate-handle ${dragging ? "is-dragging" : ""}`}
-            title="左右拖动，窥见两个平行世界"
+          <button
+            type="button"
+            onClick={onOpenCodex}
+            data-testid="open-codex-btn"
+            className="cinema-ghost-link"
           >
-            ⇄
-          </div>
-        </div>
+            <IconArchive size={14} />
+            <span>命运图鉴 ({codexCount}/8)</span>
+          </button>
 
-        {/* Bottom Caption Strip inside the Canvas */}
-        <div
-          style={{
-            position: "absolute",
-            left: 20,
-            right: 20,
-            bottom: 16,
-            zIndex: 5,
-            display: "flex",
-            alignItems: "flex-end",
-            justifyContent: "space-between",
-            gap: 12,
-            pointerEvents: "none",
-          }}
-        >
-          <div
-            style={{
-              fontFamily: "var(--font-serif)",
-              color: "#FFFDF8",
-              textShadow: "0 2px 12px rgba(20, 16, 12, 0.65)",
-            }}
+          <button
+            type="button"
+            onClick={onToggleSound}
+            data-testid="sound-mute-toggle"
+            className="cinema-ghost-link"
           >
-            <div style={{ fontSize: 12, opacity: 0.85, letterSpacing: 1.8 }}>
-              BASED ON REAL ZHIHU STORIES · 100% 逐字真话校验
-            </div>
-            <div style={{ fontSize: 22, fontWeight: 700, marginTop: 3 }}>
-              如果当初选了另一边，此刻的{gender === "he" ? "他" : "她"}过得好吗？
-            </div>
-          </div>
+            <IconSound size={14} muted={soundMuted} />
+            <span>{soundMuted ? "静音" : "声场"}</span>
+          </button>
 
-          <div
-            style={{
-              display: "flex",
-              alignItems: "center",
-              gap: 8,
-              background: "rgba(255, 253, 248, 0.9)",
-              padding: "6px 12px 6px 8px",
-              borderRadius: 999,
-              boxShadow: "0 6px 18px rgba(24, 18, 12, 0.25)",
-            }}
+          <button
+            type="button"
+            onClick={() => setColophonOpen((v) => !v)}
+            data-testid="scorecard-drawer-toggle"
+            className="cinema-ghost-link"
           >
-            <KanshanPortrait mood="sip-tea" size={32} />
-            <span style={{ fontSize: 12, color: "#3B3128", fontFamily: "var(--font-serif)" }}>
-              高赞在晒翻盘，沉默大多数在算账本
-            </span>
-          </div>
+            手记
+          </button>
         </div>
-      </div>
+      </header>
 
-      {/* Warm Cotton-Paper Prompt Card anchored right below the cinema stage */}
+      {/* Subtle Floating World Side Labels */}
       <div
         style={{
-          width: "100%",
-          maxWidth: 1020,
-          background: "rgba(255, 253, 248, 0.94)",
-          border: "1px solid var(--paper-border)",
-          borderRadius: 20,
-          padding: "20px 24px",
-          boxShadow: "0 14px 36px rgba(59, 49, 40, 0.08)",
+          position: "relative",
+          zIndex: 4,
+          display: "flex",
+          justifyContent: "space-between",
+          padding: "0 32px",
+          pointerEvents: "none",
         }}
       >
-        <form onSubmit={handleSubmit}>
-          <div
-            style={{
-              display: "flex",
-              alignItems: "center",
-              gap: 12,
-              borderBottom: "1.5px solid #C8B9A3",
-              paddingBottom: 10,
-            }}
-          >
-            <input
-              id="opening-line-input"
-              data-testid="dilemma-input"
-              type="text"
-              value={lineInput}
-              onChange={(e) => setLineInput(e.target.value)}
-              placeholder="写下你此刻放不下的人生岔路口（例如：30岁大厂裸辞读博值吗？留深圳还是回老家？）"
-              disabled={isStarting}
-              style={{
-                flex: 1,
-                minWidth: 0,
-                border: "none",
-                background: "transparent",
-                outline: "none",
-                fontFamily: "var(--font-serif)",
-                fontSize: 16,
-                color: "#3B3128",
-                padding: "4px 2px",
-              }}
-            />
-
-            <button
-              type="submit"
-              data-testid="start-story-btn"
-              disabled={isStarting}
-              className="v6-stamp-cta"
-              style={{ flexShrink: 0, padding: "10px 22px" }}
-            >
-              {isStarting ? "调取真答档案…" : "拉开命运分割线 →"}
-            </button>
-          </div>
-        </form>
-
-        {/* Quick Whisper Prompts */}
         <div
           style={{
-            marginTop: 14,
-            display: "flex",
+            display: "inline-flex",
             alignItems: "center",
-            justifyContent: "space-between",
-            gap: 10,
-            flexWrap: "wrap",
+            gap: 6,
+            fontSize: 12,
+            letterSpacing: 1.4,
+            color: "rgba(218, 232, 245, 0.85)",
+            textShadow: "0 2px 12px rgba(0,0,0,0.6)",
           }}
         >
-          <div style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center" }}>
-            <span style={{ fontSize: 12, color: "#968676" }}>或者直接试玩：</span>
-            {WHISPER_PROMPTS.map((item, idx) => (
+          <IconRain size={14} />
+          <span>留守世界 · 确定性与消耗</span>
+        </div>
+        <div
+          style={{
+            display: "inline-flex",
+            alignItems: "center",
+            gap: 6,
+            fontSize: 12,
+            letterSpacing: 1.4,
+            color: "rgba(252, 233, 190, 0.9)",
+            textShadow: "0 2px 12px rgba(0,0,0,0.6)",
+          }}
+        >
+          <IconLeaf size={14} />
+          <span>出发世界 · 未知与跃迁</span>
+        </div>
+      </div>
+
+      {/* BOTTOM CINEMA SUBTITLE DOCK — Editorial Typography Floating Directly Over the Canvas */}
+      <div className="cinema-subtitle-dock">
+        <div
+          style={{
+            display: "grid",
+            gridTemplateColumns: "minmax(0, 1.25fr) minmax(0, 0.75fr)",
+            gap: 28,
+            alignItems: "end",
+          }}
+        >
+          <div>
+            <div className="cinema-kicker" style={{ color: "#E8BE68", marginBottom: 8 }}>
+              INTERACTIVE LIFE FORECAST · 拖动中线，偷看另一个平行世界
+            </div>
+            <h1 className="cinema-display-title" style={{ margin: "0 0 12px" }}>
+              如果当初选了另一边，此刻的{gender === "he" ? "他" : "她"}过得好吗？
+            </h1>
+            <p className="cinema-lead-copy" style={{ margin: "0 0 22px", maxWidth: 640 }}>
+              先用 5 道 3 秒直觉题测出你的「人生决策基因」，再借 966 位真实知乎亲历者的血泪与翻盘样本，
+              推演你在两条平行世界里的 5 年命运轨迹。
+            </p>
+
+            {/* Primary & Secondary Cinema CTAs */}
+            <div style={{ display: "flex", alignItems: "center", gap: 14, flexWrap: "wrap" }}>
               <button
-                key={idx}
                 type="button"
-                data-testid={`sample-chip-${idx}`}
-                disabled={isStarting}
-                onClick={() => {
-                  setLineInput(item.text);
-                  onSelectTopic(item.topicId);
-                  onStartJourney(item.text, item.topicId);
-                }}
-                className="ghost-pill-btn"
-                style={{ fontSize: 12.5, padding: "5px 12px" }}
+                data-testid="start-personality-quiz-btn"
+                onClick={onStartQuiz}
+                className="cinema-gold-cta"
               >
-                <strong style={{ color: "#3B3128", marginRight: 5 }}>{item.tag}</strong>
-                <span style={{ color: "#7C6D5F" }}>“{item.text.slice(0, 14)}…”</span>
+                <IconCompass size={16} />
+                <span>开始 5 题决策人格测绘 · 预测 5 年人生 →</span>
               </button>
-            ))}
+
+              <button
+                type="button"
+                data-testid="toggle-direct-input-btn"
+                onClick={() => setDirectInputOpen((v) => !v)}
+                className="cinema-ghost-link"
+                style={{ padding: "11px 18px", fontSize: 13.5 }}
+              >
+                {directInputOpen ? "收起直达输入" : "跳过测试 · 直接写下一句纠结"}
+              </button>
+            </div>
+
+            {/* Expandable Minimal Hairline Input for Direct Dilemma Entry */}
+            {directInputOpen && (
+              <form
+                onSubmit={handleSubmit}
+                className="ink-bloom-enter"
+                style={{
+                  marginTop: 18,
+                  padding: "14px 18px",
+                  borderRadius: 14,
+                  background: "rgba(18, 17, 16, 0.72)",
+                  backdropFilter: "blur(14px)",
+                  border: "1px solid rgba(232, 190, 104, 0.32)",
+                }}
+              >
+                <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+                  <input
+                    id="opening-line-input"
+                    data-testid="dilemma-input"
+                    type="text"
+                    value={lineInput}
+                    onChange={(e) => setLineInput(e.target.value)}
+                    placeholder="写下你此刻放不下的人生岔路口…"
+                    disabled={isStarting}
+                    className="cinema-line-input"
+                    style={{ flex: 1 }}
+                  />
+                  <button
+                    type="submit"
+                    data-testid="start-story-btn"
+                    disabled={isStarting}
+                    className="cinema-gold-cta"
+                    style={{ padding: "9px 18px", fontSize: 13 }}
+                  >
+                    {isStarting ? "调档中…" : "直接推演 →"}
+                  </button>
+                </div>
+
+                <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginTop: 10 }}>
+                  {WHISPER_PROMPTS.map((item, idx) => (
+                    <button
+                      key={idx}
+                      type="button"
+                      data-testid={`sample-chip-${idx}`}
+                      disabled={isStarting}
+                      onClick={() => {
+                        setLineInput(item.text);
+                        onSelectTopic(item.topicId);
+                        onStartJourney(item.text, item.topicId);
+                      }}
+                      className="cinema-ghost-link"
+                      style={{ fontSize: 11.5, padding: "4px 10px" }}
+                    >
+                      {item.tag} · {item.text.slice(0, 12)}…
+                    </button>
+                  ))}
+                </div>
+              </form>
+            )}
           </div>
 
-          <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-            <button
-              type="button"
-              onClick={onToggleSound}
-              data-testid="sound-mute-toggle"
-              className="ghost-pill-btn"
-              style={{ fontSize: 12, padding: "4px 10px" }}
-            >
-              {soundMuted ? "🔇 静音" : "🔔 声场开启"}
-            </button>
-            <button
-              type="button"
-              onClick={() => setColophonOpen((v) => !v)}
-              data-testid="scorecard-drawer-toggle"
-              className="ghost-pill-btn"
-              style={{ fontSize: 12, padding: "4px 10px" }}
-            >
-              创作手记 · ⓘ
-            </button>
+          {/* Right Quiet Companion Whisper */}
+          <div
+            style={{
+              display: "flex",
+              alignItems: "center",
+              gap: 14,
+              padding: "14px 16px",
+              borderRadius: 14,
+              background: "rgba(18, 17, 16, 0.62)",
+              backdropFilter: "blur(14px)",
+              border: "1px solid rgba(216, 179, 106, 0.24)",
+            }}
+          >
+            <KanshanPortrait mood="sip-tea" size={52} />
+            <div>
+              <div style={{ fontSize: 11, letterSpacing: 1.4, color: "#E8BE68", marginBottom: 4 }}>
+                {character.name} · 平行摆渡人
+              </div>
+              <div style={{ fontFamily: "var(--font-serif)", fontSize: 13, lineHeight: 1.6, color: "#E4D9C7" }}>
+                “高赞回答都在晒翻盘，20 赞以下的沉默大多数才藏着真实账单。先测测你是哪种人，再决定推哪扇门。”
+              </div>
+            </div>
           </div>
         </div>
       </div>
 
-      {/* Colophon Modal: Topic Selector + G0-G3 Scorecard + Character IP Switch + OAuth */}
+      {/* Dark Cinema Colophon Modal */}
       {colophonOpen && (
         <div
           className="studio-modal-backdrop"
+          style={{ background: "rgba(10, 9, 8, 0.78)", backdropFilter: "blur(10px)" }}
           onClick={(e) => {
             if (e.target === e.currentTarget) setColophonOpen(false);
           }}
         >
           <div
-            className="studio-modal-card ink-bloom-enter"
+            className="ink-bloom-enter"
             data-testid="scorecard-drawer"
-            style={{ maxWidth: 680 }}
+            style={{
+              width: "100%",
+              maxWidth: 680,
+              background: "#161513",
+              color: "#F3ECE0",
+              border: "1px solid rgba(216, 179, 106, 0.35)",
+              borderRadius: 16,
+              padding: "24px 26px",
+            }}
           >
-            <div
-              style={{
-                display: "flex",
-                justifyContent: "space-between",
-                alignItems: "center",
-                marginBottom: 14,
-              }}
-            >
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 14 }}>
               <div>
-                <div style={{ fontSize: 11.5, color: "#8E7E6E" }}>
+                <div className="cinema-kicker" style={{ color: "#E8BE68" }}>
                   COLOPHON · 实证语料门禁与议题目录
                 </div>
-                <h3
-                  style={{
-                    margin: "4px 0 0",
-                    fontFamily: "var(--font-serif)",
-                    fontSize: 19,
-                    color: "#3B3128",
-                  }}
-                >
+                <h3 style={{ margin: "4px 0 0", fontFamily: "var(--font-serif)", fontSize: 19 }}>
                   《如果当初 · 知乎平行人生》创作手记
                 </h3>
               </div>
-              <button
-                type="button"
-                onClick={() => setColophonOpen(false)}
-                className="ghost-pill-btn"
-              >
-                ✕ 合上
+              <button type="button" onClick={() => setColophonOpen(false)} className="cinema-ghost-link">
+                合上 ✕
               </button>
             </div>
 
-            <p style={{ fontSize: 13, lineHeight: 1.65, color: "#6D5E50", marginTop: 0 }}>
-              每一幕的知乎亲历原话均来自真实公开回答，经 100% 原文子串门禁与独立裁判核验。可直接翻阅指定议题：
-            </p>
-
             <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 16 }}>
-              {playableTopics.map((t) => {
-                const active = t.id === activeTopic?.id;
-                return (
-                  <button
-                    key={t.id}
-                    type="button"
-                    data-testid={`topic-tab-${t.id}`}
-                    onClick={() => {
-                      onSelectTopic(t.id);
-                      const sample = t.sampleDilemmas?.[0] || t.title;
-                      setColophonOpen(false);
-                      onStartJourney(sample, t.id);
-                    }}
-                    className="ghost-pill-btn"
-                    style={{
-                      borderColor: active ? "#C58D2C" : "var(--paper-border)",
-                      background: active ? "#FDF5E4" : "#FFFDF8",
-                      color: "#3B3128",
-                      fontWeight: active ? 700 : 500,
-                    }}
-                  >
-                    翻阅《{t.title}》 →
-                  </button>
-                );
-              })}
+              {playableTopics.map((t) => (
+                <button
+                  key={t.id}
+                  type="button"
+                  data-testid={`topic-tab-${t.id}`}
+                  onClick={() => {
+                    onSelectTopic(t.id);
+                    const sample = t.sampleDilemmas?.[0] || t.title;
+                    setColophonOpen(false);
+                    onStartJourney(sample, t.id);
+                  }}
+                  className="cinema-ghost-link"
+                >
+                  翻阅《{t.title}》 →
+                </button>
+              ))}
             </div>
 
-            <div
-              style={{
-                padding: "12px 14px",
-                borderRadius: 14,
-                background: "#FAF6EE",
-                border: "1px solid var(--paper-border)",
-                display: "flex",
-                flexDirection: "column",
-                gap: 7,
-                marginBottom: 14,
-              }}
-            >
-              <div style={{ fontSize: 12, fontWeight: 700, color: "#6D5E50" }}>
-                流水线分级门禁账本（G0 语料 · G1 逐字引文 · G2 独立裁判 · G3 合规）
-              </div>
+            <div style={{ display: "flex", flexDirection: "column", gap: 7, marginBottom: 16 }}>
               {topics.map((tp) => {
                 const scRaw = (tp.scorecard || {}) as Record<string, unknown>;
                 const gatesObj = (scRaw.gates || {}) as Record<string, unknown>;
-                const g0Obj =
-                  typeof gatesObj.G0 === "object" && gatesObj.G0
-                    ? (gatesObj.G0 as Record<string, unknown>)
-                    : {};
-                const g1Obj =
-                  typeof gatesObj.G1 === "object" && gatesObj.G1
-                    ? (gatesObj.G1 as Record<string, unknown>)
-                    : {};
+                const g0Obj = (gatesObj.G0 || {}) as Record<string, unknown>;
+                const g1Obj = (gatesObj.G1 || {}) as Record<string, unknown>;
                 const corpusCnt = Number(scRaw.corpusCount ?? g0Obj.corpusCount ?? 20);
-                const eventCnt = Number(
-                  scRaw.eventCount ??
-                    g1Obj.shippedEventsCount ??
-                    g1Obj.verifiedEvents ??
-                    tp.eventCount ??
-                    0,
-                );
+                const eventCnt = Number(scRaw.eventCount ?? g1Obj.shippedEventsCount ?? tp.eventCount ?? 0);
                 return (
                   <div
                     key={tp.id}
                     style={{
                       display: "flex",
                       justifyContent: "space-between",
-                      alignItems: "center",
-                      gap: 8,
-                      padding: "7px 10px",
-                      borderRadius: 9,
-                      background: "#FFFDF8",
-                      border: "1px solid #EAE1CF",
+                      padding: "8px 12px",
+                      borderRadius: 10,
+                      background: "rgba(255,250,240,0.04)",
+                      border: "1px solid rgba(255,248,232,0.1)",
                       fontSize: 12,
                     }}
                   >
-                    <span>
-                      <strong>{tp.title}</strong>{" "}
-                      <span style={{ color: "#8E7E6E" }}>
-                        ({tp.tier === "flagship" ? "旗舰" : tp.tier === "light" ? "轻量" : "展示"})
-                      </span>
-                    </span>
-                    <span style={{ color: "#4B684E", fontWeight: 600 }}>
-                      G0 {corpusCnt}篇 · {tp.playable ? `${eventCnt}条100%原话 ✓` : "G0就绪"}
+                    <span>{tp.title}</span>
+                    <span style={{ color: "#E8BE68" }}>
+                      G0 {corpusCnt}篇 · {tp.playable ? `${eventCnt}条100%原话` : "G0就绪"}
                     </span>
                   </div>
                 );
               })}
             </div>
 
-            <div
-              style={{
-                display: "flex",
-                justifyContent: "space-between",
-                alignItems: "center",
-                flexWrap: "wrap",
-                gap: 8,
-                fontSize: 12,
-                color: "#8E7E6E",
-              }}
-            >
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 8 }}>
               <button
                 type="button"
                 onClick={onToggleCharacter}
                 data-testid="character-ip-toggle"
-                className="ghost-pill-btn"
+                className="cinema-ghost-link"
               >
-                陪伴角色层：{character.name}（点击切换）
+                陪伴角色层：{character.name}
               </button>
-
               {auth.enabled &&
                 (auth.authenticated && auth.user ? (
-                  <span>知乎已连接 · {auth.user.fullname}</span>
+                  <span style={{ fontSize: 12, color: "#E8BE68" }}>知乎已连接 · {auth.user.fullname}</span>
                 ) : (
-                  <a href="./api/auth/zhihu/login" style={{ color: "#4A7298" }}>
+                  <a href="./api/auth/zhihu/login" style={{ color: "#E8BE68", fontSize: 12 }}>
                     知乎账号登录 ↗
                   </a>
                 ))}

@@ -344,11 +344,18 @@ export function getSceneStrokePackSync(sceneTag?: string): SceneStrokePack {
 export type ProtagonistGender = "he" | "she";
 
 export function resolveHeroSplitImage(gender: ProtagonistGender = "she"): string {
-  return gender === "he" ? "art/v6/hero-split-he.jpg" : "art/v6/hero-split-she.jpg";
+  return gender === "he" ? "art/v7/shinkai-hero-he.jpg" : "art/v7/shinkai-hero-she.jpg";
+}
+
+export function resolveDeskTheaterImage(variant: "chat" | "ledger"): string {
+  return variant === "chat"
+    ? "art/v7/desk-midnight-chat.jpg"
+    : "art/v7/desk-ledger-archive.jpg";
 }
 
 /**
- * Resolves cinema-grade v6 hand-painted watercolor artwork (gender-aware where applicable).
+ * Resolves Direction D (Makoto Shinkai luminous cinema) + Direction C (Desk Theater)
+ * artwork with gender switching and seamless fallback to v6 watercolor pack.
  */
 export function resolveV6SceneImage(
   sceneTag?: string,
@@ -358,6 +365,12 @@ export function resolveV6SceneImage(
   if (raw === "hero-split" || raw === "cover-ginkgo") {
     return resolveHeroSplitImage(gender);
   }
+  if (raw === "desk-chat") {
+    return "art/v7/desk-midnight-chat.jpg";
+  }
+  if (raw === "desk-ledger") {
+    return "art/v7/desk-ledger-archive.jpg";
+  }
   if (raw === "hometown-evening") {
     return "art/v6/hometown-evening.jpg";
   }
@@ -365,24 +378,24 @@ export function resolveV6SceneImage(
   switch (canonical) {
     case "night-desk":
       return gender === "he"
-        ? "art/v6/stay-office-rain-he.jpg"
-        : "art/v6/stay-office-rain-she.jpg";
+        ? "art/v7/shinkai-stay-rain-he.jpg"
+        : "art/v7/shinkai-stay-rain-she.jpg";
     case "lab-lamp":
       return gender === "he"
-        ? "art/v6/go-campus-dusk-he.jpg"
-        : "art/v6/go-campus-dusk-she.jpg";
+        ? "art/v7/shinkai-go-sunset-he.jpg"
+        : "art/v7/shinkai-go-sunset-she.jpg";
     case "pack-box":
       return "art/v6/pack-box.jpg";
     case "rain-convenience":
       return "art/v6/rain-convenience.jpg";
     case "train-sunset":
-      return "art/v6/train-sunset.jpg";
+      return "art/v7/shinkai-train-dusk.jpg";
     case "morning-window":
       return "art/v6/ending-morning-desk.jpg";
     default:
       return gender === "he"
-        ? "art/v6/stay-office-rain-he.jpg"
-        : "art/v6/stay-office-rain-she.jpg";
+        ? "art/v7/shinkai-stay-rain-he.jpg"
+        : "art/v7/shinkai-stay-rain-she.jpg";
   }
 }
 

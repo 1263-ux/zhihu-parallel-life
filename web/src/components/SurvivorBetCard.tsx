@@ -3,24 +3,32 @@ import { resolveHeroSplitImage, type ProtagonistGender } from "../lib/artRegistr
 import { ensureEventAuthorDisplay } from "../lib/v5Enricher";
 import type { TopicPack } from "../types/domain";
 import { KanshanPortrait } from "./KanshanPortrait";
+import { FiveYearForecastChart } from "./v7/CinemaCharts";
+import { IconQuoteHigh, IconQuoteSilent } from "./v7/LineIcons";
+import {
+  buildFiveYearForecast,
+  type PersonalityProfile,
+} from "./v7/personalityEngine";
 
 interface SurvivorBetCardProps {
   pack: TopicPack;
   userOpeningLine: string;
   gender: ProtagonistGender;
+  profile: PersonalityProfile;
   onEnterStory: () => void;
   onBack: () => void;
 }
 
 /**
- * Act 0.5 Hook: The "Survivor Bias Bet Card"
- * Immediately exposes the stark split between high-vote Zhihu survivors and low-vote silent majority
- * before the player enters Page 1, establishing genuine stakes and curiosity.
+ * Act 0.5 Full-Bleed Dark Cinema Forecast Stage:
+ * Combines the player's measured Decision Personality with real Zhihu sample data
+ * to project a 5-year dual-path curve and expose the survivor-bias gap before Act 1.
  */
 export const SurvivorBetCard: React.FC<SurvivorBetCardProps> = ({
   pack,
   userOpeningLine,
   gender,
+  profile,
   onEnterStory,
   onBack,
 }) => {
@@ -28,9 +36,7 @@ export const SurvivorBetCard: React.FC<SurvivorBetCardProps> = ({
     const events = pack.events || [];
     const sorted = [...events].sort((a, b) => b.votes - a.votes);
     const survivor =
-      sorted.find((e) => e.votes >= 50 && e.stance === "go") ||
-      sorted[0] ||
-      null;
+      sorted.find((e) => e.votes >= 50 && e.stance === "go") || sorted[0] || null;
     const silent =
       [...events]
         .filter((e) => e.votes <= 20)
@@ -55,185 +61,147 @@ export const SurvivorBetCard: React.FC<SurvivorBetCardProps> = ({
     };
   }, [pack]);
 
+  const forecast = useMemo(
+    () => buildFiveYearForecast(pack, profile.genes),
+    [pack, profile.genes],
+  );
+
   return (
-    <div
-      className="v6-bet-overlay ink-bloom-enter"
-      data-testid="survivor-bet-card"
-      style={{ maxWidth: 960, margin: "10px auto 0" }}
-    >
-      <div
-        style={{
-          display: "grid",
-          gridTemplateColumns: "minmax(0, 1.15fr) minmax(0, 0.85fr)",
-          gap: 22,
-          alignItems: "stretch",
-        }}
-      >
-        <div style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", gap: 16 }}>
-          <div>
+    <div className="cinema-stage-full ink-bloom-enter" data-testid="survivor-bet-card">
+      <img
+        src={`./${resolveHeroSplitImage(gender)}`}
+        alt="平行世界预演"
+        className="cinema-bg-img flow-media-kenburns"
+      />
+      <div className="cinema-scrim-deep" />
+
+      <div className="cinema-overlay-top">
+        <button type="button" onClick={onBack} className="cinema-ghost-link">
+          ← 返回上一步
+        </button>
+        <span className="cinema-kicker" style={{ color: "#E8BE68" }}>
+          SURVIVOR BIAS FORECAST · {profile.archetype.name} × 《{pack.topic.title}》
+        </span>
+      </div>
+
+      <div className="cinema-reveal-grid" style={{ maxWidth: 1180 }}>
+        {/* Left: 5-Year Personality x Zhihu Forecast Curve */}
+        <div className="cinema-reveal-left">
+          <div className="cinema-kicker" style={{ color: "#E8BE68" }}>
+            知乎真实样本推演 · 已核验 {stats.total} 条亲历原话
+          </div>
+          <h1
+            style={{
+              margin: "10px 0 10px",
+              fontFamily: "var(--font-serif)",
+              fontSize: 25,
+              lineHeight: 1.38,
+              color: "#FAF5EC",
+            }}
+          >
+            “{userOpeningLine}”
+          </h1>
+          <p className="cinema-lead-copy" style={{ fontSize: 13.5, margin: "0 0 18px" }}>
+            以你刚测出的 <strong>{profile.archetype.name}</strong> 底色代入该议题：
+            知乎最高赞高达 <strong>{stats.maxVotes} 赞</strong>，但点赞中位数仅{" "}
+            <strong>{stats.medianVotes} 赞</strong>（<strong>{stats.silentPct}%</strong> 真实讲述在 20 赞以下）。
+            以下为两条平行路径的 5 年心理与底气推演走势：
+          </p>
+
+          <FiveYearForecastChart points={forecast} height={195} />
+
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: "repeat(4, minmax(0, 1fr))",
+              gap: 8,
+              marginTop: 14,
+              paddingTop: 12,
+              borderTop: "1px solid rgba(216, 179, 106, 0.2)",
+            }}
+          >
+            {forecast.map((pt) => (
+              <div key={pt.yearLabel} style={{ fontSize: 11.5 }}>
+                <div style={{ color: "#E8BE68", fontWeight: 600 }}>{pt.yearLabel}</div>
+                <div style={{ color: "#D6CAB8", marginTop: 3, lineHeight: 1.4 }}>{pt.goNote}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Right: Real Zhihu High-Vote vs Silent-Majority Clash + Entry CTA */}
+        <div className="cinema-reveal-right" style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+          <div className="cinema-kicker" style={{ color: "#E8BE68" }}>
+            幸存者滤镜 vs 沉默账本 · 入局前先听两句真话
+          </div>
+
+          {stats.survivor && (
             <div
               style={{
-                display: "inline-flex",
-                alignItems: "center",
-                gap: 8,
-                padding: "4px 11px",
-                borderRadius: 999,
-                background: "#FDF5E4",
-                border: "1px solid #E8D2A4",
-                fontSize: 12,
-                color: "#8D5E18",
-                fontWeight: 600,
+                padding: "14px 16px",
+                borderRadius: 12,
+                background: "rgba(232, 190, 104, 0.09)",
+                border: "1px solid rgba(232, 190, 104, 0.34)",
               }}
             >
-              真实知乎样本档案 · 《{pack.topic.title}》
+              <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", fontSize: 11.5, color: "#E8BE68", marginBottom: 6 }}>
+                <span style={{ display: "inline-flex", alignItems: "center", gap: 5 }}>
+                  <IconQuoteHigh size={13} />
+                  高赞亲历者 · {ensureEventAuthorDisplay(stats.survivor)}
+                </span>
+                <span>{stats.survivor.votes} 赞</span>
+              </div>
+              <div style={{ fontFamily: "var(--font-serif)", fontSize: 13.5, lineHeight: 1.65, color: "#F4EDE1" }}>
+                “{stats.survivor.quote}”
+              </div>
             </div>
+          )}
 
-            <h1
+          {stats.silent && (
+            <div
               style={{
-                margin: "12px 0 8px",
-                fontFamily: "var(--font-serif)",
-                fontSize: 25,
-                lineHeight: 1.38,
-                color: "#3B3128",
+                padding: "14px 16px",
+                borderRadius: 12,
+                background: "rgba(133, 170, 196, 0.09)",
+                border: "1px solid rgba(133, 170, 196, 0.32)",
               }}
             >
-              “{userOpeningLine}”
-            </h1>
-
-            <p
-              style={{
-                margin: 0,
-                fontSize: 14.5,
-                lineHeight: 1.75,
-                color: "#5D4F42",
-                fontFamily: "var(--font-serif)",
-              }}
-            >
-              在这条岔路上，我们调取了 <strong>{stats.total} 条</strong>经逐字核验的真实知乎亲历样本：
-              最高赞回答拿到 <strong>{stats.maxVotes} 赞</strong>，但点赞中位数只有{" "}
-              <strong>{stats.medianVotes} 赞</strong>——有 <strong>{stats.silentPct}%</strong>{" "}
-              的真实亲历者藏在 20 赞以下。支持出发占 <strong>{stats.goPct}%</strong>，提醒留守占{" "}
-              <strong>{stats.stayPct}%</strong>。
-            </p>
-          </div>
-
-          <div className="v6-clash-grid">
-            {stats.survivor && (
-              <div
-                style={{
-                  padding: "12px 14px",
-                  borderRadius: 14,
-                  background: "#FDF7EA",
-                  border: "1px solid #EBD4A7",
-                }}
-              >
-                <div style={{ fontSize: 11.5, color: "#9C6514", fontWeight: 700, marginBottom: 6 }}>
-                  🔥 高赞幸存者 · {stats.survivor.votes} 赞 · {ensureEventAuthorDisplay(stats.survivor)}
-                </div>
-                <div
-                  style={{
-                    fontFamily: "var(--font-serif)",
-                    fontSize: 13,
-                    lineHeight: 1.6,
-                    color: "#3B3128",
-                  }}
-                >
-                  “{stats.survivor.quote}”
-                </div>
+              <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", fontSize: 11.5, color: "#9CC0D9", marginBottom: 6 }}>
+                <span style={{ display: "inline-flex", alignItems: "center", gap: 5 }}>
+                  <IconQuoteSilent size={13} />
+                  沉默大多数 · {ensureEventAuthorDisplay(stats.silent)}
+                </span>
+                <span>{stats.silent.votes} 赞</span>
               </div>
-            )}
-
-            {stats.silent && (
-              <div
-                style={{
-                  padding: "12px 14px",
-                  borderRadius: 14,
-                  background: "#F1F5F8",
-                  border: "1px solid #CBD8E2",
-                }}
-              >
-                <div style={{ fontSize: 11.5, color: "#4B697E", fontWeight: 700, marginBottom: 6 }}>
-                  🕯️ 沉默大多数 · {stats.silent.votes} 赞 · {ensureEventAuthorDisplay(stats.silent)}
-                </div>
-                <div
-                  style={{
-                    fontFamily: "var(--font-serif)",
-                    fontSize: 13,
-                    lineHeight: 1.6,
-                    color: "#3B3128",
-                  }}
-                >
-                  “{stats.silent.quote}”
-                </div>
+              <div style={{ fontFamily: "var(--font-serif)", fontSize: 13.5, lineHeight: 1.65, color: "#E9EEF2" }}>
+                “{stats.silent.quote}”
               </div>
-            )}
-          </div>
+            </div>
+          )}
 
           <div
             style={{
               display: "flex",
               alignItems: "center",
-              justifyContent: "space-between",
               gap: 12,
-              flexWrap: "wrap",
               paddingTop: 6,
             }}
           >
-            <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-              <KanshanPortrait mood="eye-roll" size={44} />
-              <span style={{ fontSize: 13.5, color: "#5D4F42", fontFamily: "var(--font-serif)" }}>
-                “高赞负责造梦，低赞负责算账。准备好看{gender === "he" ? "他" : "她"}的 3 年了吗？”
-              </span>
-            </div>
-
-            <div style={{ display: "flex", gap: 10, alignItems: "center" }}>
-              <button type="button" onClick={onBack} className="ghost-pill-btn">
-                ← 重写一句
-              </button>
-              <button
-                type="button"
-                data-testid="enter-story-from-bet"
-                onClick={onEnterStory}
-                className="v6-stamp-cta"
-              >
-                入局 · 拉开命运分割线 →
-              </button>
+            <KanshanPortrait mood="eye-roll" size={48} />
+            <div style={{ fontFamily: "var(--font-serif)", fontSize: 13, lineHeight: 1.55, color: "#D6C9B7" }}>
+              “支持出发 {stats.goPct}%，提醒留守 {stats.stayPct}%。现在把两条平行世界同时摊开，看看{gender === "he" ? "他" : "她"}怎么选。”
             </div>
           </div>
-        </div>
 
-        <div
-          style={{
-            borderRadius: 18,
-            overflow: "hidden",
-            border: "1px solid rgba(206, 192, 168, 0.72)",
-            position: "relative",
-            minHeight: 280,
-          }}
-        >
-          <img
-            src={`./${resolveHeroSplitImage(gender)}`}
-            alt="平行世界入口"
-            className="flow-media-kenburns"
-            style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
-          />
-          <div
-            style={{
-              position: "absolute",
-              inset: 0,
-              background:
-                "linear-gradient(180deg, rgba(24,20,16,0.08) 0%, rgba(24,20,16,0.52) 100%)",
-              display: "flex",
-              flexDirection: "column",
-              justifyContent: "flex-end",
-              padding: 16,
-              color: "#FFFDF8",
-            }}
-          >
-            <div style={{ fontSize: 12, opacity: 0.88 }}>冷暖双屏实时推演</div>
-            <div style={{ fontFamily: "var(--font-serif)", fontSize: 16, fontWeight: 700, marginTop: 2 }}>
-              选定一边后，另一侧的平行人生仍会同步往前走
-            </div>
+          <div style={{ display: "flex", justifyContent: "flex-end", paddingTop: 4 }}>
+            <button
+              type="button"
+              data-testid="enter-story-from-bet"
+              onClick={onEnterStory}
+              className="cinema-gold-cta"
+            >
+              拉开命运分割线 · 进入第 1 幕 →
+            </button>
           </div>
         </div>
       </div>

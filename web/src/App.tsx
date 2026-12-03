@@ -3,6 +3,20 @@ import { OpeningSpread } from "./components/OpeningSpread";
 import { ScrapbookEnding } from "./components/ScrapbookEnding";
 import { StorySpread } from "./components/StorySpread";
 import { SurvivorBetCard } from "./components/SurvivorBetCard";
+import { CodexDrawer } from "./components/v7/CodexDrawer";
+import {
+  loadCodex,
+  recordArchetypeUnlock,
+  recordEndingRun,
+  type ParallelCodexState,
+} from "./components/v7/codexStore";
+import { LedgerHallView } from "./components/v7/LedgerHallView";
+import { ParallelSelfChatModal } from "./components/v7/ParallelSelfChatModal";
+import {
+  DECISION_ARCHETYPES,
+  type PersonalityProfile,
+} from "./components/v7/personalityEngine";
+import { PersonalityQuizStage } from "./components/v7/PersonalityQuizStage";
 import { getActiveCharacter } from "./config/character";
 import { FALLBACK_PACKS, FALLBACK_TOPICS_LIST } from "./data/fallbackPacks";
 import {
@@ -15,7 +29,6 @@ import {
 } from "./lib/api";
 import {
   ensureArtInventory,
-  resolvePaperTextureFile,
   toCanonicalSceneTag,
   type ProtagonistGender,
 } from "./lib/artRegistry";
@@ -41,7 +54,20 @@ import type {
 import { VideoStudioCore, VideoStudioModal } from "./video/VideoStudioModal";
 import { decodeReplayHash } from "./video/shareCodec";
 
-type ActPhase = "opening" | "bet" | "story" | "ending" | "replay-theater";
+type ActPhase =
+  | "opening"
+  | "quiz"
+  | "bet"
+  | "story"
+  | "ending"
+  | "ledger"
+  | "replay-theater";
+
+const DEFAULT_PROFILE: PersonalityProfile = {
+  genes: { leap: 64, anchor: 58, endurance: 62, regret: 60 },
+  archetype: DECISION_ARCHETYPES[0],
+  answers: [],
+};
 
 function clampStamp(n: number): number {
   return Math.max(8, Math.min(98, Math.round(n)));
@@ -113,6 +139,11 @@ export const App: React.FC = () => {
 
   const [useAltCharacter, setUseAltCharacter] = useState(false);
   const [gender, setGender] = useState<ProtagonistGender>("she");
+  const [profile, setProfile] = useState<PersonalityProfile>(DEFAULT_PROFILE);
+  const [codex, setCodex] = useState<ParallelCodexState>(() => loadCodex());
+  const [codexOpen, setCodexOpen] = useState(false);
+  const [parallelChatOpen, setParallelChatOpen] = useState(false);
+  const [returnPhaseFromLedger, setReturnPhaseFromLedger] = useState<ActPhase>("opening");
   const [initialStampsSnapshot, setInitialStampsSnapshot] = useState<StampValues>({
     savings: 68,
     passion: 66,
@@ -134,11 +165,6 @@ export const App: React.FC = () => {
       return next;
     });
   }, []);
-
-  const [paperTexUrl, setPaperTexUrl] = useState<string | null>(() => {
-    const f = resolvePaperTextureFile();
-    return f ? `./${f}` : null;
-  });
 
   const [topics, setTopics] = useState<TopicSummary[]>(FALLBACK_TOPICS_LIST);
   const [selectedTopicId, setSelectedTopicId] = useState<string>("bigtech-to-phd");
@@ -184,12 +210,9 @@ export const App: React.FC = () => {
   const [closingReflection, setClosingReflection] = useState<string>("");
   const [studioOpen, setStudioOpen] = useState(false);
 
-  // Sync art/stroke inventory, topics list, and optional auth status on mount
+  // Sync art inventory, topics list, and optional auth status on mount
   useEffect(() => {
-    void ensureArtInventory().then(() => {
-      const f = resolvePaperTextureFile();
-      if (f) setPaperTexUrl(`./${f}`);
-    });
+    void ensureArtInventory();
     void fetchTopicsList().then((list) => {
       if (list.length > 0) setTopics(list);
     });
@@ -370,6 +393,18 @@ export const App: React.FC = () => {
             reached.kanshanNote ||
             activePack.spectrum.kanshanInsight,
         );
+        setCodex(
+          recordEndingRun({
+            topicId: activePack.topic.id,
+            topicTitle: activePack.topic.title,
+            openingLine: userOpeningLine || activePack.topic.subtitle,
+            archetypeId: profile.archetype.id,
+            archetypeName: profile.archetype.name,
+            endingId: reached.id,
+            endingTitle: reached.title,
+            endingStance: reached.stance,
+          }),
+        );
         setAct("ending");
 
         void generateClosingReflection({
@@ -401,6 +436,8 @@ export const App: React.FC = () => {
       history,
       userOpeningLine,
       flippedEventIds,
+      profile.archetype.id,
+      profile.archetype.name,
     ],
   );
 
@@ -467,167 +504,173 @@ export const App: React.FC = () => {
     history,
   ]);
 
+  const openLedgerFrom = useCallback(
+    (from: ActPhase) => {
+      setReturnPhaseFromLedger(from);
+      setAct("ledger");
+    },
+    [],
+  );
+
   return (
-    <div className="storybook-root">
-      {paperTexUrl && (
+    <div className="cinema-app-shell">
+      {/* Dedicated #replay=... Zero-Storage Theater View */}
+      {act === "replay-theater" && theaterReplay && (
         <div
-          className="paper-grain-layer"
-          style={{ backgroundImage: `url(${paperTexUrl})` }}
-        />
-      )}
-
-      <div className="storybook-container">
-        {/* Global Top Bar — completely hidden on Act 0 Zero-Chrome Cover */}
-        {act !== "opening" && (
-          <header className="storybook-topbar">
-            <button
-              type="button"
-              onClick={handleResetToCover}
-              className="brand-pill"
-              data-testid="brand-home-btn"
-            >
-              <span className="brand-seal">平行</span>
-              <span>如果当初 · 知乎平行人生</span>
-            </button>
-
-            <div className="topbar-actions">
-              {act !== "replay-theater" && (
-                <button
-                  type="button"
-                  onClick={handleResetToCover}
-                  className="ghost-pill-btn"
-                >
-                  ← 回到扉页
-                </button>
-              )}
-
-              <button
-                type="button"
-                onClick={() => setGender((g) => (g === "she" ? "he" : "she"))}
-                className="ghost-pill-btn"
-                data-testid="topbar-gender-toggle"
-              >
-                主角视角：{gender === "he" ? "他" : "她"}
-              </button>
-
-              <button
-                type="button"
-                onClick={handleToggleSound}
-                className="ghost-pill-btn"
-                data-testid="topbar-sound-toggle"
-              >
-                {soundMutedState ? "🔇 音效已静" : "🔔 纸笔轻音"}
-              </button>
-
-              <button
-                type="button"
-                onClick={() => setUseAltCharacter((v) => !v)}
-                className="ghost-pill-btn"
-                data-testid="character-ip-toggle"
-                title={character.ipNotice}
-              >
-                陪伴角色：{character.name}
-              </button>
-            </div>
-          </header>
-        )}
-
-        {/* Dedicated #replay=... Zero-Storage Theater View */}
-        {act === "replay-theater" && theaterReplay && (
-          <div
-            className="studio-modal-card ink-bloom-enter"
-            style={{
-              maxWidth: "100%",
-              maxHeight: "none",
-              boxShadow: "0 20px 52px rgba(59, 49, 40, 0.10)",
-            }}
-          >
+          style={{
+            minHeight: "100vh",
+            padding: 24,
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+          }}
+        >
+          <div className="studio-modal-card ink-bloom-enter" style={{ maxWidth: 980 }}>
             <VideoStudioCore
               replay={theaterReplay}
               isStandaloneTheater
               onStartOwnBook={handleResetToCover}
             />
           </div>
-        )}
+        </div>
+      )}
 
-        {/* Act 0: Cinema Cold-Warm Split-Screen Opening Cover */}
-        {act === "opening" && (
-          <OpeningSpread
-            topics={topics}
-            selectedTopicId={selectedTopicId}
-            gender={gender}
-            onSelectGender={setGender}
-            onSelectTopic={setSelectedTopicId}
-            onStartJourney={(text, prefId) => void handleStartJourney(text, prefId)}
-            isStarting={isStarting}
-            character={character}
-            onToggleCharacter={() => setUseAltCharacter((v) => !v)}
-            soundMuted={soundMutedState}
-            onToggleSound={handleToggleSound}
-            auth={auth}
-          />
-        )}
+      {/* Module 0: Direction D Shinkai Split-Screen Prologue */}
+      {act === "opening" && (
+        <OpeningSpread
+          topics={topics}
+          selectedTopicId={selectedTopicId}
+          gender={gender}
+          codexCount={codex.unlockedArchetypeIds.length}
+          onSelectGender={setGender}
+          onSelectTopic={setSelectedTopicId}
+          onStartQuiz={() => setAct("quiz")}
+          onOpenCodex={() => setCodexOpen(true)}
+          onOpenLedger={() => openLedgerFrom("opening")}
+          onStartJourney={(text, prefId) => void handleStartJourney(text, prefId)}
+          isStarting={isStarting}
+          character={character}
+          onToggleCharacter={() => setUseAltCharacter((v) => !v)}
+          soundMuted={soundMutedState}
+          onToggleSound={handleToggleSound}
+          auth={auth}
+        />
+      )}
 
-        {/* Act 0.5: Survivor Bias Bet Card */}
-        {act === "bet" && (
-          <SurvivorBetCard
-            pack={activePack}
-            userOpeningLine={userOpeningLine}
-            gender={gender}
-            onEnterStory={() => setAct("story")}
-            onBack={handleResetToCover}
-          />
-        )}
+      {/* Module 1: 5-Question Decision Personality Quiz + Archetype Reveal */}
+      {act === "quiz" && (
+        <PersonalityQuizStage
+          topics={topics}
+          gender={gender}
+          isStarting={isStarting}
+          onCompleteAndLaunch={(computedProfile, dilemmaText, topicId) => {
+            setProfile(computedProfile);
+            setCodex(recordArchetypeUnlock(computedProfile.archetype.id));
+            void handleStartJourney(dilemmaText, topicId);
+          }}
+          onBackToPrologue={handleResetToCover}
+        />
+      )}
 
-        {/* Act 1: Cold-Warm Split-Screen + Fate Divider + Clash Voices + Reality Slice */}
-        {act === "story" && resolvedCurrentPage && (
-          <StorySpread
-            pack={activePack}
-            topicTitle={activePack.topic.title}
-            userOpeningLine={userOpeningLine}
-            sourceNotice={sourceNotice}
-            gender={gender}
-            page={resolvedCurrentPage}
-            activeSceneTag={activePageSceneTag}
-            totalPages={storyGraph.pages.length}
-            stamps={stamps}
-            lastDelta={lastDelta}
-            pulseTick={pulseTick}
-            history={history}
-            character={character}
-            useAltCharacter={useAltCharacter}
-            onChoose={handleChoose}
-            onRecordFlip={handleRecordFlip}
-          />
-        )}
+      {/* Module 2: Personality x Real Zhihu 5-Year Forecast & Survivor-Bias Bet */}
+      {act === "bet" && (
+        <SurvivorBetCard
+          pack={activePack}
+          userOpeningLine={userOpeningLine}
+          gender={gender}
+          profile={profile}
+          onEnterStory={() => setAct("story")}
+          onBack={() => setAct("quiz")}
+        />
+      )}
 
-        {/* Act 2: Dual Parallel Phone Lockscreen + Scrapbook Ending + Timeline Rewind */}
-        {act === "ending" && (
-          <ScrapbookEnding
-            pack={activePack}
-            userOpeningLine={userOpeningLine}
-            gender={gender}
-            ending={ending}
-            parallelEcho={storyGraph.parallelEcho}
-            stamps={stamps}
-            history={history}
-            closingReflection={closingReflection}
-            character={character}
-            useAltCharacter={useAltCharacter}
-            onOpenVideoStudio={() => setStudioOpen(true)}
-            onRewindToPage={handleRewindToPage}
-            onRestart={handleResetToCover}
-          />
-        )}
+      {/* Module 3: Direction D Full-Bleed Split-Screen 4-Act Cinema Stage */}
+      {act === "story" && resolvedCurrentPage && (
+        <StorySpread
+          pack={activePack}
+          topicTitle={activePack.topic.title}
+          userOpeningLine={userOpeningLine}
+          sourceNotice={sourceNotice}
+          gender={gender}
+          page={resolvedCurrentPage}
+          activeSceneTag={activePageSceneTag}
+          totalPages={storyGraph.pages.length}
+          stamps={stamps}
+          lastDelta={lastDelta}
+          pulseTick={pulseTick}
+          history={history}
+          character={character}
+          useAltCharacter={useAltCharacter}
+          onChoose={handleChoose}
+          onRecordFlip={handleRecordFlip}
+          onOpenParallelChat={() => setParallelChatOpen(true)}
+          onOpenLedger={() => openLedgerFrom("story")}
+          onResetToCover={handleResetToCover}
+        />
+      )}
 
-        {/* Act 3: Musical Choice-Stitched 16s Short Film Modal */}
-        {studioOpen && (
-          <VideoStudioModal
-            replay={currentReplayPayload}
-            onClose={() => setStudioOpen(false)}
-          />
-        )}
-      </div>
+      {/* Module 5: Direction C Archive Desk — Free-Browsing Zhihu Real-Life Ledger Hall */}
+      {act === "ledger" && (
+        <LedgerHallView
+          topics={topics}
+          initialPack={activePack}
+          onBack={() => setAct(returnPhaseFromLedger)}
+          onPlayFromStory={(topicId, prompt) => void handleStartJourney(prompt, topicId)}
+        />
+      )}
+
+      {/* Module 6: 4-Tab Cinema Ending Archive + 9:16 Poster + Codex + Rewind */}
+      {act === "ending" && (
+        <ScrapbookEnding
+          pack={activePack}
+          userOpeningLine={userOpeningLine}
+          gender={gender}
+          profile={profile}
+          codex={codex}
+          ending={ending}
+          parallelEcho={storyGraph.parallelEcho}
+          stamps={stamps}
+          history={history}
+          closingReflection={closingReflection}
+          character={character}
+          useAltCharacter={useAltCharacter}
+          onOpenVideoStudio={() => setStudioOpen(true)}
+          onOpenParallelChat={() => setParallelChatOpen(true)}
+          onOpenLedger={() => openLedgerFrom("ending")}
+          onOpenCodex={() => setCodexOpen(true)}
+          onRewindToPage={handleRewindToPage}
+          onRestart={handleResetToCover}
+        />
+      )}
+
+      {/* Module 4 Modal: Direction C Midnight Desk — Multi-Turn Chat with 3-Years-Later Parallel Self */}
+      {parallelChatOpen && (
+        <ParallelSelfChatModal
+          pack={activePack}
+          gender={gender}
+          userOpeningLine={userOpeningLine || activePack.topic.subtitle}
+          chosenStance={ending.stance || history[history.length - 1]?.stance || "go"}
+          profile={profile}
+          onClose={() => setParallelChatOpen(false)}
+        />
+      )}
+
+      {/* Persistent Archive Codex Modal */}
+      {codexOpen && (
+        <CodexDrawer
+          codex={codex}
+          onClose={() => setCodexOpen(false)}
+          onQuickLaunchTopic={(topicId, prompt) => void handleStartJourney(prompt, topicId)}
+        />
+      )}
+
+      {/* 16s Remotion Musical Short Film Modal */}
+      {studioOpen && (
+        <VideoStudioModal
+          replay={currentReplayPayload}
+          onClose={() => setStudioOpen(false)}
+        />
+      )}
     </div>
   );
 };
