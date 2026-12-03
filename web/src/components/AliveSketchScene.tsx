@@ -559,6 +559,7 @@ export const AliveSketchScene: React.FC<AliveSketchSceneProps> = ({
 
   const activeTagRef = useRef(targetTag);
   const mountedOnceRef = useRef(false);
+  const settledRef = useRef(false);
 
   // Continuous gentle 30fps clock for breathing camera & rain/ginkgo/steam micro-life
   useEffect(() => {
@@ -576,46 +577,54 @@ export const AliveSketchScene: React.FC<AliveSketchSceneProps> = ({
     return () => cancelAnimationFrame(raf);
   }, []);
 
-  // Initial bloom & hover cross-dissolve controller
+  // Initial bloom & hover cross-dissolve controller (React 18 StrictMode-safe)
   useEffect(() => {
     const isInitial = !mountedOnceRef.current;
     mountedOnceRef.current = true;
 
-    if (!isInitial && targetTag === activeTagRef.current) {
+    if (!isInitial && targetTag === activeTagRef.current && settledRef.current) {
       return;
     }
 
-    if (isInitial) {
-      if (playSketchSoundOnMount) {
+    settledRef.current = false;
+
+    if (isInitial || targetTag === activeTagRef.current) {
+      if (isInitial && playSketchSoundOnMount) {
         playPencilSketchSound();
       }
       setUnderTag(null);
       setActiveTag(targetTag);
       activeTagRef.current = targetTag;
-      setTransitionP(0);
+      setTransitionP(0.12);
     } else {
       setUnderTag(activeTagRef.current);
       setActiveTag(targetTag);
       activeTagRef.current = targetTag;
-      setTransitionP(0.08);
+      setTransitionP(0.12);
     }
 
-    const durMs = isInitial ? 860 : 540;
+    const durMs = isInitial ? 720 : 480;
     const start = performance.now();
     let raf = 0;
+    let cancelled = false;
 
     const step = (now: number) => {
+      if (cancelled) return;
       const p = clamp01((now - start) / durMs);
       setTransitionP(p);
       if (p < 1) {
         raf = requestAnimationFrame(step);
       } else {
+        settledRef.current = true;
         setUnderTag(null);
       }
     };
 
     raf = requestAnimationFrame(step);
-    return () => cancelAnimationFrame(raf);
+    return () => {
+      cancelled = true;
+      cancelAnimationFrame(raf);
+    };
   }, [targetTag, playSketchSoundOnMount]);
 
   return (
