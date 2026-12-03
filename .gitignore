@@ -30,4 +30,6 @@ npm-debug.log*
 .cache/
 data/curated/.cache/
 data/curated/.*cache*/
+media/.frames/
+media/.raw_omni/
 tmp/

@@ -444,7 +444,7 @@ export const VideoStudioCore: React.FC<VideoStudioCoreProps> = ({
       <div
         style={{
           display: "grid",
-          gridTemplateColumns: "minmax(290px, 340px) minmax(300px, 1fr)",
+          gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))",
           gap: 24,
           alignItems: "start",
         }}

@@ -13,6 +13,7 @@ import {
 import { AliveSketchRenderer } from "../components/AliveSketchScene";
 import {
   resolveBgmFile,
+  resolveFlowClipPath,
   resolvePaperTextureFile,
   resolveSceneWashFile,
 } from "../lib/artRegistry";
@@ -123,9 +124,14 @@ const OpeningSentenceBeat: React.FC<{ replay: ReplayPayload; s: number }> = ({
           }}
         >
           <AliveSketchRenderer
-            sceneTag="night-desk"
+            sceneTag="cover-ginkgo"
             timeSec={frame / fps}
-            washSrcOverride={resolveVideoAssetUrl(resolveSceneWashFile("night-desk"))}
+            washSrcOverride={resolveVideoAssetUrl(resolveSceneWashFile("cover-ginkgo"))}
+            videoSrcOverride={
+              resolveFlowClipPath("cover-ginkgo")
+                ? resolveVideoAssetUrl(resolveFlowClipPath("cover-ginkgo")!)
+                : null
+            }
             isRemotion
             borderless
             height={354 * s}
@@ -229,6 +235,11 @@ const ChosenSceneActBeat: React.FC<{
             sceneTag={card.sceneTag}
             timeSec={sketchTimeSec}
             washSrcOverride={resolveVideoAssetUrl(resolveSceneWashFile(card.sceneTag))}
+            videoSrcOverride={
+              resolveFlowClipPath(card.sceneTag)
+                ? resolveVideoAssetUrl(resolveFlowClipPath(card.sceneTag)!)
+                : null
+            }
             isRemotion
             borderless
             height={363 * s}
@@ -335,6 +346,11 @@ const ClosingKeepsakeBeat: React.FC<{ replay: ReplayPayload; s: number }> = ({
                 sceneTag="morning-window"
                 timeSec={1.6 + frame / fps}
                 washSrcOverride={resolveVideoAssetUrl(resolveSceneWashFile("morning-window"))}
+                videoSrcOverride={
+                  resolveFlowClipPath("morning-window")
+                    ? resolveVideoAssetUrl(resolveFlowClipPath("morning-window")!)
+                    : null
+                }
                 isRemotion
                 borderless
                 height={300 * s}

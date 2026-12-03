@@ -3,6 +3,11 @@ import type { CompanionCharacterConfig } from "../config/character";
 import { askMentorVoices } from "../lib/api";
 import { resolveKanshanMoodSticker } from "../lib/artRegistry";
 import { playPageFlipSound } from "../lib/soundEngine";
+import {
+  SIX_CODEX_ENDINGS,
+  getDualWorldEndingSummary,
+  getParallelActBundle,
+} from "../lib/parallelWorlds";
 import { ensureEventAuthorDisplay } from "../lib/v5Enricher";
 import type {
   ChoiceRecord,
@@ -11,10 +16,12 @@ import type {
   StampValues,
   Stance,
   StoryEnding,
+  StoryGraph,
   TopicPack,
 } from "../types/domain";
-import { AliveSketchRenderer } from "./AliveSketchScene";
+import { AliveSketchRenderer, AliveSketchScene } from "./AliveSketchScene";
 import { StampHeader } from "./StampHeader";
+import { TimelineTreeBar } from "./TimelineTreeBar";
 
 const WASHI_COLORS = [
   "rgba(226, 184, 102, 0.62)",
@@ -25,11 +32,14 @@ const WASHI_COLORS = [
 
 interface ScrapbookEndingProps {
   pack: TopicPack;
+  storyGraph: StoryGraph;
   userOpeningLine: string;
   ending: StoryEnding;
   parallelEcho?: ParallelEcho;
   stamps: StampValues;
   history: ChoiceRecord[];
+  unlockedCodexIds: string[];
+  onRewindToAct: (targetActIndex: number) => void;
   closingReflection: string;
   character: CompanionCharacterConfig;
   useAltCharacter: boolean;
@@ -39,11 +49,14 @@ interface ScrapbookEndingProps {
 
 export const ScrapbookEnding: React.FC<ScrapbookEndingProps> = ({
   pack,
+  storyGraph,
   userOpeningLine,
   ending,
   parallelEcho,
   stamps,
   history,
+  unlockedCodexIds,
+  onRewindToAct,
   closingReflection,
   character,
   useAltCharacter,
@@ -66,6 +79,17 @@ export const ScrapbookEnding: React.FC<ScrapbookEndingProps> = ({
   };
 
   const softenSticker = resolveKanshanMoodSticker("soften", useAltCharacter);
+  const { stayEnding, goEnding } = useMemo(
+    () => getDualWorldEndingSummary(pack, storyGraph),
+    [pack, storyGraph],
+  );
+  const finalBundle = useMemo(
+    () => getParallelActBundle(pack, storyGraph, 3),
+    [pack, storyGraph],
+  );
+  const livedGoMore =
+    history.filter((h) => h.stance === "go").length >=
+    history.filter((h) => h.stance === "stay").length;
 
   const displaySpectrumPoints = useMemo(() => {
     const pts = pack.spectrum.points;
@@ -155,6 +179,285 @@ export const ScrapbookEnding: React.FC<ScrapbookEndingProps> = ({
           >
             ▶ 放映我的 16 秒配乐平行短片
           </button>
+        </div>
+      </div>
+
+      {/* NEW HERO: Dual-World Same-Day Comparison Poster (双世界·五年后同日对照海报) */}
+      <div
+        data-testid="dual-world-poster"
+        style={{
+          borderRadius: "22px 24px 20px 22px",
+          border: "1.5px solid #DFD3BC",
+          overflow: "hidden",
+          background: "#FFFDF8",
+          boxShadow: "0 18px 46px rgba(59, 49, 40, 0.10)",
+        }}
+      >
+        <div
+          style={{
+            padding: "12px 20px",
+            borderBottom: "1px solid #EAE0CD",
+            background:
+              "linear-gradient(90deg, rgba(226,237,246,0.75) 0%, #FFFDF8 50%, rgba(253,243,221,0.75) 100%)",
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+            flexWrap: "wrap",
+            gap: 8,
+          }}
+        >
+          <span
+            style={{
+              fontFamily: "var(--font-serif)",
+              fontWeight: 700,
+              fontSize: 15.5,
+              color: "#3B3128",
+            }}
+          >
+            🌓 双世界 · 五年后同日对照海报
+          </span>
+          <span style={{ fontSize: 12, color: "#6D5E50" }}>
+            点击下方「时光树回溯」任意年份，即可穿越改拉向另一边
+          </span>
+        </div>
+
+        <div
+          style={{
+            display: "grid",
+            gridTemplateColumns: "repeat(auto-fit, minmax(310px, 1fr))",
+          }}
+        >
+          {/* Left: Stay Year-5 World */}
+          <div
+            style={{
+              padding: "18px 20px",
+              background: "linear-gradient(180deg, #EEF4F8 0%, #FFFDF8 100%)",
+              borderRight: "1px solid #E5DBC7",
+              opacity: !livedGoMore ? 1 : 0.84,
+            }}
+          >
+            <div
+              style={{
+                display: "flex",
+                justifyContent: "space-between",
+                alignItems: "center",
+                marginBottom: 10,
+              }}
+            >
+              <span
+                style={{
+                  fontSize: 12,
+                  fontWeight: 700,
+                  color: "#2C485E",
+                  fontFamily: "var(--font-serif)",
+                }}
+              >
+                🌧️ 留守世界 · 第 5 年清晨
+              </span>
+              <span
+                style={{
+                  fontSize: 11,
+                  fontWeight: 700,
+                  padding: "2px 9px",
+                  borderRadius: 999,
+                  background: !livedGoMore ? "#35556C" : "rgba(110,140,160,0.18)",
+                  color: !livedGoMore ? "#FFFDF8" : "#48687D",
+                }}
+              >
+                {!livedGoMore ? "★ 你亲历的主线" : "🌫️ 未选的平行线"}
+              </span>
+            </div>
+
+            <div style={{ borderRadius: 14, overflow: "hidden", marginBottom: 10 }}>
+              <AliveSketchScene sceneTag="night-desk" borderless height={175} />
+            </div>
+
+            <div
+              style={{
+                fontFamily: "var(--font-serif)",
+                fontWeight: 700,
+                fontSize: 16,
+                color: "#263B4D",
+                marginBottom: 4,
+              }}
+            >
+              {stayEnding.title}
+            </div>
+            <div style={{ fontSize: 13, lineHeight: 1.6, color: "#4A5A67" }}>
+              {finalBundle.parallelTicker.stayBeat}
+            </div>
+          </div>
+
+          {/* Right: Go Year-5 World */}
+          <div
+            style={{
+              padding: "18px 20px",
+              background: "linear-gradient(180deg, #FDF5E4 0%, #FFFDF8 100%)",
+              opacity: livedGoMore ? 1 : 0.84,
+            }}
+          >
+            <div
+              style={{
+                display: "flex",
+                justifyContent: "space-between",
+                alignItems: "center",
+                marginBottom: 10,
+              }}
+            >
+              <span
+                style={{
+                  fontSize: 12,
+                  fontWeight: 700,
+                  color: "#8A5612",
+                  fontFamily: "var(--font-serif)",
+                }}
+              >
+                🍂 出发世界 · 第 5 年清晨
+              </span>
+              <span
+                style={{
+                  fontSize: 11,
+                  fontWeight: 700,
+                  padding: "2px 9px",
+                  borderRadius: 999,
+                  background: livedGoMore ? "#B8791E" : "rgba(217,164,65,0.2)",
+                  color: livedGoMore ? "#FFFDF8" : "#8A5612",
+                }}
+              >
+                {livedGoMore ? "★ 你亲历的主线" : "🌫️ 未选的平行线"}
+              </span>
+            </div>
+
+            <div style={{ borderRadius: 14, overflow: "hidden", marginBottom: 10 }}>
+              <AliveSketchScene sceneTag="morning-window" borderless height={175} />
+            </div>
+
+            <div
+              style={{
+                fontFamily: "var(--font-serif)",
+                fontWeight: 700,
+                fontSize: 16,
+                color: "#3B2B18",
+                marginBottom: 4,
+              }}
+            >
+              {goEnding.title}
+            </div>
+            <div style={{ fontSize: 13, lineHeight: 1.6, color: "#5C4B37" }}>
+              {finalBundle.parallelTicker.goBeat}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Time-Tree Rewind Bar + 6-Ending Codex Grid */}
+      <TimelineTreeBar
+        currentActIndex={4}
+        history={history}
+        unlockedCodexIds={unlockedCodexIds}
+        onRewindToAct={onRewindToAct}
+      />
+
+      <div
+        data-testid="six-ending-codex"
+        style={{
+          background: "rgba(255, 253, 248, 0.94)",
+          border: "1px solid var(--paper-border)",
+          borderRadius: "18px 20px 18px 19px",
+          padding: "16px 20px",
+        }}
+      >
+        <div
+          style={{
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+            marginBottom: 12,
+            flexWrap: "wrap",
+            gap: 8,
+          }}
+        >
+          <span
+            style={{
+              fontFamily: "var(--font-serif)",
+              fontWeight: 700,
+              fontSize: 15.5,
+              color: "#3B3128",
+            }}
+          >
+            📜 平行人生 · 六结局图鉴（已解锁 {unlockedCodexIds.length} / 6）
+          </span>
+          <span style={{ fontSize: 12, color: "#8E7E6E" }}>
+            点上方年份节点「如果当初改拉另一边」，无需重头开始即可收集新结局
+          </span>
+        </div>
+
+        <div
+          style={{
+            display: "grid",
+            gridTemplateColumns: "repeat(auto-fit, minmax(170px, 1fr))",
+            gap: 10,
+          }}
+        >
+          {SIX_CODEX_ENDINGS.map((item) => {
+            const isUnlocked = unlockedCodexIds.includes(item.codexId);
+            return (
+              <div
+                key={item.codexId}
+                data-testid={`codex-slot-${item.codexId}`}
+                style={{
+                  padding: "10px 12px",
+                  borderRadius: 12,
+                  border: isUnlocked ? "1.5px solid #D9A441" : "1px dashed #D8CCB8",
+                  background: isUnlocked ? "#FDF7EA" : "rgba(245, 239, 226, 0.45)",
+                  opacity: isUnlocked ? 1 : 0.72,
+                  display: "flex",
+                  flexDirection: "column",
+                  gap: 4,
+                }}
+              >
+                <div
+                  style={{
+                    display: "flex",
+                    justifyContent: "space-between",
+                    alignItems: "center",
+                    fontSize: 11,
+                  }}
+                >
+                  <span style={{ fontWeight: 700, color: isUnlocked ? "#9C6514" : "#8E7E6E" }}>
+                    {item.badge}
+                  </span>
+                  {isUnlocked && (
+                    <span
+                      style={{
+                        fontSize: 10,
+                        fontWeight: 800,
+                        color: "#B8472E",
+                        border: "1px solid #B8472E",
+                        padding: "0 5px",
+                        borderRadius: 4,
+                      }}
+                    >
+                      已点亮
+                    </span>
+                  )}
+                </div>
+                <div
+                  style={{
+                    fontFamily: "var(--font-serif)",
+                    fontWeight: 700,
+                    fontSize: 13.5,
+                    color: "#3B3128",
+                  }}
+                >
+                  {isUnlocked ? item.title : "？？？ · 待解锁"}
+                </div>
+                <div style={{ fontSize: 11, color: "#7B6B5B", lineHeight: 1.4 }}>
+                  {item.unlockHint}
+                </div>
+              </div>
+            );
+          })}
         </div>
       </div>
 
@@ -569,11 +872,9 @@ export const ScrapbookEnding: React.FC<ScrapbookEndingProps> = ({
               }}
             >
               {softenSticker && (
-                <img
-                  src={`./${softenSticker}`}
-                  alt={character.name}
-                  style={{ width: 48, height: 48, objectFit: "contain", flexShrink: 0 }}
-                />
+                <div className="kanshan-watercolor-avatar">
+                  <img src={`./${softenSticker}`} alt={character.name} />
+                </div>
               )}
               <div>
                 <div

@@ -18,6 +18,7 @@ export type RoastMood = "eye-roll" | "sip-tea" | "sigh" | "soften";
 export type SlipStanceWeight = "go" | "stay" | "bridge";
 
 export type V5SceneTag =
+  | "cover-ginkgo"
   | "night-desk"
   | "pack-box"
   | "lab-lamp"

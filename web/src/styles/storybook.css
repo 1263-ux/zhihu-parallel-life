@@ -127,19 +127,24 @@ body {
   background: #fffdf8;
 }
 
-/* Open Picture Book Spread */
+/* Open Picture Book Spread — Light Dimensional Spine + Stepped Cotton-Paper Stack */
 .book-spread {
   display: grid;
-  grid-template-columns: minmax(320px, 0.94fr) minmax(360px, 1.06fr);
+  grid-template-columns: minmax(320px, 0.96fr) minmax(360px, 1.04fr);
   background: var(--paper-card);
-  border: 1px solid var(--paper-border);
-  border-radius: 24px 26px 24px 22px;
+  border: 1px solid #dfd3bd;
+  border-radius: 22px 24px 20px 20px;
   box-shadow:
-    0 22px 54px rgba(59, 49, 40, 0.10),
-    0 3px 10px rgba(59, 49, 40, 0.05),
-    inset 0 0 0 4px rgba(250, 246, 238, 0.7);
-  overflow: hidden;
+    0 3px 0 #f7f0e2,
+    0 4px 0 #dcd0bc,
+    0 7px 0 #f2e9d8,
+    0 8px 0 #d4c7b0,
+    0 11px 0 #ebe0cc,
+    0 12px 0 #cbbca2,
+    0 28px 60px rgba(59, 49, 40, 0.12),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.8);
   position: relative;
+  perspective: 2000px;
 }
 
 .book-spread::after {
@@ -147,35 +152,84 @@ body {
   position: absolute;
   top: 0;
   bottom: 0;
-  left: 47%;
-  width: 28px;
+  left: 48%;
+  width: 44px;
   transform: translateX(-50%);
   pointer-events: none;
+  z-index: 6;
   background: linear-gradient(
     90deg,
     rgba(59, 49, 40, 0) 0%,
-    rgba(59, 49, 40, 0.055) 48%,
-    rgba(255, 255, 255, 0.45) 54%,
+    rgba(59, 49, 40, 0.032) 34%,
+    rgba(59, 49, 40, 0.088) 49%,
+    rgba(255, 255, 255, 0.62) 52%,
+    rgba(59, 49, 40, 0.025) 66%,
     rgba(59, 49, 40, 0) 100%
   );
 }
 
 .book-left-page {
   padding: 28px 28px 26px;
-  background: linear-gradient(160deg, rgba(245, 239, 226, 0.55) 0%, rgba(255, 253, 248, 0.92) 100%);
-  border-right: 1px dashed rgba(210, 196, 174, 0.7);
+  border-radius: 22px 0 0 20px;
+  background: linear-gradient(155deg, rgba(247, 241, 229, 0.65) 0%, rgba(255, 253, 248, 0.96) 94%);
+  border-right: 1px solid rgba(204, 190, 166, 0.65);
   display: flex;
   flex-direction: column;
   gap: 18px;
+  transition: opacity 0.42s ease, filter 0.42s ease;
 }
 
 .book-right-page {
   padding: 28px 30px 28px;
+  border-radius: 0 24px 20px 0;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   gap: 18px;
-  background: var(--paper-card);
+  background: linear-gradient(90deg, #faf4e8 0%, #fffdf8 7%, #fffdf8 100%);
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  animation: pageSpreadSettle 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* 3D Spine Page-Turn Transition when advancing chapters */
+.book-left-page.is-turning-out {
+  opacity: 0.58;
+  filter: brightness(0.97);
+}
+
+.book-right-page.is-turning-out {
+  animation: spinePageTurnLeft 0.54s cubic-bezier(0.36, 0.04, 0.24, 1) forwards;
+  pointer-events: none;
+}
+
+@keyframes spinePageTurnLeft {
+  0% {
+    transform: rotateY(0deg) skewY(0deg);
+    opacity: 1;
+    box-shadow: 0 0 0 rgba(59, 49, 40, 0);
+  }
+  55% {
+    transform: rotateY(-46deg) skewY(0.9deg);
+    opacity: 0.94;
+    box-shadow: -24px 10px 36px rgba(59, 49, 40, 0.16);
+  }
+  100% {
+    transform: rotateY(-84deg) skewY(1.5deg);
+    opacity: 0;
+    box-shadow: -34px 14px 44px rgba(59, 49, 40, 0.08);
+  }
+}
+
+@keyframes pageSpreadSettle {
+  0% {
+    opacity: 0;
+    transform: rotateY(14deg) translateX(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: rotateY(0deg) translateX(0);
+  }
 }
 
 @media (max-width: 920px) {
@@ -186,11 +240,13 @@ body {
     display: none;
   }
   .book-left-page {
+    border-radius: 22px 22px 0 0;
     border-right: none;
     border-bottom: 1px dashed rgba(210, 196, 174, 0.7);
     padding: 20px;
   }
   .book-right-page {
+    border-radius: 0 0 20px 20px;
     padding: 20px;
   }
 }
@@ -398,23 +454,22 @@ body {
   background: linear-gradient(180deg, #fffdf8 0%, #f8f2e4 100%);
 }
 
-/* Signature Breathing Curled Page Corner */
+/* Genuine Lifted Triangular Dog-Ear Page Corner + Story Choice Brush Wash */
 .curled-corner-btn {
   position: relative;
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 9px 16px 9px 14px;
-  border-radius: 16px 4px 18px 14px;
+  padding: 8px 15px;
+  border-radius: 15px 4px 17px 14px;
   border: 1.5px solid rgba(217, 164, 65, 0.68);
   background: linear-gradient(135deg, #fffdf8 0%, #faeccd 68%, #ebd09a 100%);
   color: var(--ink-main);
   font-family: var(--font-serif);
-  font-size: 13.5px;
+  font-size: 13px;
   font-weight: 600;
   cursor: pointer;
   box-shadow: -3px 5px 14px rgba(59, 49, 40, 0.12);
-  animation: cornerBreath 3.2s ease-in-out infinite;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
@@ -423,18 +478,97 @@ body {
   box-shadow: -5px 8px 18px rgba(59, 49, 40, 0.18);
 }
 
-@keyframes cornerBreath {
+/* Authentic Bottom-Right Folded Paper Triangle on Story Page */
+.dog-ear-zone {
+  position: relative;
+  margin-top: 22px;
+  padding: 14px 58px 4px 0;
+  border-top: 1px dashed #e6dcc8;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.dog-ear-caption-btn {
+  appearance: none;
+  border: none;
+  background: transparent;
+  padding: 4px 0;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  color: var(--ink-muted);
+  transition: color 0.2s ease;
+}
+
+.dog-ear-caption-btn:hover {
+  color: var(--ink-main);
+}
+
+.real-dog-ear-corner {
+  position: absolute;
+  right: -24px;
+  bottom: -22px;
+  width: 56px;
+  height: 56px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  z-index: 5;
+  transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1), height 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  animation: dogEarIdleBreath 3.6s ease-in-out infinite;
+}
+
+/* Revealed warm amber backing page underneath the lifted corner */
+.real-dog-ear-corner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, transparent 49%, #f3d89c 50%, #d8a03e 100%);
+  border-radius: 0 0 22px 0;
+}
+
+/* Curled-up cream paper reverse flap casting diagonal shadow onto front page */
+.real-dog-ear-corner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 10px 0 0 0;
+  background: linear-gradient(
+    315deg,
+    transparent 49.5%,
+    #dfd1b9 50%,
+    #fffdf9 64%,
+    #f1e6d2 100%
+  );
+  box-shadow: -5px -5px 11px rgba(59, 49, 40, 0.16);
+}
+
+.dog-ear-zone:hover .real-dog-ear-corner,
+.real-dog-ear-corner:hover {
+  width: 72px;
+  height: 72px;
+  animation: none;
+}
+
+@keyframes dogEarIdleBreath {
   0%,
   100% {
-    transform: translate3d(0, 0, 0) rotate(0deg);
+    transform: scale(1);
   }
   50% {
-    transform: translate3d(-2px, -2px, 0) rotate(-0.8deg);
+    transform: scale(1.07);
   }
 }
 
-/* Story Choice Buttons */
+/* Story Choice Buttons with Soft Watercolor Brush Sweep */
 .choice-btn {
+  position: relative;
+  overflow: hidden;
   width: 100%;
   text-align: left;
   padding: 14px 18px;
@@ -443,23 +577,89 @@ body {
   background: #fffdf8;
   color: var(--ink-main);
   cursor: pointer;
-  transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+  transition:
+    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.22s ease,
+    box-shadow 0.22s ease;
   display: flex;
   flex-direction: column;
   gap: 4px;
 }
 
+.choice-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(253, 243, 221, 0.92) 0%, rgba(253, 245, 228, 0.35) 100%);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.choice-btn.stance-stay::before {
+  background: linear-gradient(90deg, rgba(232, 241, 247, 0.92) 0%, rgba(238, 244, 248, 0.35) 100%);
+}
+
+.choice-btn > * {
+  position: relative;
+  z-index: 1;
+}
+
 .choice-btn:hover:not(:disabled) {
   transform: translateY(-2px);
   border-color: var(--amber);
-  background: var(--amber-wash);
-  box-shadow: 0 8px 20px rgba(217, 164, 65, 0.14);
+  box-shadow: 0 10px 22px rgba(217, 164, 65, 0.14);
+}
+
+.choice-btn:hover:not(:disabled)::before,
+.choice-btn.is-choice-selected::before {
+  transform: scaleX(1);
 }
 
 .choice-btn.stance-stay:hover:not(:disabled) {
   border-color: var(--dusty-blue);
-  background: var(--blue-wash);
-  box-shadow: 0 8px 20px rgba(110, 140, 160, 0.14);
+  box-shadow: 0 10px 22px rgba(110, 140, 160, 0.14);
+}
+
+/* Springy Liu Kanshan Reaction Card & Watercolor Portrait Medallion */
+.kanshan-spring-bubble {
+  animation: kanshanSpringPop 0.42s cubic-bezier(0.34, 1.38, 0.64, 1);
+}
+
+@keyframes kanshanSpringPop {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.95) rotate(-0.8deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1) rotate(0deg);
+  }
+}
+
+.kanshan-watercolor-avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #faf6ee;
+  border: 1.5px solid #e3d6c1;
+  box-shadow: 0 4px 12px rgba(59, 49, 40, 0.09);
+  overflow: hidden;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.kanshan-watercolor-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.74);
+  transform-origin: 50% 41%;
+  mix-blend-mode: multiply;
 }
 
 .primary-cta-btn {

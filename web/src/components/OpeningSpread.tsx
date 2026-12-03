@@ -7,14 +7,17 @@ const WHISPER_PROMPTS = [
   {
     text: "30岁在大厂天天熬夜，要不要裸辞去读博？",
     topicId: "bigtech-to-phd",
+    previewScene: "night-desk",
   },
   {
     text: "在深圳攒不下首付，该不该回省会老家？",
     topicId: "tier1-vs-hometown",
+    previewScene: "train-sunset",
   },
   {
     text: "应届生手握大厂offer和老家选调，怎么选？",
     topicId: "civil-service-vs-private",
+    previewScene: "lab-lamp",
   },
 ];
 
@@ -45,6 +48,7 @@ export const OpeningSpread: React.FC<OpeningSpreadProps> = ({
 }) => {
   const [lineInput, setLineInput] = useState("");
   const [colophonOpen, setColophonOpen] = useState(false);
+  const [coverSceneTag, setCoverSceneTag] = useState<string>("cover-ginkgo");
 
   const playableTopics = topics.filter((t) => t.playable !== false && t.tier !== "showcase");
   const activeTopic =
@@ -97,9 +101,9 @@ export const OpeningSpread: React.FC<OpeningSpreadProps> = ({
           如果当初 · 知乎平行人生
         </div>
 
-        {/* Borderless Live-Sketching Human Protagonist Vignette */}
-        <div style={{ width: "100%", maxWidth: 520, margin: "4px auto 14px" }}>
-          <AliveSketchScene sceneTag="night-desk" borderless height={275} />
+        {/* Borderless Hand-Painted Watercolor Vignette (dissolves on prompt hover) */}
+        <div style={{ width: "100%", maxWidth: 535, margin: "2px auto 12px" }}>
+          <AliveSketchScene sceneTag={coverSceneTag} borderless height={295} />
         </div>
 
         {/* Single Ruled Pencil-Baseline Prompt */}
@@ -211,10 +215,16 @@ export const OpeningSpread: React.FC<OpeningSpreadProps> = ({
               }}
               onMouseEnter={(e) => {
                 e.currentTarget.style.color = "#3B3128";
+                e.currentTarget.style.transform = "translateY(-1px)";
+                setCoverSceneTag(item.previewScene);
               }}
               onMouseLeave={(e) => {
                 e.currentTarget.style.color = "#857566";
+                e.currentTarget.style.transform = "translateY(0)";
+                setCoverSceneTag("cover-ginkgo");
               }}
+              onFocus={() => setCoverSceneTag(item.previewScene)}
+              onBlur={() => setCoverSceneTag("cover-ginkgo")}
             >
               “{item.text}”
             </button>

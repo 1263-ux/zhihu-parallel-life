@@ -1,71 +1,32 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { CompanionCharacterConfig } from "../config/character";
-import { resolveKanshanMoodSticker, toCanonicalSceneTag } from "../lib/artRegistry";
-import { playKanshanPopSound, playPageFlipSound } from "../lib/soundEngine";
+import { resolveKanshanMoodSticker } from "../lib/artRegistry";
+import {
+  type ParallelActBundle,
+  getParallelActBundle,
+} from "../lib/parallelWorlds";
+import {
+  playKanshanPopSound,
+  playPageFlipSound,
+  stopSplitSoundscape,
+  updateSplitSoundscape,
+} from "../lib/soundEngine";
 import { ensureEventAuthorDisplay } from "../lib/v5Enricher";
 import type {
   ChoiceRecord,
-  RoastMood,
   StampValues,
   StoryChoice,
+  StoryGraph,
   StoryPage,
+  TopicPack,
 } from "../types/domain";
 import { AliveSketchScene } from "./AliveSketchScene";
 import { StampHeader } from "./StampHeader";
-
-const InlineRoastFox: React.FC<{ mood?: RoastMood; scarfColor: string }> = ({
-  mood = "sip-tea",
-  scarfColor,
-}) => (
-  <svg width="46" height="46" viewBox="0 0 56 56" fill="none" aria-hidden="true">
-    <circle cx="28" cy="28" r="26" fill="#FFFDF8" stroke="#E5DBC7" strokeWidth="1.5" />
-    <path
-      d="M15 24L17 12L25 20Z"
-      fill="#FFF7EB"
-      stroke="#3B3128"
-      strokeWidth="1.6"
-      strokeLinejoin="round"
-    />
-    <path
-      d="M41 24L39 12L31 20Z"
-      fill="#FFF7EB"
-      stroke="#3B3128"
-      strokeWidth="1.6"
-      strokeLinejoin="round"
-    />
-    <ellipse
-      cx="28"
-      cy="29"
-      rx="13"
-      ry="11"
-      fill="#FFFFFF"
-      stroke="#3B3128"
-      strokeWidth="1.6"
-    />
-    {mood === "eye-roll" ? (
-      <>
-        <line x1="21" y1="26" x2="25" y2="26" stroke="#3B3128" strokeWidth="1.8" strokeLinecap="round" />
-        <line x1="31" y1="26" x2="35" y2="26" stroke="#3B3128" strokeWidth="1.8" strokeLinecap="round" />
-        <circle cx="23.5" cy="25" r="1.3" fill="#3B3128" />
-        <circle cx="33.5" cy="25" r="1.3" fill="#3B3128" />
-      </>
-    ) : mood === "sigh" ? (
-      <>
-        <path d="M21 27Q23 29 25 27" stroke="#3B3128" strokeWidth="1.6" fill="none" />
-        <path d="M31 27Q33 29 35 27" stroke="#3B3128" strokeWidth="1.6" fill="none" />
-      </>
-    ) : (
-      <>
-        <circle cx="23" cy="27" r="1.6" fill="#3B3128" />
-        <circle cx="33" cy="27" r="1.6" fill="#3B3128" />
-      </>
-    )}
-    <ellipse cx="28" cy="31" rx="2" ry="1.3" fill="#3B3128" />
-    <path d="M17 37.5C21 40.5 35 40.5 39 37.5L37 43C32 44.5 24 44.5 19 43Z" fill={scarfColor} />
-  </svg>
-);
+import { TimelineTreeBar } from "./TimelineTreeBar";
 
 interface StorySpreadProps {
+  pack: TopicPack;
+  storyGraph: StoryGraph;
   topicTitle: string;
   userOpeningLine: string;
   sourceNotice?: string;
@@ -76,108 +37,186 @@ interface StorySpreadProps {
   lastDelta: StampValues | null;
   pulseTick: number;
   history: ChoiceRecord[];
+  unlockedCodexIds: string[];
+  remainingFateCards: number;
+  fateCardEcho: { badge: string; kanshanLine: string } | null;
   character: CompanionCharacterConfig;
   useAltCharacter: boolean;
   onChoose: (choice: StoryChoice) => void;
+  onDrawManualCard: () => void;
+  onRewindToAct: (targetActIndex: number) => void;
   onRecordFlip: (eventIds: string[]) => void;
 }
 
 export const StorySpread: React.FC<StorySpreadProps> = ({
+  pack,
+  storyGraph,
   topicTitle,
-  userOpeningLine,
   sourceNotice,
   page,
-  activeSceneTag,
   totalPages,
   stamps,
   lastDelta,
   pulseTick,
+  history,
+  unlockedCodexIds,
+  remainingFateCards,
+  fateCardEcho,
   character,
   useAltCharacter,
   onChoose,
+  onDrawManualCard,
+  onRewindToAct,
   onRecordFlip,
 }) => {
-  const [isFlipped, setIsFlipped] = useState(false);
-  const [hoveredChoiceId, setHoveredChoiceId] = useState<string | null>(null);
-  const [selectedChoice, setSelectedChoice] = useState<StoryChoice | null>(null);
+  // splitPct = percentage width of Left Cold-Blue (Stay) world [18..82].
+  // Pulling RIGHT (splitPct -> 76) chooses Left Stay World.
+  // Pulling LEFT  (splitPct -> 24) chooses Right Go World.
+  const [splitPct, setSplitPct] = useState<number>(50);
+  const [isDragging, setIsDragging] = useState<boolean>(false);
+  const [lockedSide, setLockedSide] = useState<"stay" | "go" | null>(null);
 
-  useEffect(() => {
-    setIsFlipped(false);
-    setHoveredChoiceId(null);
-    setSelectedChoice(null);
-  }, [page.id, page.pageIndex]);
+  const stageRef = useRef<HTMLDivElement | null>(null);
+  const splitPctRef = useRef<number>(50);
 
-  const quotes = page.citedEvents;
-  const featuredVotes =
-    quotes.length > 0
-      ? quotes
-          .map((q) => `${q.votes}赞`)
-          .slice(0, 2)
-          .join(" / ")
-      : "真实原话";
-
-  const hoveredChoice = useMemo(
-    () => page.choices.find((c) => c.id === hoveredChoiceId) ?? null,
-    [page.choices, hoveredChoiceId],
+  const bundle: ParallelActBundle = useMemo(
+    () => getParallelActBundle(pack, storyGraph, page.pageIndex),
+    [pack, storyGraph, page.pageIndex],
   );
 
-  // Live illustration preview on Left Page: hover previews immediately; click locks preview
-  const displaySceneTag = useMemo(() => {
-    const target = hoveredChoice ?? selectedChoice;
-    if (target?.nextSceneTag) {
-      return toCanonicalSceneTag(target.nextSceneTag);
-    }
-    return activeSceneTag;
-  }, [hoveredChoice, selectedChoice, activeSceneTag]);
+  // Reset split divider to 50/50 at the start of each act, and record both showdown quotes as seen
+  useEffect(() => {
+    setSplitPct(50);
+    splitPctRef.current = 50;
+    setIsDragging(false);
+    setLockedSide(null);
+    stopSplitSoundscape();
+    onRecordFlip([bundle.staySide.quote.eventId, bundle.goSide.quote.eventId]);
+  }, [page.pageIndex, page.id, bundle.staySide.quote.eventId, bundle.goSide.quote.eventId, onRecordFlip]);
 
-  // Subtle watercolor dot breath on Top Stamps (zero raw numbers)
-  const previewDelta = useMemo(() => {
-    const target = hoveredChoice ?? selectedChoice;
-    return target ? target.stampDelta : null;
-  }, [hoveredChoice, selectedChoice]);
+  useEffect(() => {
+    return () => {
+      stopSplitSoundscape();
+    };
+  }, []);
 
-  const handleToggleFlip = () => {
+  const lockToSide = useCallback((side: "stay" | "go") => {
+    stopSplitSoundscape();
+    playKanshanPopSound();
+    setLockedSide(side);
+    const targetPct = side === "stay" ? 76 : 24;
+    setSplitPct(targetPct);
+    splitPctRef.current = targetPct;
+  }, []);
+
+  const handleResetSplit = useCallback(() => {
+    stopSplitSoundscape();
     playPageFlipSound();
-    const next = !isFlipped;
-    setIsFlipped(next);
-    if (next && quotes.length > 0) {
-      onRecordFlip(quotes.map((q) => q.eventId));
-    }
+    setLockedSide(null);
+    setSplitPct(50);
+    splitPctRef.current = 50;
+  }, []);
+
+  // Pointer drag lifecycle on the Fate Split Divider
+  const handleDividerPointerDown = (e: React.PointerEvent) => {
+    e.preventDefault();
+    setIsDragging(true);
+    setLockedSide(null);
+    updateSplitSoundscape(splitPctRef.current / 100);
   };
 
-  const handleSelectChoice = (choice: StoryChoice) => {
-    if (selectedChoice?.id !== choice.id) {
-      playKanshanPopSound();
-    }
-    setSelectedChoice(choice);
-  };
+  useEffect(() => {
+    if (!isDragging) return;
 
-  const handleConfirmNextPage = () => {
-    if (!selectedChoice) return;
+    const onMove = (ev: PointerEvent) => {
+      const rect = stageRef.current?.getBoundingClientRect();
+      if (!rect || rect.width <= 0) return;
+      const rawPct = ((ev.clientX - rect.left) / rect.width) * 100;
+      const clamped = Math.max(18, Math.min(82, rawPct));
+      splitPctRef.current = clamped;
+      setSplitPct(clamped);
+      updateSplitSoundscape(clamped / 100);
+    };
+
+    const onUp = () => {
+      setIsDragging(false);
+      stopSplitSoundscape();
+      const finalPct = splitPctRef.current;
+      if (finalPct >= 60) {
+        lockToSide("stay");
+      } else if (finalPct <= 40) {
+        lockToSide("go");
+      } else {
+        setSplitPct(50);
+        splitPctRef.current = 50;
+      }
+    };
+
+    window.addEventListener("pointermove", onMove);
+    window.addEventListener("pointerup", onUp);
+    window.addEventListener("pointercancel", onUp);
+    return () => {
+      window.removeEventListener("pointermove", onMove);
+      window.removeEventListener("pointerup", onUp);
+      window.removeEventListener("pointercancel", onUp);
+    };
+  }, [isDragging, lockToSide]);
+
+  const lockedChoice: StoryChoice | null =
+    lockedSide === "stay"
+      ? bundle.staySide.choice
+      : lockedSide === "go"
+        ? bundle.goSide.choice
+        : null;
+
+  // Live stamp preview while dragging or when locked
+  const previewDelta: StampValues | null = useMemo(() => {
+    if (lockedChoice) return lockedChoice.stampDelta;
+    if (splitPct >= 56) return bundle.staySide.choice.stampDelta;
+    if (splitPct <= 44) return bundle.goSide.choice.stampDelta;
+    return null;
+  }, [lockedChoice, splitPct, bundle.staySide.choice, bundle.goSide.choice]);
+
+  const handleConfirmNextAct = () => {
+    if (!lockedChoice) return;
+    stopSplitSoundscape();
     playPageFlipSound();
-    onChoose(selectedChoice);
+    onChoose(lockedChoice);
   };
 
-  const stickerRel = selectedChoice
-    ? resolveKanshanMoodSticker(selectedChoice.roastMood, useAltCharacter)
+  const stickerRel = lockedChoice
+    ? resolveKanshanMoodSticker(lockedChoice.roastMood, useAltCharacter)
     : null;
+
   const isLastPage = page.pageIndex + 1 >= totalPages;
+  const stayMisted = lockedSide === "go";
+  const goMisted = lockedSide === "stay";
+
+  const dividerHint = isDragging
+    ? splitPct >= 60
+      ? "← 松手确认：押注「留守的你」"
+      : splitPct <= 40
+        ? "松手确认：押注「出发的你」 →"
+        : "⇆ 继续向左或向右拉动分割线"
+    : lockedSide
+      ? "⇄ 可继续拖动改选"
+      : "⇆ 拖动命运分割线做抉择";
 
   return (
     <div
       className="ink-bloom-enter"
-      style={{ display: "flex", flexDirection: "column", gap: 14 }}
+      style={{ display: "flex", flexDirection: "column", gap: 12 }}
     >
-      {/* Quiet Picture-Book Header + 4 Serene Watercolor Stamps */}
+      {/* 1. Top Header + 4 Stamps */}
       <div
         style={{
-          background: "rgba(255, 253, 248, 0.86)",
+          background: "rgba(255, 253, 248, 0.90)",
           border: "1px solid var(--paper-border)",
           borderRadius: "18px 20px 17px 19px",
-          padding: "12px 18px",
+          padding: "11px 18px",
           display: "flex",
           flexDirection: "column",
-          gap: 10,
+          gap: 9,
         }}
       >
         <div
@@ -191,23 +230,49 @@ export const StorySpread: React.FC<StorySpreadProps> = ({
         >
           <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
             <span
+              data-testid="story-page-title"
               style={{
                 fontFamily: "var(--font-serif)",
                 fontWeight: 700,
-                fontSize: 15.5,
+                fontSize: 16,
                 color: "#3B3128",
               }}
             >
-              《{topicTitle}》
+              《{topicTitle}》 · {bundle.yearLabel}
             </span>
-            <span style={{ fontSize: 13, color: "#8E7E6E", fontFamily: "var(--font-serif)" }}>
-              {page.pageIndex + 1} / {totalPages} · {page.stage}
+            <span style={{ fontSize: 12.5, color: "#8E7E6E", fontFamily: "var(--font-serif)" }}>
+              第 {page.pageIndex + 1} / {totalPages} 幕
             </span>
           </div>
 
-          {sourceNotice && (
-            <span style={{ fontSize: 11.5, color: "#6D5E50" }}>{sourceNotice}</span>
-          )}
+          <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
+            <span style={{ fontSize: 12, color: "#6D5E50" }}>
+              {sourceNotice || "冷暖双生时间线同步存活 · 拉动中间分割线听两界回声"}
+            </span>
+
+            {remainingFateCards > 0 && (
+              <button
+                type="button"
+                data-testid="draw-fate-card-btn"
+                onClick={onDrawManualCard}
+                style={{
+                  appearance: "none",
+                  border: "1px solid #C88D32",
+                  background: "linear-gradient(135deg, #FFFDF8 0%, #FDF2DA 100%)",
+                  color: "#8B5710",
+                  borderRadius: 999,
+                  padding: "3px 11px",
+                  fontSize: 11.5,
+                  fontFamily: "var(--font-serif)",
+                  fontWeight: 800,
+                  cursor: "pointer",
+                  boxShadow: "0 2px 8px rgba(200, 141, 50, 0.16)",
+                }}
+              >
+                🃏 抽奇遇盲盒（余 {remainingFateCards}）
+              </button>
+            )}
+          </div>
         </div>
 
         <StampHeader
@@ -216,336 +281,658 @@ export const StorySpread: React.FC<StorySpreadProps> = ({
           previewDelta={previewDelta}
           pulseTick={pulseTick}
         />
-      </div>
 
-      {/* Serene Two-Page Picture Book Spread */}
-      <div className="book-spread" key={page.id}>
-        {/* Left Page: Pure Live-Sketched Illustration + Quiet Cover Thread */}
-        <div className="book-left-page" style={{ justifyContent: "space-between" }}>
-          <AliveSketchScene
-            sceneTag={displaySceneTag}
-            height={335}
-            playSketchSoundOnMount
-            fastPreview={Boolean(hoveredChoice || selectedChoice)}
-          />
-
-          {userOpeningLine && (
-            <div
+        {fateCardEcho && (
+          <div
+            data-testid="fate-card-echo-banner"
+            style={{
+              display: "flex",
+              alignItems: "center",
+              gap: 8,
+              padding: "6px 11px",
+              borderRadius: 10,
+              background: "rgba(253, 245, 228, 0.85)",
+              border: "1px dashed #D9B46E",
+              fontSize: 12,
+              fontFamily: "var(--font-serif)",
+              color: "#57432C",
+            }}
+          >
+            <span
               style={{
-                padding: "9px 14px",
-                borderLeft: "2.5px solid #D9A441",
-                fontFamily: "var(--font-serif)",
-                fontSize: 13.5,
-                lineHeight: 1.6,
-                color: "#6D5E50",
+                padding: "1px 7px",
+                borderRadius: 999,
+                background: "#FFFDF8",
+                border: "1px solid #DEC48E",
+                fontWeight: 800,
+                fontSize: 11,
+                color: "#8B5710",
+                whiteSpace: "nowrap",
               }}
             >
-              “{userOpeningLine}”
+              {fateCardEcho.badge}
+            </span>
+            <span>
+              <strong>{character.name}：</strong>“{fateCardEcho.kanshanLine}”
+            </span>
+          </div>
+        )}
+      </div>
+
+      {/* 2. Simultaneous Parallel-World Contrast Ribbon (刺眼同日对照) */}
+      <div
+        data-testid="parallel-contrast-ticker"
+        style={{
+          background:
+            "linear-gradient(90deg, rgba(226, 237, 246, 0.92) 0%, rgba(255, 253, 248, 0.96) 50%, rgba(253, 243, 221, 0.92) 100%)",
+          border: "1px solid #DFD3BC",
+          borderRadius: 14,
+          padding: "8px 16px",
+          display: "grid",
+          gridTemplateColumns: "1fr auto 1fr",
+          alignItems: "center",
+          gap: 12,
+          fontSize: 12.5,
+          fontFamily: "var(--font-serif)",
+        }}
+      >
+        <div
+          style={{
+            color: "#2E4C63",
+            fontWeight: lockedSide === "stay" ? 700 : 500,
+            opacity: stayMisted ? 0.78 : 1,
+          }}
+        >
+          🌧️ {bundle.parallelTicker.stayBeat}
+        </div>
+        <span style={{ color: "#C8B89E", fontWeight: 700 }}>｜</span>
+        <div
+          style={{
+            color: "#8A5612",
+            textAlign: "right",
+            fontWeight: lockedSide === "go" ? 700 : 500,
+            opacity: goMisted ? 0.78 : 1,
+          }}
+        >
+          {bundle.parallelTicker.goBeat} 🍂
+        </div>
+      </div>
+
+      {/* 3. HERO FATE SPLIT-SCREEN STAGE (Left Cold-Blue Stay vs Right Warm-Gold Go) */}
+      <div
+        ref={stageRef}
+        data-testid="fate-split-stage"
+        style={{
+          position: "relative",
+          width: "100%",
+          height: 472,
+          borderRadius: "22px 24px 20px 20px",
+          border: "1.5px solid #DFD3BC",
+          overflow: "hidden",
+          display: "flex",
+          userSelect: "none",
+          boxShadow:
+            "0 3px 0 #f7f0e2, 0 4px 0 #dcd0bc, 0 7px 0 #f2e9d8, 0 8px 0 #d4c7b0, 0 24px 54px rgba(59, 49, 40, 0.13)",
+          background: "#FAF6EE",
+        }}
+      >
+        {/* ================= LEFT PANE: COLD-BLUE RAIN WORLD (留守的你) ================= */}
+        <div
+          data-testid="split-pane-stay"
+          onClick={() => !isDragging && lockedSide !== "stay" && lockToSide("stay")}
+          style={{
+            position: "relative",
+            width: `${splitPct}%`,
+            height: "100%",
+            overflow: "hidden",
+            cursor: lockedSide === "stay" ? "default" : "pointer",
+            transition: isDragging
+              ? "none"
+              : "width 0.44s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease, filter 0.35s ease",
+            background: "linear-gradient(180deg, #E3EDF5 0%, #F4F7FA 100%)",
+            filter: stayMisted ? "saturate(0.68) contrast(0.94)" : "none",
+          }}
+        >
+          {/* Animated Scene / Video */}
+          <div style={{ position: "absolute", inset: 0 }}>
+            <AliveSketchScene
+              sceneTag={bundle.staySide.sceneTag}
+              borderless
+              height="100%"
+            />
+          </div>
+
+          {/* Cold-Blue Watercolor Mood Wash */}
+          <div
+            style={{
+              position: "absolute",
+              inset: 0,
+              pointerEvents: "none",
+              background: stayMisted
+                ? "linear-gradient(180deg, rgba(216, 228, 238, 0.56) 0%, rgba(232, 240, 246, 0.76) 100%)"
+                : "linear-gradient(180deg, rgba(48, 78, 104, 0.12) 0%, rgba(250, 246, 238, 0.04) 45%, rgba(236, 243, 248, 0.92) 100%)",
+            }}
+          />
+
+          {/* Top-Left World Badge */}
+          <div
+            style={{
+              position: "absolute",
+              top: 12,
+              left: 12,
+              right: 16,
+              display: "flex",
+              justifyContent: "space-between",
+              alignItems: "center",
+              flexWrap: "wrap",
+              gap: 6,
+              zIndex: 3,
+            }}
+          >
+            <span
+              style={{
+                background: "rgba(255, 253, 248, 0.92)",
+                border: "1px solid rgba(110, 140, 160, 0.55)",
+                color: "#2C485E",
+                padding: "3px 10px",
+                borderRadius: 999,
+                fontSize: 11.5,
+                fontFamily: "var(--font-serif)",
+                fontWeight: 700,
+                whiteSpace: "nowrap",
+              }}
+            >
+              {stayMisted ? "🌫️ 平行留守线（同步存活）" : bundle.staySide.badge}
+            </span>
+
+            {!stayMisted && splitPct >= 38 && (
+              <button
+                type="button"
+                data-testid="choice-btn-1"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  lockToSide("stay");
+                }}
+                style={{
+                  appearance: "none",
+                  border: "1px solid #5B7C94",
+                  background: lockedSide === "stay" ? "#35556C" : "rgba(255, 253, 248, 0.92)",
+                  color: lockedSide === "stay" ? "#FFFDF8" : "#2C485E",
+                  borderRadius: 999,
+                  padding: "3px 10px",
+                  fontSize: 11.5,
+                  fontFamily: "var(--font-serif)",
+                  fontWeight: 700,
+                  cursor: "pointer",
+                  whiteSpace: "nowrap",
+                }}
+              >
+                {lockedSide === "stay" ? "✓ 已押注留守世界" : "拉向此侧 · 押注留守"}
+              </button>
+            )}
+          </div>
+
+          {/* Bottom-Left Choice + High/Low-Vote Showdown Card */}
+          {stayMisted ? (
+            <div
+              style={{
+                position: "absolute",
+                left: 12,
+                right: 12,
+                bottom: 14,
+                padding: "10px 12px",
+                borderRadius: 12,
+                background: "rgba(244, 248, 252, 0.88)",
+                border: "1px dashed rgba(110, 140, 160, 0.55)",
+                fontSize: 12,
+                lineHeight: 1.5,
+                color: "#3A5468",
+                fontFamily: "var(--font-serif)",
+                zIndex: 3,
+              }}
+            >
+              <div style={{ fontWeight: 700, marginBottom: 3 }}>
+                未选的另一个你（留守）：
+              </div>
+              <div>{bundle.parallelTicker.stayBeat}</div>
             </div>
+          ) : (
+            splitPct >= 34 && (
+              <div
+                style={{
+                  position: "absolute",
+                  left: 16,
+                  right: 22,
+                  bottom: 14,
+                  padding: "12px 14px",
+                  borderRadius: 15,
+                  background: "rgba(255, 253, 248, 0.93)",
+                  border: "1px solid rgba(110, 140, 160, 0.48)",
+                  boxShadow: "0 8px 24px rgba(44, 72, 94, 0.10)",
+                  zIndex: 3,
+                  display: "flex",
+                  flexDirection: "column",
+                  gap: 6,
+                }}
+              >
+                <div
+                  style={{
+                    fontFamily: "var(--font-serif)",
+                    fontWeight: 700,
+                    fontSize: 15,
+                    color: "#263B4D",
+                  }}
+                >
+                  {bundle.staySide.choice.label}
+                </div>
+
+                {/* Verbatim Zhihu Showdown Quote (Left) */}
+                <div
+                  data-testid="showdown-quote-stay"
+                  style={{
+                    padding: "7px 10px",
+                    borderRadius: 10,
+                    background: "rgba(235, 243, 249, 0.72)",
+                    borderLeft: "3px solid #5B7C94",
+                    fontSize: 12.5,
+                    lineHeight: 1.52,
+                    color: "#2F3E4B",
+                  }}
+                >
+                  <div
+                    style={{
+                      display: "flex",
+                      justifyContent: "space-between",
+                      gap: 6,
+                      fontSize: 11,
+                      marginBottom: 3,
+                      color: "#48687D",
+                      fontWeight: 700,
+                    }}
+                  >
+                    <span>
+                      {bundle.staySide.quoteRoleLabel} · @
+                      {ensureEventAuthorDisplay(bundle.staySide.quote)}
+                    </span>
+                    <a
+                      href={bundle.staySide.quote.sourceUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={(e) => e.stopPropagation()}
+                      style={{ color: "#4A7298", textDecoration: "none" }}
+                    >
+                      原答 ↗
+                    </a>
+                  </div>
+                  <div style={{ fontFamily: "var(--font-serif)" }}>
+                    “{bundle.staySide.quote.quote.slice(0, 62)}
+                    {bundle.staySide.quote.quote.length > 62 ? "…" : ""}”
+                  </div>
+                </div>
+              </div>
+            )
           )}
         </div>
 
-        {/* Right Page: Clean Narrative + Minimalist A/B Choices + Curled Corner Flip */}
-        <div className="book-right-page" style={{ justifyContent: "flex-start", position: "relative" }}>
-          <div className="flip-stage">
-            <div className={`flip-inner ${isFlipped ? "is-flipped" : ""}`}>
-              {/* FRONT FACE */}
-              <div
-                className="flip-face flip-face-front"
-                data-testid="story-card-front"
+        {/* ================= RIGHT PANE: WARM-GOLD GINKGO WORLD (出发的你) ================= */}
+        <div
+          data-testid="split-pane-go"
+          onClick={() => !isDragging && lockedSide !== "go" && lockToSide("go")}
+          style={{
+            position: "relative",
+            width: `${100 - splitPct}%`,
+            height: "100%",
+            overflow: "hidden",
+            cursor: lockedSide === "go" ? "default" : "pointer",
+            transition: isDragging
+              ? "none"
+              : "width 0.44s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease, filter 0.35s ease",
+            background: "linear-gradient(180deg, #FBF1DC 0%, #FFFDF8 100%)",
+            filter: goMisted ? "saturate(0.68) contrast(0.94)" : "none",
+          }}
+        >
+          {/* Animated Scene / Video */}
+          <div style={{ position: "absolute", inset: 0 }}>
+            <AliveSketchScene
+              sceneTag={bundle.goSide.sceneTag}
+              borderless
+              height="100%"
+            />
+          </div>
+
+          {/* Warm-Gold Watercolor Mood Wash */}
+          <div
+            style={{
+              position: "absolute",
+              inset: 0,
+              pointerEvents: "none",
+              background: goMisted
+                ? "linear-gradient(180deg, rgba(246, 236, 216, 0.58) 0%, rgba(250, 244, 232, 0.78) 100%)"
+                : "linear-gradient(180deg, rgba(217, 164, 65, 0.13) 0%, rgba(250, 246, 238, 0.04) 45%, rgba(253, 246, 232, 0.92) 100%)",
+            }}
+          />
+
+          {/* Top-Right World Badge */}
+          <div
+            style={{
+              position: "absolute",
+              top: 12,
+              left: 16,
+              right: 12,
+              display: "flex",
+              justifyContent: "space-between",
+              alignItems: "center",
+              flexWrap: "wrap-reverse",
+              gap: 6,
+              zIndex: 3,
+            }}
+          >
+            {!goMisted && 100 - splitPct >= 38 ? (
+              <button
+                type="button"
+                data-testid="choice-btn-0"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  lockToSide("go");
+                }}
                 style={{
-                  pointerEvents: isFlipped ? "none" : "auto",
-                  zIndex: isFlipped ? 1 : 2,
+                  appearance: "none",
+                  border: "1px solid #C88D32",
+                  background: lockedSide === "go" ? "#B8791E" : "rgba(255, 253, 248, 0.92)",
+                  color: lockedSide === "go" ? "#FFFDF8" : "#7C4D0E",
+                  borderRadius: 999,
+                  padding: "3px 10px",
+                  fontSize: 11.5,
+                  fontFamily: "var(--font-serif)",
+                  fontWeight: 700,
+                  cursor: "pointer",
+                  whiteSpace: "nowrap",
                 }}
               >
-                <div>
-                  <h2
-                    data-testid="story-page-title"
-                    style={{
-                      margin: "0 0 14px",
-                      fontFamily: "var(--font-serif)",
-                      fontSize: 22,
-                      lineHeight: 1.38,
-                      color: "#3B3128",
-                    }}
-                  >
-                    {page.title}
-                  </h2>
+                {lockedSide === "go" ? "✓ 已押注出发世界" : "拉向此侧 · 押注出发"}
+              </button>
+            ) : (
+              <span />
+            )}
 
-                  <p
-                    style={{
-                      margin: "0 0 22px",
-                      fontFamily: "var(--font-serif)",
-                      fontSize: 16,
-                      lineHeight: 1.88,
-                      color: "#3B3128",
-                    }}
-                  >
-                    {page.narrative}
-                  </p>
+            <span
+              style={{
+                background: "rgba(255, 253, 248, 0.92)",
+                border: "1px solid rgba(217, 164, 65, 0.65)",
+                color: "#7C4D0E",
+                padding: "3px 10px",
+                borderRadius: 999,
+                fontSize: 11.5,
+                fontFamily: "var(--font-serif)",
+                fontWeight: 700,
+                whiteSpace: "nowrap",
+              }}
+            >
+              {goMisted ? "🌫️ 平行出发线（同步存活）" : bundle.goSide.badge}
+            </span>
+          </div>
 
-                  {/* Minimalist Two Choices (hover previews Left Page illustration; click selects & allows switching) */}
-                  <div style={{ display: "flex", flexDirection: "column", gap: 11 }}>
-                    {page.choices.map((ch, idx) => {
-                      const isSelected = selectedChoice?.id === ch.id;
-                      return (
-                        <button
-                          key={ch.id}
-                          type="button"
-                          data-testid={`choice-btn-${idx}`}
-                          onClick={() => handleSelectChoice(ch)}
-                          onMouseEnter={() => setHoveredChoiceId(ch.id)}
-                          onMouseLeave={() =>
-                            setHoveredChoiceId((cur) => (cur === ch.id ? null : cur))
-                          }
-                          onFocus={() => setHoveredChoiceId(ch.id)}
-                          onBlur={() =>
-                            setHoveredChoiceId((cur) => (cur === ch.id ? null : cur))
-                          }
-                          className={`choice-btn stance-${ch.stance}`}
-                          style={{
-                            borderColor: isSelected
-                              ? ch.stance === "stay"
-                                ? "#6E8CA0"
-                                : "#D9A441"
-                              : undefined,
-                            background: isSelected
-                              ? ch.stance === "stay"
-                                ? "#EEF4F8"
-                                : "#FDF5E4"
-                              : undefined,
-                            opacity: selectedChoice && !isSelected ? 0.68 : 1,
-                          }}
-                        >
-                          <span
-                            style={{
-                              fontFamily: "var(--font-serif)",
-                              fontWeight: 700,
-                              fontSize: 15.5,
-                              color: "#3B3128",
-                            }}
-                          >
-                            {idx === 0 ? "A. " : "B. "}
-                            {ch.label}
-                          </span>
-                          {ch.subtext && (
-                            <span style={{ fontSize: 12.5, color: "#6D5E50" }}>
-                              {ch.subtext}
-                            </span>
-                          )}
-                        </button>
-                      );
-                    })}
-                  </div>
-
-                  {/* Single Clean Liu Kanshan Reaction + Manual Next-Page Button */}
-                  {selectedChoice && (
-                    <div
-                      className="ink-bloom-enter"
-                      data-testid="kanshan-roast-bubble"
-                      style={{
-                        marginTop: 16,
-                        padding: "12px 15px",
-                        borderRadius: "16px 18px 16px 6px",
-                        background: character.surfaceTint,
-                        border: `1.5px solid ${character.borderTint}`,
-                        boxShadow: "0 8px 22px rgba(59, 49, 40, 0.08)",
-                        display: "flex",
-                        alignItems: "center",
-                        gap: 12,
-                      }}
-                    >
-                      <div style={{ flexShrink: 0 }}>
-                        {stickerRel ? (
-                          <img
-                            src={`./${stickerRel}`}
-                            alt={character.name}
-                            style={{ width: 46, height: 46, objectFit: "contain" }}
-                          />
-                        ) : (
-                          <InlineRoastFox
-                            mood={selectedChoice.roastMood}
-                            scarfColor={character.scarfColor}
-                          />
-                        )}
-                      </div>
-
-                      <div
-                        style={{
-                          flex: 1,
-                          fontFamily: "var(--font-serif)",
-                          fontSize: 14.5,
-                          lineHeight: 1.58,
-                          color: "#3B3128",
-                        }}
-                      >
-                        “{selectedChoice.kanshanRoast || page.kanshanComment}”
-                      </div>
-
-                      <button
-                        type="button"
-                        data-testid="roast-continue-btn"
-                        onClick={handleConfirmNextPage}
-                        className="amber-cta-btn"
-                        style={{
-                          flexShrink: 0,
-                          padding: "8px 16px",
-                          fontSize: 13.5,
-                        }}
-                      >
-                        {isLastPage ? "看结局手账 →" : "下一页 →"}
-                      </button>
-                    </div>
-                  )}
-                </div>
-
-                {/* Breathing Curled Page-Corner */}
+          {/* Bottom-Right Choice + High/Low-Vote Showdown Card */}
+          {goMisted ? (
+            <div
+              style={{
+                position: "absolute",
+                left: 12,
+                right: 12,
+                bottom: 14,
+                padding: "10px 12px",
+                borderRadius: 12,
+                background: "rgba(253, 248, 238, 0.88)",
+                border: "1px dashed rgba(217, 164, 65, 0.6)",
+                fontSize: 12,
+                lineHeight: 1.5,
+                color: "#78531E",
+                fontFamily: "var(--font-serif)",
+                zIndex: 3,
+              }}
+            >
+              <div style={{ fontWeight: 700, marginBottom: 3 }}>
+                未选的另一个你（出发）：
+              </div>
+              <div>{bundle.parallelTicker.goBeat}</div>
+            </div>
+          ) : (
+            100 - splitPct >= 34 && (
+              <div
+                style={{
+                  position: "absolute",
+                  left: 22,
+                  right: 16,
+                  bottom: 14,
+                  padding: "12px 14px",
+                  borderRadius: 15,
+                  background: "rgba(255, 253, 248, 0.93)",
+                  border: "1px solid rgba(217, 164, 65, 0.55)",
+                  boxShadow: "0 8px 24px rgba(156, 101, 20, 0.10)",
+                  zIndex: 3,
+                  display: "flex",
+                  flexDirection: "column",
+                  gap: 6,
+                }}
+              >
                 <div
                   style={{
-                    marginTop: 22,
-                    paddingTop: 14,
-                    borderTop: "1px dashed #E6DCC8",
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "space-between",
-                    gap: 10,
-                    flexWrap: "wrap",
+                    fontFamily: "var(--font-serif)",
+                    fontWeight: 700,
+                    fontSize: 15,
+                    color: "#3B2B18",
                   }}
                 >
-                  <span style={{ fontSize: 12.5, color: "#8E7E6E" }}>
-                    {page.kanshanComment}
-                  </span>
-                  <button
-                    type="button"
-                    className="curled-corner-btn"
-                    data-testid="curled-corner-btn"
-                    onClick={handleToggleFlip}
-                  >
-                    <span>掀开折角 · 看知乎原话 · {featuredVotes}</span>
-                  </button>
+                  {bundle.goSide.choice.label}
                 </div>
-              </div>
 
-              {/* BACK FACE: Verbatim Zhihu Quotes */}
-              <div
-                className="flip-face flip-face-back"
-                data-testid="quote-card-back"
-                style={{
-                  borderTop: "6px solid #D9A441",
-                  pointerEvents: isFlipped ? "auto" : "none",
-                  zIndex: isFlipped ? 2 : 1,
-                }}
-              >
-                <div>
+                {/* Verbatim Zhihu Showdown Quote (Right) */}
+                <div
+                  data-testid="showdown-quote-go"
+                  style={{
+                    padding: "7px 10px",
+                    borderRadius: 10,
+                    background: "rgba(253, 243, 221, 0.72)",
+                    borderLeft: "3px solid #D9A441",
+                    fontSize: 12.5,
+                    lineHeight: 1.52,
+                    color: "#3B3128",
+                  }}
+                >
                   <div
                     style={{
                       display: "flex",
-                      alignItems: "center",
                       justifyContent: "space-between",
-                      gap: 10,
-                      marginBottom: 12,
+                      gap: 6,
+                      fontSize: 11,
+                      marginBottom: 3,
+                      color: "#9C6514",
+                      fontWeight: 700,
                     }}
                   >
-                    <h3
-                      style={{
-                        margin: 0,
-                        fontFamily: "var(--font-serif)",
-                        fontSize: 18,
-                        color: "#3B3128",
-                      }}
+                    <span>
+                      {bundle.goSide.quoteRoleLabel} · @
+                      {ensureEventAuthorDisplay(bundle.goSide.quote)}
+                    </span>
+                    <a
+                      href={bundle.goSide.quote.sourceUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={(e) => e.stopPropagation()}
+                      style={{ color: "#4A7298", textDecoration: "none" }}
                     >
-                      折角背后 · {quotes.length} 位真实知乎同路人
-                    </h3>
-
-                    <button
-                      type="button"
-                      data-testid="flip-back-to-story-btn"
-                      onClick={handleToggleFlip}
-                      className="ghost-pill-btn"
-                      style={{ fontWeight: 600, color: "#3B3128" }}
-                    >
-                      ↩ 合上折角
-                    </button>
+                      原答 ↗
+                    </a>
                   </div>
-
-                  <div
-                    style={{
-                      display: "flex",
-                      flexDirection: "column",
-                      gap: 10,
-                      maxHeight: 390,
-                      overflowY: "auto",
-                    }}
-                  >
-                    {quotes.map((ev) => (
-                      <div
-                        key={ev.eventId}
-                        style={{
-                          padding: "13px 15px",
-                          borderRadius: 13,
-                          background: "#FFFDF8",
-                          border: "1px solid #E5DBC7",
-                        }}
-                      >
-                        <div
-                          style={{
-                            display: "flex",
-                            justifyContent: "space-between",
-                            gap: 8,
-                            marginBottom: 6,
-                            fontSize: 12.5,
-                          }}
-                        >
-                          <span>
-                            <strong>{ensureEventAuthorDisplay(ev)}</strong>
-                            {ev.authorBadge && (
-                              <span style={{ color: "#8E7E6E" }}> · {ev.authorBadge}</span>
-                            )}
-                          </span>
-                          <span style={{ color: "#9C6514", fontWeight: 700 }}>
-                            {ev.votes} 赞
-                          </span>
-                        </div>
-
-                        <blockquote
-                          style={{
-                            margin: "0 0 8px",
-                            paddingLeft: 11,
-                            borderLeft: "2.5px solid #D9A441",
-                            fontFamily: "var(--font-serif)",
-                            fontSize: 14.5,
-                            lineHeight: 1.68,
-                            color: "#3B3128",
-                            whiteSpace: "pre-line",
-                          }}
-                        >
-                          “{ev.quote}”
-                        </blockquote>
-
-                        <div style={{ textAlign: "right", fontSize: 12 }}>
-                          <a
-                            href={ev.sourceUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            data-testid="zhihu-source-link"
-                            style={{
-                              color: "#4A7298",
-                              fontWeight: 600,
-                              textDecoration: "none",
-                            }}
-                          >
-                            查看知乎原回答 ↗
-                          </a>
-                        </div>
-                      </div>
-                    ))}
+                  <div style={{ fontFamily: "var(--font-serif)" }}>
+                    “{bundle.goSide.quote.quote.slice(0, 62)}
+                    {bundle.goSide.quote.quote.length > 62 ? "…" : ""}”
                   </div>
                 </div>
               </div>
-            </div>
+            )
+          )}
+        </div>
+
+        {/* ================= CENTER DRAGGABLE WATERCOLOR FATE DIVIDER ================= */}
+        <div
+          data-testid="fate-divider-handle"
+          onPointerDown={handleDividerPointerDown}
+          role="slider"
+          aria-label="左右拖动命运分割线选择人生方向"
+          aria-valuemin={18}
+          aria-valuemax={82}
+          aria-valuenow={Math.round(splitPct)}
+          tabIndex={0}
+          onKeyDown={(e) => {
+            if (e.key === "ArrowLeft") lockToSide("go");
+            if (e.key === "ArrowRight") lockToSide("stay");
+          }}
+          style={{
+            position: "absolute",
+            top: 0,
+            bottom: 0,
+            left: `${splitPct}%`,
+            width: 36,
+            transform: "translateX(-50%)",
+            cursor: "ew-resize",
+            zIndex: 10,
+            transition: isDragging
+              ? "none"
+              : "left 0.44s cubic-bezier(0.22, 1, 0.36, 1)",
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "center",
+            justifyContent: "center",
+          }}
+        >
+          {/* Glowing Torn Watercolor Seam Line */}
+          <div
+            style={{
+              position: "absolute",
+              top: 0,
+              bottom: 0,
+              left: "50%",
+              width: 3,
+              transform: "translateX(-50%)",
+              background:
+                "linear-gradient(180deg, rgba(255,253,248,0.95) 0%, #D9A441 48%, #6E8CA0 52%, rgba(255,253,248,0.95) 100%)",
+              boxShadow:
+                "0 0 14px rgba(59, 49, 40, 0.28), -2px 0 8px rgba(110, 140, 160, 0.35), 2px 0 8px rgba(217, 164, 65, 0.35)",
+            }}
+          />
+
+          {/* Floating Hint Pill above Handle */}
+          <div
+            style={{
+              position: "absolute",
+              top: "34%",
+              whiteSpace: "nowrap",
+              padding: "3px 10px",
+              borderRadius: 999,
+              background: "rgba(59, 49, 40, 0.84)",
+              color: "#FFFDF8",
+              fontSize: 11,
+              fontFamily: "var(--font-serif)",
+              pointerEvents: "none",
+              boxShadow: "0 4px 12px rgba(0,0,0,0.16)",
+            }}
+          >
+            {dividerHint}
+          </div>
+
+          {/* Tactile Dual-Tone Medallion Knob */}
+          <div
+            style={{
+              width: 46,
+              height: 46,
+              borderRadius: "50%",
+              background:
+                "linear-gradient(135deg, #6E8CA0 0%, #6E8CA0 49%, #D9A441 51%, #D9A441 100%)",
+              border: "2.5px solid #FFFDF8",
+              boxShadow: "0 6px 20px rgba(59, 49, 40, 0.28)",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              color: "#FFFDF8",
+              fontWeight: 800,
+              fontSize: 16,
+              transform: isDragging ? "scale(1.12)" : "scale(1)",
+              transition: "transform 0.15s ease",
+            }}
+          >
+            ⇆
           </div>
         </div>
       </div>
+
+      {/* 4. Liu Kanshan Reaction + Next Year Confirmation Bar */}
+      {lockedChoice && (
+        <div
+          key={lockedChoice.id}
+          className="kanshan-spring-bubble"
+          data-testid="kanshan-roast-bubble"
+          style={{
+            padding: "11px 16px",
+            borderRadius: "16px 18px 16px 14px",
+            background: character.surfaceTint,
+            border: `1.5px solid ${character.borderTint}`,
+            boxShadow: "0 8px 22px rgba(59, 49, 40, 0.08)",
+            display: "flex",
+            alignItems: "center",
+            gap: 13,
+            flexWrap: "wrap",
+          }}
+        >
+          {stickerRel && (
+            <div className="kanshan-watercolor-avatar">
+              <img src={`./${stickerRel}`} alt={character.name} />
+            </div>
+          )}
+
+          <div
+            style={{
+              flex: 1,
+              minWidth: 220,
+              fontFamily: "var(--font-serif)",
+              fontSize: 14.5,
+              lineHeight: 1.55,
+              color: "#3B3128",
+            }}
+          >
+            “{lockedChoice.kanshanRoast || page.kanshanComment}”
+          </div>
+
+          <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
+            <button
+              type="button"
+              onClick={handleResetSplit}
+              className="ghost-pill-btn"
+              style={{ fontSize: 12.5 }}
+            >
+              ↺ 重拉分割线
+            </button>
+
+            <button
+              type="button"
+              data-testid="roast-continue-btn"
+              onClick={handleConfirmNextAct}
+              className="amber-cta-btn"
+              style={{ padding: "8px 18px", fontSize: 13.5 }}
+            >
+              {isLastPage ? "生成双世界结局海报 →" : "推进下一年 →"}
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* 5. Interactive 5-Year Time-Tree Rewind & 6-Ending Codex Progress */}
+      <TimelineTreeBar
+        currentActIndex={page.pageIndex}
+        history={history}
+        unlockedCodexIds={unlockedCodexIds}
+        onRewindToAct={onRewindToAct}
+      />
     </div>
   );
 };

@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useState } from "react";
+import { FateEncounterModal } from "./components/FateEncounterModal";
 import { OpeningSpread } from "./components/OpeningSpread";
 import { ScrapbookEnding } from "./components/ScrapbookEnding";
 import { StorySpread } from "./components/StorySpread";
@@ -17,7 +18,21 @@ import {
   resolvePaperTextureFile,
   toCanonicalSceneTag,
 } from "./lib/artRegistry";
-import { isSoundMuted, setSoundMuted } from "./lib/soundEngine";
+import {
+  type BlackSwanSpec,
+  drawAutoFateCard,
+  drawManualFateCard,
+  evaluateUnlockedCodexIds,
+  getRemainingFateCardCount,
+  loadUnlockedCodex,
+  unlockCodexEnding,
+} from "./lib/parallelWorlds";
+import {
+  isSoundMuted,
+  playFateCardDealSound,
+  playPageFlipSound,
+  setSoundMuted,
+} from "./lib/soundEngine";
 import {
   enrichStoryForV5,
   ensureEventAuthorDisplay,
@@ -168,6 +183,18 @@ export const App: React.FC = () => {
   const [pulseTick, setPulseTick] = useState(0);
   const [history, setHistory] = useState<ChoiceRecord[]>([]);
   const [flippedEventIds, setFlippedEventIds] = useState<string[]>([]);
+  const [actSnapshots, setActSnapshots] = useState<StampValues[]>([]);
+  const [unlockedCodexIds, setUnlockedCodexIds] = useState<string[]>(() =>
+    loadUnlockedCodex("bigtech-to-phd"),
+  );
+  const [activeBlackSwan, setActiveBlackSwan] = useState<BlackSwanSpec | null>(null);
+  const [drawnFateCardIds, setDrawnFateCardIds] = useState<string[]>([]);
+  const [fateCardEcho, setFateCardEcho] = useState<{
+    badge: string;
+    kanshanLine: string;
+  } | null>(null);
+  const [survivedBlackSwan, setSurvivedBlackSwan] = useState(false);
+  const [usedTimeRewind, setUsedTimeRewind] = useState(false);
 
   const [ending, setEnding] = useState<StoryEnding>(
     FALLBACK_PACKS["bigtech-to-phd"].story.endings[0],
@@ -247,10 +274,17 @@ export const App: React.FC = () => {
 
         setPageIndex(0);
         setStamps(initStamps);
+        setActSnapshots([initStamps]);
         setLastDelta(null);
         setPulseTick(0);
         setHistory([]);
         setFlippedEventIds([]);
+        setUnlockedCodexIds(loadUnlockedCodex(dilemmaRes.topicId));
+        setActiveBlackSwan(null);
+        setDrawnFateCardIds([]);
+        setFateCardEcho(null);
+        setSurvivedBlackSwan(false);
+        setUsedTimeRewind(false);
         setAct("story");
       } finally {
         setIsStarting(false);
@@ -318,17 +352,46 @@ export const App: React.FC = () => {
         primaryEvent: matchedEvent,
       };
 
-      const nextHistory = [...history, record];
+      const nextHistory = [...history.slice(0, pageIndex), record];
+      const nextSnapshots = [...actSnapshots.slice(0, pageIndex + 1), nextStamps];
       setStamps(nextStamps);
+      setActSnapshots(nextSnapshots);
       setLastDelta(scaledDelta);
       setPulseTick((t) => t + 1);
       setHistory(nextHistory);
 
       if (pageIndex + 1 < storyGraph.pages.length) {
+        const fateCard = drawAutoFateCard({
+          pack: activePack,
+          pageIndex,
+          stamps: nextStamps,
+          lastStance: choice.stance,
+          drawnCardIds: drawnFateCardIds,
+        });
+        if (fateCard) {
+          setDrawnFateCardIds((prev) => [...prev, fateCard.id]);
+          setActiveBlackSwan(fateCard);
+          setFateCardEcho(null);
+          playFateCardDealSound(fateCard.kind);
+        } else {
+          setFateCardEcho(null);
+        }
         setPageIndex(pageIndex + 1);
       } else {
         const reached = resolveReachedEnding(storyGraph.endings, nextHistory);
         setEnding(reached);
+
+        const newlyUnlocked = evaluateUnlockedCodexIds({
+          records: nextHistory,
+          survivedBlackSwan,
+          usedTimeRewind,
+        });
+        let latestCodex = loadUnlockedCodex(activePack.topic.id);
+        for (const cid of newlyUnlocked) {
+          latestCodex = unlockCodexEnding(activePack.topic.id, cid);
+        }
+        setUnlockedCodexIds(latestCodex);
+
         setClosingReflection(
           storyGraph.parallelEcho?.kanshanGentleLine ||
             reached.kanshanNote ||
@@ -365,7 +428,75 @@ export const App: React.FC = () => {
       history,
       userOpeningLine,
       flippedEventIds,
+      actSnapshots,
+      drawnFateCardIds,
+      survivedBlackSwan,
+      usedTimeRewind,
     ],
+  );
+
+  const handleRewindToAct = useCallback(
+    (targetActIndex: number) => {
+      if (targetActIndex < 0 || targetActIndex >= storyGraph.pages.length) return;
+      playPageFlipSound();
+      const restoredStamps =
+        actSnapshots[targetActIndex] ??
+        normalizeRuntimeStamps(storyGraph.initialStamps);
+      setHistory((prev) => prev.slice(0, targetActIndex));
+      setActSnapshots((prev) => prev.slice(0, targetActIndex + 1));
+      setStamps(restoredStamps);
+      setLastDelta(null);
+      setPulseTick((t) => t + 1);
+      setUsedTimeRewind(true);
+      setActiveBlackSwan(null);
+      setFateCardEcho(null);
+      setPageIndex(targetActIndex);
+      setAct("story");
+    },
+    [actSnapshots, storyGraph.initialStamps, storyGraph.pages.length],
+  );
+
+  const handleDrawManualFateCard = useCallback(() => {
+    const lastStance = history[history.length - 1]?.stance ?? "go";
+    const card = drawManualFateCard({
+      pack: activePack,
+      stamps,
+      lastStance,
+      drawnCardIds: drawnFateCardIds,
+    });
+    if (!card) return;
+    setDrawnFateCardIds((prev) => [...prev, card.id]);
+    setActiveBlackSwan(card);
+    playFateCardDealSound(card.kind);
+  }, [activePack, stamps, history, drawnFateCardIds]);
+
+  const remainingFateCards = useMemo(
+    () => getRemainingFateCardCount(activePack, drawnFateCardIds),
+    [activePack, drawnFateCardIds],
+  );
+
+  const handleResolveBlackSwan = useCallback(
+    (optionIdx: 0 | 1) => {
+      if (!activeBlackSwan) return;
+      const opt = activeBlackSwan.options[optionIdx];
+      setStamps((prev) => ({
+        savings: clampStamp(prev.savings + opt.delta.savings),
+        passion: clampStamp(prev.passion + opt.delta.passion),
+        timeline: clampStamp(prev.timeline + opt.delta.timeline),
+        fallback: clampStamp(prev.fallback + opt.delta.fallback),
+      }));
+      setLastDelta(opt.delta);
+      setPulseTick((t) => t + 1);
+      if (activeBlackSwan.kind === "crisis" && optionIdx === 0) {
+        setSurvivedBlackSwan(true);
+      }
+      setFateCardEcho({
+        badge: `${activeBlackSwan.badgeLabel.split("·")[0].trim()} · ${opt.shortStamp.replace(/[←→\s]/g, "")}`,
+        kanshanLine: opt.kanshanLine,
+      });
+      setActiveBlackSwan(null);
+    },
+    [activeBlackSwan],
   );
 
   const currentReplayPayload: ReplayPayload = useMemo(() => {
@@ -521,9 +652,11 @@ export const App: React.FC = () => {
           />
         )}
 
-        {/* Act 1: 4-Page Live-Sketched Picture Book + 3-Pick-2 Stamp Sacrifice */}
+        {/* Act 1: Cold/Warm Dual-Screen Parallel Life + Draggable Fate Divider */}
         {act === "story" && resolvedCurrentPage && (
           <StorySpread
+            pack={activePack}
+            storyGraph={storyGraph}
             topicTitle={activePack.topic.title}
             userOpeningLine={userOpeningLine}
             sourceNotice={sourceNotice}
@@ -534,22 +667,39 @@ export const App: React.FC = () => {
             lastDelta={lastDelta}
             pulseTick={pulseTick}
             history={history}
+            unlockedCodexIds={unlockedCodexIds}
+            remainingFateCards={remainingFateCards}
+            fateCardEcho={fateCardEcho}
             character={character}
             useAltCharacter={useAltCharacter}
             onChoose={handleChoose}
+            onDrawManualCard={handleDrawManualFateCard}
+            onRewindToAct={handleRewindToAct}
             onRecordFlip={handleRecordFlip}
           />
         )}
 
-        {/* Act 2: Open Double-Page `人生手账` (`ScrapbookEnding`) */}
+        {/* Reigns-Style Sudden Fate Tarot Card Overlay (⚡黑天鹅 / ✨命运奇遇 / 📮平行来信) */}
+        {activeBlackSwan && (
+          <FateEncounterModal
+            card={activeBlackSwan}
+            drawnCount={drawnFateCardIds.length}
+            onResolve={handleResolveBlackSwan}
+          />
+        )}
+
+        {/* Act 2: Dual-World Same-Day Poster + 6-Ending Codex + Scrapbook */}
         {act === "ending" && (
           <ScrapbookEnding
             pack={activePack}
+            storyGraph={storyGraph}
             userOpeningLine={userOpeningLine}
             ending={ending}
             parallelEcho={storyGraph.parallelEcho}
             stamps={stamps}
             history={history}
+            unlockedCodexIds={unlockedCodexIds}
+            onRewindToAct={handleRewindToAct}
             closingReflection={closingReflection}
             character={character}
             useAltCharacter={useAltCharacter}
