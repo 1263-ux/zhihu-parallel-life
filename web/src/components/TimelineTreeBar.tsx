@@ -10,7 +10,13 @@ interface TimelineTreeBarProps {
   compact?: boolean;
 }
 
-const NODE_LABELS = ["第 0 年 · 抉择", "第 1 年 · 入局", "第 3 年 · 深水", "第 5 年 · 终章"];
+const NODE_LABELS = [
+  "第 1 年 · 抉择",
+  "第 2 年 · 磨合",
+  "第 3 年 · 深水",
+  "第 4 年 · 破晓",
+  "第 5 年 · 终章",
+];
 
 export const TimelineTreeBar: React.FC<TimelineTreeBarProps> = ({
   currentActIndex,

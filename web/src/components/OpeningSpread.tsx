@@ -5,19 +5,52 @@ import { AliveSketchScene } from "./AliveSketchScene";
 
 const WHISPER_PROMPTS = [
   {
+    badge: "大厂读博",
     text: "30岁在大厂天天熬夜，要不要裸辞去读博？",
     topicId: "bigtech-to-phd",
     previewScene: "night-desk",
   },
   {
+    badge: "去留一线",
     text: "在深圳攒不下首付，该不该回省会老家？",
     topicId: "tier1-vs-hometown",
     previewScene: "train-sunset",
   },
   {
+    badge: "体制内外",
     text: "应届生手握大厂offer和老家选调，怎么选？",
     topicId: "civil-service-vs-private",
     previewScene: "lab-lamp",
+  },
+  {
+    badge: "跨界转AI",
+    text: "传统行业干了四年，现在转行做大模型晚吗？",
+    topicId: "pivot-to-ai",
+    previewScene: "pack-box",
+  },
+  {
+    badge: "出国留学",
+    text: "拿出五十万积蓄出国读硕，回国真的值吗？",
+    topicId: "study-abroad-vs-domestic",
+    previewScene: "train-sunset",
+  },
+  {
+    badge: "异地与事业",
+    text: "为爱辞职奔赴伴侣的城市，还是守住自己的事业？",
+    topicId: "love-vs-career",
+    previewScene: "rain-convenience",
+  },
+  {
+    badge: "裸辞自由",
+    text: "厌倦了大公司螺丝钉，裸辞创业或自由职业能活吗？",
+    topicId: "startup-vs-stable",
+    previewScene: "morning-window",
+  },
+  {
+    badge: "婚姻与独身",
+    text: "30岁面对催婚，该步入婚姻还是享受高质量独身？",
+    topicId: "marriage-vs-single",
+    previewScene: "cover-ginkgo",
   },
 ];
 
@@ -181,19 +214,20 @@ export const OpeningSpread: React.FC<OpeningSpreadProps> = ({
           </div>
         </form>
 
-        {/* 3 Quiet Borderless Margin Whispers */}
+        {/* 8 Playable Topic Bookmark Whispers */}
         <div
           style={{
-            marginTop: 22,
-            display: "flex",
-            flexDirection: "column",
-            alignItems: "center",
+            marginTop: 18,
+            width: "100%",
+            maxWidth: 640,
+            display: "grid",
+            gridTemplateColumns: "repeat(auto-fit, minmax(255px, 1fr))",
             gap: 8,
           }}
         >
           {WHISPER_PROMPTS.map((item, idx) => (
             <button
-              key={idx}
+              key={item.topicId}
               type="button"
               data-testid={`sample-chip-${idx}`}
               disabled={isStarting}
@@ -204,29 +238,55 @@ export const OpeningSpread: React.FC<OpeningSpreadProps> = ({
               }}
               style={{
                 appearance: "none",
-                border: "none",
-                background: "transparent",
-                padding: "3px 8px",
+                border: "1px solid rgba(214, 198, 174, 0.72)",
+                background: "rgba(255, 253, 248, 0.76)",
+                borderRadius: 12,
+                padding: "7px 11px",
+                textAlign: "left",
                 fontFamily: "var(--font-serif)",
-                fontSize: 13.5,
-                color: "#857566",
+                fontSize: 12.5,
+                lineHeight: 1.45,
+                color: "#6E5E4F",
                 cursor: "pointer",
-                transition: "color 0.18s ease, transform 0.18s ease",
+                display: "flex",
+                alignItems: "center",
+                gap: 7,
+                transition: "all 0.18s ease",
               }}
               onMouseEnter={(e) => {
-                e.currentTarget.style.color = "#3B3128";
+                e.currentTarget.style.color = "#332920";
+                e.currentTarget.style.borderColor = "#C88D32";
+                e.currentTarget.style.background = "rgba(253, 245, 228, 0.92)";
                 e.currentTarget.style.transform = "translateY(-1px)";
                 setCoverSceneTag(item.previewScene);
               }}
               onMouseLeave={(e) => {
-                e.currentTarget.style.color = "#857566";
+                e.currentTarget.style.color = "#6E5E4F";
+                e.currentTarget.style.borderColor = "rgba(214, 198, 174, 0.72)";
+                e.currentTarget.style.background = "rgba(255, 253, 248, 0.76)";
                 e.currentTarget.style.transform = "translateY(0)";
                 setCoverSceneTag("cover-ginkgo");
               }}
               onFocus={() => setCoverSceneTag(item.previewScene)}
               onBlur={() => setCoverSceneTag("cover-ginkgo")}
             >
-              “{item.text}”
+              <span
+                style={{
+                  flexShrink: 0,
+                  padding: "2px 7px",
+                  borderRadius: 999,
+                  background: "#FAF2E1",
+                  border: "1px solid rgba(200, 141, 50, 0.38)",
+                  color: "#8A5612",
+                  fontSize: 11,
+                  fontWeight: 700,
+                }}
+              >
+                {item.badge}
+              </span>
+              <span style={{ overflow: "hidden", textOverflow: "ellipsis" }}>
+                {item.text}
+              </span>
             </button>
           ))}
         </div>

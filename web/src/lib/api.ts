@@ -71,6 +71,9 @@ function mergeTopicsWithFallback(incoming: TopicSummary[]): TopicSummary[] {
     "civil-service-vs-private",
     "pivot-to-ai",
     "study-abroad-vs-domestic",
+    "love-vs-career",
+    "startup-vs-stable",
+    "marriage-vs-single",
   ];
   return [...byId.values()].sort((a, b) => {
     const ia = order.indexOf(a.id);
@@ -162,21 +165,54 @@ export async function fetchTopicPack(topicId: string): Promise<TopicPack> {
   return fallback;
 }
 
+const KNOWN_PLAYABLE_TOPICS = new Set<string>([
+  "bigtech-to-phd",
+  "tier1-vs-hometown",
+  "civil-service-vs-private",
+  "pivot-to-ai",
+  "study-abroad-vs-domestic",
+  "love-vs-career",
+  "startup-vs-stable",
+  "marriage-vs-single",
+]);
+
 function localDilemmaMatch(text: string, preferredTopicId?: string): DilemmaResponse {
   const t = text.trim();
-  let topicId = preferredTopicId || "bigtech-to-phd";
+  let topicId =
+    preferredTopicId && KNOWN_PLAYABLE_TOPICS.has(preferredTopicId)
+      ? preferredTopicId
+      : "";
 
-  if (/(考公|选调|体制|编制|省考|国考|公务员|事业编)/.test(t)) {
-    topicId = "civil-service-vs-private";
-  } else if (/(老家|返乡|深圳|北京|上海|广州|北上广|一线|买房|首付|回省会|县城)/.test(t) && !/(读博|博士|phd)/i.test(t)) {
-    topicId = "tier1-vs-hometown";
-  } else if (/(读博|博士|phd|科研|高校|青椒|教职|导师|裸辞)/i.test(t)) {
-    topicId = "bigtech-to-phd";
+  if (!topicId) {
+    if (/(异地|为爱|伴侣|男朋友|女朋友|远嫁|爱情|分手)/.test(t)) {
+      topicId = "love-vs-career";
+    } else if (/(结婚|婚姻|催婚|独身|单身|不婚|相亲|丁克|彩礼)/.test(t)) {
+      topicId = "marriage-vs-single";
+    } else if (/(创业|自由职业|一人公司|独立开发|自媒体|螺丝钉|接单)/.test(t)) {
+      topicId = "startup-vs-stable";
+    } else if (/(出国|留学|水硕|港硕|英硕|美硕|海归|五十万)/.test(t)) {
+      topicId = "study-abroad-vs-domestic";
+    } else if (/(转行|零基础|大模型|人工智能|\bai\b|转码)/i.test(t)) {
+      topicId = "pivot-to-ai";
+    } else if (/(考公|选调|体制|编制|省考|国考|公务员|事业编)/.test(t)) {
+      topicId = "civil-service-vs-private";
+    } else if (
+      /(老家|返乡|深圳|北京|上海|广州|北上广|一线|买房|首付|回省会|县城)/.test(t) &&
+      !/(读博|博士|phd)/i.test(t)
+    ) {
+      topicId = "tier1-vs-hometown";
+    } else {
+      topicId = "bigtech-to-phd";
+    }
   }
 
   const pack = FALLBACK_PACKS[topicId] ?? FALLBACK_PACKS["bigtech-to-phd"];
   const ageMatch = t.match(/([234]\d)\s*岁/);
-  const ageTag = ageMatch ? `${ageMatch[1]}岁` : topicId === "civil-service-vs-private" ? "应届路口" : "30岁上下";
+  const ageTag = ageMatch
+    ? `${ageMatch[1]}岁`
+    : topicId === "civil-service-vs-private"
+      ? "应届路口"
+      : "此刻岔路口";
 
   const personaMap: Record<string, Persona> = {
     "bigtech-to-phd": {
@@ -209,7 +245,14 @@ function localDilemmaMatch(text: string, preferredTopicId?: string): DilemmaResp
     topicId,
     matchedTopicTitle: pack.topic.title,
     confidence: 0.9,
-    persona: personaMap[topicId] ?? personaMap["bigtech-to-phd"],
+    persona: personaMap[topicId] ?? {
+      stageLabel: `${ageTag} · 站在冷暖平行路口的亲历者`,
+      coreTension: "迈出一步的不甘心 vs 守住当下的现实账本",
+      concernTags: ["沉没成本", "生活掌控感", "长远退路"],
+      openingReflection:
+        "听见你心里的拉扯了——先借知乎亲历者的高赞与低赞真话，把这五年的双生平行线推演一遍。",
+      initialStamps: { savings: 66, passion: 66, timeline: 64, fallback: 65 },
+    },
     mode: "fallback",
     provider: "local-curated",
     latencyMs: 12,
@@ -230,8 +273,11 @@ export async function analyzeDilemma(
       4500,
     );
     if (res && res.topicId && res.persona) {
-      if (!FALLBACK_PACKS[res.topicId]) {
-        res.topicId = "bigtech-to-phd";
+      if (!KNOWN_PLAYABLE_TOPICS.has(res.topicId)) {
+        res.topicId =
+          preferredTopicId && KNOWN_PLAYABLE_TOPICS.has(preferredTopicId)
+            ? preferredTopicId
+            : "bigtech-to-phd";
       }
       return res;
     }

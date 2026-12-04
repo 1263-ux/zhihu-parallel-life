@@ -38,22 +38,49 @@ const TOPIC_PRESETS = {
     keywords: ["考公", "公务员", "体制内", "编制", "选调", "事业编", "国企", "私企", "应届", "上岸", "行测", "申论", "铁饭碗", "裁员", "35岁"],
   },
   "pivot-to-ai": {
-    tier: "showcase",
+    tier: "light",
     stances: { go: "全力转行 AI · 押注技术浪潮", stay: "深耕原行业 · 用 AI 做杠杆" },
     sceneTags: ["cover-ginkgo", "library-lamp", "office-rain", "crossroad-mist", "ending-morning"],
     sampleDilemmas: [
       "传统行业工作四年想零基础转行做大模型AI，是风口还是火坑？",
     ],
-    keywords: ["转行", "零基础", "大模型", "人工智能", "AI", "机器学习", "深度学习", "算法", "传统行业", "土木", "机械", "转码"],
+    keywords: ["转行", "零基础", "大模型", "人工智能", "AI", "机器学习", "深度学习", "算法", "传统行业", "土木", "机械", "转码", "Agent"],
   },
   "study-abroad-vs-domestic": {
-    tier: "showcase",
+    tier: "light",
     stances: { go: "花几十万出国留学 · 换视野与缓冲", stay: "国内读研或直接工作 · 保性价比" },
     sceneTags: ["cover-ginkgo", "train-sunset", "campus-dusk", "crossroad-mist", "ending-morning"],
     sampleDilemmas: [
       "家里拿出五十万供我出国读一年水硕，回国能回本吗？",
     ],
-    keywords: ["出国", "留学", "水硕", "港硕", "英硕", "美硕", "海归", "国内读研", "考研", "直接工作", "学费", "留学生"],
+    keywords: ["出国", "留学", "水硕", "港硕", "英硕", "美硕", "海归", "国内读研", "考研", "直接工作", "学费", "留学生", "QS"],
+  },
+  "love-vs-career": {
+    tier: "light",
+    stances: { go: "为爱奔赴异地 · 走向同城烟火", stay: "留守自身事业 · 不让渡独立底盘" },
+    sceneTags: ["cover-ginkgo", "rain-convenience", "train-sunset", "night-desk", "morning-window"],
+    sampleDilemmas: [
+      "为爱辞职奔赴伴侣的城市，还是留在熟悉的城市守住事业？",
+    ],
+    keywords: ["异地", "异地恋", "为爱", "奔赴", "伴侣", "男朋友", "女朋友", "对象", "远嫁", "感情", "爱情", "分手", "同城"],
+  },
+  "startup-vs-stable": {
+    tier: "light",
+    stances: { go: "裸辞创业/自由职业 · 夺回时间主权", stay: "留在成熟公司 · 守住稳定现金流" },
+    sceneTags: ["cover-ginkgo", "pack-box", "rain-convenience", "lab-lamp", "morning-window"],
+    sampleDilemmas: [
+      "厌倦了大公司螺丝钉，裸辞创业做自由职业能养活自己吗？",
+    ],
+    keywords: ["创业", "自由职业", "一人公司", "独立开发", "自媒体", "单干", "副业", "开店", "数字游民", "接单", "螺丝钉", "打工"],
+  },
+  "marriage-vs-single": {
+    tier: "light",
+    stances: { go: "步入婚姻围城 · 共担风雨羁绊", stay: "享受高质量独身 · 守住绝对自由" },
+    sceneTags: ["cover-ginkgo", "night-desk", "rain-convenience", "train-sunset", "morning-window"],
+    sampleDilemmas: [
+      "30岁面对催婚，该步入婚姻还是继续享受高质量独身？",
+    ],
+    keywords: ["结婚", "婚姻", "单身", "独身", "不婚", "催婚", "相亲", "丁克", "彩礼", "独居", "恐婚", "将就"],
   },
 };
 
