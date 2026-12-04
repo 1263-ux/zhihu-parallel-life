@@ -172,12 +172,13 @@ HTML
   echo "  -> Wrote standalone warm HTML entry shell into staging/web/dist."
 fi
 
-# Sync verified staging/topics into staging/web/dist/topics so static offline fallback inside bundle is 100% current
+# Sync verified staging/topics into staging/web/dist/topics (clean, zero raw corpus.json)
+rm -rf "${STAGE_DIR}/web/dist/topics"
 mkdir -p "${STAGE_DIR}/web/dist/topics"
 cp -R "${STAGE_DIR}/topics/." "${STAGE_DIR}/web/dist/topics/"
 
-# Bundle raster watercolor art, stroke rigs, stickers & BGM audio into web/dist/art
-if [[ -d "${ROOT_DIR}/assets-pack" ]]; then
+# Only backfill from assets-pack if Vite build did not already populate web/dist/art/available.json
+if [[ ! -f "${STAGE_DIR}/web/dist/art/available.json" && -d "${ROOT_DIR}/assets-pack" ]]; then
   mkdir -p "${STAGE_DIR}/web/dist/art"
   shopt -s nullglob
   for f in "${ROOT_DIR}/assets-pack"/*.{jpg,png,svg,json,wav,mp3,ogg,m4a}; do
