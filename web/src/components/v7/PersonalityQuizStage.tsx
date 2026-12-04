@@ -1,16 +1,17 @@
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { resolveV6SceneImage, type ProtagonistGender } from "../../lib/artRegistry";
 import { playKanshanPopSound, playPageFlipSound } from "../../lib/soundEngine";
 import type { TopicSummary } from "../../types/domain";
 import { KanshanPortrait } from "../KanshanPortrait";
 import { GeneDiamondRadar } from "./CinemaCharts";
-import { IconCompass } from "./LineIcons";
+import { IconCompass, IconDownload } from "./LineIcons";
 import {
   computePersonalityProfile,
   PERSONALITY_QUESTIONS,
   type PersonalityProfile,
   type QuizOption,
 } from "./personalityEngine";
+import { exportArchetypeCardPng } from "./posterExporter";
 
 interface PersonalityQuizStageProps {
   topics: TopicSummary[];
@@ -94,10 +95,17 @@ export const PersonalityQuizStage: React.FC<PersonalityQuizStageProps> = ({
 }) => {
   const [stepIdx, setStepIdx] = useState(0);
   const [selections, setSelections] = useState<Record<string, QuizOption>>({});
+  const [sliderValues, setSliderValues] = useState<Record<string, number>>({
+    "q2-salary-slider": 20,
+    "q5-city-slider": 50,
+  });
+  const [microNote, setMicroNote] = useState<string | null>(null);
+  const [isDeveloping, setIsDeveloping] = useState(false);
+  const [portraitFailed, setPortraitFailed] = useState(false);
   const [customDilemma, setCustomDilemma] = useState("");
   const [chosenTopicId, setChosenTopicId] = useState<string>("bigtech-to-phd");
 
-  const isRevealStep = stepIdx >= PERSONALITY_QUESTIONS.length;
+  const isRevealStep = stepIdx >= PERSONALITY_QUESTIONS.length && !isDeveloping;
   const currentQ = PERSONALITY_QUESTIONS[Math.min(stepIdx, PERSONALITY_QUESTIONS.length - 1)];
 
   const profile = useMemo(
@@ -105,20 +113,64 @@ export const PersonalityQuizStage: React.FC<PersonalityQuizStageProps> = ({
     [selections],
   );
 
+  const archetypePortraitSrc = `./art/v7/archetypes/${profile.archetype.id}.jpg`;
+
+  useEffect(() => {
+    setPortraitFailed(false);
+  }, [profile.archetype.id]);
+
   const bgSrc = `./${resolveV6SceneImage(
     isRevealStep ? "morning-window" : currentQ.sceneTag,
     gender,
   )}`;
 
-  const handleSelectOption = (opt: QuizOption) => {
+  const advanceWithOption = (opt: QuizOption) => {
     playKanshanPopSound();
     const nextSel = { ...selections, [currentQ.id]: opt };
     setSelections(nextSel);
-    if (stepIdx + 1 >= PERSONALITY_QUESTIONS.length) {
+    setMicroNote(opt.kanshanMicroNote || null);
+
+    const isLast = stepIdx + 1 >= PERSONALITY_QUESTIONS.length;
+    if (isLast) {
       const computed = computePersonalityProfile(nextSel);
       setChosenTopicId(computed.archetype.recommendedTopicId);
+      setIsDeveloping(true);
+      setStepIdx(PERSONALITY_QUESTIONS.length);
+      window.setTimeout(() => {
+        playPageFlipSound();
+        setIsDeveloping(false);
+        setMicroNote(null);
+      }, 1150);
+    } else {
+      window.setTimeout(() => {
+        setStepIdx((i) => i + 1);
+      }, 520);
     }
-    setStepIdx((i) => i + 1);
+  };
+
+  const currentSliderVal =
+    currentQ.sliderConfig
+      ? (sliderValues[currentQ.id] ?? currentQ.sliderConfig.defaultValue)
+      : 0;
+
+  const currentSliderBand = useMemo(() => {
+    if (!currentQ.sliderConfig) return null;
+    return (
+      currentQ.sliderConfig.bands.find(
+        (b) => currentSliderVal >= b.min && currentSliderVal <= b.max,
+      ) || currentQ.sliderConfig.bands[0]
+    );
+  }, [currentQ.sliderConfig, currentSliderVal]);
+
+  const handleConfirmSlider = () => {
+    if (!currentQ.sliderConfig || !currentSliderBand) return;
+    advanceWithOption({
+      id: `${currentQ.id}-val-${currentSliderVal}`,
+      label: `${currentSliderVal}${currentQ.sliderConfig.unitSuffix} · ${currentSliderBand.label}`,
+      subtext: currentSliderBand.subtext,
+      delta: currentSliderBand.delta,
+      kanshanMicroNote: currentSliderBand.kanshanMicroNote,
+    });
   };
 
   const handleLaunchFromReveal = (topicId?: string, textOverride?: string) => {
@@ -137,6 +189,13 @@ export const PersonalityQuizStage: React.FC<PersonalityQuizStageProps> = ({
     );
   };
 
+  const handleDownloadArchetypeCard = () => {
+    void exportArchetypeCardPng(
+      profile,
+      portraitFailed ? `./${resolveV6SceneImage("hero-split", gender)}` : archetypePortraitSrc,
+    );
+  };
+
   return (
     <div className="cinema-stage-full ink-bloom-enter" data-testid="personality-quiz-stage">
       {/* Full-Bleed Atmospheric Watercolor Backdrop */}
@@ -152,10 +211,17 @@ export const PersonalityQuizStage: React.FC<PersonalityQuizStageProps> = ({
       <div className="cinema-overlay-top">
         <button
           type="button"
-          onClick={stepIdx > 0 && !isRevealStep ? () => setStepIdx((i) => i - 1) : onBackToPrologue}
+          onClick={
+            stepIdx > 0 && !isRevealStep && !isDeveloping
+              ? () => {
+                  setMicroNote(null);
+                  setStepIdx((i) => i - 1);
+                }
+              : onBackToPrologue
+          }
           className="cinema-ghost-link"
         >
-          {stepIdx > 0 && !isRevealStep ? "← 上一题" : "← 返回扉页"}
+          {stepIdx > 0 && !isRevealStep && !isDeveloping ? "← 上一题" : "← 返回扉页"}
         </button>
 
         <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
@@ -179,11 +245,12 @@ export const PersonalityQuizStage: React.FC<PersonalityQuizStageProps> = ({
               </button>
             </div>
           )}
+
           {PERSONALITY_QUESTIONS.map((q, idx) => (
             <span
               key={q.id}
               style={{
-                width: idx === stepIdx ? 28 : 14,
+                width: idx === stepIdx ? 22 : 10,
                 height: 2,
                 background:
                   idx < stepIdx
@@ -195,65 +262,305 @@ export const PersonalityQuizStage: React.FC<PersonalityQuizStageProps> = ({
               }}
             />
           ))}
-          <span className="cinema-kicker" style={{ marginLeft: 6 }}>
-            {isRevealStep ? "ARCHETYPE REVEALED" : `0${stepIdx + 1} / 0${PERSONALITY_QUESTIONS.length}`}
+          <span className="cinema-kicker" style={{ marginLeft: 4 }}>
+            {isDeveloping
+              ? "DEVELOPING PROFILE"
+              : isRevealStep
+                ? "ARCHETYPE REVEALED"
+                : `0${stepIdx + 1} / 0${PERSONALITY_QUESTIONS.length}`}
           </span>
         </div>
       </div>
 
-      {/* Main Content Floating Directly Over the Cinema Canvas */}
-      {!isRevealStep ? (
+      {/* Phase A: 1.15s Developing Ritual */}
+      {isDeveloping ? (
+        <div
+          className="cinema-quiz-center ink-bloom-enter"
+          style={{ textAlign: "center", alignItems: "center" }}
+        >
+          <KanshanPortrait mood="sip-tea" size={76} />
+          <div className="cinema-kicker" style={{ color: "#E8BE68", marginTop: 18 }}>
+            SCANNING 2,372 REAL ZHIHU TRAJECTORIES…
+          </div>
+          <h2
+            style={{
+              fontFamily: "var(--font-serif)",
+              fontSize: 26,
+              color: "#FAF5EC",
+              margin: "10px 0 8px",
+              fontWeight: 600,
+            }}
+          >
+            正在为你显影决策人格侧画像…
+          </h2>
+          <p style={{ fontSize: 13.5, color: "#CFC2B0", maxWidth: 460, lineHeight: 1.7 }}>
+            结合你的 8 项直觉称重与知乎 560 条逐字亲历真迹，定位最像你的平行人格原型
+          </p>
+        </div>
+      ) : !isRevealStep ? (
+        /* Phase B: Hybrid 8-Question Quiz (Choice Cards + Tactile Reality Sliders) */
         <div className="cinema-quiz-center" key={currentQ.id}>
           <div className="cinema-kicker">{currentQ.kicker}</div>
           <h1 className="cinema-quiz-prompt">{currentQ.prompt}</h1>
 
-          <div className="cinema-choice-stack">
-            {currentQ.options.map((opt, idx) => (
-              <button
-                key={opt.id}
-                type="button"
-                data-testid={`quiz-opt-${idx}`}
-                onClick={() => handleSelectOption(opt)}
-                className="cinema-hairline-choice"
+          {currentQ.kind === "slider" && currentQ.sliderConfig && currentSliderBand ? (
+            <div
+              className="cinema-dark-panel"
+              style={{
+                width: "100%",
+                padding: "24px 26px",
+                borderRadius: 16,
+                border: "1px solid rgba(232, 190, 104, 0.34)",
+                display: "flex",
+                flexDirection: "column",
+                gap: 16,
+              }}
+            >
+              <div
+                style={{
+                  display: "flex",
+                  justifyContent: "space-between",
+                  alignItems: "baseline",
+                  gap: 12,
+                }}
               >
-                <span className="cinema-choice-index">0{idx + 1}</span>
-                <div style={{ textAlign: "left", flex: 1 }}>
-                  <div className="cinema-choice-title">{opt.label}</div>
-                  <div className="cinema-choice-sub">{opt.subtext}</div>
+                <span style={{ fontSize: 12.5, color: "#B8AA96" }}>
+                  拖动天平称量你心里的真实底线
+                </span>
+                <span
+                  style={{
+                    fontFamily: "var(--font-serif)",
+                    fontSize: 32,
+                    fontWeight: 700,
+                    color: "#E8BE68",
+                  }}
+                >
+                  {currentSliderVal}
+                  {currentQ.sliderConfig.unitSuffix}
+                </span>
+              </div>
+
+              <input
+                type="range"
+                data-testid={`quiz-slider-${currentQ.id}`}
+                min={currentQ.sliderConfig.min}
+                max={currentQ.sliderConfig.max}
+                step={currentQ.sliderConfig.step}
+                value={currentSliderVal}
+                onChange={(e) =>
+                  setSliderValues((prev) => ({
+                    ...prev,
+                    [currentQ.id]: Number(e.target.value),
+                  }))
+                }
+                style={{
+                  width: "100%",
+                  accentColor: "#E8BE68",
+                  cursor: "pointer",
+                  height: 6,
+                }}
+              />
+
+              <div
+                style={{
+                  display: "flex",
+                  justifyContent: "space-between",
+                  fontSize: 12,
+                  color: "#A89B89",
+                }}
+              >
+                <span>{currentQ.sliderConfig.leftLabel}</span>
+                <span>{currentQ.sliderConfig.rightLabel}</span>
+              </div>
+
+              <div
+                style={{
+                  padding: "12px 14px",
+                  borderRadius: 10,
+                  background: "rgba(232, 190, 104, 0.08)",
+                  borderLeft: "3px solid #E8BE68",
+                }}
+              >
+                <div
+                  style={{
+                    fontFamily: "var(--font-serif)",
+                    fontSize: 15,
+                    fontWeight: 700,
+                    color: "#FAF5EC",
+                  }}
+                >
+                  {currentSliderBand.label}
                 </div>
-                <span className="cinema-choice-arrow">→</span>
-              </button>
-            ))}
-          </div>
+                <div style={{ fontSize: 12.5, color: "#C9BCA9", marginTop: 4, lineHeight: 1.55 }}>
+                  {currentSliderBand.subtext}
+                </div>
+              </div>
+
+              <div style={{ display: "flex", justifyContent: "flex-end" }}>
+                <button
+                  type="button"
+                  data-testid="quiz-slider-confirm-btn"
+                  onClick={handleConfirmSlider}
+                  className="cinema-gold-cta"
+                >
+                  锁定这个刻度 · 下一题 →
+                </button>
+              </div>
+            </div>
+          ) : (
+            <div className="cinema-choice-stack">
+              {currentQ.options.map((opt, idx) => (
+                <button
+                  key={opt.id}
+                  type="button"
+                  data-testid={`quiz-opt-${idx}`}
+                  onClick={() => advanceWithOption(opt)}
+                  className="cinema-hairline-choice"
+                >
+                  <span className="cinema-choice-index">0{idx + 1}</span>
+                  <div style={{ textAlign: "left", flex: 1 }}>
+                    <div className="cinema-choice-title">{opt.label}</div>
+                    <div className="cinema-choice-sub">{opt.subtext}</div>
+                  </div>
+                  <span className="cinema-choice-arrow">→</span>
+                </button>
+              ))}
+            </div>
+          )}
+
+          {/* Live Liu Kanshan Micro-Reaction Strip */}
+          {microNote && (
+            <div
+              className="ink-bloom-enter"
+              style={{
+                marginTop: 18,
+                padding: "10px 14px",
+                borderRadius: 12,
+                background: "rgba(20, 22, 30, 0.84)",
+                border: "1px solid rgba(232, 190, 104, 0.34)",
+                display: "flex",
+                alignItems: "center",
+                gap: 10,
+                width: "100%",
+              }}
+            >
+              <KanshanPortrait mood="soften" size={34} />
+              <span
+                style={{
+                  fontFamily: "var(--font-serif)",
+                  fontSize: 13,
+                  color: "#EAE0D0",
+                  lineHeight: 1.5,
+                }}
+              >
+                看山记了一笔：“{microNote}”
+              </span>
+            </div>
+          )}
         </div>
       ) : (
+        /* Phase C: Collectible Archetype Portrait Reveal + Crossroad Launch */
         <div className="cinema-reveal-grid ink-bloom-enter" data-testid="archetype-reveal-panel">
-          {/* Left: Poetic Archetype Diagnosis + 4-Gene Radar */}
+          {/* Left: Collectible Archetype Portrait Card + 4-Gene Radar + Trait Tags */}
           <div className="cinema-reveal-left">
-            <div className="cinema-kicker" style={{ color: "#E8BE68" }}>
-              {profile.archetype.code} · {profile.archetype.enTitle} · 全网稀有度 {profile.archetype.rarityPct}%
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 12, flexWrap: "wrap" }}>
+              <div>
+                <div className="cinema-kicker" style={{ color: "#E8BE68" }}>
+                  {profile.archetype.code} · {profile.archetype.enTitle} · 全网稀有度 {profile.archetype.rarityPct}%
+                </div>
+                <h1 className="cinema-display-title" style={{ margin: "8px 0 6px" }}>
+                  {profile.archetype.name}
+                </h1>
+              </div>
+
+              <button
+                type="button"
+                data-testid="export-archetype-card-btn"
+                onClick={handleDownloadArchetypeCard}
+                className="cinema-ghost-link"
+                style={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: 6,
+                  borderColor: "rgba(232, 190, 104, 0.55)",
+                  color: "#E8BE68",
+                  fontSize: 12,
+                }}
+              >
+                <IconDownload size={13} />
+                <span>保存 3:4 专属人格卡</span>
+              </button>
             </div>
-            <h1 className="cinema-display-title" style={{ margin: "10px 0 8px" }}>
-              {profile.archetype.name}
-            </h1>
-            <p className="cinema-lead-copy" style={{ margin: "0 0 18px" }}>
+
+            <p className="cinema-lead-copy" style={{ margin: "0 0 12px" }}>
               {profile.archetype.tagline}
             </p>
 
+            {/* 3 MBTI-Style Trait Pills */}
+            <div style={{ display: "flex", gap: 7, flexWrap: "wrap", marginBottom: 14 }}>
+              {profile.archetype.traitTags.map((tag) => (
+                <span
+                  key={tag}
+                  style={{
+                    fontSize: 11.5,
+                    padding: "3px 10px",
+                    borderRadius: 999,
+                    background: "rgba(232, 190, 104, 0.13)",
+                    border: "1px solid rgba(232, 190, 104, 0.36)",
+                    color: "#E8BE68",
+                    fontFamily: "var(--font-serif)",
+                  }}
+                >
+                  # {tag}
+                </span>
+              ))}
+            </div>
+
+            {/* Portrait + Radar + Diagnosis Showcase */}
             <div
               style={{
                 display: "flex",
-                alignItems: "center",
-                gap: 20,
+                alignItems: "stretch",
+                gap: 18,
                 flexWrap: "wrap",
                 padding: "16px 0",
                 borderTop: "1px solid rgba(216, 179, 106, 0.24)",
                 borderBottom: "1px solid rgba(216, 179, 106, 0.24)",
               }}
             >
-              <GeneDiamondRadar genes={profile.genes} size={186} />
-              <div style={{ flex: 1, minWidth: 210, display: "flex", flexDirection: "column", gap: 10 }}>
-                <p style={{ margin: 0, fontSize: 13.5, lineHeight: 1.72, color: "#DCD0BE", fontFamily: "var(--font-serif)" }}>
+              {!portraitFailed && (
+                <div
+                  style={{
+                    width: 156,
+                    height: 208,
+                    borderRadius: 14,
+                    overflow: "hidden",
+                    border: "1.5px solid rgba(232, 190, 104, 0.52)",
+                    boxShadow: "0 12px 32px rgba(0, 0, 0, 0.45)",
+                    flexShrink: 0,
+                    background: "#161820",
+                  }}
+                >
+                  <img
+                    src={archetypePortraitSrc}
+                    alt={profile.archetype.name}
+                    onError={() => setPortraitFailed(true)}
+                    style={{
+                      width: "100%",
+                      height: "100%",
+                      objectFit: "cover",
+                      display: "block",
+                    }}
+                  />
+                </div>
+              )}
+
+              <div style={{ display: "flex", alignItems: "center", justifyContent: "center" }}>
+                <GeneDiamondRadar genes={profile.genes} size={172} />
+              </div>
+
+              <div style={{ flex: 1, minWidth: 200, display: "flex", flexDirection: "column", gap: 9 }}>
+                <p style={{ margin: 0, fontSize: 13.5, lineHeight: 1.7, color: "#DCD0BE", fontFamily: "var(--font-serif)" }}>
                   {profile.archetype.diagnosis}
                 </p>
                 <div style={{ fontSize: 12.5, color: "#E8BE68" }}>
@@ -262,11 +569,16 @@ export const PersonalityQuizStage: React.FC<PersonalityQuizStageProps> = ({
                 <div style={{ fontSize: 12.5, color: "#C98D76" }}>
                   潜在盲区 · <span style={{ color: "#D3C6B4" }}>{profile.archetype.blindspot}</span>
                 </div>
+                <div style={{ fontSize: 12, color: "#A99B87", paddingTop: 2 }}>
+                  互补拍档：<strong style={{ color: "#E5D9C7" }}>{profile.archetype.complementName}</strong>
+                  <span style={{ margin: "0 6px", opacity: 0.45 }}>｜</span>
+                  镜像对照：<strong style={{ color: "#E5D9C7" }}>{profile.archetype.mirrorName}</strong>
+                </div>
               </div>
             </div>
 
-            <div style={{ display: "flex", alignItems: "center", gap: 12, marginTop: 16 }}>
-              <KanshanPortrait mood="sip-tea" size={48} />
+            <div style={{ display: "flex", alignItems: "center", gap: 12, marginTop: 14 }}>
+              <KanshanPortrait mood="sip-tea" size={46} />
               <div style={{ fontFamily: "var(--font-serif)", fontSize: 13.5, lineHeight: 1.6, color: "#E5D9C7" }}>
                 “{profile.archetype.kanshanWhisper}”
               </div>
@@ -277,7 +589,7 @@ export const PersonalityQuizStage: React.FC<PersonalityQuizStageProps> = ({
           <div className="cinema-reveal-right">
             <div style={{ display: "flex", alignItems: "center", gap: 8, color: "#E8BE68", fontSize: 12, letterSpacing: 1.6 }}>
               <IconCompass size={15} />
-              <span>STEP 06 · 带着你的决策基因进入真实知乎 5 年推演</span>
+              <span>NEXT · 带着你的决策基因进入真实知乎 5 年推演</span>
             </div>
 
             <h2

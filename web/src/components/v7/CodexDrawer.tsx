@@ -79,37 +79,83 @@ export const CodexDrawer: React.FC<CodexDrawerProps> = ({
           >
             {DECISION_ARCHETYPES.map((arc) => {
               const unlocked = codex.unlockedArchetypeIds.includes(arc.id);
+              const portraitSrc = `./art/v7/archetypes/${arc.id}.jpg`;
               return (
                 <div
                   key={arc.id}
                   style={{
-                    padding: "14px 14px",
-                    borderRadius: 12,
+                    borderRadius: 14,
+                    overflow: "hidden",
                     border: unlocked
-                      ? "1px solid rgba(232, 190, 104, 0.52)"
-                      : "1px solid rgba(255, 248, 232, 0.1)",
+                      ? "1px solid rgba(232, 190, 104, 0.56)"
+                      : "1px solid rgba(255, 248, 232, 0.12)",
                     background: unlocked
                       ? "rgba(232, 190, 104, 0.08)"
-                      : "rgba(255, 255, 255, 0.02)",
-                    opacity: unlocked ? 1 : 0.56,
+                      : "rgba(255, 255, 255, 0.025)",
+                    display: "flex",
+                    flexDirection: "column",
                   }}
                 >
-                  <div style={{ fontSize: 10.5, letterSpacing: 1.2, color: unlocked ? "#E8BE68" : "#7B7268" }}>
-                    {arc.code} · {unlocked ? `稀有度 ${arc.rarityPct}%` : "未解锁"}
-                  </div>
                   <div
                     style={{
-                      fontFamily: "var(--font-serif)",
-                      fontSize: 15,
-                      fontWeight: 700,
-                      margin: "5px 0 4px",
-                      color: unlocked ? "#FAF5EC" : "#8F867B",
+                      position: "relative",
+                      width: "100%",
+                      aspectRatio: "4 / 5",
+                      overflow: "hidden",
+                      background: "#12141C",
                     }}
                   >
-                    {unlocked ? arc.name : "待测绘人格"}
+                    <img
+                      src={portraitSrc}
+                      alt={unlocked ? arc.name : "待解锁人格"}
+                      loading="lazy"
+                      style={{
+                        width: "100%",
+                        height: "100%",
+                        objectFit: "cover",
+                        display: "block",
+                        filter: unlocked
+                          ? "none"
+                          : "grayscale(0.9) brightness(0.42) blur(1.5px)",
+                        transform: unlocked ? "scale(1)" : "scale(1.04)",
+                        transition: "all 0.35s ease",
+                      }}
+                    />
+                    <div
+                      style={{
+                        position: "absolute",
+                        inset: "auto 0 0 0",
+                        padding: "22px 10px 8px",
+                        background:
+                          "linear-gradient(180deg, rgba(16,18,24,0) 0%, rgba(16,18,24,0.88) 100%)",
+                        display: "flex",
+                        justifyContent: "space-between",
+                        alignItems: "center",
+                        fontSize: 10.5,
+                        letterSpacing: 1,
+                        color: unlocked ? "#E8BE68" : "#9E958A",
+                      }}
+                    >
+                      <span>{arc.code}</span>
+                      <span>{unlocked ? `稀有度 ${arc.rarityPct}%` : "未解锁"}</span>
+                    </div>
                   </div>
-                  <div style={{ fontSize: 11.5, lineHeight: 1.5, color: "#A99D8D" }}>
-                    {unlocked ? arc.tagline : "完成不同直觉选择可点亮该原型"}
+
+                  <div style={{ padding: "11px 12px 13px" }}>
+                    <div
+                      style={{
+                        fontFamily: "var(--font-serif)",
+                        fontSize: 14.5,
+                        fontWeight: 700,
+                        marginBottom: 4,
+                        color: unlocked ? "#FAF5EC" : "#8F867B",
+                      }}
+                    >
+                      {unlocked ? arc.name : "待测绘人格"}
+                    </div>
+                    <div style={{ fontSize: 11.5, lineHeight: 1.5, color: "#A99D8D" }}>
+                      {unlocked ? arc.tagline : "完成不同直觉选择可点亮该刘看山原型"}
+                    </div>
                   </div>
                 </div>
               );

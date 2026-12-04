@@ -716,7 +716,7 @@ export const App: React.FC = () => {
       activePack.events[0];
     const forecast = buildFiveYearForecast(activePack, profile.genes);
     await exportCinemaPosterPng({
-      heroImageUrl: `./${resolveHeroSplitImage(gender)}`,
+      heroImageUrl: `./art/v7/archetypes/${profile.archetype.id}.jpg`,
       topicTitle: activePack.topic.title,
       openingLine: userOpeningLine || activePack.topic.subtitle,
       endingTitle: ending.title,

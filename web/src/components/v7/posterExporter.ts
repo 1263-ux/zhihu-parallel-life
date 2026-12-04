@@ -245,3 +245,115 @@ export async function exportCinemaPosterPng(input: CinemaPosterInput): Promise<v
   link.href = canvas.toDataURL("image/png");
   link.click();
 }
+
+/**
+ * Generates and downloads a 1080x1440 (3:4 Xiaohongshu / Moments ratio) Collectible Archetype Portrait Card PNG.
+ */
+export async function exportArchetypeCardPng(
+  profile: PersonalityProfile,
+  portraitImageUrl?: string,
+): Promise<void> {
+  const W = 1080;
+  const H = 1440;
+  const canvas = document.createElement("canvas");
+  canvas.width = W;
+  canvas.height = H;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return;
+
+  const { archetype, genes } = profile;
+
+  ctx.fillStyle = "#141311";
+  ctx.fillRect(0, 0, W, H);
+
+  if (portraitImageUrl) {
+    const img = await loadImg(portraitImageUrl);
+    if (img) {
+      const topH = 660;
+      const scale = Math.max(W / img.width, topH / img.height);
+      const dw = img.width * scale;
+      const dh = img.height * scale;
+      ctx.drawImage(img, (W - dw) / 2, (topH - dh) / 2, dw, dh);
+    }
+  }
+
+  const fade = ctx.createLinearGradient(0, 320, 0, 700);
+  fade.addColorStop(0, "rgba(20, 19, 17, 0.05)");
+  fade.addColorStop(0.65, "rgba(20, 19, 17, 0.72)");
+  fade.addColorStop(1, "#141311");
+  ctx.fillStyle = fade;
+  ctx.fillRect(0, 320, W, 400);
+
+  ctx.strokeStyle = "rgba(232, 190, 104, 0.48)";
+  ctx.lineWidth = 2;
+  ctx.strokeRect(36, 36, W - 72, H - 72);
+
+  ctx.fillStyle = "rgba(255, 250, 240, 0.85)";
+  ctx.font = '600 22px "Songti SC", "Noto Serif SC", Georgia, serif';
+  ctx.fillText("IF ONLY · 如 果 当 初  |  决 策 人 格 侧 画 像", 76, 94);
+
+  ctx.fillStyle = "#E8BE68";
+  ctx.font = '600 22px "PingFang SC", system-ui, sans-serif';
+  ctx.fillText(
+    `${archetype.code}  ·  ${archetype.enTitle}  ·  全网稀有度 ${archetype.rarityPct}%`,
+    76,
+    622,
+  );
+
+  ctx.fillStyle = "#FAF5EC";
+  ctx.font = '700 62px "Songti SC", "Noto Serif SC", Georgia, serif';
+  ctx.fillText(archetype.name, 76, 704);
+
+  ctx.fillStyle = "#D4C8B5";
+  ctx.font = '400 26px "Songti SC", "Noto Serif SC", Georgia, serif';
+  drawWrappedText(ctx, archetype.tagline, 76, 756, W - 152, 40, 2);
+
+  // Trait pills
+  let tagX = 76;
+  ctx.font = '600 21px "PingFang SC", system-ui, sans-serif';
+  for (const tag of archetype.traitTags) {
+    const label = `# ${tag}`;
+    const tw = ctx.measureText(label).width + 32;
+    ctx.fillStyle = "rgba(232, 190, 104, 0.14)";
+    ctx.fillRect(tagX, 818, tw, 40);
+    ctx.strokeStyle = "rgba(232, 190, 104, 0.45)";
+    ctx.lineWidth = 1.2;
+    ctx.strokeRect(tagX, 818, tw, 40);
+    ctx.fillStyle = "#E8BE68";
+    ctx.fillText(label, tagX + 16, 845);
+    tagX += tw + 14;
+  }
+
+  // Radar on left + diagnosis on right
+  drawGeneDiamond(ctx, 270, 1060, 106, genes);
+
+  ctx.fillStyle = "#E8DFCE";
+  ctx.font = '400 24px "Songti SC", "Noto Serif SC", Georgia, serif';
+  const afterDiag = drawWrappedText(ctx, archetype.diagnosis, 495, 940, 505, 38, 4);
+
+  ctx.fillStyle = "#E8BE68";
+  ctx.font = '600 21px "PingFang SC", system-ui, sans-serif';
+  ctx.fillText(`天赋优势 · ${archetype.strength}`, 495, afterDiag + 18);
+
+  ctx.fillStyle = "#C98D76";
+  ctx.fillText(`潜在盲区 · ${archetype.blindspot}`, 495, afterDiag + 54);
+
+  ctx.fillStyle = "#A99B87";
+  ctx.fillText(`互补拍档：${archetype.complementName}  ｜  镜像对照：${archetype.mirrorName}`, 495, afterDiag + 94);
+
+  // Bottom whisper bar
+  ctx.strokeStyle = "rgba(232, 190, 104, 0.28)";
+  ctx.beginPath();
+  ctx.moveTo(76, 1272);
+  ctx.lineTo(W - 76, 1272);
+  ctx.stroke();
+
+  ctx.fillStyle = "#EAE0D0";
+  ctx.font = '500 24px "Songti SC", "Noto Serif SC", Georgia, serif';
+  drawWrappedText(ctx, `刘看山悄悄话：“${archetype.kanshanWhisper}”`, 76, 1322, W - 152, 36, 2);
+
+  const link = document.createElement("a");
+  link.download = `zhihu-archetype-${archetype.code.toLowerCase()}.png`;
+  link.href = canvas.toDataURL("image/png");
+  link.click();
+}

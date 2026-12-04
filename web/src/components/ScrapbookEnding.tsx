@@ -229,8 +229,8 @@ export const ScrapbookEnding: React.FC<ScrapbookEndingProps> = ({
                 style={{
                   display: "inline-flex",
                   alignItems: "center",
-                  gap: 5,
-                  padding: "2px 10px",
+                  gap: 6,
+                  padding: "2px 10px 2px 4px",
                   borderRadius: 999,
                   background: "#FDF5E4",
                   border: "1px solid #DFC58E",
@@ -239,7 +239,17 @@ export const ScrapbookEnding: React.FC<ScrapbookEndingProps> = ({
                   fontWeight: 700,
                 }}
               >
-                <IconCompass size={12} />
+                <img
+                  src={`./art/v7/archetypes/${profile.archetype.id}.jpg`}
+                  alt={profile.archetype.name}
+                  style={{
+                    width: 22,
+                    height: 22,
+                    borderRadius: "50%",
+                    objectFit: "cover",
+                    border: "1px solid #C88D32",
+                  }}
+                />
                 <span>本局决策人格：{profile.archetype.name}</span>
               </span>
             )}
