@@ -1519,3 +1519,54 @@ body {
     font-size: 12px !important;
   }
 }
+
+/* Tactile focus-visible rings, button press spring, warm scrollbar & 13"-14" laptop viewport fit */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+[role="slider"]:focus-visible {
+  outline: 2px solid rgba(217, 164, 65, 0.78);
+  outline-offset: 2px;
+}
+
+button:not(:disabled):active {
+  transform: scale(0.985);
+}
+
+.cinema-dark-panel {
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cinema-dark-panel:hover {
+  border-color: rgba(232, 190, 104, 0.42);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(245, 239, 226, 0.6);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(188, 174, 153, 0.65);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(150, 134, 118, 0.85);
+}
+
+@media (max-height: 830px) and (min-width: 768px) {
+  .storybook-root {
+    padding: 12px 18px 28px;
+  }
+  .storybook-topbar {
+    margin-bottom: 10px;
+  }
+  .fate-split-stage-box {
+    height: 422px !important;
+  }
+}

@@ -51,6 +51,7 @@ import {
   evaluateUnlockedCodexIds,
   getRemainingFateCardCount,
   loadUnlockedCodex,
+  SIX_CODEX_ENDINGS,
   unlockCodexEnding,
 } from "./lib/parallelWorlds";
 import {
@@ -322,13 +323,22 @@ export const App: React.FC = () => {
     async (rawOpeningLine: string, preferredTopicId?: string, goToBet = false) => {
       setIsStarting(true);
       try {
-        const dilemmaRes = await analyzeDilemma(rawOpeningLine, preferredTopicId);
+        const adaptiveOpts = {
+          gender,
+          userOpeningLine: rawOpeningLine,
+          personalityProfile: {
+            archetypeName: profile.archetype.name,
+            genes: { ...profile.genes },
+          },
+        };
+        const dilemmaRes = await analyzeDilemma(rawOpeningLine, preferredTopicId, adaptiveOpts);
         const pack = await fetchTopicPack(dilemmaRes.topicId);
         const storyRes = await generatePersonalizedStory(
           dilemmaRes.topicId,
           rawOpeningLine,
           dilemmaRes.persona,
           pack,
+          adaptiveOpts,
         );
 
         const enrichedStory = enrichStoryForV5(
@@ -369,7 +379,7 @@ export const App: React.FC = () => {
         setIsStarting(false);
       }
     },
-    [],
+    [gender, profile],
   );
 
   const handleQuizCompleteAndLaunch = useCallback(
@@ -630,6 +640,10 @@ export const App: React.FC = () => {
       closingReflection ||
       activePack.spectrum.kanshanInsight;
 
+    const firstUnlockedBadge = SIX_CODEX_ENDINGS.find((c) =>
+      unlockedCodexIds.includes(c.codexId),
+    )?.title;
+
     return {
       v: 1,
       topicId: activePack.topic.id,
@@ -637,6 +651,9 @@ export const App: React.FC = () => {
       dilemma: userOpeningLine || activePack.topic.subtitle,
       openingLine: userOpeningLine || activePack.topic.subtitle,
       stageLabel: activePack.topic.title,
+      archetypeName: profile.archetype.name,
+      endingBadgeTitle: firstUnlockedBadge,
+      gender,
       endingTitle: ending.title,
       endingStance: ending.stance,
       closingQuote: bestQuote,
@@ -679,6 +696,9 @@ export const App: React.FC = () => {
     closingReflection,
     stamps,
     history,
+    profile.archetype.name,
+    unlockedCodexIds,
+    gender,
   ]);
 
   const handleOpenLedger = useCallback(
@@ -689,13 +709,13 @@ export const App: React.FC = () => {
     [],
   );
 
-  const handleExportV7Poster = useCallback(() => {
+  const handleExportV7Poster = useCallback(async () => {
     const ev =
       ending.citedEvents[0] ||
       history[history.length - 1]?.primaryEvent ||
       activePack.events[0];
     const forecast = buildFiveYearForecast(activePack, profile.genes);
-    void exportCinemaPosterPng({
+    await exportCinemaPosterPng({
       heroImageUrl: `./${resolveHeroSplitImage(gender)}`,
       topicTitle: activePack.topic.title,
       openingLine: userOpeningLine || activePack.topic.subtitle,
@@ -952,6 +972,7 @@ export const App: React.FC = () => {
               unlockedCodexIds={unlockedCodexIds}
               gender={gender}
               profile={profile}
+              replayPayload={currentReplayPayload}
               onRewindToAct={handleRewindToAct}
               closingReflection={closingReflection}
               character={character}

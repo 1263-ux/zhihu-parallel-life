@@ -38,6 +38,7 @@ export const LedgerHallView: React.FC<LedgerHallViewProps> = ({
   const [loading, setLoading] = useState(false);
   const [voteFilter, setVoteFilter] = useState<"all" | "survivor" | "whisper">("all");
   const [stanceFilter, setStanceFilter] = useState<"all" | Stance>("all");
+  const [yearFilter, setYearFilter] = useState<"all" | "y0" | "y1" | "y3" | "y5">("all");
   const [searchQuery, setSearchQuery] = useState("");
 
   useEffect(() => {
@@ -90,12 +91,23 @@ export const LedgerHallView: React.FC<LedgerHallViewProps> = ({
     [globalMode, globalRes, pack.events],
   );
 
+  const inferYearKey = (ev: { yearBucket?: string; stage?: string }): "y0" | "y1" | "y3" | "y5" => {
+    if (ev.yearBucket === "y0" || ev.yearBucket === "y1" || ev.yearBucket === "y3" || ev.yearBucket === "y5") {
+      return ev.yearBucket;
+    }
+    if (ev.stage === "决定前") return "y0";
+    if (ev.stage === "第1年") return "y1";
+    if (ev.stage === "第2-3年") return "y3";
+    return "y5";
+  };
+
   const filteredEvents = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     return activeEventsPool.filter((ev) => {
       if (voteFilter === "survivor" && ev.votes < 50) return false;
       if (voteFilter === "whisper" && ev.votes > 20) return false;
       if (stanceFilter !== "all" && ev.stance !== stanceFilter) return false;
+      if (yearFilter !== "all" && inferYearKey(ev) !== yearFilter) return false;
       if (
         !globalMode &&
         q &&
@@ -105,7 +117,7 @@ export const LedgerHallView: React.FC<LedgerHallViewProps> = ({
       }
       return true;
     });
-  }, [activeEventsPool, voteFilter, stanceFilter, searchQuery, globalMode]);
+  }, [activeEventsPool, voteFilter, stanceFilter, yearFilter, searchQuery, globalMode]);
 
   const stats = useMemo(() => {
     const src = activeEventsPool;
@@ -291,6 +303,27 @@ export const LedgerHallView: React.FC<LedgerHallViewProps> = ({
                 </button>
               ))}
             </div>
+
+            <div className="cinema-tab-bar">
+              {(
+                [
+                  ["all", "全部年份"],
+                  ["y0", "决定前"],
+                  ["y1", "第 1 年"],
+                  ["y3", "第 2–3 年"],
+                  ["y5", "第 5 年后"],
+                ] as const
+              ).map(([k, label]) => (
+                <button
+                  key={k}
+                  type="button"
+                  onClick={() => setYearFilter(k)}
+                  className={`cinema-tab-btn ${yearFilter === k ? "is-active" : ""}`}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
           </div>
 
           <input
@@ -307,6 +340,34 @@ export const LedgerHallView: React.FC<LedgerHallViewProps> = ({
         {loading ? (
           <div style={{ padding: 40, textAlign: "center", color: "#E8BE68", fontFamily: "var(--font-serif)" }}>
             正在调取真实知乎档案卷宗…
+          </div>
+        ) : filteredEvents.length === 0 ? (
+          <div
+            className="cinema-dark-panel"
+            style={{
+              padding: "36px 24px",
+              textAlign: "center",
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "center",
+              gap: 12,
+            }}
+          >
+            <div style={{ fontFamily: "var(--font-serif)", fontSize: 16, color: "#FAF5EC" }}>
+              当前筛选条件下暂无匹配的亲历切片
+            </div>
+            <button
+              type="button"
+              onClick={() => {
+                setVoteFilter("all");
+                setStanceFilter("all");
+                setYearFilter("all");
+                setSearchQuery("");
+              }}
+              className="cinema-ghost-link is-active"
+            >
+              重置全部筛选条件
+            </button>
           </div>
         ) : (
           <div

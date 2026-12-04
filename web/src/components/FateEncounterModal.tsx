@@ -294,6 +294,7 @@ export const FateEncounterModal: React.FC<FateEncounterModalProps> = ({
               "0 4px 0 #f7efe0, 0 6px 0 #d5c6ae, 0 28px 68px rgba(32, 24, 18, 0.36)",
             padding: "14px 16px 16px",
             userSelect: "none",
+            touchAction: "pan-y",
             cursor: isDragging ? "grabbing" : "grab",
             transform: cardTransform,
             opacity: flyOutDir ? 0.15 : 1,

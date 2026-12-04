@@ -105,6 +105,9 @@ export function normalizeEvents(rawEvents: unknown): VerifiedEvent[] {
         kind: r.kind === "opinion" ? "opinion" : "experience",
         title: String(r.title ?? quote.slice(0, 14)),
         quote,
+        ...(typeof r.questionTitle === "string" ? { questionTitle: r.questionTitle } : {}),
+        ...(typeof r.yearBucket === "string" ? { yearBucket: r.yearBucket } : {}),
+        ...(Array.isArray(r.geneAffinity) ? { geneAffinity: r.geneAffinity.map(String) } : {}),
       };
     })
     .filter((e): e is VerifiedEvent => Boolean(e));
@@ -238,6 +241,20 @@ export function normalizeStoryGraph(
 
     const slips = parseSlips(p.slips, citedEvents);
 
+    const rawSlice =
+      p.realitySlice && typeof p.realitySlice === "object"
+        ? (p.realitySlice as Record<string, unknown>)
+        : null;
+    const realitySlice =
+      rawSlice && rawSlice.body
+        ? {
+            kind: String(rawSlice.kind ?? "memo"),
+            sender: String(rawSlice.sender ?? "平行备忘"),
+            timestamp: String(rawSlice.timestamp ?? "23:40"),
+            body: String(rawSlice.body),
+          }
+        : undefined;
+
     return {
       pageIndex: idx,
       id: String(p.id ?? `page-${idx + 1}`),
@@ -257,6 +274,8 @@ export function normalizeStoryGraph(
       choices: [makeChoice(rawChoices[0], 0), makeChoice(rawChoices[1], 1)],
       ...(slips ? { slips } : {}),
       ...(stayBranch ? { stayBranch } : {}),
+      ...(realitySlice ? { realitySlice } : {}),
+      ...(typeof p.parallelGhostLine === "string" ? { parallelGhostLine: p.parallelGhostLine } : {}),
     };
   });
 

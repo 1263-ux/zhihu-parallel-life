@@ -793,12 +793,40 @@ export function enrichStoryForV5(
       };
     }
 
+    const fallbackSlices = [
+      {
+        kind: "wechat",
+        sender: "置顶好友",
+        timestamp: "23:42",
+        body: `刚看你还在纠结「${(userOpeningLine || pack.topic.title).slice(0, 22)}」，不管最后选哪边，周末出来吃顿热乎的。`,
+      },
+      {
+        kind: "sms-bill",
+        sender: "月度账单提醒",
+        timestamp: "09:15",
+        body: "第 2 年磨合期收支已结算：褪去最初的新鲜感，规律作息与应急储备金成了最踏实的锚。",
+      },
+      {
+        kind: "email",
+        sender: "阶段回执",
+        timestamp: "18:06",
+        body: `关于《${pack.topic.title}》第 3 年深水区的确认函：熬过排异期后，你攒下的真实作品开始说话了。`,
+      },
+      {
+        kind: "memo",
+        sender: "深夜备忘录",
+        timestamp: "01:18",
+        body: "写给当初站在岔路口的自己：不必替没走的那条路叹气，认真走过的每一步都算数。",
+      },
+    ];
+
     return {
       ...page,
       sceneTag: toCanonicalSceneTag(
         idx === 0 ? pSpec.sceneTag : page.v5SceneTag || page.sceneTag || pSpec.sceneTag,
       ),
       choices: enrichedChoices,
+      realitySlice: page.realitySlice || fallbackSlices[idx] || fallbackSlices[0],
       slips: enrichSlipsList(
         page.slips,
         idx,

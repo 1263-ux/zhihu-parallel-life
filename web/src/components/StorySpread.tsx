@@ -98,6 +98,7 @@ export const StorySpread: React.FC<StorySpreadProps> = ({
   const [isDragging, setIsDragging] = useState<boolean>(false);
   const [lockedSide, setLockedSide] = useState<"stay" | "go" | null>(null);
   const [peerStat, setPeerStat] = useState<PeerTelemetryPageStat | null>(null);
+  const [sliceOpen, setSliceOpen] = useState<boolean>(false);
 
   const pronoun = gender === "he" ? "他" : "她";
   const useGenderHeroScenes = page.pageIndex === 0;
@@ -120,8 +121,12 @@ export const StorySpread: React.FC<StorySpreadProps> = ({
     setIsDragging(false);
     setLockedSide(null);
     setPeerStat(null);
+    setSliceOpen(false);
     stopSplitSoundscape();
     onRecordFlip([bundle.staySide.quote.eventId, bundle.goSide.quote.eventId]);
+    if (typeof window !== "undefined" && window.scrollY > 140) {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
   }, [page.pageIndex, page.id, bundle.staySide.quote.eventId, bundle.goSide.quote.eventId, onRecordFlip]);
 
   // Subtle one-time Act 1 divider breath nudge (50 -> 44 -> 56 -> 50) so users immediately discover dragging
@@ -241,12 +246,38 @@ export const StorySpread: React.FC<StorySpreadProps> = ({
     return null;
   }, [lockedChoice, splitPct, bundle.staySide.choice, bundle.goSide.choice]);
 
-  const handleConfirmNextAct = () => {
+  const handleConfirmNextAct = useCallback(() => {
     if (!lockedChoice) return;
     stopSplitSoundscape();
     playPageFlipSound();
     onChoose(lockedChoice);
-  };
+  }, [lockedChoice, onChoose]);
+
+  // Global keyboard shortcuts (← / → to pick side, Esc to reset, Enter to advance when locked)
+  useEffect(() => {
+    const onKeyDown = (ev: KeyboardEvent) => {
+      const tag = (ev.target as HTMLElement | null)?.tagName;
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+      if (document.querySelector('[data-testid="black-swan-modal"], .studio-modal-backdrop')) {
+        return;
+      }
+      if (ev.key === "ArrowLeft") {
+        ev.preventDefault();
+        lockToSide("go");
+      } else if (ev.key === "ArrowRight") {
+        ev.preventDefault();
+        lockToSide("stay");
+      } else if (ev.key === "Escape" && lockedSide) {
+        ev.preventDefault();
+        handleResetSplit();
+      } else if (ev.key === "Enter" && lockedChoice) {
+        ev.preventDefault();
+        handleConfirmNextAct();
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [lockToSide, lockedSide, lockedChoice, handleResetSplit, handleConfirmNextAct]);
 
   const stickerRel = lockedChoice
     ? resolveKanshanMoodSticker(lockedChoice.roastMood, useAltCharacter)
@@ -392,6 +423,32 @@ export const StorySpread: React.FC<StorySpreadProps> = ({
                 <span>5 年推演</span>
               </button>
             )}
+
+            {page.realitySlice && (
+              <button
+                type="button"
+                data-testid="toggle-reality-slice-btn"
+                onClick={() => setSliceOpen((v) => !v)}
+                style={{
+                  appearance: "none",
+                  border: sliceOpen ? "1px solid #B8791E" : "1px solid #D8C9B2",
+                  background: sliceOpen ? "#FDF4DF" : "#FFFDF8",
+                  color: "#6A4E27",
+                  borderRadius: 999,
+                  padding: "3px 10px",
+                  fontSize: 11.5,
+                  fontFamily: "var(--font-serif)",
+                  fontWeight: 600,
+                  cursor: "pointer",
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: 5,
+                }}
+              >
+                <IconSliceKind kind={page.realitySlice.kind} size={12} />
+                <span>生活切片 · {page.realitySlice.sender}</span>
+              </button>
+            )}
           </div>
         </div>
 
@@ -401,6 +458,58 @@ export const StorySpread: React.FC<StorySpreadProps> = ({
           previewDelta={previewDelta}
           pulseTick={pulseTick}
         />
+
+        {sliceOpen && page.realitySlice && (
+          <div
+            className="ink-bloom-enter"
+            data-testid="reality-slice-card"
+            style={{
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "space-between",
+              gap: 10,
+              padding: "7px 12px",
+              borderRadius: 11,
+              background: "rgba(255, 252, 244, 0.96)",
+              border: "1px solid #DFCCA8",
+              fontSize: 12.5,
+              fontFamily: "var(--font-serif)",
+              color: "#4A3B2C",
+            }}
+          >
+            <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+              <span
+                style={{
+                  padding: "1px 8px",
+                  borderRadius: 999,
+                  background: "#FAF1DC",
+                  border: "1px solid #DEC48E",
+                  fontSize: 11,
+                  fontWeight: 700,
+                  color: "#8A5612",
+                  whiteSpace: "nowrap",
+                }}
+              >
+                {page.realitySlice.sender} · {page.realitySlice.timestamp}
+              </span>
+              <span>{page.realitySlice.body}</span>
+            </div>
+            <button
+              type="button"
+              onClick={() => setSliceOpen(false)}
+              style={{
+                appearance: "none",
+                border: "none",
+                background: "transparent",
+                color: "#8E7E6E",
+                fontSize: 11.5,
+                cursor: "pointer",
+              }}
+            >
+              收起
+            </button>
+          </div>
+        )}
 
         {fateCardEcho && (
           <div

@@ -1,9 +1,11 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import type { CompanionCharacterConfig } from "../config/character";
+import { type LiveSearchResponse, searchLiveAcrossPacksApi } from "../lib/api";
 import { resolveHeroSplitImage, type ProtagonistGender } from "../lib/artRegistry";
+import { ensureEventAuthorDisplay } from "../lib/v5Enricher";
 import type { AuthMeResponse, TopicSummary } from "../types/domain";
 import { AliveSketchScene } from "./AliveSketchScene";
-import { IconArchive, IconCompass, IconQuoteSilent } from "./v7/LineIcons";
+import { IconArchive, IconCompass, IconQuoteSilent, IconSound } from "./v7/LineIcons";
 
 const WHISPER_PROMPTS = [
   {
@@ -94,6 +96,8 @@ export const OpeningSpread: React.FC<OpeningSpreadProps> = ({
   onOpenCodexDrawer,
 }) => {
   const [lineInput, setLineInput] = useState("");
+  const [inputFocused, setInputFocused] = useState(false);
+  const [liveEcho, setLiveEcho] = useState<LiveSearchResponse | null>(null);
   const [colophonOpen, setColophonOpen] = useState(false);
   const [coverSceneTag, setCoverSceneTag] = useState<string>("cover-ginkgo");
 
@@ -104,6 +108,30 @@ export const OpeningSpread: React.FC<OpeningSpreadProps> = ({
     if (onSelectGender) onSelectGender(next);
     else if (onToggleGender && next !== gender) onToggleGender();
   };
+
+  useEffect(() => {
+    const q = lineInput.trim();
+    if (q.length < 2) {
+      setLiveEcho(null);
+      setCoverSceneTag("cover-ginkgo");
+      return;
+    }
+    let cancelled = false;
+    const timer = window.setTimeout(() => {
+      void searchLiveAcrossPacksApi(q, 3).then((res) => {
+        if (cancelled || !res || !res.ok) return;
+        setLiveEcho(res);
+        const matchedWhisper = WHISPER_PROMPTS.find((w) => w.topicId === res.matchedTopicId);
+        if (matchedWhisper) {
+          setCoverSceneTag(matchedWhisper.previewScene);
+        }
+      });
+    }, 220);
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timer);
+    };
+  }, [lineInput]);
 
   const playableTopics = topics.filter((t) => t.playable !== false && t.tier !== "showcase");
   const activeTopic =
@@ -269,10 +297,11 @@ export const OpeningSpread: React.FC<OpeningSpreadProps> = ({
             style={{
               display: "flex",
               alignItems: "center",
-              gap: 12,
-              borderBottom: "1.5px solid #BCAE99",
+              gap: 10,
+              borderBottom: inputFocused ? "1.5px solid #C88D32" : "1.5px solid #BCAE99",
+              boxShadow: inputFocused ? "0 8px 18px -12px rgba(200, 141, 50, 0.35)" : "none",
               padding: "6px 4px 10px",
-              transition: "border-color 0.25s ease",
+              transition: "border-color 0.25s ease, box-shadow 0.25s ease",
             }}
           >
             <input
@@ -280,6 +309,8 @@ export const OpeningSpread: React.FC<OpeningSpreadProps> = ({
               data-testid="dilemma-input"
               type="text"
               value={lineInput}
+              onFocus={() => setInputFocused(true)}
+              onBlur={() => setInputFocused(false)}
               onChange={(e) => setLineInput(e.target.value)}
               placeholder="一句犹豫、一声叹息，或一个还没敢做的决定…"
               disabled={isStarting}
@@ -295,6 +326,31 @@ export const OpeningSpread: React.FC<OpeningSpreadProps> = ({
                 padding: "4px 2px",
               }}
             />
+
+            {lineInput && !isStarting && (
+              <button
+                type="button"
+                aria-label="清空输入"
+                onClick={() => setLineInput("")}
+                style={{
+                  appearance: "none",
+                  border: "none",
+                  background: "rgba(188, 174, 153, 0.25)",
+                  color: "#7B6B5B",
+                  width: 22,
+                  height: 22,
+                  borderRadius: "50%",
+                  fontSize: 11,
+                  cursor: "pointer",
+                  display: "inline-flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  flexShrink: 0,
+                }}
+              >
+                ✕
+              </button>
+            )}
 
             <button
               type="submit"
@@ -315,9 +371,58 @@ export const OpeningSpread: React.FC<OpeningSpreadProps> = ({
                 transition: "transform 0.18s ease, opacity 0.18s ease",
               }}
             >
-              {isStarting ? "研墨中…" : "翻开 →"}
+              {isStarting ? "研墨装订中…" : "翻开 →"}
             </button>
           </div>
+
+          {isStarting && (
+            <div
+              className="ink-bloom-enter"
+              style={{
+                marginTop: 10,
+                fontSize: 12,
+                fontFamily: "var(--font-serif)",
+                color: "#8A5612",
+              }}
+            >
+              正在翻检 2,372 篇知乎亲历问答，由独立叙事裁判为你装订双世界账本…
+            </div>
+          )}
+
+          {!isStarting && liveEcho && liveEcho.results[0] && (
+            <div
+              className="ink-bloom-enter"
+              data-testid="cover-live-echo"
+              style={{
+                marginTop: 10,
+                padding: "8px 13px",
+                borderRadius: 12,
+                background: "rgba(253, 245, 228, 0.82)",
+                border: "1px solid rgba(200, 141, 50, 0.36)",
+                textAlign: "left",
+                fontSize: 12,
+                lineHeight: 1.5,
+                color: "#57432C",
+                fontFamily: "var(--font-serif)",
+                display: "flex",
+                flexDirection: "column",
+                gap: 3,
+              }}
+            >
+              <div style={{ display: "flex", justifyContent: "space-between", gap: 8, fontSize: 11, color: "#8A5612" }}>
+                <span>
+                  实时共鸣 · 已对齐<strong>《{liveEcho.matchedTopicTitle}》</strong>（检索命中 {liveEcho.matchedCount} 条亲历原话）
+                </span>
+                <span>
+                  @{ensureEventAuthorDisplay(liveEcho.results[0])} · {liveEcho.results[0].votes}赞
+                </span>
+              </div>
+              <div style={{ color: "#3B3128" }}>
+                “{liveEcho.results[0].quote.slice(0, 64)}
+                {liveEcho.results[0].quote.length > 64 ? "…" : ""}”
+              </div>
+            </div>
+          )}
         </form>
 
         {/* Minimalist Expansion Ribbon: Quiz / Ledger Hall / Archetype Codex */}
@@ -488,54 +593,59 @@ export const OpeningSpread: React.FC<OpeningSpreadProps> = ({
             </button>
           ))}
         </div>
-      </div>
 
-      {/* Subtle Colophon Corner Link (keeps cover 100% clean while preserving judge controls) */}
-      <div
-        style={{
-          position: "fixed",
-          right: 22,
-          bottom: 18,
-          zIndex: 20,
-          display: "flex",
-          alignItems: "center",
-          gap: 12,
-        }}
-      >
-        <button
-          type="button"
-          onClick={onToggleSound}
-          data-testid="sound-mute-toggle"
+        {/* Clean Non-Overlapping Colophon & Sound Footer Row (safe on all mobile & desktop widths) */}
+        <div
           style={{
-            appearance: "none",
-            border: "none",
-            background: "transparent",
-            fontSize: 12,
-            color: "#968676",
-            opacity: 0.65,
-            cursor: "pointer",
+            marginTop: 20,
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            gap: 16,
           }}
         >
-          {soundMuted ? "🔇 静音" : "🔔 轻音"}
-        </button>
+          <button
+            type="button"
+            onClick={onToggleSound}
+            data-testid="sound-mute-toggle"
+            style={{
+              appearance: "none",
+              border: "none",
+              background: "transparent",
+              fontSize: 12,
+              color: "#8E7E6E",
+              opacity: 0.78,
+              cursor: "pointer",
+              display: "inline-flex",
+              alignItems: "center",
+              gap: 5,
+              fontFamily: "var(--font-serif)",
+            }}
+          >
+            <IconSound size={13} muted={soundMuted} />
+            <span>{soundMuted ? "静音" : "轻音"}</span>
+          </button>
 
-        <button
-          type="button"
-          onClick={() => setColophonOpen((v) => !v)}
-          data-testid="scorecard-drawer-toggle"
-          style={{
-            appearance: "none",
-            border: "none",
-            background: "transparent",
-            fontFamily: "var(--font-serif)",
-            fontSize: 12.5,
-            color: "#8E7E6E",
-            opacity: 0.68,
-            cursor: "pointer",
-          }}
-        >
-          创作手记 · ⓘ
-        </button>
+          <span style={{ color: "#D6C7B0", fontSize: 11 }}>·</span>
+
+          <button
+            type="button"
+            onClick={() => setColophonOpen((v) => !v)}
+            data-testid="scorecard-drawer-toggle"
+            style={{
+              appearance: "none",
+              border: "none",
+              background: "transparent",
+              fontFamily: "var(--font-serif)",
+              fontSize: 12.5,
+              color: "#8E7E6E",
+              opacity: 0.82,
+              cursor: "pointer",
+            }}
+          >
+            创作手记 · ⓘ
+          </button>
+        </div>
       </div>
 
       {/* Colophon Modal: Topic Selector + G0-G3 Scorecard + Character IP Switch + OAuth */}

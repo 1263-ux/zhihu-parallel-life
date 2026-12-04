@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import type { CompanionCharacterConfig } from "../config/character";
 import { askMentorVoices } from "../lib/api";
 import {
@@ -17,12 +17,14 @@ import type {
   ChoiceRecord,
   MentorResponse,
   ParallelEcho,
+  ReplayPayload,
   StampValues,
   Stance,
   StoryEnding,
   StoryGraph,
   TopicPack,
 } from "../types/domain";
+import { buildReplayShareUrl } from "../video/shareCodec";
 import { AliveSketchRenderer, AliveSketchScene } from "./AliveSketchScene";
 import { StampHeader } from "./StampHeader";
 import { TimelineTreeBar } from "./TimelineTreeBar";
@@ -56,6 +58,7 @@ interface ScrapbookEndingProps {
   unlockedCodexIds: string[];
   gender?: ProtagonistGender;
   profile?: PersonalityProfile;
+  replayPayload?: ReplayPayload;
   onRewindToAct: (targetActIndex: number) => void;
   closingReflection: string;
   character: CompanionCharacterConfig;
@@ -63,7 +66,7 @@ interface ScrapbookEndingProps {
   onOpenVideoStudio: () => void;
   onOpenParallelChat?: () => void;
   onOpenLedger?: () => void;
-  onExportV7Poster?: () => void;
+  onExportV7Poster?: () => Promise<void> | void;
   onRestart: () => void;
 }
 
@@ -78,6 +81,7 @@ export const ScrapbookEnding: React.FC<ScrapbookEndingProps> = ({
   unlockedCodexIds,
   gender = "she",
   profile,
+  replayPayload,
   onRewindToAct,
   closingReflection,
   character,
@@ -92,6 +96,38 @@ export const ScrapbookEnding: React.FC<ScrapbookEndingProps> = ({
   const [echoUnfolded, setEchoUnfolded] = useState(false);
   const [codexOpen, setCodexOpen] = useState(false);
   const [spectrumOpen, setSpectrumOpen] = useState(false);
+  const [shareCopied, setShareCopied] = useState(false);
+  const [posterState, setPosterState] = useState<"idle" | "saving" | "saved">("idle");
+
+  useEffect(() => {
+    if (typeof window !== "undefined" && window.scrollY > 120) {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  }, []);
+
+  const handleCopyReplayLink = async () => {
+    if (!replayPayload) return;
+    const shareUrl = buildReplayShareUrl(replayPayload);
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+      setShareCopied(true);
+      window.setTimeout(() => setShareCopied(false), 2400);
+    } catch {
+      window.prompt("复制以下平行时空回放链接分享给好友：", shareUrl);
+    }
+  };
+
+  const handleSavePosterClick = async () => {
+    if (!onExportV7Poster || posterState === "saving") return;
+    setPosterState("saving");
+    try {
+      await onExportV7Poster();
+      setPosterState("saved");
+      window.setTimeout(() => setPosterState("idle"), 2600);
+    } catch {
+      setPosterState("idle");
+    }
+  };
 
   // Mentor Q&A inside collapsible drawer
   const [stanceFilter, setStanceFilter] = useState<Stance | "all">("all");
@@ -247,13 +283,14 @@ export const ScrapbookEnding: React.FC<ScrapbookEndingProps> = ({
           {onExportV7Poster && (
             <button
               type="button"
-              onClick={onExportV7Poster}
+              onClick={() => void handleSavePosterClick()}
               className="ghost-pill-btn"
               data-testid="export-v7-poster-btn"
+              disabled={posterState === "saving"}
               style={{
-                borderColor: "#C88D32",
-                background: "#FDF5E4",
-                color: "#7C4D0E",
+                borderColor: posterState === "saved" ? "#4B7A54" : "#C88D32",
+                background: posterState === "saved" ? "#EDF7EF" : "#FDF5E4",
+                color: posterState === "saved" ? "#2E5936" : "#7C4D0E",
                 fontWeight: 700,
                 display: "inline-flex",
                 alignItems: "center",
@@ -261,7 +298,33 @@ export const ScrapbookEnding: React.FC<ScrapbookEndingProps> = ({
               }}
             >
               <IconDownload size={13} />
-              <span>保存 9:16 海报</span>
+              <span>
+                {posterState === "saving"
+                  ? "海报绘制中…"
+                  : posterState === "saved"
+                    ? "✓ 9:16 海报已保存"
+                    : "保存 9:16 海报"}
+              </span>
+            </button>
+          )}
+
+          {replayPayload && (
+            <button
+              type="button"
+              onClick={() => void handleCopyReplayLink()}
+              className="ghost-pill-btn"
+              data-testid="copy-replay-link-btn"
+              style={{
+                borderColor: shareCopied ? "#4B7A54" : "var(--paper-border)",
+                background: shareCopied ? "#EDF7EF" : "#FFFDF8",
+                color: shareCopied ? "#2E5936" : "#5C4D3E",
+                fontWeight: 600,
+                display: "inline-flex",
+                alignItems: "center",
+                gap: 5,
+              }}
+            >
+              <span>{shareCopied ? "✓ 已复制回放链接" : "复制回放链接"}</span>
             </button>
           )}
 
@@ -675,7 +738,7 @@ export const ScrapbookEnding: React.FC<ScrapbookEndingProps> = ({
                       </div>
 
                       <div style={{ fontSize: 11, color: "#8E7E6E" }}>
-                        第 0{idx + 1} 幕 · {h.stage}
+                        第 {idx + 1} 年 · {h.stage}
                       </div>
                       <div
                         style={{
