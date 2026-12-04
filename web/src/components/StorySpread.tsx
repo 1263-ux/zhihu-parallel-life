@@ -7,7 +7,7 @@ import {
 import {
   type ProtagonistGender,
   resolveKanshanMoodSticker,
-  resolveV6SceneImage,
+  resolveTopicActImage,
 } from "../lib/artRegistry";
 import {
   type ParallelActBundle,
@@ -28,7 +28,6 @@ import type {
   StoryPage,
   TopicPack,
 } from "../types/domain";
-import { AliveSketchScene } from "./AliveSketchScene";
 import { StampHeader } from "./StampHeader";
 import { TimelineTreeBar } from "./TimelineTreeBar";
 import {
@@ -101,9 +100,8 @@ export const StorySpread: React.FC<StorySpreadProps> = ({
   const [sliceOpen, setSliceOpen] = useState<boolean>(false);
 
   const pronoun = gender === "he" ? "他" : "她";
-  const useGenderHeroScenes = page.pageIndex === 0;
-  const stayGenderArt = `./${resolveV6SceneImage("night-desk", gender)}`;
-  const goGenderArt = `./${resolveV6SceneImage("lab-lamp", gender)}`;
+  const stayGenderArt = `./${resolveTopicActImage(pack.topic.id, "stay", page.pageIndex, gender)}`;
+  const goGenderArt = `./${resolveTopicActImage(pack.topic.id, "go", page.pageIndex, gender)}`;
 
   const stageRef = useRef<HTMLDivElement | null>(null);
   const splitPctRef = useRef<number>(50);
@@ -634,23 +632,15 @@ export const StorySpread: React.FC<StorySpreadProps> = ({
             filter: stayMisted ? "saturate(0.68) contrast(0.94)" : "none",
           }}
         >
-          {/* Animated Scene / Gender-Aware Hero Art */}
+          {/* Unified Gender-Aware Act Art */}
           <div style={{ position: "absolute", inset: 0 }}>
-            {useGenderHeroScenes ? (
-              <img
-                key={stayGenderArt}
-                src={stayGenderArt}
-                alt={`留守的${pronoun}`}
-                className="flow-media-kenburns"
-                style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
-              />
-            ) : (
-              <AliveSketchScene
-                sceneTag={bundle.staySide.sceneTag}
-                borderless
-                height="100%"
-              />
-            )}
+            <img
+              key={stayGenderArt}
+              src={stayGenderArt}
+              alt={`留守的${pronoun}`}
+              className="flow-media-kenburns"
+              style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
+            />
           </div>
 
           {/* Cold-Blue Watercolor Mood Wash */}
@@ -843,23 +833,15 @@ export const StorySpread: React.FC<StorySpreadProps> = ({
             filter: goMisted ? "saturate(0.68) contrast(0.94)" : "none",
           }}
         >
-          {/* Animated Scene / Gender-Aware Hero Art */}
+          {/* Unified Gender-Aware Act Art */}
           <div style={{ position: "absolute", inset: 0 }}>
-            {useGenderHeroScenes ? (
-              <img
-                key={goGenderArt}
-                src={goGenderArt}
-                alt={`出发的${pronoun}`}
-                className="flow-media-kenburns"
-                style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
-              />
-            ) : (
-              <AliveSketchScene
-                sceneTag={bundle.goSide.sceneTag}
-                borderless
-                height="100%"
-              />
-            )}
+            <img
+              key={goGenderArt}
+              src={goGenderArt}
+              alt={`出发的${pronoun}`}
+              className="flow-media-kenburns"
+              style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
+            />
           </div>
 
           {/* Warm-Gold Watercolor Mood Wash */}

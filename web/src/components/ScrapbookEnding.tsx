@@ -4,7 +4,7 @@ import { askMentorVoices } from "../lib/api";
 import {
   type ProtagonistGender,
   resolveKanshanMoodSticker,
-  resolveV6SceneImage,
+  resolveTopicActImage,
 } from "../lib/artRegistry";
 import { playPageFlipSound } from "../lib/soundEngine";
 import {
@@ -31,7 +31,7 @@ import type {
   TopicPack,
 } from "../types/domain";
 import { buildReplayShareUrl } from "../video/shareCodec";
-import { AliveSketchRenderer, AliveSketchScene } from "./AliveSketchScene";
+import { AliveSketchRenderer } from "./AliveSketchScene";
 import { StampHeader } from "./StampHeader";
 import { TimelineTreeBar } from "./TimelineTreeBar";
 import {
@@ -266,8 +266,8 @@ export const ScrapbookEnding: React.FC<ScrapbookEndingProps> = ({
   };
 
   const pronoun = gender === "he" ? "他" : "她";
-  const stayEndingArt = `./${resolveV6SceneImage("night-desk", gender)}`;
-  const goEndingArt = `./${resolveV6SceneImage("lab-lamp", gender)}`;
+  const stayEndingArt = `./${resolveTopicActImage(pack.topic.id, "stay", 3, gender)}`;
+  const goEndingArt = `./${resolveTopicActImage(pack.topic.id, "go", 3, gender)}`;
   const softenSticker = resolveKanshanMoodSticker("soften", useAltCharacter);
   const { stayEnding, goEnding } = useMemo(
     () => getDualWorldEndingSummary(pack, storyGraph),
@@ -990,6 +990,8 @@ export const ScrapbookEnding: React.FC<ScrapbookEndingProps> = ({
                         <AliveSketchRenderer
                           sceneTag={h.nextSceneTag || h.sceneTag}
                           timeSec={2.0}
+                          washSrcOverride={`./${resolveTopicActImage(pack.topic.id, h.stance, idx, gender)}`}
+                          videoSrcOverride={null}
                           height={132}
                         />
                       </div>

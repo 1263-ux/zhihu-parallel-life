@@ -1,10 +1,13 @@
 import React, { useEffect, useState } from "react";
 import type { CompanionCharacterConfig } from "../config/character";
 import { type LiveSearchResponse, searchLiveAcrossPacksApi } from "../lib/api";
-import { resolveHeroSplitImage, type ProtagonistGender } from "../lib/artRegistry";
+import {
+  resolveHeroSplitImage,
+  resolveTopicSignatureImage,
+  type ProtagonistGender,
+} from "../lib/artRegistry";
 import { ensureEventAuthorDisplay } from "../lib/v5Enricher";
 import type { AuthMeResponse, TopicSummary } from "../types/domain";
-import { AliveSketchScene } from "./AliveSketchScene";
 import { IconArchive, IconCompass, IconQuoteSilent, IconSound } from "./v7/LineIcons";
 
 const WHISPER_PROMPTS = [
@@ -101,12 +104,12 @@ export const OpeningSpread: React.FC<OpeningSpreadProps> = ({
   const [inputFocused, setInputFocused] = useState(false);
   const [liveEcho, setLiveEcho] = useState<LiveSearchResponse | null>(null);
   const [colophonOpen, setColophonOpen] = useState(false);
-  const [coverSceneTag, setCoverSceneTag] = useState<string>("cover-ginkgo");
+  const [hoverTopicId, setHoverTopicId] = useState<string | null>(null);
 
   const heroPortraitSrc = `./${resolveHeroSplitImage(gender)}`;
-  const isHoverPreview = coverSceneTag !== "cover-ginkgo";
+  const isHoverPreview = Boolean(hoverTopicId);
   const selectGender = (next: ProtagonistGender) => {
-    setCoverSceneTag("cover-ginkgo");
+    setHoverTopicId(null);
     if (onSelectGender) onSelectGender(next);
     else if (onToggleGender && next !== gender) onToggleGender();
   };
@@ -115,7 +118,7 @@ export const OpeningSpread: React.FC<OpeningSpreadProps> = ({
     const q = lineInput.trim();
     if (q.length < 2) {
       setLiveEcho(null);
-      setCoverSceneTag("cover-ginkgo");
+      setHoverTopicId(null);
       return;
     }
     let cancelled = false;
@@ -125,7 +128,7 @@ export const OpeningSpread: React.FC<OpeningSpreadProps> = ({
         setLiveEcho(res);
         const matchedWhisper = WHISPER_PROMPTS.find((w) => w.topicId === res.matchedTopicId);
         if (matchedWhisper) {
-          setCoverSceneTag(matchedWhisper.previewScene);
+          setHoverTopicId(matchedWhisper.topicId);
         }
       });
     }, 220);
@@ -254,22 +257,22 @@ export const OpeningSpread: React.FC<OpeningSpreadProps> = ({
             background: "#F5EEE0",
           }}
         >
-          {isHoverPreview ? (
-            <AliveSketchScene sceneTag={coverSceneTag} borderless height={295} />
-          ) : (
-            <img
-              key={heroPortraitSrc}
-              src={heroPortraitSrc}
-              alt={gender === "he" ? "男主角平行双屏画卷" : "女主角平行双屏画卷"}
-              className="flow-media-kenburns ink-bloom-enter"
-              style={{
-                width: "100%",
-                height: "100%",
-                objectFit: "cover",
-                display: "block",
-              }}
-            />
-          )}
+          <img
+            key={hoverTopicId ? `${gender}-${hoverTopicId}` : heroPortraitSrc}
+            src={
+              hoverTopicId
+                ? `./${resolveTopicSignatureImage(hoverTopicId, gender)}`
+                : heroPortraitSrc
+            }
+            alt={gender === "he" ? "男主角平行双屏画卷" : "女主角平行双屏画卷"}
+            className="flow-media-kenburns ink-bloom-enter"
+            style={{
+              width: "100%",
+              height: "100%",
+              objectFit: "cover",
+              display: "block",
+            }}
+          />
 
           <div
             style={{
@@ -616,17 +619,17 @@ export const OpeningSpread: React.FC<OpeningSpreadProps> = ({
                 e.currentTarget.style.borderColor = "#C88D32";
                 e.currentTarget.style.background = "rgba(253, 245, 228, 0.92)";
                 e.currentTarget.style.transform = "translateY(-1px)";
-                setCoverSceneTag(item.previewScene);
+                setHoverTopicId(item.topicId);
               }}
               onMouseLeave={(e) => {
                 e.currentTarget.style.color = "#6E5E4F";
                 e.currentTarget.style.borderColor = "rgba(214, 198, 174, 0.72)";
                 e.currentTarget.style.background = "rgba(255, 253, 248, 0.76)";
                 e.currentTarget.style.transform = "translateY(0)";
-                setCoverSceneTag("cover-ginkgo");
+                setHoverTopicId(null);
               }}
-              onFocus={() => setCoverSceneTag(item.previewScene)}
-              onBlur={() => setCoverSceneTag("cover-ginkgo")}
+              onFocus={() => setHoverTopicId(item.topicId)}
+              onBlur={() => setHoverTopicId(null)}
             >
               <span
                 style={{

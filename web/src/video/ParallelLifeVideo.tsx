@@ -13,9 +13,9 @@ import {
 import { AliveSketchRenderer } from "../components/AliveSketchScene";
 import {
   resolveBgmFile,
-  resolveFlowClipPath,
+  resolveHeroSplitImage,
   resolvePaperTextureFile,
-  resolveSceneWashFile,
+  resolveTopicActImage,
 } from "../lib/artRegistry";
 import type { ReplayPayload } from "../types/domain";
 
@@ -126,12 +126,8 @@ const OpeningSentenceBeat: React.FC<{ replay: ReplayPayload; s: number }> = ({
           <AliveSketchRenderer
             sceneTag="cover-ginkgo"
             timeSec={frame / fps}
-            washSrcOverride={resolveVideoAssetUrl(resolveSceneWashFile("cover-ginkgo"))}
-            videoSrcOverride={
-              resolveFlowClipPath("cover-ginkgo")
-                ? resolveVideoAssetUrl(resolveFlowClipPath("cover-ginkgo")!)
-                : null
-            }
+            washSrcOverride={resolveVideoAssetUrl(resolveHeroSplitImage(replay.gender || "she"))}
+            videoSrcOverride={null}
             isRemotion
             borderless
             height={354 * s}
@@ -173,9 +169,11 @@ const YEAR_PHASE_TITLES = ["第 1 年 · 抉择", "第 2 年 · 磨合", "第 3 
 
 const ChosenSceneActBeat: React.FC<{
   card: ReplayPayload["cards"][number];
+  topicId?: string;
   index: number;
   s: number;
-}> = ({ card, index, s }) => {
+  gender?: "he" | "she";
+}> = ({ card, topicId, index, s, gender = "she" }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const enter = spring({ frame, fps, config: { damping: 16, stiffness: 120 } });
@@ -236,12 +234,10 @@ const ChosenSceneActBeat: React.FC<{
           <AliveSketchRenderer
             sceneTag={card.sceneTag}
             timeSec={sketchTimeSec}
-            washSrcOverride={resolveVideoAssetUrl(resolveSceneWashFile(card.sceneTag))}
-            videoSrcOverride={
-              resolveFlowClipPath(card.sceneTag)
-                ? resolveVideoAssetUrl(resolveFlowClipPath(card.sceneTag)!)
-                : null
-            }
+            washSrcOverride={resolveVideoAssetUrl(
+              resolveTopicActImage(topicId, card.stance, index, gender),
+            )}
+            videoSrcOverride={null}
             isRemotion
             borderless
             height={363 * s}
@@ -347,12 +343,15 @@ const ClosingKeepsakeBeat: React.FC<{ replay: ReplayPayload; s: number }> = ({
               <AliveSketchRenderer
                 sceneTag="morning-window"
                 timeSec={1.6 + frame / fps}
-                washSrcOverride={resolveVideoAssetUrl(resolveSceneWashFile("morning-window"))}
-                videoSrcOverride={
-                  resolveFlowClipPath("morning-window")
-                    ? resolveVideoAssetUrl(resolveFlowClipPath("morning-window")!)
-                    : null
-                }
+                washSrcOverride={resolveVideoAssetUrl(
+                  resolveTopicActImage(
+                    replay.topicId,
+                    replay.endingStance === "stay" ? "stay" : "go",
+                    3,
+                    replay.gender || "she",
+                  ),
+                )}
+                videoSrcOverride={null}
                 isRemotion
                 borderless
                 height={300 * s}
@@ -485,7 +484,13 @@ export const ParallelLifeVideo: React.FC<ParallelLifeProps> = ({ replay }) => {
       {/* 2.8s - 12.4s (288 frames): User's Exact 4 Chosen Scenes + Verbatim Quotes */}
       {cards.map((card, i) => (
         <Sequence key={i} from={84 + i * perCardFrames} durationInFrames={perCardFrames}>
-          <ChosenSceneActBeat card={card} index={i} s={s} />
+          <ChosenSceneActBeat
+            card={card}
+            topicId={replay.topicId}
+            index={i}
+            s={s}
+            gender={replay.gender || "she"}
+          />
         </Sequence>
       ))}
 

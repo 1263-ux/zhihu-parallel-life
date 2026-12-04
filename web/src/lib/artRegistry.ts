@@ -348,64 +348,21 @@ export interface ArtInventory {
 
 const cachedInventory: ArtInventory = {
   artFiles: new Set([
-    "cover-ginkgo.v6.jpg",
-    "night-desk.v6.jpg",
-    "pack-box.v6.jpg",
-    "lab-lamp.v6.jpg",
-    "rain-convenience.v6.jpg",
-    "train-sunset.v6.jpg",
-    "morning-window.v6.jpg",
-    "phd-a1-stay.v6.jpg",
-    "phd-a2-stay.v6.jpg",
-    "phd-a2-go.v6.jpg",
-    "phd-a3-stay.v6.jpg",
-    "phd-a3-go.v6.jpg",
-    "t1h-a0-stay.v6.jpg",
-    "t1h-a1-stay.v6.jpg",
-    "t1h-a1-go.v6.jpg",
-    "t1h-a2-go.v6.jpg",
-    "t1h-a3-go.v6.jpg",
-    "cvp-a0-stay.v6.jpg",
-    "cvp-a0-go.v6.jpg",
-    "cvp-a1-stay.v6.jpg",
-    "cvp-a1-go.v6.jpg",
-    "cvp-a2-stay.v6.jpg",
-    "cvp-a2-go.v6.jpg",
-    "cvp-a3-stay.v6.jpg",
-    "cvp-a3-go.v6.jpg",
     "kanshan-eye-roll.v6.jpg",
     "kanshan-sip-tea.v6.jpg",
     "kanshan-sigh.v6.jpg",
     "kanshan-soften.v6.jpg",
-    "cover-ginkgo.wash.jpg",
+    "tarot-back.v6.jpg",
+    "tarot-crisis.v6.jpg",
+    "tarot-echo.v6.jpg",
+    "tarot-windfall.v6.jpg",
     "cover-ginkgo.jpg",
-    "night-desk.wash.jpg",
-    "pack-box.wash.jpg",
-    "lab-lamp.wash.jpg",
-    "rain-convenience.wash.jpg",
-    "train-sunset.wash.jpg",
-    "morning-window.wash.jpg",
-    "kanshan-eye-roll.jpg",
-    "kanshan-sip-tea.jpg",
-    "kanshan-sigh.jpg",
-    "kanshan-soften.jpg",
-    "kanshan-eye-roll.svg",
-    "kanshan-sip-tea.svg",
-    "kanshan-sigh.svg",
-    "kanshan-soften.svg",
     "bgm-warm-sketchbook.wav",
-    "office-rain.jpg",
-    "campus-dusk.jpg",
-    "train-sunset.jpg",
-    "crossroad-mist.jpg",
-    "ending-morning.jpg",
-    "library-lamp.jpg",
-    "hometown-evening.jpg",
     "paper-texture.png",
     "liukanshan-placeholder.svg",
     "companion-fox-generic.svg",
   ]),
-  flowFiles: new Set(),
+  flowFiles: new Set(["cover-ginkgo.mp4"]),
   manifestMap: {},
   strokePacks: { ...BUILTIN_STROKE_PACKS },
 };
@@ -552,6 +509,192 @@ export function resolveHeroSplitImage(gender: ProtagonistGender = "she"): string
   return gender === "he" ? "art/v7/shinkai-hero-he.jpg" : "art/v7/shinkai-hero-she.jpg";
 }
 
+/**
+ * Resolves unified 16:9 cinema-grade protagonist artwork by timeline stance,
+ * act index (0..3), and protagonist gender ("he" | "she").
+ * Strictly guarantees single-person framing and gender consistency across all 4 acts.
+ */
+export function resolveProtagonistActImage(
+  stance: "stay" | "go" | "mixed" | undefined,
+  actIndex: number,
+  gender: ProtagonistGender = "she",
+): string {
+  const actNum = Math.max(1, Math.min(4, Math.floor(actIndex) + 1));
+  const resolvedStance =
+    stance === "stay"
+      ? "stay"
+      : stance === "go"
+        ? "go"
+        : actNum % 2 === 1
+          ? "stay"
+          : "go";
+  return `art/v7/protagonist/${resolvedStance}-act${actNum}-${gender}.jpg`;
+}
+
+/**
+ * Exact 8-topic × stay/go × 4-act art mapping matrix so every topic's storyline
+ * displays topic-authentic scenes (e.g. PhD lab, study hall, airport, solo sanctuary,
+ * marriage hearth) with 100% gender accuracy and single-person composition.
+ */
+export const TOPIC_ACT_ART_MATRIX: Record<
+  string,
+  {
+    stay: [string, string, string, string];
+    go: [string, string, string, string];
+  }
+> = {
+  "bigtech-to-phd": {
+    stay: [
+      "protagonist/stay-act1",
+      "protagonist/stay-act2",
+      "protagonist/stay-act3",
+      "protagonist/stay-act4",
+    ],
+    go: [
+      "protagonist/go-act1",
+      "topics/phd-go-lab",
+      "protagonist/go-act3",
+      "protagonist/go-act4",
+    ],
+  },
+  "tier1-vs-hometown": {
+    stay: [
+      "protagonist/stay-act1",
+      "protagonist/stay-act2",
+      "protagonist/stay-act3",
+      "protagonist/stay-act4",
+    ],
+    go: [
+      "protagonist/go-act1",
+      "protagonist/go-act2",
+      "topics/hometown-go-life",
+      "protagonist/go-act4",
+    ],
+  },
+  "civil-service-vs-private": {
+    stay: [
+      "protagonist/stay-act1",
+      "protagonist/stay-act2",
+      "protagonist/stay-act3",
+      "protagonist/stay-act4",
+    ],
+    go: [
+      "topics/civil-go-study",
+      "topics/civil-go-office",
+      "topics/civil-go-office",
+      "topics/hometown-go-life",
+    ],
+  },
+  "pivot-to-ai": {
+    stay: [
+      "protagonist/stay-act1",
+      "protagonist/stay-act2",
+      "protagonist/stay-act3",
+      "protagonist/stay-act4",
+    ],
+    go: [
+      "topics/ai-go-hack",
+      "topics/ai-go-hack",
+      "topics/startup-go-studio",
+      "protagonist/go-act4",
+    ],
+  },
+  "study-abroad-vs-domestic": {
+    stay: [
+      "protagonist/stay-act1",
+      "protagonist/stay-act2",
+      "protagonist/stay-act3",
+      "protagonist/stay-act4",
+    ],
+    go: [
+      "topics/abroad-go-airport",
+      "protagonist/go-act2",
+      "protagonist/go-act3",
+      "protagonist/go-act4",
+    ],
+  },
+  "love-vs-career": {
+    stay: [
+      "protagonist/stay-act1",
+      "protagonist/stay-act2",
+      "protagonist/stay-act3",
+      "protagonist/stay-act4",
+    ],
+    go: [
+      "protagonist/go-act2",
+      "protagonist/go-act1",
+      "topics/love-go-home",
+      "topics/marriage-stay-dawn",
+    ],
+  },
+  "startup-vs-stable": {
+    stay: [
+      "protagonist/stay-act1",
+      "protagonist/stay-act3",
+      "protagonist/stay-act2",
+      "protagonist/stay-act4",
+    ],
+    go: [
+      "protagonist/go-act1",
+      "topics/startup-go-studio",
+      "topics/ai-go-hack",
+      "protagonist/go-act4",
+    ],
+  },
+  "marriage-vs-single": {
+    stay: [
+      "topics/marriage-stay-hearth",
+      "topics/marriage-stay-hearth",
+      "topics/love-go-home",
+      "topics/marriage-stay-dawn",
+    ],
+    go: [
+      "topics/single-go-sanctuary",
+      "protagonist/go-act2",
+      "topics/single-go-sanctuary",
+      "protagonist/go-act4",
+    ],
+  },
+};
+
+export const TOPIC_SIGNATURE_ART: Record<string, string> = {
+  "bigtech-to-phd": "topics/phd-go-lab",
+  "tier1-vs-hometown": "topics/hometown-go-life",
+  "civil-service-vs-private": "topics/civil-go-study",
+  "pivot-to-ai": "topics/ai-go-hack",
+  "study-abroad-vs-domestic": "topics/abroad-go-airport",
+  "love-vs-career": "topics/love-go-home",
+  "startup-vs-stable": "topics/startup-go-studio",
+  "marriage-vs-single": "topics/single-go-sanctuary",
+};
+
+export function resolveTopicActImage(
+  topicId: string | undefined,
+  stance: "stay" | "go" | "mixed" | undefined,
+  actIndex: number,
+  gender: ProtagonistGender = "she",
+): string {
+  const entry = topicId ? TOPIC_ACT_ART_MATRIX[topicId] : undefined;
+  if (!entry) {
+    return resolveProtagonistActImage(stance, actIndex, gender);
+  }
+  const idx = Math.max(0, Math.min(3, Math.floor(actIndex)));
+  const side: "stay" | "go" =
+    stance === "stay" ? "stay" : stance === "go" ? "go" : idx % 2 === 0 ? "stay" : "go";
+  return `art/v7/${entry[side][idx]}-${gender}.jpg`;
+}
+
+export function resolveTopicSignatureImage(
+  topicId: string | undefined,
+  gender: ProtagonistGender = "she",
+): string {
+  const stem = topicId ? TOPIC_SIGNATURE_ART[topicId] : undefined;
+  if (stem) {
+    return `art/v7/${stem}-${gender}.jpg`;
+  }
+  return resolveHeroSplitImage(gender);
+}
+
 export function resolveDeskTheaterImage(variant: "chat" | "ledger"): string {
   return variant === "chat"
     ? "art/v7/desk-midnight-chat.jpg"
@@ -573,28 +716,24 @@ export function resolveV6SceneImage(
     return "art/v7/desk-ledger-archive.jpg";
   }
   if (raw === "hometown-evening") {
-    return "art/v6/hometown-evening.jpg";
+    return resolveProtagonistActImage("stay", 2, gender);
   }
   const canonical = toCanonicalSceneTag(sceneTag);
   switch (canonical) {
     case "night-desk":
-      return gender === "he"
-        ? "art/v7/shinkai-stay-rain-he.jpg"
-        : "art/v7/shinkai-stay-rain-she.jpg";
-    case "lab-lamp":
-      return gender === "he"
-        ? "art/v7/shinkai-go-sunset-he.jpg"
-        : "art/v7/shinkai-go-sunset-she.jpg";
-    case "pack-box":
-      return "art/v6/pack-box.jpg";
+      return resolveProtagonistActImage("stay", 0, gender);
     case "rain-convenience":
-      return "art/v6/rain-convenience.jpg";
+      return resolveProtagonistActImage("stay", 1, gender);
+    case "lab-lamp":
+      return resolveProtagonistActImage("go", 0, gender);
     case "train-sunset":
-      return "art/v7/shinkai-train-dusk.jpg";
+      return resolveProtagonistActImage("go", 1, gender);
+    case "pack-box":
+      return resolveProtagonistActImage("go", 2, gender);
     case "morning-window":
-      return "art/v6/ending-morning-desk.jpg";
+      return resolveProtagonistActImage("go", 3, gender);
     default:
-      return resolveSceneWashFile(sceneTag);
+      return resolveProtagonistActImage("go", 0, gender);
   }
 }
 

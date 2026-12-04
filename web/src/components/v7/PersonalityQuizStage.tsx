@@ -1,5 +1,9 @@
 import React, { useEffect, useMemo, useState } from "react";
-import { resolveV6SceneImage, type ProtagonistGender } from "../../lib/artRegistry";
+import {
+  resolveTopicSignatureImage,
+  resolveV6SceneImage,
+  type ProtagonistGender,
+} from "../../lib/artRegistry";
 import { playKanshanPopSound, playPageFlipSound } from "../../lib/soundEngine";
 import type { TopicSummary } from "../../types/domain";
 import { KanshanPortrait } from "../KanshanPortrait";
@@ -691,7 +695,7 @@ export const PersonalityQuizStage: React.FC<PersonalityQuizStageProps> = ({
                     className={`cinema-topic-row ${active ? "is-selected" : ""}`}
                   >
                     <img
-                      src={`./${resolveV6SceneImage(card.scene, gender)}`}
+                      src={`./${resolveTopicSignatureImage(card.id, gender)}`}
                       alt={card.title}
                       style={{
                         width: 72,
