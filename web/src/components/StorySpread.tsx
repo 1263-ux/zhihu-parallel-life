@@ -23,6 +23,14 @@ import type {
 import { AliveSketchScene } from "./AliveSketchScene";
 import { StampHeader } from "./StampHeader";
 import { TimelineTreeBar } from "./TimelineTreeBar";
+import {
+  IconCompass,
+  IconLeaf,
+  IconQuoteHigh,
+  IconRain,
+  IconSliceKind,
+  IconSplit,
+} from "./v7/LineIcons";
 
 interface StorySpreadProps {
   pack: TopicPack;
@@ -82,6 +90,7 @@ export const StorySpread: React.FC<StorySpreadProps> = ({
 
   const stageRef = useRef<HTMLDivElement | null>(null);
   const splitPctRef = useRef<number>(50);
+  const userInteractedRef = useRef<boolean>(false);
 
   const bundle: ParallelActBundle = useMemo(
     () => getParallelActBundle(pack, storyGraph, page.pageIndex),
@@ -98,6 +107,25 @@ export const StorySpread: React.FC<StorySpreadProps> = ({
     onRecordFlip([bundle.staySide.quote.eventId, bundle.goSide.quote.eventId]);
   }, [page.pageIndex, page.id, bundle.staySide.quote.eventId, bundle.goSide.quote.eventId, onRecordFlip]);
 
+  // Subtle one-time Act 1 divider breath nudge (50 -> 44 -> 56 -> 50) so users immediately discover dragging
+  useEffect(() => {
+    if (page.pageIndex !== 0 || userInteractedRef.current) return;
+    const t1 = window.setTimeout(() => {
+      if (!userInteractedRef.current) setSplitPct(44);
+    }, 550);
+    const t2 = window.setTimeout(() => {
+      if (!userInteractedRef.current) setSplitPct(56);
+    }, 1050);
+    const t3 = window.setTimeout(() => {
+      if (!userInteractedRef.current) setSplitPct(50);
+    }, 1550);
+    return () => {
+      window.clearTimeout(t1);
+      window.clearTimeout(t2);
+      window.clearTimeout(t3);
+    };
+  }, [page.pageIndex, page.id]);
+
   useEffect(() => {
     return () => {
       stopSplitSoundscape();
@@ -105,6 +133,7 @@ export const StorySpread: React.FC<StorySpreadProps> = ({
   }, []);
 
   const lockToSide = useCallback((side: "stay" | "go") => {
+    userInteractedRef.current = true;
     stopSplitSoundscape();
     playKanshanPopSound();
     setLockedSide(side);
@@ -124,6 +153,7 @@ export const StorySpread: React.FC<StorySpreadProps> = ({
   // Pointer drag lifecycle on the Fate Split Divider
   const handleDividerPointerDown = (e: React.PointerEvent) => {
     e.preventDefault();
+    userInteractedRef.current = true;
     setIsDragging(true);
     setLockedSide(null);
     updateSplitSoundscape(splitPctRef.current / 100);
@@ -271,9 +301,13 @@ export const StorySpread: React.FC<StorySpreadProps> = ({
                   fontWeight: 800,
                   cursor: "pointer",
                   boxShadow: "0 2px 8px rgba(200, 141, 50, 0.16)",
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: 5,
                 }}
               >
-                🃏 抽奇遇盲盒（余 {remainingFateCards}）
+                <IconQuoteHigh size={12} />
+                <span>抽奇遇塔罗（余 {remainingFateCards}）</span>
               </button>
             )}
 
@@ -293,9 +327,13 @@ export const StorySpread: React.FC<StorySpreadProps> = ({
                   fontFamily: "var(--font-serif)",
                   fontWeight: 700,
                   cursor: "pointer",
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: 5,
                 }}
               >
-                💬 连线3年后平行自己
+                <IconSliceKind kind="chat" size={12} />
+                <span>连线 3 年后自己</span>
               </button>
             )}
 
@@ -315,9 +353,13 @@ export const StorySpread: React.FC<StorySpreadProps> = ({
                   fontFamily: "var(--font-serif)",
                   fontWeight: 600,
                   cursor: "pointer",
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: 5,
                 }}
               >
-                📊 5年预测曲线
+                <IconCompass size={12} />
+                <span>5 年推演</span>
               </button>
             )}
           </div>
@@ -369,6 +411,7 @@ export const StorySpread: React.FC<StorySpreadProps> = ({
 
       {/* 2. Simultaneous Parallel-World Contrast Ribbon (刺眼同日对照) */}
       <div
+        className="parallel-contrast-ticker"
         data-testid="parallel-contrast-ticker"
         style={{
           background:
@@ -389,26 +432,36 @@ export const StorySpread: React.FC<StorySpreadProps> = ({
             color: "#2E4C63",
             fontWeight: lockedSide === "stay" ? 700 : 500,
             opacity: stayMisted ? 0.78 : 1,
+            display: "inline-flex",
+            alignItems: "center",
+            gap: 6,
           }}
         >
-          🌧️ {bundle.parallelTicker.stayBeat}
+          <IconRain size={14} color="#4B6E87" />
+          <span>{bundle.parallelTicker.stayBeat}</span>
         </div>
-        <span style={{ color: "#C8B89E", fontWeight: 700 }}>｜</span>
+        <span className="ticker-sep" style={{ color: "#C8B89E", fontWeight: 700 }}>｜</span>
         <div
           style={{
             color: "#8A5612",
             textAlign: "right",
             fontWeight: lockedSide === "go" ? 700 : 500,
             opacity: goMisted ? 0.78 : 1,
+            display: "inline-flex",
+            alignItems: "center",
+            justifyContent: "flex-end",
+            gap: 6,
           }}
         >
-          {bundle.parallelTicker.goBeat} 🍂
+          <span>{bundle.parallelTicker.goBeat}</span>
+          <IconLeaf size={14} color="#B8791E" />
         </div>
       </div>
 
       {/* 3. HERO FATE SPLIT-SCREEN STAGE (Left Cold-Blue Stay vs Right Warm-Gold Go) */}
       <div
         ref={stageRef}
+        className="fate-split-stage-box"
         data-testid="fate-split-stage"
         style={{
           position: "relative",
@@ -419,6 +472,7 @@ export const StorySpread: React.FC<StorySpreadProps> = ({
           overflow: "hidden",
           display: "flex",
           userSelect: "none",
+          touchAction: "pan-y",
           boxShadow:
             "0 3px 0 #f7f0e2, 0 4px 0 #dcd0bc, 0 7px 0 #f2e9d8, 0 8px 0 #d4c7b0, 0 24px 54px rgba(59, 49, 40, 0.13)",
           background: "#FAF6EE",
@@ -490,7 +544,7 @@ export const StorySpread: React.FC<StorySpreadProps> = ({
                 whiteSpace: "nowrap",
               }}
             >
-              {stayMisted ? "🌫️ 平行留守线（同步存活）" : bundle.staySide.badge}
+              {stayMisted ? "平行留守线 · 同步存活" : bundle.staySide.badge}
             </span>
 
             {!stayMisted && splitPct >= 38 && (
@@ -547,6 +601,7 @@ export const StorySpread: React.FC<StorySpreadProps> = ({
           ) : (
             splitPct >= 34 && (
               <div
+                className="split-choice-card"
                 style={{
                   position: "absolute",
                   left: 16,
@@ -716,7 +771,7 @@ export const StorySpread: React.FC<StorySpreadProps> = ({
                 whiteSpace: "nowrap",
               }}
             >
-              {goMisted ? "🌫️ 平行出发线（同步存活）" : bundle.goSide.badge}
+              {goMisted ? "平行出发线 · 同步存活" : bundle.goSide.badge}
             </span>
           </div>
 
@@ -747,6 +802,7 @@ export const StorySpread: React.FC<StorySpreadProps> = ({
           ) : (
             100 - splitPct >= 34 && (
               <div
+                className="split-choice-card"
                 style={{
                   position: "absolute",
                   left: 22,
@@ -841,9 +897,10 @@ export const StorySpread: React.FC<StorySpreadProps> = ({
             top: 0,
             bottom: 0,
             left: `${splitPct}%`,
-            width: 36,
+            width: 48,
             transform: "translateX(-50%)",
             cursor: "ew-resize",
+            touchAction: "none",
             zIndex: 10,
             transition: isDragging
               ? "none"
@@ -950,7 +1007,7 @@ export const StorySpread: React.FC<StorySpreadProps> = ({
               transition: "transform 0.15s ease",
             }}
           >
-            ⇆
+            <IconSplit size={18} color="#FFFDF8" strokeWidth={2} />
           </div>
         </div>
       </div>

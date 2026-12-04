@@ -1,12 +1,12 @@
 import React, { useEffect, useRef, useState } from "react";
-import { askMentorVoices } from "../../lib/api";
+import { chatWithParallelSelfApi } from "../../lib/api";
 import {
   resolveDeskTheaterImage,
   type ProtagonistGender,
 } from "../../lib/artRegistry";
 import { playKanshanPopSound } from "../../lib/soundEngine";
 import { ensureEventAuthorDisplay } from "../../lib/v5Enricher";
-import type { Stance, TopicPack, VerifiedEvent } from "../../types/domain";
+import type { ChoiceRecord, Stance, TopicPack, VerifiedEvent } from "../../types/domain";
 import { KanshanPortrait } from "../KanshanPortrait";
 import type { PersonalityProfile } from "./personalityEngine";
 
@@ -24,6 +24,7 @@ interface ParallelSelfChatModalProps {
   userOpeningLine: string;
   chosenStance: Stance;
   profile: PersonalityProfile;
+  history?: ChoiceRecord[];
   onClose: () => void;
 }
 
@@ -56,6 +57,7 @@ export const ParallelSelfChatModal: React.FC<ParallelSelfChatModalProps> = ({
   userOpeningLine,
   chosenStance,
   profile,
+  history = [],
   onClose,
 }) => {
   const oppositeStance: Stance = chosenStance === "stay" ? "go" : "stay";
@@ -102,43 +104,72 @@ export const ParallelSelfChatModal: React.FC<ParallelSelfChatModalProps> = ({
       timestamp: "此刻",
       text: q,
     };
-    setTurns((prev) => [...prev, userTurn]);
+    const nextTurns = [...turns, userTurn];
+    setTurns(nextTurns);
     setSending(true);
 
     try {
-      const res = await askMentorVoices({
+      const seenEventIds = Array.from(
+        new Set(
+          turns.flatMap((t) => (t.citedEvents || []).map((ev) => ev.eventId)),
+        ),
+      );
+      const choicesSummary = history
+        .map((h) => `${h.stage}：${h.label}`)
+        .join("；");
+
+      const res = await chatWithParallelSelfApi({
         topicId: pack.topic.id,
-        question: q,
-        stance: oppositeStance,
-        dilemmaText: userOpeningLine,
-        pack,
+        gender,
+        archetypeName: profile.archetype.name,
+        userOpeningLine: choicesSummary
+          ? `${userOpeningLine}（已走轨迹：${choicesSummary}）`
+          : userOpeningLine,
+        chosenStance,
+        message: q,
+        messages: nextTurns.map((t) => ({
+          role: t.role === "user" ? "user" : "assistant",
+          content: t.text,
+          citedEventIds: (t.citedEvents || []).map((ev) => ev.eventId),
+        })),
+        history: nextTurns.map((t) => ({
+          role: t.role,
+          text: t.text,
+          citedEventIds: (t.citedEvents || []).map((ev) => ev.eventId),
+        })),
       });
 
-      const rankedLocal = [...pack.events]
-        .filter((e) => e.stance === oppositeStance || e.stance === "mixed")
+      const unseenLocal = [...pack.events]
+        .filter((e) => (e.stance === oppositeStance || e.stance === "mixed") && !seenEventIds.includes(e.eventId))
         .sort((a, b) => scoreEventRelevance(b, q) - scoreEventRelevance(a, q))
         .slice(0, 2);
 
+      const fallbackLocal = unseenLocal.length > 0
+        ? unseenLocal
+        : [...pack.events]
+            .filter((e) => e.stance === oppositeStance || e.stance === "mixed")
+            .sort((a, b) => scoreEventRelevance(b, q) - scoreEventRelevance(a, q))
+            .slice(0, 2);
+
       const cited =
-        res.citations && res.citations.length > 0
+        res?.citations && res.citations.length > 0
           ? res.citations.slice(0, 2)
-          : rankedLocal;
+          : fallbackLocal;
 
       const replyText =
-        res.mode === "llm" && res.answer
-          ? res.answer
-          : `站在 3 年后回头看，以咱们「${profile.archetype.name}」的性格，选${oppositeStance === "go" ? "出发" : "留守"}这条路最真实的感受，不是网上说的非黑即白。${
-              cited[0]
-                ? `我翻出同路人的一句大实话给你压在台灯下：“${cited[0].quote.slice(0, 56)}${cited[0].quote.length > 56 ? "…" : ""}”——你可以顺着下面的知乎原答看看完整账本。`
-                : "每条路前两年都要付一笔情绪和现实的学费，关键是提前留足自己的退路。"
-            }`;
+        res?.reply ||
+        `站在 3 年后回头看，以咱们「${profile.archetype.name}」的性格，选${oppositeStance === "go" ? "出发" : "留守"}这条路既没有别人吹的那么完美，也没深夜想象的那么糟。${
+          cited[0]
+            ? `我翻出同路人的一句实话压在下面（${cited[0].votes}赞 · ${cited[0].stage}）：“${cited[0].quote.slice(0, 58)}${cited[0].quote.length > 58 ? "…" : ""}”——点击原答就能看到完整账本。`
+            : "每条路前两年都要付一笔现实学费，记得提前留足退路。"
+        }`;
 
       setTurns((prev) => [
         ...prev,
         {
           id: `p-${Date.now()}`,
           role: "parallel-self",
-          timestamp: "3 年后 · 刚刚",
+          timestamp: res?.mode === "llm" ? "3 年后 · 实时信号" : "3 年后 · 刚刚",
           text: replyText,
           citedEvents: cited,
         },

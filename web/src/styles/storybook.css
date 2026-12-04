@@ -1477,3 +1477,45 @@ body {
     padding: 0 16px 22px;
   }
 }
+
+@media (max-width: 640px) {
+  .storybook-container {
+    padding: 10px 10px 36px;
+  }
+  .storybook-topbar {
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .brand-pill {
+    font-size: 13.5px;
+    padding: 5px 12px 5px 8px;
+    gap: 7px;
+  }
+  .topbar-actions {
+    gap: 6px;
+  }
+  .ghost-pill-btn {
+    padding: 5px 10px;
+    font-size: 11.5px;
+  }
+  .parallel-contrast-ticker {
+    grid-template-columns: 1fr !important;
+    gap: 4px !important;
+    padding: 8px 12px !important;
+    font-size: 11.5px !important;
+  }
+  .parallel-contrast-ticker .ticker-sep {
+    display: none;
+  }
+  .fate-split-stage-box {
+    height: 500px !important;
+    border-radius: 16px !important;
+  }
+  .split-choice-card {
+    left: 8px !important;
+    right: 8px !important;
+    bottom: 10px !important;
+    padding: 9px 10px !important;
+    font-size: 12px !important;
+  }
+}

@@ -3,6 +3,7 @@ import type { CompanionCharacterConfig } from "../config/character";
 import type { ProtagonistGender } from "../lib/artRegistry";
 import type { AuthMeResponse, TopicSummary } from "../types/domain";
 import { AliveSketchScene } from "./AliveSketchScene";
+import { IconArchive, IconCompass, IconQuoteSilent } from "./v7/LineIcons";
 
 const WHISPER_PROMPTS = [
   {
@@ -225,7 +226,7 @@ export const OpeningSpread: React.FC<OpeningSpreadProps> = ({
           </div>
         </form>
 
-        {/* Expansion Modules Ribbon: Quiz / Ledger Hall / Archetype Codex / Gender Switch */}
+        {/* Minimalist Expansion Ribbon: Quiz / Ledger Hall / Archetype Codex */}
         <div
           data-testid="cover-expansion-ribbon"
           style={{
@@ -254,9 +255,13 @@ export const OpeningSpread: React.FC<OpeningSpreadProps> = ({
                 fontWeight: 700,
                 cursor: "pointer",
                 boxShadow: "0 2px 10px rgba(200, 141, 50, 0.14)",
+                display: "inline-flex",
+                alignItems: "center",
+                gap: 6,
               }}
             >
-              🧭 测测我的决策性格（5题快测 + 5年曲线）
+              <IconCompass size={13} />
+              <span>决策性格快测 · 5 年推演</span>
             </button>
           )}
 
@@ -276,9 +281,13 @@ export const OpeningSpread: React.FC<OpeningSpreadProps> = ({
                 fontFamily: "var(--font-serif)",
                 fontWeight: 700,
                 cursor: "pointer",
+                display: "inline-flex",
+                alignItems: "center",
+                gap: 6,
               }}
             >
-              📚 知乎真实人生账本馆（幸存者偏差对照墙）
+              <IconArchive size={13} />
+              <span>知乎真实人生账本馆</span>
             </button>
           )}
 
@@ -298,31 +307,13 @@ export const OpeningSpread: React.FC<OpeningSpreadProps> = ({
                 fontFamily: "var(--font-serif)",
                 fontWeight: 600,
                 cursor: "pointer",
+                display: "inline-flex",
+                alignItems: "center",
+                gap: 6,
               }}
             >
-              🗂️ 平行人格档案馆
-            </button>
-          )}
-
-          {onToggleGender && (
-            <button
-              type="button"
-              data-testid="gender-toggle-btn"
-              onClick={onToggleGender}
-              style={{
-                appearance: "none",
-                border: "1px solid #D6C7B0",
-                background: "#FFFDF8",
-                color: "#5C4D3E",
-                borderRadius: 999,
-                padding: "5px 12px",
-                fontSize: 12,
-                fontFamily: "var(--font-serif)",
-                fontWeight: 600,
-                cursor: "pointer",
-              }}
-            >
-              👤 视角：{gender === "he" ? "他" : "她"}（点击切换）
+              <IconQuoteSilent size={13} />
+              <span>平行人格档案</span>
             </button>
           )}
         </div>

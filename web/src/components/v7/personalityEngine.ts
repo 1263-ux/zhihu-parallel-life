@@ -1,4 +1,4 @@
-import type { TopicPack } from "../../types/domain";
+import type { ChoiceRecord, StampValues, TopicPack } from "../../types/domain";
 
 export interface DecisionGenes {
   /** 破局勇度：迈向不确定新世界的冲劲 (0-100) */
@@ -315,6 +315,31 @@ function clampGene(v: number): number {
   return Math.max(15, Math.min(96, Math.round(v)));
 }
 
+function pickArchetypeFromGenes(genes: DecisionGenes): DecisionArchetype {
+  if (genes.leap >= 64 && genes.anchor >= 54) {
+    return DECISION_ARCHETYPES[0]; // cliff-cartographer
+  }
+  if (genes.leap >= 64 && genes.endurance >= 62) {
+    return DECISION_ARCHETYPES[1]; // night-voyager
+  }
+  if (genes.leap >= 62 && genes.endurance < 62) {
+    return DECISION_ARCHETYPES[4]; // amber-gambler
+  }
+  if (genes.anchor >= 68 && genes.endurance >= 58) {
+    return DECISION_ARCHETYPES[5]; // still-diver
+  }
+  if (genes.anchor >= 64 && genes.leap < 52) {
+    return DECISION_ARCHETYPES[2]; // warm-architect
+  }
+  if (genes.regret >= 58 && genes.anchor >= 52) {
+    return DECISION_ARCHETYPES[3]; // tide-ferryman
+  }
+  if (genes.endurance < 52) {
+    return DECISION_ARCHETYPES[6]; // twilight-drifter
+  }
+  return DECISION_ARCHETYPES[7]; // dual-navigator
+}
+
 export function computePersonalityProfile(
   selections: Record<string, QuizOption>,
 ): PersonalityProfile {
@@ -336,24 +361,40 @@ export function computePersonalityProfile(
     genes.regret = clampGene(genes.regret + (opt.delta.regret ?? 0));
   }
 
-  let archetype = DECISION_ARCHETYPES[7];
-  if (genes.leap >= 64 && genes.anchor >= 54) {
-    archetype = DECISION_ARCHETYPES[0]; // cliff-cartographer
-  } else if (genes.leap >= 64 && genes.endurance >= 62) {
-    archetype = DECISION_ARCHETYPES[1]; // night-voyager
-  } else if (genes.leap >= 62 && genes.endurance < 62) {
-    archetype = DECISION_ARCHETYPES[4]; // amber-gambler
-  } else if (genes.anchor >= 68 && genes.endurance >= 58) {
-    archetype = DECISION_ARCHETYPES[5]; // still-diver
-  } else if (genes.anchor >= 64 && genes.leap < 52) {
-    archetype = DECISION_ARCHETYPES[2]; // warm-architect
-  } else if (genes.regret >= 58 && genes.anchor >= 52) {
-    archetype = DECISION_ARCHETYPES[3]; // tide-ferryman
-  } else if (genes.endurance < 52) {
-    archetype = DECISION_ARCHETYPES[6]; // twilight-drifter
-  }
+  return { genes, archetype: pickArchetypeFromGenes(genes), answers };
+}
 
-  return { genes, archetype, answers };
+/**
+ * Dynamically derives an authentic PersonalityProfile from the player's actual
+ * 4-act choices and stamp trajectory, so players who skip the 5-question quiz
+ * still receive a genuine, choice-grounded archetype instead of a static default.
+ */
+export function deriveProfileFromJourney(params: {
+  history: ChoiceRecord[];
+  stamps: StampValues;
+  survivedBlackSwan?: boolean;
+  usedTimeRewind?: boolean;
+}): PersonalityProfile {
+  const { history, stamps, survivedBlackSwan = false, usedTimeRewind = false } = params;
+  const goCount = history.filter((h) => h.stance === "go").length;
+  const stayCount = history.filter((h) => h.stance === "stay").length;
+
+  const genes: DecisionGenes = {
+    leap: clampGene(46 + goCount * 11 - stayCount * 6 + (stamps.passion - 60) * 0.35),
+    anchor: clampGene(46 + stayCount * 11 - goCount * 5 + (stamps.savings - 60) * 0.35 + (stamps.fallback - 60) * 0.2),
+    endurance: clampGene(52 + (stamps.timeline - 55) * 0.3 + (survivedBlackSwan ? 14 : 0) + (history.length >= 4 ? 6 : 0)),
+    regret: clampGene(48 + goCount * 8 + (usedTimeRewind ? 12 : 0) + (goCount > 0 && stayCount > 0 ? 8 : 0)),
+  };
+
+  return {
+    genes,
+    archetype: pickArchetypeFromGenes(genes),
+    answers: history.map((h) => ({
+      questionId: `act-${h.pageIndex + 1}`,
+      optionId: h.choiceId,
+      label: h.label,
+    })),
+  };
 }
 
 /**

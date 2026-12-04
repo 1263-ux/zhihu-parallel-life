@@ -1,41 +1,96 @@
-# 如果当初 · 知乎平行人生 (Zhihu Parallel Life)
+# 《如果当初 · 知乎平行人生》(Zhihu Parallel Life)
 
-> **知乎黑客松 S3 参赛作品** · 赛道：**02 · AI × 陪伴与交互**（轻量交互叙事 × 沉浸式故事体验 × 刘看山 IP）  
-> **一本由真实知乎亲历者共同写就的「暖纸水彩绘本人生模拟器」**：一页页翻开人生岔路口，掀起折角即是真实知乎亲历原答；融合 **精美水彩卡片动效 × Google Flow 绘本微动镜头 × Remotion 代码生成视频**，玩完一键装订成你的专属 16 秒平行人生短片。  
-> 📐 **完整设计总纲**：[`docs/SPEC.md`](docs/SPEC.md) ｜ 🎨 **视觉定调锚点（风格 A · 暖纸水彩）**：[`docs/assets/art-direction-watercolor.jpg`](docs/assets/art-direction-watercolor.jpg)
+> **知乎黑客松 S3｜湾区共创季** · 赛道：**02 · AI × 陪伴与交互**（互动叙事 × 真实社区声音陪伴 × 刘看山官方 IP）  
+> **写下你此刻最难下决定的那一句话**——AI 从真实知乎亲历者的声音里，为你拉出一道冷暖对照的手撕时空裂缝，带你 3 分钟预演另一种人生的五年晴雨；结局不替你灌鸡汤、不下对错定论，而是交给你一本每句话都可直达知乎原答的《人生手账》、一场与「3 年后另一个自己」的深夜对话，以及一支带原创配乐的 16 秒专属短片。
 
-## 核心优势（为什么它不只是一个“人生模拟器”）
+📄 **产品说明计划书**：[`docs/PITCH_DECK.md`](docs/PITCH_DECK.md) ｜ 📐 **立项架构总纲**：[`docs/SPEC.md`](docs/SPEC.md) ｜ 🔁 **跨平台移植指南**：[`docs/PORTABILITY_AND_RECIPE.md`](docs/PORTABILITY_AND_RECIPE.md)
 
-1. **暖纸水彩互动绘本（Framer Motion）**  
-   彻底告别冷冰冰的工具看板感：暖白棉纸画布 + 4 枚水彩印章（底气 / 心气 / 时序 / 退路），逐页翻开 `日常微光卡` / `命运岔路卡` / `现实雨夜卡` / `平行和解卡`，配合翻页、墨水晕染与双页平行对照动效。
-2. **折角翻背即真相 + 刘看山温柔裁判（真实知乎底座）**  
-   每张事件卡均抽取自 `zhihu-cli` 官方接口拉取的 99 条真实知乎亲历长文，并通过**确定性原文子串门禁**校验可追溯；**刘看山**全程温柔陪伴翻书，在结局揭开「高赞幸存者 vs 沉默大多数」偏差，并支持点击 3 枚手绘书签「召唤前辈」追问。
-3. **Google Flow 绘本微动 × Remotion 代码生成专属短片（三位一体）**  
-   - **Google Flow 预制层**：基于统一定调锚点预制 **6 段 4 秒轻量水彩循环镜头**（封面银杏 / 深夜雨窗 / 黄昏校园 / 暮色列车 / 薄雾路口 / 晨光木桌），随前端打包，AI Works 零延迟播放；
-   - **Remotion 代码视频层**：基于同一套 React 水彩组件，将本局抽到的卡片、心境曲线、真实知乎金句与 Flow 镜头实时编排成 16 秒竖屏微电影，支持 `@remotion/player` 在线回放、URL Hash 零存储分享与浏览器导出（并可 CLI 导出 1080p 路演宣传片）。
-4. **AI Works 零数据库一键部署友好**  
-   全栈 TypeScript（Vite + React + Framer Motion + Remotion Player + Node），离线/本地预抓取并校验 5 大人生岔路口 JSON 语料包，无需外部数据库或服务端 FFmpeg。
+---
+
+## 核心亮点
+
+1. **8 大国民级人生岔路口 × 2,372 条实抓语料 × 560 条 100% 逐字真迹**
+   - 覆盖「大厂裸辞读博」「留一线 vs 回老家」「应届考公 vs 进私企」「传统行业转行做 AI」「出国留学 vs 国内发展」「为爱奔赴异地 vs 留守事业」「裸辞创业/自由职业 vs 打工」「30 岁步入婚姻 vs 高质量独身」全部 8 个可玩议题包。
+   - 所有事件经 `G0–G3` 自动化门禁校验与去机构号提纯，**100% 为知乎原答逐字子串**、清除全部 `utm_*` 追踪参数、支持一键 `原答 ↗` 回流知乎阅读完整上下文。
+2. **「声音光谱」替代伪人群统计，守护「只评判证据，不评判选择」**
+   - 560 条实证真迹中 **324 条（57.9%）** 来自点赞稀少的「沉默大多数」，与最高 **6,209 赞 / 3,527 赞** 的头部幸存者回答形成鲜明对照；每幕双屏并置高赞与低赞两面真话，绝不编造“XX% 的人后悔”。
+3. **题库外「任意一句话 → 实时知乎搜索成书」**
+   - 输入 8 预设议题之外的冷门纠结时，服务端自动调用知乎开放搜索 API（`zhihu_search`）实时检索真实亲历回答，经 `G1` 逐字校验动态装订为可玩 4 幕手账（无 Key 或超时 `<2.6s` 无感降级）。
+4. **冷暖双屏手撕纸缝 × 25 段动画镜头 × 30 张手绘命运塔罗**
+   - 左右拖拽手撕纸缝即可实时对比「冷蓝留守世界」与「暖金出发世界」的 24fps 微动画与 Web Audio 双轨环境声场（细雨 ⇄ 黄昏微风），穿插 30 张命运塔罗黑天鹅与 5 年时光树一键回溯。
+5. **多轮 AI 陪伴 × 独立裁判防幻觉 × 端侧 16 秒配乐短片直出**
+   - **3 年后平行自己多轮对话**（`POST /api/parallel-self/chat`）：记住你的决策人格原型与 4 步选择轨迹，每轮附带去重后的真实知乎同路人佐证；
+   - **独立叙事裁判**（`server/engine/judge.mjs`）：拦截幻觉 ID、篡改引文与说教文案并自动局部自愈；
+   - **三栖零存储交付**：`#replay=<base64url>` 零数据库回放链接 + `@remotion/web-renderer` 浏览器端侧直出 16 秒 H.264/AAC 配乐 `.mp4` + 1080×1920 电影级人格海报 PNG。
+
+---
+
+## 快速本地启动（零数据库 / 零原生依赖）
+
+要求 **Node.js >= 20.0.0**：
+
+```bash
+# 1. 构建前端静态资源
+cd web && npm install && npm run build
+
+# 2. 启动无状态 Node 服务端（默认 http://localhost:8787）
+cd .. && node server/index.mjs
+```
+
+### 可选环境变量（不配置也可 `<100ms` 完整本地兜底体验）
+
+| 变量名 | 用途 |
+| :--- | :--- |
+| `ZHIHU_ACCESS_SECRET` | 开启题库外实时知乎搜索（`zhihu_search`）与知乎直答（`zhida-fast-1p5`，自带 429 熔断、LRU 缓存与每日配额守卫） |
+| `LLM_BASE_URL` / `LLM_API_KEY` / `LLM_MODEL` | 可选主 OpenAI 兼容 LLM 通道（优先于知乎直答，适合活动广场高并发） |
+| `ZHIHU_OAUTH_APP_ID` / `ZHIHU_OAUTH_APP_KEY` / `ZHIHU_OAUTH_REDIRECT_URI` | 开启黑客松知乎 OAuth 无状态登录（`HttpOnly` HMAC 签名 Cookie + 64 位无损 `uid`） |
+
+---
+
+## 自动化测试与一键打包
+
+```bash
+# 后端全链路测试（9/9 PASS：降级、缓存、429 熔断、超时、独立裁判、OAuth、密钥扫描、实时搜索、平行对话）
+cd server && npm test
+
+# 8 大议题包 G0-G3 逐字引文与合规门禁校验（8/8 PASS）
+node scripts/validate-pack.mjs
+
+# 前端 TypeScript 严格校验与构建
+cd web && npx tsc --noEmit && npm run build
+
+# 打包自包含 AI Works / CloudBase 部署 ZIP（零 node_modules、零密钥）
+bash deploy/pack-aiworks.sh
+```
+
+---
 
 ## 目录结构
 
 ```text
 zhihu-parallel-life/
-├── docs/
-│   ├── SPEC.md           # v3 完整产品与技术总纲（先读这个）
-│   ├── architecture.md   # 赛道 02 架构与数据流图（含 Mermaid 图）
-│   └── assets/           # art-direction-watercolor.jpg 定调锚点等视觉资产
-├── data/
-│   ├── topics.json       # 5 大人生岔路口选题与知乎检索种子词
-│   ├── raw/              # zhihu-cli 抓取的原始问答 JSON（本地生成）
-│   └── curated/          # 经过引文门禁校验的卡牌事件池与统计分布
-├── media/
-│   └── flow/             # Google Flow 预制轻量电影氛围短片（.mp4/.webm）
-├── scripts/              # 数据抓取、卡牌抽取与引文校验脚本
-├── server/               # Node/TS 后端（受控发牌引擎、幸存者偏差裁判、召唤前辈 API）
-└── web/                  # Vite + React + Framer Motion + Remotion Player 前端
+├── topics/                 # 8 大已过 G0-G3 门禁的标准化议题包（560 条逐字真迹）
+├── assets-pack/            # 离线烘焙水彩光栅、手绘塔罗牌、棉纸底纹与角色 IP 适配层
+├── server/                 # 零依赖 Node.js 后端
+│   ├── index.mjs           # HTTP 路由、Range 静态托管与健康诊断
+│   ├── auth/zhihuOAuth.mjs # 黑客松无状态 OAuth 与 64 位无损 uid 解析
+│   ├── engine/             # dilemmaMatcher / liveSearchPack / storyEngine / judge / topicStore
+│   ├── providers/          # 多 Provider 路由、LRU 缓存、限流与直答配额守卫
+│   └── test.mjs            # 9 项自动化集成与安全测试
+├── web/                    # Vite + React + TypeScript + Remotion 前端
+│   └── src/
+│       ├── components/     # OpeningSpread / StorySpread / ScrapbookEnding / FateEncounterModal / v7 扩展模块
+│       ├── config/         # character.ts（刘看山官方 IP 与赛后自有 IP 一键隔离层）
+│       ├── lib/            # api / artRegistry / parallelWorlds / soundEngine / topicFateDecks
+│       └── video/          # ParallelLifeVideo / VideoStudioModal / shareCodec（#replay 编解码）
+├── scripts/                # fetch-zhihu / build-topic-pack / validate-pack 流水线脚本
+├── deploy/pack-aiworks.sh  # 一键自包含部署包构建脚本
+└── docs/                   # PITCH_DECK.md（产品说明计划书）、SPEC.md 与移植文档
 ```
 
-## 本地 + 云端（Remote Agents）协作约定
+---
 
-- **本地 WSL 负责**：运行 `zhihu-cli` 抓取真实知乎数据写入 `data/raw/`、使用 `antigravity-flow` 生成核心 Flow 视频片段写入 `media/flow/`、保管密钥（`.env` 不入库）、最终 UI 动效验收与 AI Works ZIP 打包。
-- **云端 Remote Agents 负责**：读取已入库的 `data/raw/`、`docs/SPEC.md` 与 `docs/assets/art-direction-watercolor.jpg`，并行开发 `scripts/` 卡牌抽取与引文门禁、`server/` 发牌与偏差裁判接口、`web/` 暖纸水彩绘本前端与 Remotion 代码视频模块。
+## 合规与版权声明
+
+- 本项目所引用的全部知乎内容均通过官方开放平台接口在合规频次内获取，严格保留逐字原话与原答直链，绝不冒充单一知乎答主，全仓零密钥残留。
+- 刘看山形象素材仅在知乎黑客松 S3 赛事期间按官方规范使用，已通过 [`web/src/config/character.ts`](web/src/config/character.ts) 完全解耦，赛后可一键切换为自有「纸鸢向导」形象。

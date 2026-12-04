@@ -16,8 +16,15 @@ import { ParallelSelfChatModal } from "./components/v7/ParallelSelfChatModal";
 import {
   buildFiveYearForecast,
   DECISION_ARCHETYPES,
+  deriveProfileFromJourney,
   type PersonalityProfile,
 } from "./components/v7/personalityEngine";
+import {
+  IconArchive,
+  IconCompass,
+  IconRewind,
+  IconSound,
+} from "./components/v7/LineIcons";
 import { PersonalityQuizStage } from "./components/v7/PersonalityQuizStage";
 import { exportCinemaPosterPng } from "./components/v7/posterExporter";
 import { getActiveCharacter } from "./config/character";
@@ -237,6 +244,7 @@ export const App: React.FC = () => {
   // v7 Expansion Modules State (Gender, Personality Quiz, 5-Year Forecast, Parallel-Self Chat, Ledger Hall, Archetype Codex)
   const [gender, setGender] = useState<ProtagonistGender>("she");
   const [profile, setProfile] = useState<PersonalityProfile>(DEFAULT_PROFILE);
+  const [quizCompleted, setQuizCompleted] = useState(false);
   const [v7Codex, setV7Codex] = useState<ParallelCodexState>(() => loadCodex());
   const [chatModalOpen, setChatModalOpen] = useState(false);
   const [codexDrawerOpen, setCodexDrawerOpen] = useState(false);
@@ -312,7 +320,9 @@ export const App: React.FC = () => {
 
         setSelectedTopicId(dilemmaRes.topicId);
         setUserOpeningLine(storyRes.userOpeningLine || rawOpeningLine);
-        setSourceNotice(storyRes.sourceNotice);
+        setSourceNotice(
+          (dilemmaRes as { sourceNotice?: string }).sourceNotice || storyRes.sourceNotice,
+        );
         setActivePack(pack);
         setStoryGraph(enrichedStory);
         setPersona(dilemmaRes.persona);
@@ -341,6 +351,7 @@ export const App: React.FC = () => {
   const handleQuizCompleteAndLaunch = useCallback(
     (measuredProfile: PersonalityProfile, dilemmaText: string, topicId?: string) => {
       setProfile(measuredProfile);
+      setQuizCompleted(true);
       setV7Codex(recordArchetypeUnlock(measuredProfile.archetype.id));
       void handleStartJourney(dilemmaText, topicId, true);
     },
@@ -414,6 +425,19 @@ export const App: React.FC = () => {
       setPulseTick((t) => t + 1);
       setHistory(nextHistory);
 
+      // Keep personality profile authentically grounded in actual choices if user skipped the 5-Q quiz
+      const effectiveProfile = quizCompleted
+        ? profile
+        : deriveProfileFromJourney({
+            history: nextHistory,
+            stamps: nextStamps,
+            survivedBlackSwan,
+            usedTimeRewind,
+          });
+      if (!quizCompleted) {
+        setProfile(effectiveProfile);
+      }
+
       if (pageIndex + 1 < storyGraph.pages.length) {
         const fateCard = drawAutoFateCard({
           pack: activePack,
@@ -445,13 +469,16 @@ export const App: React.FC = () => {
           latestCodex = unlockCodexEnding(activePack.topic.id, cid);
         }
         setUnlockedCodexIds(latestCodex);
+        if (!quizCompleted) {
+          recordArchetypeUnlock(effectiveProfile.archetype.id);
+        }
         setV7Codex(
           recordEndingRun({
             topicId: activePack.topic.id,
             topicTitle: activePack.topic.title,
             openingLine: userOpeningLine || activePack.topic.subtitle,
-            archetypeId: profile.archetype.id,
-            archetypeName: profile.archetype.name,
+            archetypeId: effectiveProfile.archetype.id,
+            archetypeName: effectiveProfile.archetype.name,
             endingId: reached.id,
             endingTitle: reached.title,
             endingStance: reached.stance,
@@ -499,6 +526,7 @@ export const App: React.FC = () => {
       survivedBlackSwan,
       usedTimeRewind,
       profile,
+      quizCompleted,
     ],
   );
 
@@ -737,8 +765,10 @@ export const App: React.FC = () => {
                     type="button"
                     onClick={handleResetToCover}
                     className="ghost-pill-btn"
+                    style={{ display: "inline-flex", alignItems: "center", gap: 5 }}
                   >
-                    ← 回到扉页
+                    <IconRewind size={13} />
+                    <span>回到扉页</span>
                   </button>
                 )}
 
@@ -747,8 +777,10 @@ export const App: React.FC = () => {
                   onClick={() => handleOpenLedger(act)}
                   className="ghost-pill-btn"
                   data-testid="topbar-ledger-btn"
+                  style={{ display: "inline-flex", alignItems: "center", gap: 5 }}
                 >
-                  📚 账本馆
+                  <IconArchive size={13} />
+                  <span>账本馆</span>
                 </button>
 
                 <button
@@ -756,17 +788,10 @@ export const App: React.FC = () => {
                   onClick={() => setCodexDrawerOpen(true)}
                   className="ghost-pill-btn"
                   data-testid="topbar-codex-btn"
+                  style={{ display: "inline-flex", alignItems: "center", gap: 5 }}
                 >
-                  🗂️ 人格档案
-                </button>
-
-                <button
-                  type="button"
-                  onClick={handleToggleGender}
-                  className="ghost-pill-btn"
-                  data-testid="topbar-gender-toggle"
-                >
-                  👤 视角：{gender === "he" ? "他" : "她"}
+                  <IconCompass size={13} />
+                  <span>人格档案</span>
                 </button>
 
                 <button
@@ -774,18 +799,11 @@ export const App: React.FC = () => {
                   onClick={handleToggleSound}
                   className="ghost-pill-btn"
                   data-testid="topbar-sound-toggle"
+                  title={soundMutedState ? "开启纸笔轻音" : "静音"}
+                  style={{ display: "inline-flex", alignItems: "center", gap: 5 }}
                 >
-                  {soundMutedState ? "🔇 音效已静" : "🔔 纸笔轻音"}
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => setUseAltCharacter((v) => !v)}
-                  className="ghost-pill-btn"
-                  data-testid="character-ip-toggle"
-                  title={character.ipNotice}
-                >
-                  陪伴角色：{character.name}
+                  <IconSound size={13} muted={soundMutedState} />
+                  <span>{soundMutedState ? "静音" : "轻音"}</span>
                 </button>
               </div>
             </header>
@@ -879,6 +897,7 @@ export const App: React.FC = () => {
               stamps={stamps}
               history={history}
               unlockedCodexIds={unlockedCodexIds}
+              profile={profile}
               onRewindToAct={handleRewindToAct}
               closingReflection={closingReflection}
               character={character}
@@ -909,6 +928,7 @@ export const App: React.FC = () => {
           userOpeningLine={userOpeningLine || activePack.topic.subtitle}
           chosenStance={latestChosenStance}
           profile={profile}
+          history={history}
           onClose={() => setChatModalOpen(false)}
         />
       )}

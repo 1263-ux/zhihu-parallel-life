@@ -22,6 +22,17 @@ import type {
 import { AliveSketchRenderer, AliveSketchScene } from "./AliveSketchScene";
 import { StampHeader } from "./StampHeader";
 import { TimelineTreeBar } from "./TimelineTreeBar";
+import {
+  IconArchive,
+  IconCompass,
+  IconDownload,
+  IconFilm,
+  IconLeaf,
+  IconRain,
+  IconRewind,
+  IconSliceKind,
+} from "./v7/LineIcons";
+import type { PersonalityProfile } from "./v7/personalityEngine";
 
 const WASHI_COLORS = [
   "rgba(226, 184, 102, 0.62)",
@@ -39,6 +50,7 @@ interface ScrapbookEndingProps {
   stamps: StampValues;
   history: ChoiceRecord[];
   unlockedCodexIds: string[];
+  profile?: PersonalityProfile;
   onRewindToAct: (targetActIndex: number) => void;
   closingReflection: string;
   character: CompanionCharacterConfig;
@@ -59,6 +71,7 @@ export const ScrapbookEnding: React.FC<ScrapbookEndingProps> = ({
   stamps,
   history,
   unlockedCodexIds,
+  profile,
   onRewindToAct,
   closingReflection,
   character,
@@ -71,6 +84,7 @@ export const ScrapbookEnding: React.FC<ScrapbookEndingProps> = ({
 }) => {
   const [flippedMap, setFlippedMap] = useState<Record<number, boolean>>({});
   const [echoUnfolded, setEchoUnfolded] = useState(false);
+  const [codexOpen, setCodexOpen] = useState(false);
   const [spectrumOpen, setSpectrumOpen] = useState(false);
 
   // Mentor Q&A inside collapsible drawer
@@ -163,19 +177,41 @@ export const ScrapbookEnding: React.FC<ScrapbookEndingProps> = ({
           >
             “{userOpeningLine}”
           </h1>
-          <div style={{ fontSize: 13, color: "#6D5E50" }}>
-            点击任意一张手账拍立得翻到背面，看看在真实世界里走过这一步的知乎答主是谁。
+          <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap", fontSize: 12.5, color: "#6D5E50" }}>
+            {profile && (
+              <span
+                data-testid="ending-archetype-pill"
+                style={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: 5,
+                  padding: "2px 10px",
+                  borderRadius: 999,
+                  background: "#FDF5E4",
+                  border: "1px solid #DFC58E",
+                  color: "#7C4D0E",
+                  fontFamily: "var(--font-serif)",
+                  fontWeight: 700,
+                }}
+              >
+                <IconCompass size={12} />
+                <span>本局决策人格：{profile.archetype.name}</span>
+              </span>
+            )}
+            <span>点击下方拍立得翻背，看真实走过这一步的知乎答主原话</span>
           </div>
         </div>
 
-        <div style={{ display: "flex", gap: 10, flexWrap: "wrap", alignItems: "center" }}>
+        <div style={{ display: "flex", gap: 9, flexWrap: "wrap", alignItems: "center" }}>
           <button
             type="button"
-            onClick={onRestart}
-            className="ghost-pill-btn"
-            data-testid="restart-book-btn"
+            onClick={onOpenVideoStudio}
+            className="amber-cta-btn"
+            data-testid="open-video-studio-btn"
+            style={{ display: "inline-flex", alignItems: "center", gap: 6 }}
           >
-            ↺ 翻开新的一册
+            <IconFilm size={14} />
+            <span>放映 16 秒配乐短片</span>
           </button>
 
           {onOpenParallelChat && (
@@ -189,9 +225,13 @@ export const ScrapbookEnding: React.FC<ScrapbookEndingProps> = ({
                 background: "#EEF4F8",
                 color: "#2C485E",
                 fontWeight: 700,
+                display: "inline-flex",
+                alignItems: "center",
+                gap: 6,
               }}
             >
-              💬 连线 3 年后平行宇宙的自己
+              <IconSliceKind kind="chat" size={13} />
+              <span>连线 3 年后平行自己</span>
             </button>
           )}
 
@@ -206,30 +246,25 @@ export const ScrapbookEnding: React.FC<ScrapbookEndingProps> = ({
                 background: "#FDF5E4",
                 color: "#7C4D0E",
                 fontWeight: 700,
+                display: "inline-flex",
+                alignItems: "center",
+                gap: 6,
               }}
             >
-              🖼️ 导出 9:16 电影级人格海报
-            </button>
-          )}
-
-          {onOpenLedger && (
-            <button
-              type="button"
-              onClick={onOpenLedger}
-              className="ghost-pill-btn"
-              data-testid="ending-ledger-btn"
-            >
-              📚 知乎真实人生账本馆
+              <IconDownload size={13} />
+              <span>保存 9:16 海报</span>
             </button>
           )}
 
           <button
             type="button"
-            onClick={onOpenVideoStudio}
-            className="amber-cta-btn"
-            data-testid="open-video-studio-btn"
+            onClick={onRestart}
+            className="ghost-pill-btn"
+            data-testid="restart-book-btn"
+            style={{ display: "inline-flex", alignItems: "center", gap: 5 }}
           >
-            ▶ 放映我的 16 秒配乐平行短片
+            <IconRewind size={13} />
+            <span>新开一册</span>
           </button>
         </div>
       </div>
@@ -266,7 +301,7 @@ export const ScrapbookEnding: React.FC<ScrapbookEndingProps> = ({
               color: "#3B3128",
             }}
           >
-            🌓 双世界 · 五年后同日对照海报
+            双世界 · 五年后同日对照海报
           </span>
           <span style={{ fontSize: 12, color: "#6D5E50" }}>
             点击下方「时光树回溯」任意年份，即可穿越改拉向另一边
@@ -302,9 +337,13 @@ export const ScrapbookEnding: React.FC<ScrapbookEndingProps> = ({
                   fontWeight: 700,
                   color: "#2C485E",
                   fontFamily: "var(--font-serif)",
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: 5,
                 }}
               >
-                🌧️ 留守世界 · 第 5 年清晨
+                <IconRain size={13} color="#4B6E87" />
+                <span>留守世界 · 第 5 年清晨</span>
               </span>
               <span
                 style={{
@@ -316,7 +355,7 @@ export const ScrapbookEnding: React.FC<ScrapbookEndingProps> = ({
                   color: !livedGoMore ? "#FFFDF8" : "#48687D",
                 }}
               >
-                {!livedGoMore ? "★ 你亲历的主线" : "🌫️ 未选的平行线"}
+                {!livedGoMore ? "你亲历的主线" : "未选的平行线"}
               </span>
             </div>
 
@@ -362,9 +401,13 @@ export const ScrapbookEnding: React.FC<ScrapbookEndingProps> = ({
                   fontWeight: 700,
                   color: "#8A5612",
                   fontFamily: "var(--font-serif)",
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: 5,
                 }}
               >
-                🍂 出发世界 · 第 5 年清晨
+                <IconLeaf size={13} color="#B8791E" />
+                <span>出发世界 · 第 5 年清晨</span>
               </span>
               <span
                 style={{
@@ -376,7 +419,7 @@ export const ScrapbookEnding: React.FC<ScrapbookEndingProps> = ({
                   color: livedGoMore ? "#FFFDF8" : "#8A5612",
                 }}
               >
-                {livedGoMore ? "★ 你亲历的主线" : "🌫️ 未选的平行线"}
+                {livedGoMore ? "你亲历的主线" : "未选的平行线"}
               </span>
             </div>
 
@@ -416,7 +459,7 @@ export const ScrapbookEnding: React.FC<ScrapbookEndingProps> = ({
           background: "rgba(255, 253, 248, 0.94)",
           border: "1px solid var(--paper-border)",
           borderRadius: "18px 20px 18px 19px",
-          padding: "16px 20px",
+          padding: codexOpen ? "15px 20px" : "11px 18px",
         }}
       >
         <div
@@ -424,7 +467,7 @@ export const ScrapbookEnding: React.FC<ScrapbookEndingProps> = ({
             display: "flex",
             justifyContent: "space-between",
             alignItems: "center",
-            marginBottom: 12,
+            marginBottom: codexOpen ? 12 : 0,
             flexWrap: "wrap",
             gap: 8,
           }}
@@ -433,84 +476,101 @@ export const ScrapbookEnding: React.FC<ScrapbookEndingProps> = ({
             style={{
               fontFamily: "var(--font-serif)",
               fontWeight: 700,
-              fontSize: 15.5,
+              fontSize: 14.5,
               color: "#3B3128",
+              display: "inline-flex",
+              alignItems: "center",
+              gap: 6,
             }}
           >
-            📜 平行人生 · 六结局图鉴（已解锁 {unlockedCodexIds.length} / 6）
+            <IconArchive size={14} color="#8B5710" />
+            <span>本议题多结局图鉴（已点亮 {unlockedCodexIds.length} / 6）</span>
           </span>
-          <span style={{ fontSize: 12, color: "#8E7E6E" }}>
-            点上方年份节点「如果当初改拉另一边」，无需重头开始即可收集新结局
-          </span>
+          <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+            <span style={{ fontSize: 12, color: "#8E7E6E" }}>
+              点上方年份节点即可回溯改选
+            </span>
+            <button
+              type="button"
+              onClick={() => setCodexOpen((v) => !v)}
+              className="ghost-pill-btn"
+              style={{ padding: "3px 11px", fontSize: 12 }}
+            >
+              {codexOpen ? "收起 ▴" : "查看全部 ▾"}
+            </button>
+          </div>
         </div>
 
-        <div
-          style={{
-            display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(170px, 1fr))",
-            gap: 10,
-          }}
-        >
-          {SIX_CODEX_ENDINGS.map((item) => {
-            const isUnlocked = unlockedCodexIds.includes(item.codexId);
-            return (
-              <div
-                key={item.codexId}
-                data-testid={`codex-slot-${item.codexId}`}
-                style={{
-                  padding: "10px 12px",
-                  borderRadius: 12,
-                  border: isUnlocked ? "1.5px solid #D9A441" : "1px dashed #D8CCB8",
-                  background: isUnlocked ? "#FDF7EA" : "rgba(245, 239, 226, 0.45)",
-                  opacity: isUnlocked ? 1 : 0.72,
-                  display: "flex",
-                  flexDirection: "column",
-                  gap: 4,
-                }}
-              >
+        {codexOpen && (
+          <div
+            className="ink-bloom-enter"
+            style={{
+              display: "grid",
+              gridTemplateColumns: "repeat(auto-fit, minmax(170px, 1fr))",
+              gap: 10,
+            }}
+          >
+            {SIX_CODEX_ENDINGS.map((item) => {
+              const isUnlocked = unlockedCodexIds.includes(item.codexId);
+              return (
                 <div
+                  key={item.codexId}
+                  data-testid={`codex-slot-${item.codexId}`}
                   style={{
+                    padding: "10px 12px",
+                    borderRadius: 12,
+                    border: isUnlocked ? "1.5px solid #D9A441" : "1px dashed #D8CCB8",
+                    background: isUnlocked ? "#FDF7EA" : "rgba(245, 239, 226, 0.45)",
+                    opacity: isUnlocked ? 1 : 0.72,
                     display: "flex",
-                    justifyContent: "space-between",
-                    alignItems: "center",
-                    fontSize: 11,
+                    flexDirection: "column",
+                    gap: 4,
                   }}
                 >
-                  <span style={{ fontWeight: 700, color: isUnlocked ? "#9C6514" : "#8E7E6E" }}>
-                    {item.badge}
-                  </span>
-                  {isUnlocked && (
-                    <span
-                      style={{
-                        fontSize: 10,
-                        fontWeight: 800,
-                        color: "#B8472E",
-                        border: "1px solid #B8472E",
-                        padding: "0 5px",
-                        borderRadius: 4,
-                      }}
-                    >
-                      已点亮
+                  <div
+                    style={{
+                      display: "flex",
+                      justifyContent: "space-between",
+                      alignItems: "center",
+                      fontSize: 11,
+                    }}
+                  >
+                    <span style={{ fontWeight: 700, color: isUnlocked ? "#9C6514" : "#8E7E6E" }}>
+                      {item.badge}
                     </span>
-                  )}
+                    {isUnlocked && (
+                      <span
+                        style={{
+                          fontSize: 10,
+                          fontWeight: 800,
+                          color: "#B8472E",
+                          border: "1px solid #B8472E",
+                          padding: "0 5px",
+                          borderRadius: 4,
+                        }}
+                      >
+                        已点亮
+                      </span>
+                    )}
+                  </div>
+                  <div
+                    style={{
+                      fontFamily: "var(--font-serif)",
+                      fontWeight: 700,
+                      fontSize: 13.5,
+                      color: "#3B3128",
+                    }}
+                  >
+                    {isUnlocked ? item.title : "？？？ · 待解锁"}
+                  </div>
+                  <div style={{ fontSize: 11, color: "#7B6B5B", lineHeight: 1.4 }}>
+                    {item.unlockHint}
+                  </div>
                 </div>
-                <div
-                  style={{
-                    fontFamily: "var(--font-serif)",
-                    fontWeight: 700,
-                    fontSize: 13.5,
-                    color: "#3B3128",
-                  }}
-                >
-                  {isUnlocked ? item.title : "？？？ · 待解锁"}
-                </div>
-                <div style={{ fontSize: 11, color: "#7B6B5B", lineHeight: 1.4 }}>
-                  {item.unlockHint}
-                </div>
-              </div>
-            );
-          })}
-        </div>
+              );
+            })}
+          </div>
+        )}
       </div>
 
       {/* Double-Page Open Journal (`人生手账`) */}
@@ -845,7 +905,7 @@ export const ScrapbookEnding: React.FC<ScrapbookEndingProps> = ({
                     <div
                       style={{
                         display: "grid",
-                        gridTemplateColumns: "1fr 1fr",
+                        gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))",
                         gap: 10,
                       }}
                     >
@@ -973,22 +1033,38 @@ export const ScrapbookEnding: React.FC<ScrapbookEndingProps> = ({
               type="button"
               onClick={onOpenVideoStudio}
               className="primary-cta-btn"
-              style={{ width: "100%" }}
+              style={{ width: "100%", display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 7 }}
             >
-              ▶ 放映我的 16 秒配乐平行短片（支持导出 MP4 & 分享链接）
+              <IconFilm size={15} />
+              <span>放映我的 16 秒配乐平行短片（导出 MP4 & 分享链接）</span>
             </button>
 
-            <button
-              type="button"
-              data-testid="spectrum-drawer-toggle"
-              onClick={() => setSpectrumOpen((v) => !v)}
-              className="ghost-pill-btn"
-              style={{ width: "100%", textAlign: "center" }}
-            >
-              {spectrumOpen
-                ? "▴ 收起「声音光谱 & 向真实语料追问」"
-                : `▾ 展开「声音光谱（${pack.spectrum.totalEvents}条样本分布）& 追问看山」`}
-            </button>
+            <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+              <button
+                type="button"
+                data-testid="spectrum-drawer-toggle"
+                onClick={() => setSpectrumOpen((v) => !v)}
+                className="ghost-pill-btn"
+                style={{ flex: 1, minWidth: 220, textAlign: "center" }}
+              >
+                {spectrumOpen
+                  ? "收起「声音光谱 & 向真实语料追问」 ▴"
+                  : `展开「声音光谱（${pack.spectrum.totalEvents}条样本）& 追问看山」 ▾`}
+              </button>
+
+              {onOpenLedger && (
+                <button
+                  type="button"
+                  onClick={onOpenLedger}
+                  className="ghost-pill-btn"
+                  data-testid="ending-ledger-btn"
+                  style={{ display: "inline-flex", alignItems: "center", gap: 5 }}
+                >
+                  <IconArchive size={13} />
+                  <span>逛真实账本馆</span>
+                </button>
+              )}
+            </div>
           </div>
         </div>
       </div>

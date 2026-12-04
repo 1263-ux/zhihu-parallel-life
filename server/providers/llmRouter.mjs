@@ -234,7 +234,19 @@ export class LlmRouter {
     if (cfg.primary.configured) {
       candidates.push({ kind: "primary", cfg: cfg.primary, guard: this.primaryGuard });
     }
-    if (allowZhida && cfg.zhida.configured) {
+    // Conserve daily 100-call Zhida quota: when only Zhida is active and remaining quota
+    // falls below reserve threshold, prioritize high-value companion tasks (parallel-self chat, closing, mentor).
+    const reserveThreshold = Math.max(0, Number(this.env.ZHIHU_ZHIDA_RESERVE_FOR_CHAT ?? 35));
+    const isPriorityCompanionTask =
+      task === "parallel-self-chat" || task === "closing-reflection" || task === "mentor-qa";
+    const zhidaSnap = this.zhidaGuard.snapshot();
+    const zhidaDailyRemaining = Math.max(0, this.zhidaGuard.dailySoftCap - zhidaSnap.usedToday);
+    const allowZhidaNow =
+      allowZhida &&
+      cfg.zhida.configured &&
+      (cfg.primary.configured || isPriorityCompanionTask || zhidaDailyRemaining > reserveThreshold);
+
+    if (allowZhidaNow) {
       candidates.push({ kind: "zhida", cfg: cfg.zhida, guard: this.zhidaGuard });
     }
 

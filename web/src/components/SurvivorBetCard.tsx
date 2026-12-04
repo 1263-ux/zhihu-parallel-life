@@ -127,6 +127,9 @@ export const SurvivorBetCard: React.FC<SurvivorBetCardProps> = ({
               </div>
             ))}
           </div>
+          <div style={{ marginTop: 10, fontSize: 11, color: "rgba(214, 202, 184, 0.72)", lineHeight: 1.5 }}>
+            注：以上双轨曲线基于你的决策基因与当前知乎样本的阶段压力特征推演，并非全网概率预测——只照亮代价，不替你下结论。
+          </div>
         </div>
 
         {/* Right: Real Zhihu High-Vote vs Silent-Majority Clash + Entry CTA */}

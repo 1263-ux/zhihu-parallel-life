@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-04T06:34:54.862Z",
+  "syncedAt": "2026-12-04T08:47:29.383Z",
   "artFiles": [
     "bgm-warm-sketchbook.wav",
     "companion-fox-generic.svg",
@@ -38,9 +38,7 @@
     "tarot-crisis.v6.jpg",
     "tarot-echo.v6.jpg",
     "tarot-windfall.v6.jpg",
-    "train-sunset.v6.jpg",
-    "v6",
-    "v7"
+    "train-sunset.v6.jpg"
   ],
   "flowFiles": [
     "cover-ginkgo.mp4",
