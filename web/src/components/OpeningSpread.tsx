@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import type { CompanionCharacterConfig } from "../config/character";
-import type { ProtagonistGender } from "../lib/artRegistry";
+import { resolveHeroSplitImage, type ProtagonistGender } from "../lib/artRegistry";
 import type { AuthMeResponse, TopicSummary } from "../types/domain";
 import { AliveSketchScene } from "./AliveSketchScene";
 import { IconArchive, IconCompass, IconQuoteSilent } from "./v7/LineIcons";
@@ -69,6 +69,7 @@ interface OpeningSpreadProps {
   auth: AuthMeResponse;
   gender?: ProtagonistGender;
   onToggleGender?: () => void;
+  onSelectGender?: (next: ProtagonistGender) => void;
   onOpenQuiz?: () => void;
   onOpenLedger?: () => void;
   onOpenCodexDrawer?: () => void;
@@ -87,6 +88,7 @@ export const OpeningSpread: React.FC<OpeningSpreadProps> = ({
   auth,
   gender = "she",
   onToggleGender,
+  onSelectGender,
   onOpenQuiz,
   onOpenLedger,
   onOpenCodexDrawer,
@@ -94,6 +96,14 @@ export const OpeningSpread: React.FC<OpeningSpreadProps> = ({
   const [lineInput, setLineInput] = useState("");
   const [colophonOpen, setColophonOpen] = useState(false);
   const [coverSceneTag, setCoverSceneTag] = useState<string>("cover-ginkgo");
+
+  const heroPortraitSrc = `./${resolveHeroSplitImage(gender)}`;
+  const isHoverPreview = coverSceneTag !== "cover-ginkgo";
+  const selectGender = (next: ProtagonistGender) => {
+    setCoverSceneTag("cover-ginkgo");
+    if (onSelectGender) onSelectGender(next);
+    else if (onToggleGender && next !== gender) onToggleGender();
+  };
 
   const playableTopics = topics.filter((t) => t.playable !== false && t.tier !== "showcase");
   const activeTopic =
@@ -146,9 +156,93 @@ export const OpeningSpread: React.FC<OpeningSpreadProps> = ({
           如果当初 · 知乎平行人生
         </div>
 
-        {/* Borderless Hand-Painted Watercolor Vignette (dissolves on prompt hover) */}
-        <div style={{ width: "100%", maxWidth: 535, margin: "2px auto 12px" }}>
-          <AliveSketchScene sceneTag={coverSceneTag} borderless height={295} />
+        {/* Protagonist Split-Screen Hero Art (switches live between Female / Male protagonist) */}
+        <div
+          style={{
+            position: "relative",
+            width: "100%",
+            maxWidth: 560,
+            height: 295,
+            margin: "2px auto 12px",
+            borderRadius: 20,
+            overflow: "hidden",
+            border: "1px solid rgba(214, 198, 174, 0.85)",
+            boxShadow: "0 16px 38px rgba(59, 49, 40, 0.13)",
+            background: "#F5EEE0",
+          }}
+        >
+          {isHoverPreview ? (
+            <AliveSketchScene sceneTag={coverSceneTag} borderless height={295} />
+          ) : (
+            <img
+              key={heroPortraitSrc}
+              src={heroPortraitSrc}
+              alt={gender === "he" ? "男主角平行双屏画卷" : "女主角平行双屏画卷"}
+              className="flow-media-kenburns ink-bloom-enter"
+              style={{
+                width: "100%",
+                height: "100%",
+                objectFit: "cover",
+                display: "block",
+              }}
+            />
+          )}
+
+          <div
+            style={{
+              position: "absolute",
+              inset: "auto 0 0 0",
+              padding: "26px 12px 10px",
+              background: "linear-gradient(180deg, rgba(16,18,24,0) 0%, rgba(16,18,24,0.62) 100%)",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "space-between",
+              gap: 8,
+            }}
+          >
+            <span
+              style={{
+                fontSize: 11.5,
+                color: "rgba(255, 250, 240, 0.92)",
+                fontFamily: "var(--font-serif)",
+                letterSpacing: 0.4,
+              }}
+            >
+              {isHoverPreview
+                ? "悬停预览议题实景"
+                : gender === "he"
+                  ? "男主视角 · 冷雨留守 ⇄ 暮色出发"
+                  : "女主视角 · 冷雨留守 ⇄ 暮色出发"}
+            </span>
+
+            <div
+              className="v6-gender-pill"
+              data-testid="gender-toggle-btn"
+              role="group"
+              aria-label="选择男女主角视角"
+              style={{
+                background: "rgba(255, 253, 248, 0.92)",
+                padding: 2,
+              }}
+            >
+              <button
+                type="button"
+                className={`v6-gender-btn ${gender === "she" ? "is-active" : ""}`}
+                onClick={() => selectGender("she")}
+                style={{ padding: "3px 10px", fontSize: 11.5 }}
+              >
+                女主 · 她
+              </button>
+              <button
+                type="button"
+                className={`v6-gender-btn ${gender === "he" ? "is-active" : ""}`}
+                onClick={() => selectGender("he")}
+                style={{ padding: "3px 10px", fontSize: 11.5 }}
+              >
+                男主 · 他
+              </button>
+            </div>
+          </div>
         </div>
 
         {/* Single Ruled Pencil-Baseline Prompt */}

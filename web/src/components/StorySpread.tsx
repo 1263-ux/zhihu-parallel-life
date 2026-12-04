@@ -1,6 +1,14 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { CompanionCharacterConfig } from "../config/character";
-import { resolveKanshanMoodSticker } from "../lib/artRegistry";
+import {
+  type PeerTelemetryPageStat,
+  recordChoiceTelemetryApi,
+} from "../lib/api";
+import {
+  type ProtagonistGender,
+  resolveKanshanMoodSticker,
+  resolveV6SceneImage,
+} from "../lib/artRegistry";
 import {
   type ParallelActBundle,
   getParallelActBundle,
@@ -38,6 +46,7 @@ interface StorySpreadProps {
   topicTitle: string;
   userOpeningLine: string;
   sourceNotice?: string;
+  gender?: ProtagonistGender;
   page: StoryPage;
   activeSceneTag: string;
   totalPages: number;
@@ -63,6 +72,7 @@ export const StorySpread: React.FC<StorySpreadProps> = ({
   storyGraph,
   topicTitle,
   sourceNotice,
+  gender = "she",
   page,
   totalPages,
   stamps,
@@ -87,6 +97,12 @@ export const StorySpread: React.FC<StorySpreadProps> = ({
   const [splitPct, setSplitPct] = useState<number>(50);
   const [isDragging, setIsDragging] = useState<boolean>(false);
   const [lockedSide, setLockedSide] = useState<"stay" | "go" | null>(null);
+  const [peerStat, setPeerStat] = useState<PeerTelemetryPageStat | null>(null);
+
+  const pronoun = gender === "he" ? "他" : "她";
+  const useGenderHeroScenes = page.pageIndex === 0;
+  const stayGenderArt = `./${resolveV6SceneImage("night-desk", gender)}`;
+  const goGenderArt = `./${resolveV6SceneImage("lab-lamp", gender)}`;
 
   const stageRef = useRef<HTMLDivElement | null>(null);
   const splitPctRef = useRef<number>(50);
@@ -103,6 +119,7 @@ export const StorySpread: React.FC<StorySpreadProps> = ({
     splitPctRef.current = 50;
     setIsDragging(false);
     setLockedSide(null);
+    setPeerStat(null);
     stopSplitSoundscape();
     onRecordFlip([bundle.staySide.quote.eventId, bundle.goSide.quote.eventId]);
   }, [page.pageIndex, page.id, bundle.staySide.quote.eventId, bundle.goSide.quote.eventId, onRecordFlip]);
@@ -132,15 +149,28 @@ export const StorySpread: React.FC<StorySpreadProps> = ({
     };
   }, []);
 
-  const lockToSide = useCallback((side: "stay" | "go") => {
-    userInteractedRef.current = true;
-    stopSplitSoundscape();
-    playKanshanPopSound();
-    setLockedSide(side);
-    const targetPct = side === "stay" ? 76 : 24;
-    setSplitPct(targetPct);
-    splitPctRef.current = targetPct;
-  }, []);
+  const lockToSide = useCallback(
+    (side: "stay" | "go") => {
+      userInteractedRef.current = true;
+      stopSplitSoundscape();
+      playKanshanPopSound();
+      setLockedSide(side);
+      const targetPct = side === "stay" ? 76 : 24;
+      setSplitPct(targetPct);
+      splitPctRef.current = targetPct;
+
+      void recordChoiceTelemetryApi({
+        topicId: pack.topic.id,
+        pageIndex: page.pageIndex,
+        stance: side,
+      }).then((snap) => {
+        if (snap?.currentPage) {
+          setPeerStat(snap.currentPage);
+        }
+      });
+    },
+    [pack.topic.id, page.pageIndex],
+  );
 
   const handleResetSplit = useCallback(() => {
     stopSplitSoundscape();
@@ -495,13 +525,23 @@ export const StorySpread: React.FC<StorySpreadProps> = ({
             filter: stayMisted ? "saturate(0.68) contrast(0.94)" : "none",
           }}
         >
-          {/* Animated Scene / Video */}
+          {/* Animated Scene / Gender-Aware Hero Art */}
           <div style={{ position: "absolute", inset: 0 }}>
-            <AliveSketchScene
-              sceneTag={bundle.staySide.sceneTag}
-              borderless
-              height="100%"
-            />
+            {useGenderHeroScenes ? (
+              <img
+                key={stayGenderArt}
+                src={stayGenderArt}
+                alt={`留守的${pronoun}`}
+                className="flow-media-kenburns"
+                style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
+              />
+            ) : (
+              <AliveSketchScene
+                sceneTag={bundle.staySide.sceneTag}
+                borderless
+                height="100%"
+              />
+            )}
           </div>
 
           {/* Cold-Blue Watercolor Mood Wash */}
@@ -544,7 +584,7 @@ export const StorySpread: React.FC<StorySpreadProps> = ({
                 whiteSpace: "nowrap",
               }}
             >
-              {stayMisted ? "平行留守线 · 同步存活" : bundle.staySide.badge}
+              {stayMisted ? `平行留守线 · 另一个${pronoun}` : `${bundle.staySide.badge} · ${pronoun}`}
             </span>
 
             {!stayMisted && splitPct >= 38 && (
@@ -594,7 +634,7 @@ export const StorySpread: React.FC<StorySpreadProps> = ({
               }}
             >
               <div style={{ fontWeight: 700, marginBottom: 3 }}>
-                未选的另一个你（留守）：
+                未选的另一个{pronoun}（留守）：
               </div>
               <div>{bundle.parallelTicker.stayBeat}</div>
             </div>
@@ -694,13 +734,23 @@ export const StorySpread: React.FC<StorySpreadProps> = ({
             filter: goMisted ? "saturate(0.68) contrast(0.94)" : "none",
           }}
         >
-          {/* Animated Scene / Video */}
+          {/* Animated Scene / Gender-Aware Hero Art */}
           <div style={{ position: "absolute", inset: 0 }}>
-            <AliveSketchScene
-              sceneTag={bundle.goSide.sceneTag}
-              borderless
-              height="100%"
-            />
+            {useGenderHeroScenes ? (
+              <img
+                key={goGenderArt}
+                src={goGenderArt}
+                alt={`出发的${pronoun}`}
+                className="flow-media-kenburns"
+                style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
+              />
+            ) : (
+              <AliveSketchScene
+                sceneTag={bundle.goSide.sceneTag}
+                borderless
+                height="100%"
+              />
+            )}
           </div>
 
           {/* Warm-Gold Watercolor Mood Wash */}
@@ -771,7 +821,7 @@ export const StorySpread: React.FC<StorySpreadProps> = ({
                 whiteSpace: "nowrap",
               }}
             >
-              {goMisted ? "平行出发线 · 同步存活" : bundle.goSide.badge}
+              {goMisted ? `平行出发线 · 另一个${pronoun}` : `${bundle.goSide.badge} · ${pronoun}`}
             </span>
           </div>
 
@@ -795,7 +845,7 @@ export const StorySpread: React.FC<StorySpreadProps> = ({
               }}
             >
               <div style={{ fontWeight: 700, marginBottom: 3 }}>
-                未选的另一个你（出发）：
+                未选的另一个{pronoun}（出发）：
               </div>
               <div>{bundle.parallelTicker.goBeat}</div>
             </div>
@@ -1069,6 +1119,71 @@ export const StorySpread: React.FC<StorySpreadProps> = ({
               {isLastPage ? "生成双世界结局海报 →" : "推进下一年 →"}
             </button>
           </div>
+
+          {peerStat && (
+            <div
+              data-testid="peer-choice-telemetry"
+              style={{
+                flexBasis: "100%",
+                paddingTop: 8,
+                marginTop: 2,
+                borderTop: "1px dashed rgba(188, 166, 134, 0.45)",
+                display: "flex",
+                flexDirection: "column",
+                gap: 5,
+              }}
+            >
+              <div
+                style={{
+                  display: "flex",
+                  justifyContent: "space-between",
+                  alignItems: "center",
+                  flexWrap: "wrap",
+                  gap: 6,
+                  fontSize: 11.5,
+                  color: "#5C4D3E",
+                  fontFamily: "var(--font-serif)",
+                }}
+              >
+                <span>
+                  这一幕的同路人选择：
+                  <strong style={{ color: "#2E4C63", marginLeft: 4 }}>
+                    留守 {peerStat.stayPct}%
+                  </strong>
+                  <span style={{ margin: "0 5px", color: "#B5A592" }}>·</span>
+                  <strong style={{ color: "#9C6514" }}>出发 {peerStat.goPct}%</strong>
+                </span>
+                <span style={{ fontSize: 11, color: "#8E7E6E" }}>
+                  匿名实时累计（共 {peerStat.totalPeers} 人次 · 仅映照同行者去向，不代表对错）
+                </span>
+              </div>
+              <div
+                style={{
+                  width: "100%",
+                  height: 5,
+                  borderRadius: 999,
+                  overflow: "hidden",
+                  display: "flex",
+                  background: "rgba(216, 204, 184, 0.4)",
+                }}
+              >
+                <div
+                  style={{
+                    width: `${peerStat.stayPct}%`,
+                    background: "#6E8CA0",
+                    transition: "width 0.35s ease",
+                  }}
+                />
+                <div
+                  style={{
+                    width: `${peerStat.goPct}%`,
+                    background: "#D9A441",
+                    transition: "width 0.35s ease",
+                  }}
+                />
+              </div>
+            </div>
+          )}
         </div>
       )}
 

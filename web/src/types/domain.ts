@@ -46,6 +46,8 @@ export interface SceneStrokePack {
 
 export interface VerifiedEvent {
   eventId: string;
+  topicId?: string;
+  topicTitle?: string;
   contentId: string;
   sourceUrl: string;
   authorName: string;

@@ -1,9 +1,13 @@
 import React, { useEffect, useMemo, useState } from "react";
-import { fetchTopicPack } from "../../lib/api";
+import {
+  fetchTopicPack,
+  type LiveSearchResponse,
+  searchLiveAcrossPacksApi,
+} from "../../lib/api";
 import { resolveDeskTheaterImage } from "../../lib/artRegistry";
 import { ensureEventAuthorDisplay } from "../../lib/v5Enricher";
 import type { Stance, TopicPack, TopicSummary } from "../../types/domain";
-import { IconQuoteHigh, IconQuoteSilent } from "./LineIcons";
+import { IconCompass, IconQuoteHigh, IconQuoteSilent } from "./LineIcons";
 
 interface LedgerHallViewProps {
   topics: TopicSummary[];
@@ -28,6 +32,8 @@ export const LedgerHallView: React.FC<LedgerHallViewProps> = ({
     [topics],
   );
   const [activeTopicId, setActiveTopicId] = useState(initialPack.topic.id);
+  const [globalMode, setGlobalMode] = useState(false);
+  const [globalRes, setGlobalRes] = useState<LiveSearchResponse | null>(null);
   const [pack, setPack] = useState<TopicPack>(initialPack);
   const [loading, setLoading] = useState(false);
   const [voteFilter, setVoteFilter] = useState<"all" | "survivor" | "whisper">("all");
@@ -35,6 +41,7 @@ export const LedgerHallView: React.FC<LedgerHallViewProps> = ({
   const [searchQuery, setSearchQuery] = useState("");
 
   useEffect(() => {
+    if (globalMode) return;
     if (activeTopicId === pack.topic.id) return;
     let alive = true;
     setLoading(true);
@@ -48,15 +55,49 @@ export const LedgerHallView: React.FC<LedgerHallViewProps> = ({
     return () => {
       alive = false;
     };
-  }, [activeTopicId, pack.topic.id]);
+  }, [activeTopicId, pack.topic.id, globalMode]);
+
+  // Cross-8-topic live evidence search when globalMode is active
+  useEffect(() => {
+    if (!globalMode) return;
+    let alive = true;
+    const q = searchQuery.trim() || "后悔 收入 压力 值得";
+    const timer = window.setTimeout(() => {
+      setLoading(true);
+      void searchLiveAcrossPacksApi(q, 36)
+        .then((res) => {
+          if (alive) setGlobalRes(res);
+        })
+        .finally(() => {
+          if (alive) setLoading(false);
+        });
+    }, 220);
+    return () => {
+      alive = false;
+      window.clearTimeout(timer);
+    };
+  }, [globalMode, searchQuery]);
+
+  const topicTitleMap = useMemo(() => {
+    const map = new Map<string, string>();
+    for (const t of playableTopics) map.set(t.id, t.title);
+    map.set(pack.topic.id, pack.topic.title);
+    return map;
+  }, [playableTopics, pack.topic.id, pack.topic.title]);
+
+  const activeEventsPool = useMemo(
+    () => (globalMode && globalRes ? globalRes.results : pack.events),
+    [globalMode, globalRes, pack.events],
+  );
 
   const filteredEvents = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
-    return pack.events.filter((ev) => {
+    return activeEventsPool.filter((ev) => {
       if (voteFilter === "survivor" && ev.votes < 50) return false;
       if (voteFilter === "whisper" && ev.votes > 20) return false;
       if (stanceFilter !== "all" && ev.stance !== stanceFilter) return false;
       if (
+        !globalMode &&
         q &&
         !`${ev.quote} ${ev.title} ${ev.authorName} ${ev.stage}`.toLowerCase().includes(q)
       ) {
@@ -64,23 +105,25 @@ export const LedgerHallView: React.FC<LedgerHallViewProps> = ({
       }
       return true;
     });
-  }, [pack.events, voteFilter, stanceFilter, searchQuery]);
+  }, [activeEventsPool, voteFilter, stanceFilter, searchQuery, globalMode]);
 
   const stats = useMemo(() => {
-    const total = Math.max(1, pack.events.length);
-    const whisperCnt = pack.events.filter((e) => e.votes <= 20).length;
-    const survivorCnt = pack.events.filter((e) => e.votes >= 50).length;
-    const goCnt = pack.events.filter((e) => e.stance === "go").length;
-    const stayCnt = pack.events.filter((e) => e.stance === "stay").length;
+    const src = activeEventsPool;
+    const total = Math.max(1, src.length);
+    const whisperCnt = src.filter((e) => e.votes <= 20).length;
+    const survivorCnt = src.filter((e) => e.votes >= 50).length;
+    const goCnt = src.filter((e) => e.stance === "go").length;
+    const stayCnt = src.filter((e) => e.stance === "stay").length;
     return {
-      total,
+      total: globalMode && globalRes ? globalRes.totalIndexedEvents : src.length,
+      matched: src.length,
       whisperCnt,
       survivorCnt,
       whisperPct: Math.round((whisperCnt / total) * 100),
       goPct: Math.round((goCnt / total) * 100),
       stayPct: Math.round((stayCnt / total) * 100),
     };
-  }, [pack.events]);
+  }, [activeEventsPool, globalMode, globalRes]);
 
   return (
     <div className="cinema-stage-full ink-bloom-enter" data-testid="ledger-hall-view">
@@ -127,14 +170,34 @@ export const LedgerHallView: React.FC<LedgerHallViewProps> = ({
           gap: 18,
         }}
       >
-        {/* Topic Tabs */}
+        {/* Topic Tabs + Cross-8-Topic Global Search */}
         <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+          <button
+            type="button"
+            data-testid="ledger-global-search-tab"
+            onClick={() => setGlobalMode(true)}
+            className={`cinema-ghost-link ${globalMode ? "is-active" : ""}`}
+            style={{
+              display: "inline-flex",
+              alignItems: "center",
+              gap: 5,
+              borderColor: globalMode ? "#E8BE68" : "rgba(232,190,104,0.42)",
+              color: globalMode ? "#FAF5EC" : "#E8BE68",
+            }}
+          >
+            <IconCompass size={13} />
+            <span>全库检索（8 议题 560 条真迹）</span>
+          </button>
+
           {playableTopics.map((t) => (
             <button
               key={t.id}
               type="button"
-              onClick={() => setActiveTopicId(t.id)}
-              className={`cinema-ghost-link ${t.id === activeTopicId ? "is-active" : ""}`}
+              onClick={() => {
+                setGlobalMode(false);
+                setActiveTopicId(t.id);
+              }}
+              className={`cinema-ghost-link ${!globalMode && t.id === activeTopicId ? "is-active" : ""}`}
             >
               《{t.title}》
             </button>
@@ -255,6 +318,8 @@ export const LedgerHallView: React.FC<LedgerHallViewProps> = ({
           >
             {filteredEvents.slice(0, 36).map((ev) => {
               const isSurvivor = ev.votes >= 50;
+              const evTopicId = ev.topicId || pack.topic.id;
+              const evTopicTitle = topicTitleMap.get(evTopicId) || pack.topic.title;
               return (
                 <div
                   key={ev.eventId}
@@ -279,11 +344,25 @@ export const LedgerHallView: React.FC<LedgerHallViewProps> = ({
                         fontSize: 11.5,
                         color: isSurvivor ? "#E8BE68" : "#94B8D4",
                         marginBottom: 8,
+                        gap: 6,
                       }}
                     >
-                      <span style={{ display: "inline-flex", alignItems: "center", gap: 5 }}>
+                      <span style={{ display: "inline-flex", alignItems: "center", gap: 5, flexWrap: "wrap" }}>
                         {isSurvivor ? <IconQuoteHigh size={13} /> : <IconQuoteSilent size={13} />}
-                        {ensureEventAuthorDisplay(ev)} · {ev.stage}
+                        <span>{ensureEventAuthorDisplay(ev)} · {ev.stage}</span>
+                        {globalMode && (
+                          <span
+                            style={{
+                              fontSize: 10.5,
+                              padding: "1px 6px",
+                              borderRadius: 999,
+                              background: "rgba(255,248,232,0.09)",
+                              color: "#D8CEBE",
+                            }}
+                          >
+                            《{evTopicTitle}》
+                          </span>
+                        )}
                       </span>
                       <strong>{ev.votes} 赞</strong>
                     </div>
@@ -321,8 +400,8 @@ export const LedgerHallView: React.FC<LedgerHallViewProps> = ({
                       type="button"
                       onClick={() =>
                         onPlayFromStory(
-                          pack.topic.id,
-                          `看到知乎答主说“${ev.quote.slice(0, 26)}…”，站在《${pack.topic.title}》岔路口我该怎么选？`,
+                          evTopicId,
+                          `看到知乎答主说“${ev.quote.slice(0, 26)}…”，站在《${evTopicTitle}》岔路口我该怎么选？`,
                         )
                       }
                       className="cinema-ghost-link"

@@ -242,7 +242,14 @@ export const App: React.FC = () => {
   const [studioOpen, setStudioOpen] = useState(false);
 
   // v7 Expansion Modules State (Gender, Personality Quiz, 5-Year Forecast, Parallel-Self Chat, Ledger Hall, Archetype Codex)
-  const [gender, setGender] = useState<ProtagonistGender>("she");
+  const [gender, setGender] = useState<ProtagonistGender>(() => {
+    try {
+      const saved = window.localStorage.getItem("zhpl_gender");
+      return saved === "he" ? "he" : "she";
+    } catch {
+      return "she";
+    }
+  });
   const [profile, setProfile] = useState<PersonalityProfile>(DEFAULT_PROFILE);
   const [quizCompleted, setQuizCompleted] = useState(false);
   const [v7Codex, setV7Codex] = useState<ParallelCodexState>(() => loadCodex());
@@ -250,8 +257,25 @@ export const App: React.FC = () => {
   const [codexDrawerOpen, setCodexDrawerOpen] = useState(false);
   const [ledgerReturnAct, setLedgerReturnAct] = useState<ActPhase>("opening");
 
+  const handleSetGender = useCallback((next: ProtagonistGender) => {
+    setGender(next);
+    try {
+      window.localStorage.setItem("zhpl_gender", next);
+    } catch {
+      // ignore storage errors
+    }
+  }, []);
+
   const handleToggleGender = useCallback(() => {
-    setGender((prev) => (prev === "she" ? "he" : "she"));
+    setGender((prev) => {
+      const next = prev === "she" ? "he" : "she";
+      try {
+        window.localStorage.setItem("zhpl_gender", next);
+      } catch {
+        // ignore storage errors
+      }
+      return next;
+    });
   }, []);
 
   // Sync art/stroke inventory, topics list, and optional auth status on mount
@@ -718,6 +742,7 @@ export const App: React.FC = () => {
         <PersonalityQuizStage
           topics={topics}
           gender={gender}
+          onSelectGender={handleSetGender}
           isStarting={isStarting}
           onCompleteAndLaunch={handleQuizCompleteAndLaunch}
           onBackToPrologue={handleResetToCover}
@@ -729,6 +754,7 @@ export const App: React.FC = () => {
           pack={activePack}
           userOpeningLine={userOpeningLine || activePack.topic.subtitle}
           gender={gender}
+          onSelectGender={handleSetGender}
           profile={profile}
           onEnterStory={() => setAct("story")}
           onBack={() => setAct(history.length > 0 ? "story" : "opening")}
@@ -794,6 +820,31 @@ export const App: React.FC = () => {
                   <span>人格档案</span>
                 </button>
 
+                <div
+                  className="v6-gender-pill"
+                  data-testid="topbar-gender-toggle"
+                  role="group"
+                  aria-label="切换男女主角视角"
+                  style={{ padding: 2 }}
+                >
+                  <button
+                    type="button"
+                    className={`v6-gender-btn ${gender === "she" ? "is-active" : ""}`}
+                    onClick={() => handleSetGender("she")}
+                    style={{ padding: "3px 9px", fontSize: 11.5 }}
+                  >
+                    女主 · 她
+                  </button>
+                  <button
+                    type="button"
+                    className={`v6-gender-btn ${gender === "he" ? "is-active" : ""}`}
+                    onClick={() => handleSetGender("he")}
+                    style={{ padding: "3px 9px", fontSize: 11.5 }}
+                  >
+                    男主 · 他
+                  </button>
+                </div>
+
                 <button
                   type="button"
                   onClick={handleToggleSound}
@@ -842,6 +893,7 @@ export const App: React.FC = () => {
               auth={auth}
               gender={gender}
               onToggleGender={handleToggleGender}
+              onSelectGender={handleSetGender}
               onOpenQuiz={() => setAct("quiz")}
               onOpenLedger={() => handleOpenLedger("opening")}
               onOpenCodexDrawer={() => setCodexDrawerOpen(true)}
@@ -856,6 +908,7 @@ export const App: React.FC = () => {
               topicTitle={activePack.topic.title}
               userOpeningLine={userOpeningLine}
               sourceNotice={sourceNotice}
+              gender={gender}
               page={resolvedCurrentPage}
               activeSceneTag={activePageSceneTag}
               totalPages={storyGraph.pages.length}
@@ -897,6 +950,7 @@ export const App: React.FC = () => {
               stamps={stamps}
               history={history}
               unlockedCodexIds={unlockedCodexIds}
+              gender={gender}
               profile={profile}
               onRewindToAct={handleRewindToAct}
               closingReflection={closingReflection}

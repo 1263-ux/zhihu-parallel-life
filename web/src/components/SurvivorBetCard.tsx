@@ -14,6 +14,7 @@ interface SurvivorBetCardProps {
   pack: TopicPack;
   userOpeningLine: string;
   gender: ProtagonistGender;
+  onSelectGender?: (next: ProtagonistGender) => void;
   profile: PersonalityProfile;
   onEnterStory: () => void;
   onBack: () => void;
@@ -28,6 +29,7 @@ export const SurvivorBetCard: React.FC<SurvivorBetCardProps> = ({
   pack,
   userOpeningLine,
   gender,
+  onSelectGender,
   profile,
   onEnterStory,
   onBack,
@@ -79,9 +81,31 @@ export const SurvivorBetCard: React.FC<SurvivorBetCardProps> = ({
         <button type="button" onClick={onBack} className="cinema-ghost-link">
           ← 返回上一步
         </button>
-        <span className="cinema-kicker" style={{ color: "#E8BE68" }}>
-          SURVIVOR BIAS FORECAST · {profile.archetype.name} × 《{pack.topic.title}》
-        </span>
+        <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
+          {onSelectGender && (
+            <div style={{ display: "inline-flex", gap: 4 }}>
+              <button
+                type="button"
+                onClick={() => onSelectGender("she")}
+                className={`cinema-ghost-link ${gender === "she" ? "is-active" : ""}`}
+                style={{ padding: "3px 10px", fontSize: 11.5 }}
+              >
+                女主 · 她
+              </button>
+              <button
+                type="button"
+                onClick={() => onSelectGender("he")}
+                className={`cinema-ghost-link ${gender === "he" ? "is-active" : ""}`}
+                style={{ padding: "3px 10px", fontSize: 11.5 }}
+              >
+                男主 · 他
+              </button>
+            </div>
+          )}
+          <span className="cinema-kicker" style={{ color: "#E8BE68" }}>
+            SURVIVOR BIAS FORECAST · {profile.archetype.name} × 《{pack.topic.title}》
+          </span>
+        </div>
       </div>
 
       <div className="cinema-reveal-grid" style={{ maxWidth: 1180 }}>

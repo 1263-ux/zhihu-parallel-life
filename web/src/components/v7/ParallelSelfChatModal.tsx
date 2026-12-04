@@ -61,9 +61,10 @@ export const ParallelSelfChatModal: React.FC<ParallelSelfChatModalProps> = ({
   onClose,
 }) => {
   const oppositeStance: Stance = chosenStance === "stay" ? "go" : "stay";
+  const pronoun = gender === "he" ? "他" : "她";
   const oppositeLabel =
-    oppositeStance === "go" ? "当年转身出发的你" : "当年选择留守的你";
-  const selfPronoun = gender === "he" ? "我" : "我";
+    oppositeStance === "go" ? `当年转身出发的${pronoun}` : `当年选择留守的${pronoun}`;
+  const selfRoleTag = gender === "he" ? "男主平行线 · 另一个他" : "女主平行线 · 另一个她";
 
   const [turns, setTurns] = useState<ChatTurn[]>(() => {
     const openerEv =
@@ -75,7 +76,7 @@ export const ParallelSelfChatModal: React.FC<ParallelSelfChatModalProps> = ({
         id: "init-1",
         role: "parallel-self",
         timestamp: "3 年后 · 23:42",
-        text: `信号接通了。这里是 3 年后、在《${pack.topic.title}》岔路口选了另一边的「${selfPronoun}」。看你测出来的「${profile.archetype.name}」底色，真像当年的自己——关于“${userOpeningLine.slice(0, 26)}${userOpeningLine.length > 26 ? "…" : ""}”，你想先问哪一件实话？`,
+        text: `信号接通了。这里是 3 年后、在《${pack.topic.title}》岔路口选了另一边的「${selfRoleTag}」。看你带着「${profile.archetype.name}」的底色，真像当年的自己——关于“${userOpeningLine.slice(0, 26)}${userOpeningLine.length > 26 ? "…" : ""}”，你想先问哪一件实话？`,
         citedEvents: openerEv ? [openerEv] : [],
       },
     ];
@@ -249,7 +250,7 @@ export const ParallelSelfChatModal: React.FC<ParallelSelfChatModalProps> = ({
                 PARALLEL TRANSMISSION · 跨时空书桌连线中
               </div>
               <div style={{ fontFamily: "var(--font-serif)", fontSize: 17, fontWeight: 700, marginTop: 2 }}>
-                3 年后的另一个自己 · {oppositeLabel}
+                3 年后的另一个{pronoun} · {oppositeLabel}
               </div>
             </div>
           </div>

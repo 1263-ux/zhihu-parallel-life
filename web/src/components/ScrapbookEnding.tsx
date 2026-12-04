@@ -1,7 +1,11 @@
 import React, { useMemo, useState } from "react";
 import type { CompanionCharacterConfig } from "../config/character";
 import { askMentorVoices } from "../lib/api";
-import { resolveKanshanMoodSticker } from "../lib/artRegistry";
+import {
+  type ProtagonistGender,
+  resolveKanshanMoodSticker,
+  resolveV6SceneImage,
+} from "../lib/artRegistry";
 import { playPageFlipSound } from "../lib/soundEngine";
 import {
   SIX_CODEX_ENDINGS,
@@ -50,6 +54,7 @@ interface ScrapbookEndingProps {
   stamps: StampValues;
   history: ChoiceRecord[];
   unlockedCodexIds: string[];
+  gender?: ProtagonistGender;
   profile?: PersonalityProfile;
   onRewindToAct: (targetActIndex: number) => void;
   closingReflection: string;
@@ -71,6 +76,7 @@ export const ScrapbookEnding: React.FC<ScrapbookEndingProps> = ({
   stamps,
   history,
   unlockedCodexIds,
+  gender = "she",
   profile,
   onRewindToAct,
   closingReflection,
@@ -98,6 +104,9 @@ export const ScrapbookEnding: React.FC<ScrapbookEndingProps> = ({
     setFlippedMap((prev) => ({ ...prev, [idx]: !prev[idx] }));
   };
 
+  const pronoun = gender === "he" ? "他" : "她";
+  const stayEndingArt = `./${resolveV6SceneImage("night-desk", gender)}`;
+  const goEndingArt = `./${resolveV6SceneImage("lab-lamp", gender)}`;
   const softenSticker = resolveKanshanMoodSticker("soften", useAltCharacter);
   const { stayEnding, goEnding } = useMemo(
     () => getDualWorldEndingSummary(pack, storyGraph),
@@ -343,7 +352,7 @@ export const ScrapbookEnding: React.FC<ScrapbookEndingProps> = ({
                 }}
               >
                 <IconRain size={13} color="#4B6E87" />
-                <span>留守世界 · 第 5 年清晨</span>
+                <span>留守的{pronoun} · 第 5 年清晨</span>
               </span>
               <span
                 style={{
@@ -355,12 +364,17 @@ export const ScrapbookEnding: React.FC<ScrapbookEndingProps> = ({
                   color: !livedGoMore ? "#FFFDF8" : "#48687D",
                 }}
               >
-                {!livedGoMore ? "你亲历的主线" : "未选的平行线"}
+                {!livedGoMore ? "你亲历的主线" : `平行线上的${pronoun}`}
               </span>
             </div>
 
-            <div style={{ borderRadius: 14, overflow: "hidden", marginBottom: 10 }}>
-              <AliveSketchScene sceneTag="night-desk" borderless height={175} />
+            <div style={{ borderRadius: 14, overflow: "hidden", marginBottom: 10, height: 175 }}>
+              <img
+                key={stayEndingArt}
+                src={stayEndingArt}
+                alt={`留守的${pronoun}`}
+                style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
+              />
             </div>
 
             <div
@@ -407,7 +421,7 @@ export const ScrapbookEnding: React.FC<ScrapbookEndingProps> = ({
                 }}
               >
                 <IconLeaf size={13} color="#B8791E" />
-                <span>出发世界 · 第 5 年清晨</span>
+                <span>出发的{pronoun} · 第 5 年清晨</span>
               </span>
               <span
                 style={{
@@ -419,12 +433,17 @@ export const ScrapbookEnding: React.FC<ScrapbookEndingProps> = ({
                   color: livedGoMore ? "#FFFDF8" : "#8A5612",
                 }}
               >
-                {livedGoMore ? "你亲历的主线" : "未选的平行线"}
+                {livedGoMore ? "你亲历的主线" : `平行线上的${pronoun}`}
               </span>
             </div>
 
-            <div style={{ borderRadius: 14, overflow: "hidden", marginBottom: 10 }}>
-              <AliveSketchScene sceneTag="morning-window" borderless height={175} />
+            <div style={{ borderRadius: 14, overflow: "hidden", marginBottom: 10, height: 175 }}>
+              <img
+                key={goEndingArt}
+                src={goEndingArt}
+                alt={`出发的${pronoun}`}
+                style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
+              />
             </div>
 
             <div

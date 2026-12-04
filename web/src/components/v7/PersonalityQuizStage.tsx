@@ -15,6 +15,7 @@ import {
 interface PersonalityQuizStageProps {
   topics: TopicSummary[];
   gender: ProtagonistGender;
+  onSelectGender?: (next: ProtagonistGender) => void;
   isStarting: boolean;
   onCompleteAndLaunch: (
     profile: PersonalityProfile,
@@ -86,6 +87,7 @@ const CROSSROAD_CARDS = [
 export const PersonalityQuizStage: React.FC<PersonalityQuizStageProps> = ({
   topics,
   gender,
+  onSelectGender,
   isStarting,
   onCompleteAndLaunch,
   onBackToPrologue,
@@ -156,7 +158,27 @@ export const PersonalityQuizStage: React.FC<PersonalityQuizStageProps> = ({
           {stepIdx > 0 && !isRevealStep ? "← 上一题" : "← 返回扉页"}
         </button>
 
-        <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
+          {onSelectGender && (
+            <div style={{ display: "inline-flex", gap: 4 }}>
+              <button
+                type="button"
+                onClick={() => onSelectGender("she")}
+                className={`cinema-ghost-link ${gender === "she" ? "is-active" : ""}`}
+                style={{ padding: "3px 10px", fontSize: 11.5 }}
+              >
+                女主 · 她
+              </button>
+              <button
+                type="button"
+                onClick={() => onSelectGender("he")}
+                className={`cinema-ghost-link ${gender === "he" ? "is-active" : ""}`}
+                style={{ padding: "3px 10px", fontSize: 11.5 }}
+              >
+                男主 · 他
+              </button>
+            </div>
+          )}
           {PERSONALITY_QUESTIONS.map((q, idx) => (
             <span
               key={q.id}
