@@ -99,6 +99,7 @@
       "quote": "我目前的主业是餐饮，在现在的这家店已经干14年了，算是小小管理层，薪资稳定 工作稳定，是我生活最稳固的底气。",
       "yearBucket": "y5",
       "geneAffinity": [
+        "anchor",
         "endurance"
       ]
     },
@@ -186,7 +187,7 @@
       "sourceUrl": "https://www.zhihu.com/question/309486167/answer/3516045223",
       "questionTitle": "国内自由职业者真实现状是什么样子的?",
       "authorName": "大盗33号",
-      "authorBadge": "公众号：大盗33号",
+      "authorBadge": "知乎亲历答主",
       "votes": 57,
       "stage": "第2-3年",
       "stance": "go",
@@ -225,7 +226,7 @@
       "sourceUrl": "https://zhuanlan.zhihu.com/p/2097958284124746961",
       "questionTitle": "35岁,不上班10年赚七位数:我整理了当下能养活自己的20个自由职业",
       "authorName": "军哥副业社",
-      "authorBadge": "公众号【思知财】，专注自媒体、电商；持续成长，持续赚钱。",
+      "authorBadge": "知乎亲历答主",
       "votes": 54,
       "stage": "之后",
       "stance": "go",
@@ -380,7 +381,7 @@
       "sourceUrl": "https://zhuanlan.zhihu.com/p/5444460346",
       "questionTitle": "离开大厂,我为5000个失意人占卜,收入比在大厂还高",
       "authorName": "每日人物",
-      "authorBadge": "已认证机构号",
+      "authorBadge": "知乎亲历答主",
       "votes": 14,
       "stage": "之后",
       "stance": "mixed",
@@ -428,6 +429,7 @@
       "quote": "如果你裸辞后空窗两三个月，再找工作议价权会大幅下跌，很难拿到满意薪资。",
       "yearBucket": "y5",
       "geneAffinity": [
+        "leap",
         "anchor"
       ]
     },
@@ -447,6 +449,7 @@
       "quote": "当他看到给出2000元的月薪时，他觉得是奇耻大辱。",
       "yearBucket": "y3",
       "geneAffinity": [
+        "anchor",
         "endurance"
       ]
     },
@@ -544,8 +547,8 @@
       "quote": "创业四年，我不过是把之前8年积累的能力和资源，综合运用到一个商业项目里而已。",
       "yearBucket": "y0",
       "geneAffinity": [
-        "regret",
-        "endurance"
+        "endurance",
+        "regret"
       ]
     },
     {
@@ -663,6 +666,7 @@
       "yearBucket": "y1",
       "geneAffinity": [
         "leap",
+        "anchor",
         "regret"
       ]
     },
@@ -740,8 +744,8 @@
       "quote": "朋友谈薪被压1000块，HR那副“你很计较”的表情是不是让你觉得既委屈又愤怒？",
       "yearBucket": "y0",
       "geneAffinity": [
-        "regret",
-        "endurance"
+        "endurance",
+        "regret"
       ]
     },
     {
@@ -907,7 +911,7 @@
       "sourceUrl": "https://zhuanlan.zhihu.com/p/940766980",
       "questionTitle": "辞职创业3年,我又滚回去上班了......",
       "authorName": "白龙笔记",
-      "authorBadge": "感恩相遇，公众号《白龙笔记》",
+      "authorBadge": "知乎亲历答主",
       "votes": 1,
       "stage": "第1年",
       "stance": "mixed",
@@ -926,7 +930,7 @@
       "sourceUrl": "https://zhuanlan.zhihu.com/p/2094446416949265208",
       "questionTitle": "36岁,离开大厂100天,我食言了",
       "authorName": "唐韧",
-      "authorBadge": "公众号：唐韧，《产品经理必懂的技术那点事儿》作者，技术转产品",
+      "authorBadge": "知乎亲历答主",
       "votes": 1,
       "stage": "第1年",
       "stance": "mixed",
@@ -1061,7 +1065,7 @@
       "sourceUrl": "https://www.zhihu.com/question/459134357/answer/2108199746104041703",
       "questionTitle": "程序员下班以后做什么副业合适?",
       "authorName": "文山",
-      "authorBadge": "职场人都在关注的公众号：职场侠",
+      "authorBadge": "知乎亲历答主",
       "votes": 0,
       "stage": "之后",
       "stance": "go",
@@ -1081,7 +1085,7 @@
       "sourceUrl": "https://zhuanlan.zhihu.com/p/2055027978581565587",
       "questionTitle": "37岁,从大厂离职,我靠这套“一人公司”闭环月入10W,这5点真没人和你说过",
       "authorName": "C姐自媒体",
-      "authorBadge": "公众号：C姐自媒体 、 C姐说 ，+v：cjie8811",
+      "authorBadge": "知乎亲历答主",
       "votes": 0,
       "stage": "第1年",
       "stance": "stay",

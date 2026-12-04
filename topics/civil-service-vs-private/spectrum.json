@@ -1,40 +1,40 @@
 {
   "topicId": "civil-service-vs-private",
   "title": "应届考公 vs 进私企 · 声音光谱",
-  "honestDisclaimer": "基于知乎开放检索收集的 39 篇真实问答与文章（经逐字子串门禁核验提取 48 条亲历切面），按点赞排成声音光谱，不代表全量人群统计比例。",
-  "methodologyNote": "基于知乎开放检索收集的 39 篇真实问答与文章（经逐字子串门禁核验提取 48 条亲历切面），按点赞排成声音光谱，不代表全量人群统计比例。",
-  "corpusCount": 39,
-  "totalEvents": 48,
+  "honestDisclaimer": "基于知乎开放检索收集的 323 篇真实问答与文章（经逐字子串门禁核验提取 70 条亲历切面），按点赞排成声音光谱，不代表全量人群统计比例。",
+  "methodologyNote": "基于知乎开放检索收集的 323 篇真实问答与文章（经逐字子串门禁核验提取 70 条亲历切面），按点赞排成声音光谱，不代表全量人群统计比例。",
+  "corpusCount": 323,
+  "totalEvents": 70,
   "minVotes": 0,
-  "medianVotes": 2,
+  "medianVotes": 5,
   "p90Votes": 216,
   "maxVotes": 3527,
   "whisperThreshold": 15,
-  "whisperCount": 33,
-  "whisperRatio": 0.688,
-  "survivorCount": 12,
-  "highVoteCount": 12,
+  "whisperCount": 44,
+  "whisperRatio": 0.629,
+  "survivorCount": 8,
+  "highVoteCount": 21,
   "stanceCounts": {
-    "go": 12,
-    "stay": 32,
-    "mixed": 4
+    "go": 22,
+    "stay": 40,
+    "mixed": 8
   },
   "stanceBreakdown": {
-    "go": 12,
-    "stay": 32,
-    "mixed": 4
+    "go": 22,
+    "stay": 40,
+    "mixed": 8
   },
   "stanceRatios": {
-    "go": 0.25,
-    "stay": 0.667,
-    "mixed": 0.083
+    "go": 0.314,
+    "stay": 0.571,
+    "mixed": 0.114
   },
-  "kanshanCommentary": "在这 48 条逐字核验的真实声音里，最高赞达到 3527 赞，点赞中位数为 2 赞，其中 33 条（约 69%）来自 15 赞以下的安静角落。高赞回答往往凝结了破局者的表达，而几赞的低语里藏着日常琐碎、折损与真实的体温。",
-  "kanshanInsight": "在这 48 条逐字核验的真实声音里，最高赞达到 3527 赞，点赞中位数为 2 赞，其中 33 条（约 69%）来自 15 赞以下的安静角落。高赞回答往往凝结了破局者的表达，而几赞的低语里藏着日常琐碎、折损与真实的体温。",
+  "kanshanCommentary": "在这 70 条逐字核验的真实声音里，最高赞达到 3527 赞，点赞中位数为 5 赞，其中 44 条（约 63%）来自 15 赞以下的安静角落。高赞回答往往凝结了破局者的表达，而几赞的低语里藏着日常琐碎、折损与真实的体温。",
+  "kanshanInsight": "在这 70 条逐字核验的真实声音里，最高赞达到 3527 赞，点赞中位数为 5 赞，其中 44 条（约 63%）来自 15 赞以下的安静角落。高赞回答往往凝结了破局者的表达，而几赞的低语里藏着日常琐碎、折损与真实的体温。",
   "kanshanCommentaryMeta": {
     "principle": "只评判证据，不评判选择",
-    "headline": "最高 3527 赞的光亮与 33 条低赞低语",
-    "observation": "在这 48 条逐字核验的真实声音里，最高赞达到 3527 赞，点赞中位数为 2 赞，其中 33 条（约 69%）来自 15 赞以下的安静角落。高赞回答往往凝结了破局者的表达，而几赞的低语里藏着日常琐碎、折损与真实的体温。",
+    "headline": "最高 3527 赞的光亮与 44 条低赞低语",
+    "observation": "在这 70 条逐字核验的真实声音里，最高赞达到 3527 赞，点赞中位数为 5 赞，其中 44 条（约 63%）来自 15 赞以下的安静角落。高赞回答往往凝结了破局者的表达，而几赞的低语里藏着日常琐碎、折损与真实的体温。",
     "closingNote": "把两端的声音都听见，再去写你自己的那一页，就已经赢过了盲从。"
   },
   "highVoteSurvivors": [
@@ -51,7 +51,107 @@
       "sentiment": "negative",
       "kind": "experience",
       "title": "应届身份给了资本家",
-      "quote": "本人，达利特专业，18年毕业，应届身份给了资本家，打工两年多"
+      "quote": "本人，达利特专业，18年毕业，应届身份给了资本家，打工两年多",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ]
+    },
+    {
+      "eventId": "civil-service-vs-private-ev-02",
+      "contentId": "8164601041600778816",
+      "sourceUrl": "https://www.zhihu.com/question/452059767/answer/2063244452",
+      "questionTitle": "考公的真实情况是怎么样的?",
+      "authorName": "Sumskii丶L",
+      "authorBadge": "湖南大学 化学硕士",
+      "votes": 3527,
+      "stage": "第1年",
+      "stance": "mixed",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "建群交流备考样本有限",
+      "quote": "虽然总的样本数不超过50个，且各地情况千差万别，但我还是尽量用数字来回答概率",
+      "yearBucket": "y1",
+      "geneAffinity": [
+        "endurance"
+      ]
+    },
+    {
+      "eventId": "civil-service-vs-private-ev-03",
+      "contentId": "8164601041600778816",
+      "sourceUrl": "https://www.zhihu.com/question/452059767/answer/2063244452",
+      "questionTitle": "考公的真实情况是怎么样的?",
+      "authorName": "Sumskii丶L",
+      "authorBadge": "湖南大学 化学硕士",
+      "votes": 3527,
+      "stage": "决定前",
+      "stance": "mixed",
+      "sentiment": "neutral",
+      "kind": "opinion",
+      "title": "量化报录比估认真对手",
+      "quote": "如果报录比1000你认真的对手大概就是150多人，300就是45个人",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "endurance"
+      ]
+    },
+    {
+      "eventId": "civil-service-vs-private-ev-04",
+      "contentId": "8164601041600778816",
+      "sourceUrl": "https://www.zhihu.com/question/452059767/answer/2063244452",
+      "questionTitle": "考公的真实情况是怎么样的?",
+      "authorName": "Sumskii丶L",
+      "authorBadge": "湖南大学 化学硕士",
+      "votes": 3527,
+      "stage": "决定前",
+      "stance": "mixed",
+      "sentiment": "neutral",
+      "kind": "opinion",
+      "title": "专业学历影响岗位友好度",
+      "quote": "专业（这里展示不全，欢迎大家补充）：T0（如法学）+0.5",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "endurance"
+      ]
+    },
+    {
+      "eventId": "civil-service-vs-private-ev-60",
+      "contentId": "-7684601812923353064",
+      "sourceUrl": "https://www.zhihu.com/question/456941435/answer/2037326739559405339",
+      "questionTitle": "在济南目前你的收入是多少? - 知乎",
+      "authorName": "知乎用户bWdAWk",
+      "authorBadge": "知乎亲历答主",
+      "votes": 257,
+      "stage": "第1年",
+      "stance": "stay",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "补充一下济南是有高薪…",
+      "quote": "补充一下，济南是有高薪职业的哈，我可没说济南没有高工资，说的只是普遍单位的普遍情况，虽然这些普遍单位想进去已经挤破头了。",
+      "yearBucket": "y1",
+      "geneAffinity": [
+        "anchor"
+      ]
+    },
+    {
+      "eventId": "civil-service-vs-private-ev-59",
+      "contentId": "-1730156302724052746",
+      "sourceUrl": "https://www.zhihu.com/question/363914662/answer/3527641991",
+      "questionTitle": "是什么让你放弃了考公? - 知乎",
+      "authorName": "koredake",
+      "authorBadge": "infp/体制内外反复横跳的前互联网人/《岸中观察》主播",
+      "votes": 228,
+      "stage": "第2-3年",
+      "stance": "stay",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "2016年我从公务员…",
+      "quote": "2016年，我从公务员体系辞职，跳槽到杭州某互联网大厂。",
+      "yearBucket": "y3",
+      "geneAffinity": [
+        "anchor"
+      ]
     },
     {
       "eventId": "civil-service-vs-private-ev-05",
@@ -66,22 +166,31 @@
       "sentiment": "positive",
       "kind": "experience",
       "title": "战友考军队文职",
-      "quote": "我认识县武装部一个小伙子就是应届生考上的，工资一个月9000多，非常高。"
+      "quote": "我认识县武装部一个小伙子就是应届生考上的，工资一个月9000多，非常高。",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "leap",
+        "endurance"
+      ]
     },
     {
-      "eventId": "civil-service-vs-private-ev-45",
-      "contentId": "7707818032031303586",
-      "sourceUrl": "https://zhuanlan.zhihu.com/p/2086043113739511382",
-      "questionTitle": "2018年辞掉公务员编制,拿30万年薪去了私企,5年后才明白丢了什么",
-      "authorName": "知乎用户万事皆0K",
-      "authorBadge": "喜欢就看看，感谢大家",
-      "votes": 154,
+      "eventId": "civil-service-vs-private-ev-06",
+      "contentId": "-9206120587209481428",
+      "sourceUrl": "https://www.zhihu.com/question/312288441/answer/913497194",
+      "questionTitle": "有哪些考公务员必须知道的事?",
+      "authorName": "马特拉齐",
+      "authorBadge": "公务机关 公务员",
+      "votes": 216,
       "stage": "决定前",
-      "stance": "stay",
-      "sentiment": "negative",
-      "kind": "experience",
-      "title": "机关日子如复印机",
-      "quote": "日子像复印机里吐出来的纸，一张一张，一模一样。"
+      "stance": "mixed",
+      "sentiment": "neutral",
+      "kind": "opinion",
+      "title": "私企好坏两极分化",
+      "quote": "好的私企如华为腾讯阿里等，待遇非常好，但是一般只要名校毕业生。",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "endurance"
+      ]
     }
   ],
   "quietWhispers": [
@@ -98,7 +207,12 @@
       "sentiment": "negative",
       "kind": "experience",
       "title": "开会扯皮挤压产出时间",
-      "quote": "日会、周会、月会，OKR拆了又拆，对齐、复盘、抢活、扯皮，一天下来真正写PRD、理需求的时间其实远没有开会议、统一意见的时间多。"
+      "quote": "日会、周会、月会，OKR拆了又拆，对齐、复盘、抢活、扯皮，一天下来真正写PRD、理需求的时间其实远没有开会议、统一意见的时间多。",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ]
     },
     {
       "eventId": "civil-service-vs-private-ev-43",
@@ -113,7 +227,32 @@
       "sentiment": "positive",
       "kind": "opinion",
       "title": "应届低学历性价比高",
-      "quote": "考公考编相对于银行保险销售性价比可太高了，大雪深埋都不为过。"
+      "quote": "考公考编相对于银行保险销售性价比可太高了，大雪深埋都不为过。",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "leap",
+        "endurance"
+      ]
+    },
+    {
+      "eventId": "civil-service-vs-private-ev-44",
+      "contentId": "-8588731857657607267",
+      "sourceUrl": "https://www.zhihu.com/question/2050345805953946301/answer/2105230288213301054",
+      "questionTitle": "中国的考公考编还能火多久?",
+      "authorName": "阿季卢尔福",
+      "authorBadge": "知乎亲历答主",
+      "votes": 0,
+      "stage": "决定前",
+      "stance": "go",
+      "sentiment": "positive",
+      "kind": "opinion",
+      "title": "高学历走选调机会",
+      "quote": "学历高的急着把学历变现，想回家乡发展或是实习后拒绝大厂式生存状态的，走选调确实此生仅有的机会了。",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "leap",
+        "endurance"
+      ]
     },
     {
       "eventId": "civil-service-vs-private-ev-15",
@@ -128,7 +267,52 @@
       "sentiment": "positive",
       "kind": "experience",
       "title": "同学弃40万考公",
-      "quote": "去年，他放弃了某大厂40万年薪的offer，考上了老家一个市直单位的公务员。"
+      "quote": "去年，他放弃了某大厂40万年薪的offer，考上了老家一个市直单位的公务员。",
+      "yearBucket": "y1",
+      "geneAffinity": [
+        "leap",
+        "endurance"
+      ]
+    },
+    {
+      "eventId": "civil-service-vs-private-ev-16",
+      "contentId": "6647332731388649416",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/2064379105747940973",
+      "questionTitle": "放弃大厂40万年薪考编的同学,入职半年后,我看了一眼他的公积金…",
+      "authorName": "局中人",
+      "authorBadge": "专注职场干货/好物测评/副业变现",
+      "votes": 1,
+      "stage": "第1年",
+      "stance": "go",
+      "sentiment": "positive",
+      "kind": "experience",
+      "title": "公积金双边四千",
+      "quote": "公积金到账短信，双边4000多。",
+      "yearBucket": "y1",
+      "geneAffinity": [
+        "leap",
+        "endurance"
+      ]
+    },
+    {
+      "eventId": "civil-service-vs-private-ev-17",
+      "contentId": "6647332731388649416",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/2064379105747940973",
+      "questionTitle": "放弃大厂40万年薪考编的同学,入职半年后,我看了一眼他的公积金…",
+      "authorName": "局中人",
+      "authorBadge": "专注职场干货/好物测评/副业变现",
+      "votes": 1,
+      "stage": "之后",
+      "stance": "stay",
+      "sentiment": "negative",
+      "kind": "experience",
+      "title": "大厂朋友被裁走人",
+      "quote": "我另一个在大厂的朋友，去年项目被砍，HR找他谈话，下一秒就是清电脑、退工牌、打包走人。",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ]
     },
     {
       "eventId": "civil-service-vs-private-ev-18",
@@ -143,7 +327,32 @@
       "sentiment": "negative",
       "kind": "experience",
       "title": "私企七年年薪三十万",
-      "quote": "前后花了7年时间，终于成为一名年入30万的成功女性。"
+      "quote": "前后花了7年时间，终于成为一名年入30万的成功女性。",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ]
+    },
+    {
+      "eventId": "civil-service-vs-private-ev-19",
+      "contentId": "-8070239058422411242",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/616211949",
+      "questionTitle": "毕业生放弃年薪30万私企,进入梦寐的公务员,工作3年却后悔了",
+      "authorName": "教育的天堂",
+      "authorBadge": "分析教育和职场的发展前景，教你如何判断职业生涯规划。",
+      "votes": 1,
+      "stage": "决定前",
+      "stance": "stay",
+      "sentiment": "negative",
+      "kind": "experience",
+      "title": "受够职场转身考公",
+      "quote": "但她受够了职场的生活，在大城市做白领比想像累得多，准备听父母的建议考公务员。",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ]
     }
   ],
   "points": [
@@ -156,6 +365,11 @@
       "votes": 3527,
       "stance": "stay",
       "stage": "决定前",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
       "sourceUrl": "https://www.zhihu.com/question/452059767/answer/2063244452",
       "tier": "survivor"
     },
@@ -168,6 +382,10 @@
       "votes": 3527,
       "stance": "mixed",
       "stage": "第1年",
+      "yearBucket": "y1",
+      "geneAffinity": [
+        "endurance"
+      ],
       "sourceUrl": "https://www.zhihu.com/question/452059767/answer/2063244452",
       "tier": "survivor"
     },
@@ -180,6 +398,10 @@
       "votes": 3527,
       "stance": "mixed",
       "stage": "决定前",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "endurance"
+      ],
       "sourceUrl": "https://www.zhihu.com/question/452059767/answer/2063244452",
       "tier": "survivor"
     },
@@ -192,7 +414,43 @@
       "votes": 3527,
       "stance": "mixed",
       "stage": "决定前",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "endurance"
+      ],
       "sourceUrl": "https://www.zhihu.com/question/452059767/answer/2063244452",
+      "tier": "survivor"
+    },
+    {
+      "eventId": "civil-service-vs-private-ev-60",
+      "title": "补充一下济南是有高薪…",
+      "quote": "补充一下，济南是有高薪职业的哈，我可没说济南没有高工资，说的只是普遍单位的普遍情况，虽然这些普遍单位想进去已经挤破头了。",
+      "authorName": "知乎用户bWdAWk",
+      "authorBadge": "知乎亲历答主",
+      "votes": 257,
+      "stance": "stay",
+      "stage": "第1年",
+      "yearBucket": "y1",
+      "geneAffinity": [
+        "anchor"
+      ],
+      "sourceUrl": "https://www.zhihu.com/question/456941435/answer/2037326739559405339",
+      "tier": "survivor"
+    },
+    {
+      "eventId": "civil-service-vs-private-ev-59",
+      "title": "2016年我从公务员…",
+      "quote": "2016年，我从公务员体系辞职，跳槽到杭州某互联网大厂。",
+      "authorName": "koredake",
+      "authorBadge": "infp/体制内外反复横跳的前互联网人/《岸中观察》主播",
+      "votes": 228,
+      "stance": "stay",
+      "stage": "第2-3年",
+      "yearBucket": "y3",
+      "geneAffinity": [
+        "anchor"
+      ],
+      "sourceUrl": "https://www.zhihu.com/question/363914662/answer/3527641991",
       "tier": "survivor"
     },
     {
@@ -204,6 +462,11 @@
       "votes": 216,
       "stance": "go",
       "stage": "决定前",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "leap",
+        "endurance"
+      ],
       "sourceUrl": "https://www.zhihu.com/question/312288441/answer/913497194",
       "tier": "survivor"
     },
@@ -216,6 +479,10 @@
       "votes": 216,
       "stance": "mixed",
       "stage": "决定前",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "endurance"
+      ],
       "sourceUrl": "https://www.zhihu.com/question/312288441/answer/913497194",
       "tier": "survivor"
     },
@@ -228,6 +495,11 @@
       "votes": 216,
       "stance": "stay",
       "stage": "第1年",
+      "yearBucket": "y1",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
       "sourceUrl": "https://www.zhihu.com/question/312288441/answer/913497194",
       "tier": "survivor"
     },
@@ -240,7 +512,45 @@
       "votes": 216,
       "stance": "stay",
       "stage": "第1年",
+      "yearBucket": "y1",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
       "sourceUrl": "https://www.zhihu.com/question/312288441/answer/913497194",
+      "tier": "survivor"
+    },
+    {
+      "eventId": "civil-service-vs-private-ev-61",
+      "title": "私企里40岁就容易被…",
+      "quote": "私企里40岁就容易被优化，50岁基本找不到工作。",
+      "authorName": "陈允皓",
+      "authorBadge": "知乎亲历答主",
+      "votes": 169,
+      "stance": "stay",
+      "stage": "毕业/结局",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "anchor"
+      ],
+      "sourceUrl": "https://www.zhihu.com/question/664424418/answer/2029599613938677558",
+      "tier": "survivor"
+    },
+    {
+      "eventId": "civil-service-vs-private-ev-51",
+      "title": "党政办工作强度比较大…",
+      "quote": "党政办工作强度比较大，开展工作难度看在单位的资历，基本没有正常下班和双休。",
+      "authorName": "薪知",
+      "authorBadge": "证券从业资格证持证人",
+      "votes": 160,
+      "stance": "go",
+      "stage": "第1年",
+      "yearBucket": "y1",
+      "geneAffinity": [
+        "leap",
+        "regret"
+      ],
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/694357747",
       "tier": "survivor"
     },
     {
@@ -252,6 +562,11 @@
       "votes": 154,
       "stance": "stay",
       "stage": "决定前",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
       "sourceUrl": "https://zhuanlan.zhihu.com/p/2086043113739511382",
       "tier": "survivor"
     },
@@ -264,6 +579,11 @@
       "votes": 154,
       "stance": "stay",
       "stage": "决定前",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
       "sourceUrl": "https://zhuanlan.zhihu.com/p/2086043113739511382",
       "tier": "survivor"
     },
@@ -276,6 +596,11 @@
       "votes": 154,
       "stance": "stay",
       "stage": "决定前",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
       "sourceUrl": "https://zhuanlan.zhihu.com/p/2086043113739511382",
       "tier": "survivor"
     },
@@ -288,8 +613,111 @@
       "votes": 154,
       "stance": "stay",
       "stage": "决定前",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
       "sourceUrl": "https://zhuanlan.zhihu.com/p/2086043113739511382",
       "tier": "survivor"
+    },
+    {
+      "eventId": "civil-service-vs-private-ev-50",
+      "title": "是互联网有中年危机毕…",
+      "quote": "是，互联网有中年危机，毕业干个十年如果上不到管理层可能就不好混了，但是干十年积累的资本，抵得上体制内干二三十年甚至更多。",
+      "authorName": "小白熊THU",
+      "authorBadge": "清华大学 工学硕士",
+      "votes": 113,
+      "stance": "go",
+      "stage": "毕业/结局",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "leap",
+        "regret"
+      ],
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/691594463",
+      "tier": "survivor"
+    },
+    {
+      "eventId": "civil-service-vs-private-ev-49",
+      "title": "体制内工作的最大特点…",
+      "quote": "体制内工作的最大特点是“稳定”和“按部就班”，薪资待遇“旱涝保收”、“逐年提高”。",
+      "authorName": "锋锋说职场",
+      "authorBadge": "累了就休息一下",
+      "votes": 81,
+      "stance": "go",
+      "stage": "决定前",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "leap",
+        "anchor"
+      ],
+      "sourceUrl": "https://www.zhihu.com/question/1970450202763704206/answer/1970800114680443751",
+      "tier": "survivor"
+    },
+    {
+      "eventId": "civil-service-vs-private-ev-52",
+      "title": "因此我就从以下几个方…",
+      "quote": "因此，我就从以下几个方面来展开说说：为什么年龄大了会羡慕体制内的人？",
+      "authorName": "相约2031年",
+      "authorBadge": "英语高级教师证书持证人",
+      "votes": 71,
+      "stance": "go",
+      "stage": "之后",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "leap"
+      ],
+      "sourceUrl": "https://www.zhihu.com/question/664424418/answer/1999080318787932599",
+      "tier": "survivor"
+    },
+    {
+      "eventId": "civil-service-vs-private-ev-53",
+      "title": "我觉得2024年考公…",
+      "quote": "我觉得2024年考公，和2004年的考公环境确实是非常不一样的。",
+      "authorName": "长腿少女",
+      "authorBadge": "热爱生活，热爱你",
+      "votes": 66,
+      "stance": "go",
+      "stage": "第1年",
+      "yearBucket": "y1",
+      "geneAffinity": [
+        "leap"
+      ],
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/720734778",
+      "tier": "survivor"
+    },
+    {
+      "eventId": "civil-service-vs-private-ev-69",
+      "title": "女同学a发来消息我早…",
+      "quote": "女同学a发来消息：我早知道你有潜力，念书时候就闻到你衬衫上的清香了……",
+      "authorName": "李察·月歌",
+      "authorBadge": "逐水草而居，顺天时而动",
+      "votes": 62,
+      "stance": "mixed",
+      "stage": "之后",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "endurance"
+      ],
+      "sourceUrl": "https://www.zhihu.com/question/2091140608878559595/answer/2091904648479298828",
+      "tier": "survivor"
+    },
+    {
+      "eventId": "civil-service-vs-private-ev-68",
+      "title": "你还可以在网上投一下…",
+      "quote": "你还可以在网上投一下简历，看看没工作经验的你，能收到多少面试通知。",
+      "authorName": "苏子安",
+      "authorBadge": "二年级职场5A菜鸟，写教育、写职场、也写人间百态；希望我的文",
+      "votes": 49,
+      "stance": "mixed",
+      "stage": "第2-3年",
+      "yearBucket": "y3",
+      "geneAffinity": [
+        "endurance"
+      ],
+      "sourceUrl": "https://www.zhihu.com/question/2091140608878559595/answer/2091603902378545806",
+      "tier": "mid"
     },
     {
       "eventId": "civil-service-vs-private-ev-40",
@@ -300,6 +728,11 @@
       "votes": 20,
       "stance": "stay",
       "stage": "决定前",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
       "sourceUrl": "https://www.zhihu.com/question/2049831825896477916/answer/2111049038917325893",
       "tier": "mid"
     },
@@ -312,6 +745,11 @@
       "votes": 20,
       "stance": "go",
       "stage": "决定前",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "leap",
+        "endurance"
+      ],
       "sourceUrl": "https://www.zhihu.com/question/2049831825896477916/answer/2111049038917325893",
       "tier": "mid"
     },
@@ -324,8 +762,159 @@
       "votes": 20,
       "stance": "go",
       "stage": "毕业/结局",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "leap",
+        "endurance"
+      ],
       "sourceUrl": "https://www.zhihu.com/question/2049831825896477916/answer/2111049038917325893",
       "tier": "mid"
+    },
+    {
+      "eventId": "civil-service-vs-private-ev-64",
+      "title": "我以前那些在私企大厂…",
+      "quote": "我以前那些在私企大厂风光无限的同学，年薪大几十万，曾经是我羡慕的对象。",
+      "authorName": "猫鱼",
+      "authorBadge": "身体藏不住秘密",
+      "votes": 17,
+      "stance": "stay",
+      "stage": "之后",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "anchor"
+      ],
+      "sourceUrl": "https://www.zhihu.com/question/2016450237787557981/answer/2018795529383982811",
+      "tier": "mid"
+    },
+    {
+      "eventId": "civil-service-vs-private-ev-54",
+      "title": "如果一两年内就能上岸…",
+      "quote": "如果一两年内就能上岸倒还好，一旦陷入持久战，又失去经济来源，叠加自我怀疑，很容易就此颓废。",
+      "authorName": "鸟为什么会飞",
+      "authorBadge": "浙考行测87，公职，不接培训咨询。\n浙江公务员。211理工科背景，辗转大厂、编外、异",
+      "votes": 15,
+      "stance": "go",
+      "stage": "第2-3年",
+      "yearBucket": "y3",
+      "geneAffinity": [
+        "leap"
+      ],
+      "sourceUrl": "https://www.zhihu.com/question/2107893518127608381/answer/2107905852258768504",
+      "tier": "whisper"
+    },
+    {
+      "eventId": "civil-service-vs-private-ev-56",
+      "title": "备考的日夜里我们把公…",
+      "quote": "备考的日夜里，我们把公务员这份工作当成人生的避风港，默认它等同于安稳、清闲、简单，可真正入职后，各种滤镜会被瞬间。",
+      "authorName": "朝花夕拾",
+      "authorBadge": "欲买桂花同载酒",
+      "votes": 15,
+      "stance": "go",
+      "stage": "决定前",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "leap"
+      ],
+      "sourceUrl": "https://www.zhihu.com/question/2047635904127297354/answer/2051179546926388991",
+      "tier": "whisper"
+    },
+    {
+      "eventId": "civil-service-vs-private-ev-55",
+      "title": "备考的时候我们对体制…",
+      "quote": "备考的时候，我们对体制内的所有认知，都来自外界的标签和碎片化的听说。",
+      "authorName": "朝花夕拾",
+      "authorBadge": "欲买桂花同载酒",
+      "votes": 13,
+      "stance": "go",
+      "stage": "决定前",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "leap"
+      ],
+      "sourceUrl": "https://www.zhihu.com/question/2024531702307984669/answer/2057337774668244774",
+      "tier": "whisper"
+    },
+    {
+      "eventId": "civil-service-vs-private-ev-58",
+      "title": "先说背景西南某985…",
+      "quote": "先说背景：西南某985高校硕士毕业，干了6年程序员，2021 年上岸，现在某市直单位信息科，体制内第 5 年。",
+      "authorName": "zhihuCoder",
+      "authorBadge": "重庆大学 控制工程硕士",
+      "votes": 12,
+      "stance": "go",
+      "stage": "毕业/结局",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "leap"
+      ],
+      "sourceUrl": "https://www.zhihu.com/question/1905982036814074692/answer/2037205055795934738",
+      "tier": "whisper"
+    },
+    {
+      "eventId": "civil-service-vs-private-ev-57",
+      "title": "十七年军旅副团职转业…",
+      "quote": "十七年军旅，副团职转业，当年摆在我面前两条路：计划安置，带着编制进入公务员队伍；自主择业，放弃体制身份，往后自谋出路。",
+      "authorName": "再来",
+      "authorBadge": "自主择业干部，军旅17年，回归10年；专业特长：带娃、训娃。",
+      "votes": 11,
+      "stance": "go",
+      "stage": "第2-3年",
+      "yearBucket": "y3",
+      "geneAffinity": [
+        "leap",
+        "anchor"
+      ],
+      "sourceUrl": "https://www.zhihu.com/question/35815355/answer/2096876580018591011",
+      "tier": "whisper"
+    },
+    {
+      "eventId": "civil-service-vs-private-ev-63",
+      "title": "1.工资涨了的工作量…",
+      "quote": "1.工资涨了的工作量同时也增加了很多，节奏很快，但目前尚能应付，没有因为在国企闲暇太久无法适应高强度快节奏，但确实挺累，在大厂是真的实实在在的干活。",
+      "authorName": "单子",
+      "authorBadge": "知乎亲历答主",
+      "votes": 7,
+      "stance": "stay",
+      "stage": "决定前",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
+      "sourceUrl": "https://www.zhihu.com/question/574589513/answer/22207401204",
+      "tier": "whisper"
+    },
+    {
+      "eventId": "civil-service-vs-private-ev-66",
+      "title": "三是天花板清晰未来几…",
+      "quote": "三是天花板清晰，未来几十年一眼望到头，想到一直这样就窒息，而且觉得这样的职业生涯规划跟自己所想象的完全背道而驰，且短时间内无法调整。",
+      "authorName": "夏叶的斯思司司",
+      "authorBadge": "深圳大学 统计学硕士",
+      "votes": 7,
+      "stance": "stay",
+      "stage": "决定前",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "anchor"
+      ],
+      "sourceUrl": "https://www.zhihu.com/question/2054679403557294268/answer/2100714436856226244",
+      "tier": "whisper"
+    },
+    {
+      "eventId": "civil-service-vs-private-ev-67",
+      "title": "阶段性需求不同刚毕业…",
+      "quote": "阶段性需求不同，刚毕业有高薪机会就先抓住，挣几年高薪，然后在职考公，争取在30岁之前上岸，这是最优组合。",
+      "authorName": "阳光静梅",
+      "authorBadge": "教师资格证持证人",
+      "votes": 7,
+      "stance": "mixed",
+      "stage": "毕业/结局",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "endurance"
+      ],
+      "sourceUrl": "https://www.zhihu.com/question/2040818552760964809/answer/2042160256684446457",
+      "tier": "whisper"
     },
     {
       "eventId": "civil-service-vs-private-ev-10",
@@ -336,6 +925,11 @@
       "votes": 5,
       "stance": "go",
       "stage": "之后",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "leap",
+        "endurance"
+      ],
       "sourceUrl": "https://zhuanlan.zhihu.com/p/2109225732484363231",
       "tier": "whisper"
     },
@@ -348,6 +942,11 @@
       "votes": 5,
       "stance": "go",
       "stage": "之后",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "leap",
+        "endurance"
+      ],
       "sourceUrl": "https://zhuanlan.zhihu.com/p/2109225732484363231",
       "tier": "whisper"
     },
@@ -360,6 +959,11 @@
       "votes": 5,
       "stance": "stay",
       "stage": "第2-3年",
+      "yearBucket": "y3",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
       "sourceUrl": "https://www.zhihu.com/question/2049831825896477916/answer/2071141833057514080",
       "tier": "whisper"
     },
@@ -372,6 +976,11 @@
       "votes": 5,
       "stance": "stay",
       "stage": "毕业/结局",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
       "sourceUrl": "https://www.zhihu.com/question/2049831825896477916/answer/2071141833057514080",
       "tier": "whisper"
     },
@@ -384,6 +993,11 @@
       "votes": 3,
       "stance": "stay",
       "stage": "决定前",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
       "sourceUrl": "https://www.zhihu.com/question/533615912/answer/2094885245904601580",
       "tier": "whisper"
     },
@@ -396,6 +1010,12 @@
       "votes": 3,
       "stance": "go",
       "stage": "第1年",
+      "yearBucket": "y1",
+      "geneAffinity": [
+        "leap",
+        "anchor",
+        "endurance"
+      ],
       "sourceUrl": "https://www.zhihu.com/question/533615912/answer/2094885245904601580",
       "tier": "whisper"
     },
@@ -408,7 +1028,44 @@
       "votes": 3,
       "stance": "go",
       "stage": "之后",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "leap",
+        "endurance"
+      ],
       "sourceUrl": "https://www.zhihu.com/question/2008671520495522709/answer/2032374638047671851",
+      "tier": "whisper"
+    },
+    {
+      "eventId": "civil-service-vs-private-ev-65",
+      "title": "也有备考的年轻人对此…",
+      "quote": "也有备考的年轻人对此调侃说：「第一年没考上，还能去私企拿8千；现在去面试，对方问我‘三年没工作是不是在坐牢’。",
+      "authorName": "刘知趣",
+      "authorBadge": "韩国世翰大学 教育学硕士",
+      "votes": 3,
+      "stance": "stay",
+      "stage": "决定前",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "anchor"
+      ],
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/23427559266",
+      "tier": "whisper"
+    },
+    {
+      "eventId": "civil-service-vs-private-ev-70",
+      "title": "老家一个亲戚的孩子去…",
+      "quote": "老家一个亲戚的孩子去年考入一个区里的商务局，负责招商引资工作，到今年已经入职了一年半时间。",
+      "authorName": "海诚",
+      "authorBadge": "相信时间的力量",
+      "votes": 3,
+      "stance": "mixed",
+      "stage": "决定前",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "endurance"
+      ],
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/2106509358939034776",
       "tier": "whisper"
     },
     {
@@ -420,6 +1077,11 @@
       "votes": 2,
       "stance": "stay",
       "stage": "之后",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
       "sourceUrl": "https://zhuanlan.zhihu.com/p/2097438333609717990",
       "tier": "whisper"
     },
@@ -432,6 +1094,10 @@
       "votes": 2,
       "stance": "stay",
       "stage": "毕业/结局",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "anchor"
+      ],
       "sourceUrl": "https://zhuanlan.zhihu.com/p/2069169267380073695",
       "tier": "whisper"
     },
@@ -444,6 +1110,10 @@
       "votes": 2,
       "stance": "stay",
       "stage": "决定前",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "anchor"
+      ],
       "sourceUrl": "https://zhuanlan.zhihu.com/p/2069169267380073695",
       "tier": "whisper"
     },
@@ -456,6 +1126,11 @@
       "votes": 2,
       "stance": "stay",
       "stage": "之后",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
       "sourceUrl": "https://zhuanlan.zhihu.com/p/2069169267380073695",
       "tier": "whisper"
     },
@@ -468,6 +1143,11 @@
       "votes": 1,
       "stance": "go",
       "stage": "第1年",
+      "yearBucket": "y1",
+      "geneAffinity": [
+        "leap",
+        "endurance"
+      ],
       "sourceUrl": "https://zhuanlan.zhihu.com/p/2064379105747940973",
       "tier": "whisper"
     },
@@ -480,6 +1160,11 @@
       "votes": 1,
       "stance": "go",
       "stage": "第1年",
+      "yearBucket": "y1",
+      "geneAffinity": [
+        "leap",
+        "endurance"
+      ],
       "sourceUrl": "https://zhuanlan.zhihu.com/p/2064379105747940973",
       "tier": "whisper"
     },
@@ -492,6 +1177,11 @@
       "votes": 1,
       "stance": "stay",
       "stage": "之后",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
       "sourceUrl": "https://zhuanlan.zhihu.com/p/2064379105747940973",
       "tier": "whisper"
     },
@@ -504,6 +1194,11 @@
       "votes": 1,
       "stance": "stay",
       "stage": "决定前",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
       "sourceUrl": "https://zhuanlan.zhihu.com/p/616211949",
       "tier": "whisper"
     },
@@ -516,6 +1211,11 @@
       "votes": 1,
       "stance": "stay",
       "stage": "决定前",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
       "sourceUrl": "https://zhuanlan.zhihu.com/p/616211949",
       "tier": "whisper"
     },
@@ -528,6 +1228,11 @@
       "votes": 1,
       "stance": "stay",
       "stage": "第2-3年",
+      "yearBucket": "y3",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
       "sourceUrl": "https://zhuanlan.zhihu.com/p/616211949",
       "tier": "whisper"
     },
@@ -540,6 +1245,11 @@
       "votes": 1,
       "stance": "stay",
       "stage": "决定前",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
       "sourceUrl": "https://zhuanlan.zhihu.com/p/1992288523533981051",
       "tier": "whisper"
     },
@@ -552,6 +1262,11 @@
       "votes": 1,
       "stance": "stay",
       "stage": "第2-3年",
+      "yearBucket": "y3",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
       "sourceUrl": "https://zhuanlan.zhihu.com/p/1992288523533981051",
       "tier": "whisper"
     },
@@ -564,6 +1279,11 @@
       "votes": 1,
       "stance": "stay",
       "stage": "之后",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
       "sourceUrl": "https://zhuanlan.zhihu.com/p/1992288523533981051",
       "tier": "whisper"
     },
@@ -576,6 +1296,11 @@
       "votes": 1,
       "stance": "stay",
       "stage": "之后",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
       "sourceUrl": "https://zhuanlan.zhihu.com/p/1992288523533981051",
       "tier": "whisper"
     },
@@ -588,6 +1313,12 @@
       "votes": 1,
       "stance": "stay",
       "stage": "决定前",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "anchor",
+        "endurance",
+        "regret"
+      ],
       "sourceUrl": "https://www.zhihu.com/question/2049831825896477916/answer/2106307734215857847",
       "tier": "whisper"
     },
@@ -600,6 +1331,11 @@
       "votes": 1,
       "stance": "stay",
       "stage": "决定前",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
       "sourceUrl": "https://www.zhihu.com/question/545043011/answer/1897383268023783639",
       "tier": "whisper"
     },
@@ -612,6 +1348,11 @@
       "votes": 1,
       "stance": "stay",
       "stage": "决定前",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
       "sourceUrl": "https://www.zhihu.com/question/545043011/answer/1897383268023783639",
       "tier": "whisper"
     },
@@ -624,6 +1365,11 @@
       "votes": 1,
       "stance": "stay",
       "stage": "第2-3年",
+      "yearBucket": "y3",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
       "sourceUrl": "https://www.zhihu.com/question/545043011/answer/1897383268023783639",
       "tier": "whisper"
     },
@@ -636,6 +1382,11 @@
       "votes": 1,
       "stance": "go",
       "stage": "之后",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "leap",
+        "endurance"
+      ],
       "sourceUrl": "https://www.zhihu.com/question/545043011/answer/1897383268023783639",
       "tier": "whisper"
     },
@@ -648,6 +1399,11 @@
       "votes": 1,
       "stance": "stay",
       "stage": "决定前",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
       "sourceUrl": "https://www.zhihu.com/question/316022446/answer/1994430522613577493",
       "tier": "whisper"
     },
@@ -660,6 +1416,11 @@
       "votes": 1,
       "stance": "stay",
       "stage": "决定前",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
       "sourceUrl": "https://www.zhihu.com/question/316022446/answer/1994430522613577493",
       "tier": "whisper"
     },
@@ -672,6 +1433,10 @@
       "votes": 1,
       "stance": "stay",
       "stage": "毕业/结局",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "anchor"
+      ],
       "sourceUrl": "https://www.zhihu.com/question/316022446/answer/1994430522613577493",
       "tier": "whisper"
     },
@@ -684,7 +1449,28 @@
       "votes": 1,
       "stance": "stay",
       "stage": "之后",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
       "sourceUrl": "https://www.zhihu.com/question/316022446/answer/1994430522613577493",
+      "tier": "whisper"
+    },
+    {
+      "eventId": "civil-service-vs-private-ev-62",
+      "title": "她说自己放弃了月薪3…",
+      "quote": "她说，自己放弃了月薪3万的大厂工作，听家里的建议考上了公务员。",
+      "authorName": "豌豆酱",
+      "authorBadge": "分享职场与成长中的经验 \ngzh同名",
+      "votes": 1,
+      "stance": "stay",
+      "stage": "毕业/结局",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "anchor"
+      ],
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/1954097551419618121",
       "tier": "whisper"
     },
     {
@@ -696,6 +1482,11 @@
       "votes": 0,
       "stance": "stay",
       "stage": "决定前",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
       "sourceUrl": "https://zhuanlan.zhihu.com/p/2102548310536074063",
       "tier": "whisper"
     },
@@ -708,6 +1499,11 @@
       "votes": 0,
       "stance": "go",
       "stage": "决定前",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "leap",
+        "endurance"
+      ],
       "sourceUrl": "https://www.zhihu.com/question/2050345805953946301/answer/2105230288213301054",
       "tier": "whisper"
     },
@@ -720,6 +1516,11 @@
       "votes": 0,
       "stance": "go",
       "stage": "决定前",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "leap",
+        "endurance"
+      ],
       "sourceUrl": "https://www.zhihu.com/question/2050345805953946301/answer/2105230288213301054",
       "tier": "whisper"
     }
@@ -739,8 +1540,13 @@
       "kind": "experience",
       "title": "开会扯皮挤压产出时间",
       "quote": "日会、周会、月会，OKR拆了又拆，对齐、复盘、抢活、扯皮，一天下来真正写PRD、理需求的时间其实远没有开会议、统一意见的时间多。",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
       "rank": 1,
-      "percentile": 0,
+      "percentile": 0.014,
       "band": "whisper"
     },
     {
@@ -757,8 +1563,13 @@
       "kind": "opinion",
       "title": "应届低学历性价比高",
       "quote": "考公考编相对于银行保险销售性价比可太高了，大雪深埋都不为过。",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "leap",
+        "endurance"
+      ],
       "rank": 2,
-      "percentile": 0.021,
+      "percentile": 0.029,
       "band": "whisper"
     },
     {
@@ -775,6 +1586,11 @@
       "kind": "opinion",
       "title": "高学历走选调机会",
       "quote": "学历高的急着把学历变现，想回家乡发展或是实习后拒绝大厂式生存状态的，走选调确实此生仅有的机会了。",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "leap",
+        "endurance"
+      ],
       "rank": 3,
       "percentile": 0.043,
       "band": "whisper"
@@ -793,8 +1609,13 @@
       "kind": "experience",
       "title": "同学弃40万考公",
       "quote": "去年，他放弃了某大厂40万年薪的offer，考上了老家一个市直单位的公务员。",
+      "yearBucket": "y1",
+      "geneAffinity": [
+        "leap",
+        "endurance"
+      ],
       "rank": 4,
-      "percentile": 0.064,
+      "percentile": 0.057,
       "band": "whisper"
     },
     {
@@ -811,8 +1632,13 @@
       "kind": "experience",
       "title": "公积金双边四千",
       "quote": "公积金到账短信，双边4000多。",
+      "yearBucket": "y1",
+      "geneAffinity": [
+        "leap",
+        "endurance"
+      ],
       "rank": 5,
-      "percentile": 0.085,
+      "percentile": 0.071,
       "band": "whisper"
     },
     {
@@ -829,8 +1655,13 @@
       "kind": "experience",
       "title": "大厂朋友被裁走人",
       "quote": "我另一个在大厂的朋友，去年项目被砍，HR找他谈话，下一秒就是清电脑、退工牌、打包走人。",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
       "rank": 6,
-      "percentile": 0.106,
+      "percentile": 0.086,
       "band": "whisper"
     },
     {
@@ -847,8 +1678,13 @@
       "kind": "experience",
       "title": "私企七年年薪三十万",
       "quote": "前后花了7年时间，终于成为一名年入30万的成功女性。",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
       "rank": 7,
-      "percentile": 0.128,
+      "percentile": 0.1,
       "band": "whisper"
     },
     {
@@ -865,8 +1701,13 @@
       "kind": "experience",
       "title": "受够职场转身考公",
       "quote": "但她受够了职场的生活，在大城市做白领比想像累得多，准备听父母的建议考公务员。",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
       "rank": 8,
-      "percentile": 0.149,
+      "percentile": 0.114,
       "band": "whisper"
     },
     {
@@ -883,8 +1724,13 @@
       "kind": "experience",
       "title": "基层琐碎成螺丝钉",
       "quote": "之前的七年私企工作让她的能力很出众，工作没多久就被领导认识了，但也因为能力出众，经常干好几个人的活，本就缺人手，她更是成为部门的螺丝钉，能力出众好像成为了劣势。",
+      "yearBucket": "y3",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
       "rank": 9,
-      "percentile": 0.17,
+      "percentile": 0.129,
       "band": "whisper"
     },
     {
@@ -901,8 +1747,13 @@
       "kind": "experience",
       "title": "盲签私企丢应届身份",
       "quote": "转头就随便找了家私企签了正式合同，公司当月就给缴了社保",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
       "rank": 10,
-      "percentile": 0.191,
+      "percentile": 0.143,
       "band": "whisper"
     },
     {
@@ -919,8 +1770,13 @@
       "kind": "experience",
       "title": "想考公受限应届岗",
       "quote": "国考省考里那些岗位好、竞争小的职位，清一色标注“仅限应届生",
+      "yearBucket": "y3",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
       "rank": 11,
-      "percentile": 0.213,
+      "percentile": 0.157,
       "band": "whisper"
     },
     {
@@ -937,8 +1793,13 @@
       "kind": "experience",
       "title": "错失补贴申领资格",
       "quote": "也因为我早早就缴了社保，彻底失去申领资格",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
       "rank": 12,
-      "percentile": 0.234,
+      "percentile": 0.171,
       "band": "whisper"
     },
     {
@@ -955,8 +1816,13 @@
       "kind": "experience",
       "title": "往届考公两年落榜",
       "quote": "我后来考公时，硬生生在千军万马中挤了两年，最后还是铩羽而归",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
       "rank": 13,
-      "percentile": 0.255,
+      "percentile": 0.186,
       "band": "whisper"
     },
     {
@@ -973,8 +1839,14 @@
       "kind": "opinion",
       "title": "离开体制性价比暴跌",
       "quote": "个人能力沉淀的是大部分是协调、公文、合规，真有一天离开体制，性价比暴跌，连铁人三项都干不了。",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "anchor",
+        "endurance",
+        "regret"
+      ],
       "rank": 14,
-      "percentile": 0.277,
+      "percentile": 0.2,
       "band": "whisper"
     },
     {
@@ -991,8 +1863,13 @@
       "kind": "experience",
       "title": "拒offer备考三年落榜",
       "quote": "26 岁的小周全职备考公务员三年，拒绝了所有 offer，最终因 0.5 分之差再次落榜。",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
       "rank": 15,
-      "percentile": 0.298,
+      "percentile": 0.214,
       "band": "whisper"
     },
     {
@@ -1009,8 +1886,13 @@
       "kind": "opinion",
       "title": "弃8000月薪全职备考",
       "quote": "假设一名毕业生放弃月薪 8000 元的 offer，选择全职备考两年，不仅直接损失近 20 万收入，更可能错过职场晋升的黄金期。",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
       "rank": 16,
-      "percentile": 0.319,
+      "percentile": 0.229,
       "band": "whisper"
     },
     {
@@ -1027,8 +1909,13 @@
       "kind": "experience",
       "title": "放弃考公后升项目负责人",
       "quote": "她原本手握某大厂 offer，却因家人劝说反复参加公考。",
+      "yearBucket": "y3",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
       "rank": 17,
-      "percentile": 0.34,
+      "percentile": 0.243,
       "band": "whisper"
     },
     {
@@ -1045,8 +1932,13 @@
       "kind": "experience",
       "title": "大厂三年年薪翻三倍",
       "quote": "在第三次失利后，她选择入职互联网公司，三年时间从基层员工成长为项目负责人，年薪翻了三倍。",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "leap",
+        "endurance"
+      ],
       "rank": 18,
-      "percentile": 0.362,
+      "percentile": 0.257,
       "band": "whisper"
     },
     {
@@ -1063,8 +1955,13 @@
       "kind": "experience",
       "title": "跟风填岗位",
       "quote": "于是很多人稀里糊涂就跟风填了岗位，连这个岗位具体做什么、自己适不适合都没搞清楚。",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
       "rank": 19,
-      "percentile": 0.383,
+      "percentile": 0.271,
       "band": "whisper"
     },
     {
@@ -1081,8 +1978,13 @@
       "kind": "experience",
       "title": "劝退热血考公",
       "quote": "我自己劝退了一时热血的自己，一份我自己都不知道为了什么的考试，还有何考的必要。",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
       "rank": 20,
-      "percentile": 0.404,
+      "percentile": 0.286,
       "band": "whisper"
     },
     {
@@ -1099,8 +2001,12 @@
       "kind": "experience",
       "title": "签私企保底",
       "quote": "精疲力尽，最终签了一个月薪12000的私企保底。",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "anchor"
+      ],
       "rank": 21,
-      "percentile": 0.426,
+      "percentile": 0.3,
       "band": "whisper"
     },
     {
@@ -1117,8 +2023,35 @@
       "kind": "experience",
       "title": "谎称考公",
       "quote": "实际上，压根没考......",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
       "rank": 22,
-      "percentile": 0.447,
+      "percentile": 0.314,
+      "band": "whisper"
+    },
+    {
+      "eventId": "civil-service-vs-private-ev-62",
+      "contentId": "6430747089697078572",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/1954097551419618121",
+      "questionTitle": "听家里意见考了公务员,以前月薪3万,每天熬夜加班,结果现在月薪3千,还是熬夜加班,早知道还不如留在大厂呢,后悔了! - 知乎",
+      "authorName": "豌豆酱",
+      "authorBadge": "分享职场与成长中的经验 \ngzh同名",
+      "votes": 1,
+      "stage": "毕业/结局",
+      "stance": "stay",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "她说自己放弃了月薪3…",
+      "quote": "她说，自己放弃了月薪3万的大厂工作，听家里的建议考上了公务员。",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "anchor"
+      ],
+      "rank": 23,
+      "percentile": 0.329,
       "band": "whisper"
     },
     {
@@ -1135,8 +2068,13 @@
       "kind": "experience",
       "title": "应届备考得失心重",
       "quote": "紧张、焦虑，一旦结果不如预期，会陷入很长一段时间的自我怀疑。",
-      "rank": 23,
-      "percentile": 0.468,
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
+      "rank": 24,
+      "percentile": 0.343,
       "band": "whisper"
     },
     {
@@ -1153,8 +2091,12 @@
       "kind": "experience",
       "title": "弃大厂offer回省会",
       "quote": "他选择回我们老家省会城市的通信管理局，第一年杂七杂八的加一块到手都不到10万块。",
-      "rank": 24,
-      "percentile": 0.489,
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "anchor"
+      ],
+      "rank": 25,
+      "percentile": 0.357,
       "band": "whisper"
     },
     {
@@ -1171,8 +2113,12 @@
       "kind": "experience",
       "title": "多份大厂offer在手",
       "quote": "今年虽然整体肯定不如当年，但是我这个表弟自己也争气，趁着毕业前大厂校招，offer 拿了一大圈，华子给开了34万的年包，杂粮厂也差不多一年下来30个左右，还有两家20多万的，都没进他的决赛圈。",
-      "rank": 25,
-      "percentile": 0.511,
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "anchor"
+      ],
+      "rank": 26,
+      "percentile": 0.371,
       "band": "whisper"
     },
     {
@@ -1189,8 +2135,13 @@
       "kind": "experience",
       "title": "算大厂年薪落袋账",
       "quote": "比如华子左右30多万的年薪，扣完税到手大概也就是二十五六万，可是在超一线城市，合租一个两居室最少都要3,000起，再加上衣食住行和一些娱乐消费，杂七杂八算下来，一年到头能剩下个10万块都已经顶天了。",
-      "rank": 26,
-      "percentile": 0.532,
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
+      "rank": 27,
+      "percentile": 0.386,
       "band": "whisper"
     },
     {
@@ -1207,8 +2158,13 @@
       "kind": "experience",
       "title": "年轻时拒体制进私企",
       "quote": "年轻毕业的时候心气高，打心底瞧不上体制内，觉得工资不高、条条框框多，一心扎进私企，想着凭自己的能力多赚一点。",
-      "rank": 27,
-      "percentile": 0.553,
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
+      "rank": 28,
+      "percentile": 0.4,
       "band": "whisper"
     },
     {
@@ -1225,8 +2181,14 @@
       "kind": "experience",
       "title": "同学上岸对比私企降薪",
       "quote": "疫情那几年我们公司降薪、人员优化，每个月发工资都悬着一颗心，房贷压在身上，夜里经常睡不着。",
-      "rank": 28,
-      "percentile": 0.574,
+      "yearBucket": "y1",
+      "geneAffinity": [
+        "leap",
+        "anchor",
+        "endurance"
+      ],
+      "rank": 29,
+      "percentile": 0.414,
       "band": "whisper"
     },
     {
@@ -1243,8 +2205,57 @@
       "kind": "opinion",
       "title": "35岁上岸即躺平",
       "quote": "财富自由，35上岸，上岸即躺平，享受下半生！",
-      "rank": 29,
-      "percentile": 0.596,
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "leap",
+        "endurance"
+      ],
+      "rank": 30,
+      "percentile": 0.429,
+      "band": "whisper"
+    },
+    {
+      "eventId": "civil-service-vs-private-ev-65",
+      "contentId": "-7247978268111528076",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/23427559266",
+      "questionTitle": "考公的氪金时代:当阶层跃迁变成一场付费的游戏 - 知乎",
+      "authorName": "刘知趣",
+      "authorBadge": "韩国世翰大学 教育学硕士",
+      "votes": 3,
+      "stage": "决定前",
+      "stance": "stay",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "也有备考的年轻人对此…",
+      "quote": "也有备考的年轻人对此调侃说：「第一年没考上，还能去私企拿8千；现在去面试，对方问我‘三年没工作是不是在坐牢’。",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "anchor"
+      ],
+      "rank": 31,
+      "percentile": 0.443,
+      "band": "whisper"
+    },
+    {
+      "eventId": "civil-service-vs-private-ev-70",
+      "contentId": "-4857021601783242651",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/2106509358939034776",
+      "questionTitle": "进了机关才发现,原来体制内跟想象中差别这么大 - 知乎",
+      "authorName": "海诚",
+      "authorBadge": "相信时间的力量",
+      "votes": 3,
+      "stage": "决定前",
+      "stance": "mixed",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "老家一个亲戚的孩子去…",
+      "quote": "老家一个亲戚的孩子去年考入一个区里的商务局，负责招商引资工作，到今年已经入职了一年半时间。",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "endurance"
+      ],
+      "rank": 32,
+      "percentile": 0.457,
       "band": "whisper"
     },
     {
@@ -1261,8 +2272,13 @@
       "kind": "experience",
       "title": "工资到账的确定感",
       "quote": "你不再害怕手机响，不再担心周一开会宣布裁员。",
-      "rank": 30,
-      "percentile": 0.617,
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "leap",
+        "endurance"
+      ],
+      "rank": 33,
+      "percentile": 0.471,
       "band": "whisper"
     },
     {
@@ -1279,8 +2295,13 @@
       "kind": "experience",
       "title": "私企经验反哺工作",
       "quote": "这些本事，是你之前在私企交学费学来的，现在全用上了。",
-      "rank": 31,
-      "percentile": 0.638,
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "leap",
+        "endurance"
+      ],
+      "rank": 34,
+      "percentile": 0.486,
       "band": "whisper"
     },
     {
@@ -1297,8 +2318,13 @@
       "kind": "experience",
       "title": "三战心态崩塌",
       "quote": "第二次开始自我怀疑，第三次就变成怨天尤人……到那时，他每天窝在出租屋里刷题",
-      "rank": 32,
-      "percentile": 0.66,
+      "yearBucket": "y3",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
+      "rank": 35,
+      "percentile": 0.5,
       "band": "whisper"
     },
     {
@@ -1315,9 +2341,214 @@
       "kind": "experience",
       "title": "年薪四十万风险垫",
       "quote": "失去40万年薪，损失的不仅仅是钱，更是你们共同抵御风险的缓冲垫。",
-      "rank": 33,
-      "percentile": 0.681,
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
+      "rank": 36,
+      "percentile": 0.514,
       "band": "whisper"
+    },
+    {
+      "eventId": "civil-service-vs-private-ev-63",
+      "contentId": "-7457866353076148781",
+      "sourceUrl": "https://www.zhihu.com/question/574589513/answer/22207401204",
+      "questionTitle": "我这种情况要从国企跳槽去互联网吗? - 知乎",
+      "authorName": "单子",
+      "authorBadge": "知乎亲历答主",
+      "votes": 7,
+      "stage": "决定前",
+      "stance": "stay",
+      "sentiment": "negative",
+      "kind": "experience",
+      "title": "1.工资涨了的工作量…",
+      "quote": "1.工资涨了的工作量同时也增加了很多，节奏很快，但目前尚能应付，没有因为在国企闲暇太久无法适应高强度快节奏，但确实挺累，在大厂是真的实实在在的干活。",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
+      "rank": 37,
+      "percentile": 0.529,
+      "band": "whisper"
+    },
+    {
+      "eventId": "civil-service-vs-private-ev-66",
+      "contentId": "609794146707422893",
+      "sourceUrl": "https://www.zhihu.com/question/2054679403557294268/answer/2100714436856226244",
+      "questionTitle": "体制内工作很痛苦,到底要不要辞职? - 知乎",
+      "authorName": "夏叶的斯思司司",
+      "authorBadge": "深圳大学 统计学硕士",
+      "votes": 7,
+      "stage": "决定前",
+      "stance": "stay",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "三是天花板清晰未来几…",
+      "quote": "三是天花板清晰，未来几十年一眼望到头，想到一直这样就窒息，而且觉得这样的职业生涯规划跟自己所想象的完全背道而驰，且短时间内无法调整。",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "anchor"
+      ],
+      "rank": 38,
+      "percentile": 0.543,
+      "band": "whisper"
+    },
+    {
+      "eventId": "civil-service-vs-private-ev-67",
+      "contentId": "453126662008144129",
+      "sourceUrl": "https://www.zhihu.com/question/2040818552760964809/answer/2042160256684446457",
+      "questionTitle": "考公真的是普通家庭孩子的最优选择吗?放弃高薪私企工作去考公值不值? - 知乎",
+      "authorName": "阳光静梅",
+      "authorBadge": "教师资格证持证人",
+      "votes": 7,
+      "stage": "毕业/结局",
+      "stance": "mixed",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "阶段性需求不同刚毕业…",
+      "quote": "阶段性需求不同，刚毕业有高薪机会就先抓住，挣几年高薪，然后在职考公，争取在30岁之前上岸，这是最优组合。",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "endurance"
+      ],
+      "rank": 39,
+      "percentile": 0.557,
+      "band": "whisper"
+    },
+    {
+      "eventId": "civil-service-vs-private-ev-57",
+      "contentId": "-2263632873853838658",
+      "sourceUrl": "https://www.zhihu.com/question/35815355/answer/2096876580018591011",
+      "questionTitle": "为什么有些人考上公务员后一两年就想辞职? - 知乎",
+      "authorName": "再来",
+      "authorBadge": "自主择业干部，军旅17年，回归10年；专业特长：带娃、训娃。",
+      "votes": 11,
+      "stage": "第2-3年",
+      "stance": "go",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "十七年军旅副团职转业…",
+      "quote": "十七年军旅，副团职转业，当年摆在我面前两条路：计划安置，带着编制进入公务员队伍；自主择业，放弃体制身份，往后自谋出路。",
+      "yearBucket": "y3",
+      "geneAffinity": [
+        "leap",
+        "anchor"
+      ],
+      "rank": 40,
+      "percentile": 0.571,
+      "band": "whisper"
+    },
+    {
+      "eventId": "civil-service-vs-private-ev-58",
+      "contentId": "-7587835094778379419",
+      "sourceUrl": "https://www.zhihu.com/question/1905982036814074692/answer/2037205055795934738",
+      "questionTitle": "从大厂毕业后考公上岸后各种不适应该怎么办? - 知乎",
+      "authorName": "zhihuCoder",
+      "authorBadge": "重庆大学 控制工程硕士",
+      "votes": 12,
+      "stage": "毕业/结局",
+      "stance": "go",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "先说背景西南某985…",
+      "quote": "先说背景：西南某985高校硕士毕业，干了6年程序员，2021 年上岸，现在某市直单位信息科，体制内第 5 年。",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "leap"
+      ],
+      "rank": 41,
+      "percentile": 0.586,
+      "band": "whisper"
+    },
+    {
+      "eventId": "civil-service-vs-private-ev-55",
+      "contentId": "-4164179097583581282",
+      "sourceUrl": "https://www.zhihu.com/question/2024531702307984669/answer/2057337774668244774",
+      "questionTitle": "为什么很多人考上公务员后反而不快乐了? - 知乎",
+      "authorName": "朝花夕拾",
+      "authorBadge": "欲买桂花同载酒",
+      "votes": 13,
+      "stage": "决定前",
+      "stance": "go",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "备考的时候我们对体制…",
+      "quote": "备考的时候，我们对体制内的所有认知，都来自外界的标签和碎片化的听说。",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "leap"
+      ],
+      "rank": 42,
+      "percentile": 0.6,
+      "band": "whisper"
+    },
+    {
+      "eventId": "civil-service-vs-private-ev-54",
+      "contentId": "1368449027779960959",
+      "sourceUrl": "https://www.zhihu.com/question/2107893518127608381/answer/2107905852258768504",
+      "questionTitle": "应届生毕业后全职备考公务员值得吗? - 知乎",
+      "authorName": "鸟为什么会飞",
+      "authorBadge": "浙考行测87，公职，不接培训咨询。\n浙江公务员。211理工科背景，辗转大厂、编外、异",
+      "votes": 15,
+      "stage": "第2-3年",
+      "stance": "go",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "如果一两年内就能上岸…",
+      "quote": "如果一两年内就能上岸倒还好，一旦陷入持久战，又失去经济来源，叠加自我怀疑，很容易就此颓废。",
+      "yearBucket": "y3",
+      "geneAffinity": [
+        "leap"
+      ],
+      "rank": 43,
+      "percentile": 0.614,
+      "band": "whisper"
+    },
+    {
+      "eventId": "civil-service-vs-private-ev-56",
+      "contentId": "3445578172081634313",
+      "sourceUrl": "https://www.zhihu.com/question/2047635904127297354/answer/2051179546926388991",
+      "questionTitle": "上岸后发现公务员工作和我想象的不一样怎么办? - 知乎",
+      "authorName": "朝花夕拾",
+      "authorBadge": "欲买桂花同载酒",
+      "votes": 15,
+      "stage": "决定前",
+      "stance": "go",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "备考的日夜里我们把公…",
+      "quote": "备考的日夜里，我们把公务员这份工作当成人生的避风港，默认它等同于安稳、清闲、简单，可真正入职后，各种滤镜会被瞬间。",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "leap"
+      ],
+      "rank": 44,
+      "percentile": 0.629,
+      "band": "whisper"
+    },
+    {
+      "eventId": "civil-service-vs-private-ev-64",
+      "contentId": "-6692633761661359612",
+      "sourceUrl": "https://www.zhihu.com/question/2016450237787557981/answer/2018795529383982811",
+      "questionTitle": "体制内给你的最大底气是什么? - 知乎",
+      "authorName": "猫鱼",
+      "authorBadge": "身体藏不住秘密",
+      "votes": 17,
+      "stage": "之后",
+      "stance": "stay",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "我以前那些在私企大厂…",
+      "quote": "我以前那些在私企大厂风光无限的同学，年薪大几十万，曾经是我羡慕的对象。",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "anchor"
+      ],
+      "rank": 45,
+      "percentile": 0.643,
+      "band": "middle"
     },
     {
       "eventId": "civil-service-vs-private-ev-40",
@@ -1333,9 +2564,14 @@
       "kind": "experience",
       "title": "大厂高强度内卷",
       "quote": "而你男朋友考虑的是在大厂每天加班到九十点，累死累活，内卷，压力大，身体变差，被PUA，当牛做马没有任何尊严和地位",
-      "rank": 34,
-      "percentile": 0.702,
-      "band": "mid"
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
+      "rank": 46,
+      "percentile": 0.657,
+      "band": "middle"
     },
     {
       "eventId": "civil-service-vs-private-ev-41",
@@ -1351,9 +2587,14 @@
       "kind": "experience",
       "title": "回县城求轻松尊严",
       "quote": "他回县城考公务员，只是想过得轻松一点，不要有那么大的压力，躺平一点，过点小日子，过点有尊严的日子。",
-      "rank": 35,
-      "percentile": 0.723,
-      "band": "mid"
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "leap",
+        "endurance"
+      ],
+      "rank": 47,
+      "percentile": 0.671,
+      "band": "middle"
     },
     {
       "eventId": "civil-service-vs-private-ev-42",
@@ -1369,9 +2610,148 @@
       "kind": "opinion",
       "title": "县城公务员加积蓄舒服",
       "quote": "县城里当个公务员已经属于上等人的生生活了，加上这些年大厂的收入积累，可以说很舒服了。",
-      "rank": 36,
-      "percentile": 0.745,
-      "band": "mid"
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "leap",
+        "endurance"
+      ],
+      "rank": 48,
+      "percentile": 0.686,
+      "band": "middle"
+    },
+    {
+      "eventId": "civil-service-vs-private-ev-68",
+      "contentId": "-2712312285930020078",
+      "sourceUrl": "https://www.zhihu.com/question/2091140608878559595/answer/2091603902378545806",
+      "questionTitle": "当公务员后才发现工作并不轻松,怎样调整这种心理落差? - 知乎",
+      "authorName": "苏子安",
+      "authorBadge": "二年级职场5A菜鸟，写教育、写职场、也写人间百态；希望我的文",
+      "votes": 49,
+      "stage": "第2-3年",
+      "stance": "mixed",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "你还可以在网上投一下…",
+      "quote": "你还可以在网上投一下简历，看看没工作经验的你，能收到多少面试通知。",
+      "yearBucket": "y3",
+      "geneAffinity": [
+        "endurance"
+      ],
+      "rank": 49,
+      "percentile": 0.7,
+      "band": "middle"
+    },
+    {
+      "eventId": "civil-service-vs-private-ev-69",
+      "contentId": "-8564380292359593207",
+      "sourceUrl": "https://www.zhihu.com/question/2091140608878559595/answer/2091904648479298828",
+      "questionTitle": "当公务员后才发现工作并不轻松,怎样调整这种心理落差? - 知乎",
+      "authorName": "李察·月歌",
+      "authorBadge": "逐水草而居，顺天时而动",
+      "votes": 62,
+      "stage": "之后",
+      "stance": "mixed",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "女同学a发来消息我早…",
+      "quote": "女同学a发来消息：我早知道你有潜力，念书时候就闻到你衬衫上的清香了……",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "endurance"
+      ],
+      "rank": 50,
+      "percentile": 0.714,
+      "band": "survivor"
+    },
+    {
+      "eventId": "civil-service-vs-private-ev-53",
+      "contentId": "-5841339202282041380",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/720734778",
+      "questionTitle": "普通人24考公想一战上岸,必须得报班吗? - 知乎",
+      "authorName": "长腿少女",
+      "authorBadge": "热爱生活，热爱你",
+      "votes": 66,
+      "stage": "第1年",
+      "stance": "go",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "我觉得2024年考公…",
+      "quote": "我觉得2024年考公，和2004年的考公环境确实是非常不一样的。",
+      "yearBucket": "y1",
+      "geneAffinity": [
+        "leap"
+      ],
+      "rank": 51,
+      "percentile": 0.729,
+      "band": "survivor"
+    },
+    {
+      "eventId": "civil-service-vs-private-ev-52",
+      "contentId": "3816886502672135334",
+      "sourceUrl": "https://www.zhihu.com/question/664424418/answer/1999080318787932599",
+      "questionTitle": "为什么年纪大了会越羡慕体制内的人? - 知乎",
+      "authorName": "相约2031年",
+      "authorBadge": "英语高级教师证书持证人",
+      "votes": 71,
+      "stage": "之后",
+      "stance": "go",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "因此我就从以下几个方…",
+      "quote": "因此，我就从以下几个方面来展开说说：为什么年龄大了会羡慕体制内的人？",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "leap"
+      ],
+      "rank": 52,
+      "percentile": 0.743,
+      "band": "survivor"
+    },
+    {
+      "eventId": "civil-service-vs-private-ev-49",
+      "contentId": "-5062912317878753015",
+      "sourceUrl": "https://www.zhihu.com/question/1970450202763704206/answer/1970800114680443751",
+      "questionTitle": "刚入职体制内,工作与预期不符,该如何调整心态? - 知乎",
+      "authorName": "锋锋说职场",
+      "authorBadge": "累了就休息一下",
+      "votes": 81,
+      "stage": "决定前",
+      "stance": "go",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "体制内工作的最大特点…",
+      "quote": "体制内工作的最大特点是“稳定”和“按部就班”，薪资待遇“旱涝保收”、“逐年提高”。",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "leap",
+        "anchor"
+      ],
+      "rank": 53,
+      "percentile": 0.757,
+      "band": "survivor"
+    },
+    {
+      "eventId": "civil-service-vs-private-ev-50",
+      "contentId": "-4761887696838737729",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/691594463",
+      "questionTitle": "放弃华为百万年薪去考公?被妖魔化的35岁危机 - 知乎",
+      "authorName": "小白熊THU",
+      "authorBadge": "清华大学 工学硕士",
+      "votes": 113,
+      "stage": "毕业/结局",
+      "stance": "go",
+      "sentiment": "negative",
+      "kind": "experience",
+      "title": "是互联网有中年危机毕…",
+      "quote": "是，互联网有中年危机，毕业干个十年如果上不到管理层可能就不好混了，但是干十年积累的资本，抵得上体制内干二三十年甚至更多。",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "leap",
+        "regret"
+      ],
+      "rank": 54,
+      "percentile": 0.771,
+      "band": "survivor"
     },
     {
       "eventId": "civil-service-vs-private-ev-45",
@@ -1387,8 +2767,13 @@
       "kind": "experience",
       "title": "机关日子如复印机",
       "quote": "日子像复印机里吐出来的纸，一张一张，一模一样。",
-      "rank": 37,
-      "percentile": 0.766,
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
+      "rank": 55,
+      "percentile": 0.786,
       "band": "survivor"
     },
     {
@@ -1405,8 +2790,13 @@
       "kind": "experience",
       "title": "十万年薪入不敷出",
       "quote": "十万，在2018年的省城，还完房贷，交完孩子幼儿园的学费，剩下那点钱，连给老婆买套像样的护肤品都得掂量掂量。",
-      "rank": 38,
-      "percentile": 0.787,
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
+      "rank": 56,
+      "percentile": 0.8,
       "band": "survivor"
     },
     {
@@ -1423,8 +2813,13 @@
       "kind": "experience",
       "title": "老赵开三十万年薪",
       "quote": "我们公司，现在缺个政府关系副总，年薪三十万起，奖金另算。你要是愿意来，我帮你牵线。",
-      "rank": 39,
-      "percentile": 0.809,
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
+      "rank": 57,
+      "percentile": 0.814,
       "band": "survivor"
     },
     {
@@ -1441,8 +2836,58 @@
       "kind": "experience",
       "title": "骑电动车对比高楼",
       "quote": "我看着那些亮着灯的高楼，心里翻来覆去就一个数字——三十万，是我在体制内干三年才能攒下的钱。",
-      "rank": 40,
-      "percentile": 0.83,
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
+      "rank": 58,
+      "percentile": 0.829,
+      "band": "survivor"
+    },
+    {
+      "eventId": "civil-service-vs-private-ev-51",
+      "contentId": "2416675702930631113",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/694357747",
+      "questionTitle": "广东深圳街道办公务员降薪后工资 - 知乎",
+      "authorName": "薪知",
+      "authorBadge": "证券从业资格证持证人",
+      "votes": 160,
+      "stage": "第1年",
+      "stance": "go",
+      "sentiment": "negative",
+      "kind": "experience",
+      "title": "党政办工作强度比较大…",
+      "quote": "党政办工作强度比较大，开展工作难度看在单位的资历，基本没有正常下班和双休。",
+      "yearBucket": "y1",
+      "geneAffinity": [
+        "leap",
+        "regret"
+      ],
+      "rank": 59,
+      "percentile": 0.843,
+      "band": "survivor"
+    },
+    {
+      "eventId": "civil-service-vs-private-ev-61",
+      "contentId": "3797877336326307718",
+      "sourceUrl": "https://www.zhihu.com/question/664424418/answer/2029599613938677558",
+      "questionTitle": "为什么年纪大了会越羡慕体制内的人? - 知乎",
+      "authorName": "陈允皓",
+      "authorBadge": "知乎亲历答主",
+      "votes": 169,
+      "stage": "毕业/结局",
+      "stance": "stay",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "私企里40岁就容易被…",
+      "quote": "私企里40岁就容易被优化，50岁基本找不到工作。",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "anchor"
+      ],
+      "rank": 60,
+      "percentile": 0.857,
       "band": "survivor"
     },
     {
@@ -1459,8 +2904,13 @@
       "kind": "experience",
       "title": "战友考军队文职",
       "quote": "我认识县武装部一个小伙子就是应届生考上的，工资一个月9000多，非常高。",
-      "rank": 41,
-      "percentile": 0.851,
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "leap",
+        "endurance"
+      ],
+      "rank": 61,
+      "percentile": 0.871,
       "band": "survivor"
     },
     {
@@ -1477,8 +2927,12 @@
       "kind": "opinion",
       "title": "私企好坏两极分化",
       "quote": "好的私企如华为腾讯阿里等，待遇非常好，但是一般只要名校毕业生。",
-      "rank": 42,
-      "percentile": 0.872,
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "endurance"
+      ],
+      "rank": 62,
+      "percentile": 0.886,
       "band": "survivor"
     },
     {
@@ -1495,8 +2949,13 @@
       "kind": "experience",
       "title": "错过国考后悔进私企",
       "quote": "等到我毕业了，找了个私企上班，才后悔不已。",
-      "rank": 43,
-      "percentile": 0.894,
+      "yearBucket": "y1",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
+      "rank": 63,
+      "percentile": 0.9,
       "band": "survivor"
     },
     {
@@ -1513,8 +2972,57 @@
       "kind": "experience",
       "title": "边上班边备考的辛苦",
       "quote": "上班准备考公真的是非常辛苦的，尤其是我这样一天要工作10个小时以上的工作，下班回到宿舍就想着要睡觉",
-      "rank": 44,
-      "percentile": 0.915,
+      "yearBucket": "y1",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
+      "rank": 64,
+      "percentile": 0.914,
+      "band": "survivor"
+    },
+    {
+      "eventId": "civil-service-vs-private-ev-59",
+      "contentId": "-1730156302724052746",
+      "sourceUrl": "https://www.zhihu.com/question/363914662/answer/3527641991",
+      "questionTitle": "是什么让你放弃了考公? - 知乎",
+      "authorName": "koredake",
+      "authorBadge": "infp/体制内外反复横跳的前互联网人/《岸中观察》主播",
+      "votes": 228,
+      "stage": "第2-3年",
+      "stance": "stay",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "2016年我从公务员…",
+      "quote": "2016年，我从公务员体系辞职，跳槽到杭州某互联网大厂。",
+      "yearBucket": "y3",
+      "geneAffinity": [
+        "anchor"
+      ],
+      "rank": 65,
+      "percentile": 0.929,
+      "band": "survivor"
+    },
+    {
+      "eventId": "civil-service-vs-private-ev-60",
+      "contentId": "-7684601812923353064",
+      "sourceUrl": "https://www.zhihu.com/question/456941435/answer/2037326739559405339",
+      "questionTitle": "在济南目前你的收入是多少? - 知乎",
+      "authorName": "知乎用户bWdAWk",
+      "authorBadge": "知乎亲历答主",
+      "votes": 257,
+      "stage": "第1年",
+      "stance": "stay",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "补充一下济南是有高薪…",
+      "quote": "补充一下，济南是有高薪职业的哈，我可没说济南没有高工资，说的只是普遍单位的普遍情况，虽然这些普遍单位想进去已经挤破头了。",
+      "yearBucket": "y1",
+      "geneAffinity": [
+        "anchor"
+      ],
+      "rank": 66,
+      "percentile": 0.943,
       "band": "survivor"
     },
     {
@@ -1531,8 +3039,13 @@
       "kind": "experience",
       "title": "应届身份给了资本家",
       "quote": "本人，达利特专业，18年毕业，应届身份给了资本家，打工两年多",
-      "rank": 45,
-      "percentile": 0.936,
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
+      "rank": 67,
+      "percentile": 0.957,
       "band": "survivor"
     },
     {
@@ -1549,8 +3062,12 @@
       "kind": "experience",
       "title": "建群交流备考样本有限",
       "quote": "虽然总的样本数不超过50个，且各地情况千差万别，但我还是尽量用数字来回答概率",
-      "rank": 46,
-      "percentile": 0.957,
+      "yearBucket": "y1",
+      "geneAffinity": [
+        "endurance"
+      ],
+      "rank": 68,
+      "percentile": 0.971,
       "band": "survivor"
     },
     {
@@ -1567,8 +3084,12 @@
       "kind": "opinion",
       "title": "量化报录比估认真对手",
       "quote": "如果报录比1000你认真的对手大概就是150多人，300就是45个人",
-      "rank": 47,
-      "percentile": 0.979,
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "endurance"
+      ],
+      "rank": 69,
+      "percentile": 0.986,
       "band": "survivor"
     },
     {
@@ -1585,7 +3106,11 @@
       "kind": "opinion",
       "title": "专业学历影响岗位友好度",
       "quote": "专业（这里展示不全，欢迎大家补充）：T0（如法学）+0.5",
-      "rank": 48,
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "endurance"
+      ],
+      "rank": 70,
       "percentile": 1,
       "band": "survivor"
     }

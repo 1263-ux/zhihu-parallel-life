@@ -763,8 +763,8 @@
             "quote": "因为是外地户口，中间社保有中断，就需要重新累计5年时间，我基于符合买房资格的时间开始倒推看房。",
             "yearBucket": "y0",
             "geneAffinity": [
-              "regret",
-              "endurance"
+              "endurance",
+              "regret"
             ]
           }
         ],

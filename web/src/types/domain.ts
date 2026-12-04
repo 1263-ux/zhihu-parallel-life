@@ -57,6 +57,9 @@ export interface VerifiedEvent {
   kind: "experience" | "opinion";
   title: string;
   quote: string;
+  questionTitle?: string;
+  yearBucket?: "y0" | "y1" | "y3" | "y5" | string;
+  geneAffinity?: Array<"leap" | "anchor" | "endurance" | "regret" | string>;
 }
 
 export interface Persona {
@@ -125,6 +128,17 @@ export interface StoryPage {
   choices: [StoryChoice, StoryChoice];
   slips?: DecisionSlip[];
   stayBranch?: StayBranchPage;
+  realitySlice?: {
+    kind: "wechat" | "sms-bill" | "email" | "memo" | string;
+    sender: string;
+    timestamp: string;
+    body: string;
+  };
+  parallelGhostLine?: string;
+  clashVoices?: {
+    highVoteSurvivor?: VerifiedEvent | null;
+    silentWhisper?: VerifiedEvent | null;
+  };
 }
 
 export interface StoryEnding {
@@ -154,6 +168,23 @@ export interface StoryGraph {
   pages: StoryPage[];
   endings: StoryEnding[];
   parallelEcho?: ParallelEcho;
+  corpusStats?: {
+    rawAnswersCount: number;
+    verifiedEventsCount: number;
+    highVoteCount: number;
+    silentMajorityCount: number;
+  };
+  fiveYearBaseline?: {
+    goCurve: number[];
+    stayCurve: number[];
+  };
+  fiveYearForecast?: {
+    years: string[];
+    goCurve: number[];
+    stayCurve: number[];
+    dominantGene?: string;
+    archetypeName?: string;
+  };
 }
 
 export interface SpectrumPoint {
@@ -334,6 +365,9 @@ export interface ReplayPayload {
   dilemma: string;
   openingLine?: string;
   stageLabel: string;
+  archetypeName?: string;
+  endingBadgeTitle?: string;
+  gender?: "he" | "she";
   endingTitle: string;
   endingStance: Stance;
   closingQuote: string;

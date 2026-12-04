@@ -42,7 +42,11 @@
           "sentiment": "neutral",
           "kind": "opinion",
           "title": "量化报录比估认真对手",
-          "quote": "如果报录比1000你认真的对手大概就是150多人，300就是45个人"
+          "quote": "如果报录比1000你认真的对手大概就是150多人，300就是45个人",
+          "yearBucket": "y0",
+          "geneAffinity": [
+            "endurance"
+          ]
         },
         {
           "eventId": "civil-service-vs-private-ev-21",
@@ -57,7 +61,12 @@
           "sentiment": "negative",
           "kind": "experience",
           "title": "盲签私企丢应届身份",
-          "quote": "转头就随便找了家私企签了正式合同，公司当月就给缴了社保"
+          "quote": "转头就随便找了家私企签了正式合同，公司当月就给缴了社保",
+          "yearBucket": "y0",
+          "geneAffinity": [
+            "anchor",
+            "regret"
+          ]
         },
         {
           "eventId": "civil-service-vs-private-ev-34",
@@ -72,7 +81,11 @@
           "sentiment": "neutral",
           "kind": "experience",
           "title": "多份大厂offer在手",
-          "quote": "今年虽然整体肯定不如当年，但是我这个表弟自己也争气，趁着毕业前大厂校招，offer 拿了一大圈，华子给开了34万的年包，杂粮厂也差不多一年下来30个左右，还有两家20多万的，都没进他的决赛圈。"
+          "quote": "今年虽然整体肯定不如当年，但是我这个表弟自己也争气，趁着毕业前大厂校招，offer 拿了一大圈，华子给开了34万的年包，杂粮厂也差不多一年下来30个左右，还有两家20多万的，都没进他的决赛圈。",
+          "yearBucket": "y0",
+          "geneAffinity": [
+            "anchor"
+          ]
         }
       ],
       "choices": [
@@ -202,7 +215,12 @@
           "sentiment": "positive",
           "kind": "experience",
           "title": "公积金双边四千",
-          "quote": "公积金到账短信，双边4000多。"
+          "quote": "公积金到账短信，双边4000多。",
+          "yearBucket": "y1",
+          "geneAffinity": [
+            "leap",
+            "endurance"
+          ]
         },
         {
           "eventId": "civil-service-vs-private-ev-20",
@@ -217,7 +235,12 @@
           "sentiment": "negative",
           "kind": "experience",
           "title": "基层琐碎成螺丝钉",
-          "quote": "之前的七年私企工作让她的能力很出众，工作没多久就被领导认识了，但也因为能力出众，经常干好几个人的活，本就缺人手，她更是成为部门的螺丝钉，能力出众好像成为了劣势。"
+          "quote": "之前的七年私企工作让她的能力很出众，工作没多久就被领导认识了，但也因为能力出众，经常干好几个人的活，本就缺人手，她更是成为部门的螺丝钉，能力出众好像成为了劣势。",
+          "yearBucket": "y3",
+          "geneAffinity": [
+            "anchor",
+            "regret"
+          ]
         },
         {
           "eventId": "civil-service-vs-private-ev-10",
@@ -232,7 +255,12 @@
           "sentiment": "positive",
           "kind": "experience",
           "title": "工资到账的确定感",
-          "quote": "你不再害怕手机响，不再担心周一开会宣布裁员。"
+          "quote": "你不再害怕手机响，不再担心周一开会宣布裁员。",
+          "yearBucket": "y5",
+          "geneAffinity": [
+            "leap",
+            "endurance"
+          ]
         }
       ],
       "choices": [
@@ -456,7 +484,12 @@
             "sentiment": "negative",
             "kind": "experience",
             "title": "开会扯皮挤压产出时间",
-            "quote": "日会、周会、月会，OKR拆了又拆，对齐、复盘、抢活、扯皮，一天下来真正写PRD、理需求的时间其实远没有开会议、统一意见的时间多。"
+            "quote": "日会、周会、月会，OKR拆了又拆，对齐、复盘、抢活、扯皮，一天下来真正写PRD、理需求的时间其实远没有开会议、统一意见的时间多。",
+            "yearBucket": "y0",
+            "geneAffinity": [
+              "anchor",
+              "regret"
+            ]
           },
           {
             "eventId": "civil-service-vs-private-ev-08",
@@ -471,7 +504,12 @@
             "sentiment": "negative",
             "kind": "experience",
             "title": "边上班边备考的辛苦",
-            "quote": "上班准备考公真的是非常辛苦的，尤其是我这样一天要工作10个小时以上的工作，下班回到宿舍就想着要睡觉"
+            "quote": "上班准备考公真的是非常辛苦的，尤其是我这样一天要工作10个小时以上的工作，下班回到宿舍就想着要睡觉",
+            "yearBucket": "y1",
+            "geneAffinity": [
+              "anchor",
+              "regret"
+            ]
           },
           {
             "eventId": "civil-service-vs-private-ev-26",
@@ -486,7 +524,13 @@
             "sentiment": "positive",
             "kind": "experience",
             "title": "同学上岸对比私企降薪",
-            "quote": "疫情那几年我们公司降薪、人员优化，每个月发工资都悬着一颗心，房贷压在身上，夜里经常睡不着。"
+            "quote": "疫情那几年我们公司降薪、人员优化，每个月发工资都悬着一颗心，房贷压在身上，夜里经常睡不着。",
+            "yearBucket": "y1",
+            "geneAffinity": [
+              "leap",
+              "anchor",
+              "endurance"
+            ]
           }
         ]
       }
@@ -519,7 +563,12 @@
           "sentiment": "negative",
           "kind": "experience",
           "title": "机关日子如复印机",
-          "quote": "日子像复印机里吐出来的纸，一张一张，一模一样。"
+          "quote": "日子像复印机里吐出来的纸，一张一张，一模一样。",
+          "yearBucket": "y0",
+          "geneAffinity": [
+            "anchor",
+            "regret"
+          ]
         },
         {
           "eventId": "civil-service-vs-private-ev-48",
@@ -534,7 +583,12 @@
           "sentiment": "negative",
           "kind": "experience",
           "title": "骑电动车对比高楼",
-          "quote": "我看着那些亮着灯的高楼，心里翻来覆去就一个数字——三十万，是我在体制内干三年才能攒下的钱。"
+          "quote": "我看着那些亮着灯的高楼，心里翻来覆去就一个数字——三十万，是我在体制内干三年才能攒下的钱。",
+          "yearBucket": "y0",
+          "geneAffinity": [
+            "anchor",
+            "regret"
+          ]
         },
         {
           "eventId": "civil-service-vs-private-ev-42",
@@ -549,7 +603,12 @@
           "sentiment": "positive",
           "kind": "opinion",
           "title": "县城公务员加积蓄舒服",
-          "quote": "县城里当个公务员已经属于上等人的生生活了，加上这些年大厂的收入积累，可以说很舒服了。"
+          "quote": "县城里当个公务员已经属于上等人的生生活了，加上这些年大厂的收入积累，可以说很舒服了。",
+          "yearBucket": "y5",
+          "geneAffinity": [
+            "leap",
+            "endurance"
+          ]
         }
       ],
       "choices": [
@@ -773,7 +832,12 @@
             "sentiment": "negative",
             "kind": "experience",
             "title": "大厂朋友被裁走人",
-            "quote": "我另一个在大厂的朋友，去年项目被砍，HR找他谈话，下一秒就是清电脑、退工牌、打包走人。"
+            "quote": "我另一个在大厂的朋友，去年项目被砍，HR找他谈话，下一秒就是清电脑、退工牌、打包走人。",
+            "yearBucket": "y5",
+            "geneAffinity": [
+              "anchor",
+              "regret"
+            ]
           },
           {
             "eventId": "civil-service-vs-private-ev-32",
@@ -788,7 +852,12 @@
             "sentiment": "positive",
             "kind": "opinion",
             "title": "35岁上岸即躺平",
-            "quote": "财富自由，35上岸，上岸即躺平，享受下半生！"
+            "quote": "财富自由，35上岸，上岸即躺平，享受下半生！",
+            "yearBucket": "y5",
+            "geneAffinity": [
+              "leap",
+              "endurance"
+            ]
           },
           {
             "eventId": "civil-service-vs-private-ev-13",
@@ -803,7 +872,12 @@
             "sentiment": "negative",
             "kind": "experience",
             "title": "三战心态崩塌",
-            "quote": "第二次开始自我怀疑，第三次就变成怨天尤人……到那时，他每天窝在出租屋里刷题"
+            "quote": "第二次开始自我怀疑，第三次就变成怨天尤人……到那时，他每天窝在出租屋里刷题",
+            "yearBucket": "y3",
+            "geneAffinity": [
+              "anchor",
+              "regret"
+            ]
           }
         ]
       }
@@ -836,7 +910,12 @@
           "sentiment": "positive",
           "kind": "experience",
           "title": "工资到账的确定感",
-          "quote": "你不再害怕手机响，不再担心周一开会宣布裁员。"
+          "quote": "你不再害怕手机响，不再担心周一开会宣布裁员。",
+          "yearBucket": "y5",
+          "geneAffinity": [
+            "leap",
+            "endurance"
+          ]
         },
         {
           "eventId": "civil-service-vs-private-ev-11",
@@ -851,7 +930,12 @@
           "sentiment": "positive",
           "kind": "experience",
           "title": "私企经验反哺工作",
-          "quote": "这些本事，是你之前在私企交学费学来的，现在全用上了。"
+          "quote": "这些本事，是你之前在私企交学费学来的，现在全用上了。",
+          "yearBucket": "y5",
+          "geneAffinity": [
+            "leap",
+            "endurance"
+          ]
         },
         {
           "eventId": "civil-service-vs-private-ev-33",
@@ -866,7 +950,11 @@
           "sentiment": "neutral",
           "kind": "experience",
           "title": "弃大厂offer回省会",
-          "quote": "他选择回我们老家省会城市的通信管理局，第一年杂七杂八的加一块到手都不到10万块。"
+          "quote": "他选择回我们老家省会城市的通信管理局，第一年杂七杂八的加一块到手都不到10万块。",
+          "yearBucket": "y5",
+          "geneAffinity": [
+            "anchor"
+          ]
         }
       ],
       "choices": [
@@ -1090,7 +1178,12 @@
             "sentiment": "positive",
             "kind": "experience",
             "title": "大厂三年年薪翻三倍",
-            "quote": "在第三次失利后，她选择入职互联网公司，三年时间从基层员工成长为项目负责人，年薪翻了三倍。"
+            "quote": "在第三次失利后，她选择入职互联网公司，三年时间从基层员工成长为项目负责人，年薪翻了三倍。",
+            "yearBucket": "y5",
+            "geneAffinity": [
+              "leap",
+              "endurance"
+            ]
           },
           {
             "eventId": "civil-service-vs-private-ev-38",
@@ -1105,7 +1198,11 @@
             "sentiment": "neutral",
             "kind": "experience",
             "title": "签私企保底",
-            "quote": "精疲力尽，最终签了一个月薪12000的私企保底。"
+            "quote": "精疲力尽，最终签了一个月薪12000的私企保底。",
+            "yearBucket": "y5",
+            "geneAffinity": [
+              "anchor"
+            ]
           },
           {
             "eventId": "civil-service-vs-private-ev-35",
@@ -1120,7 +1217,12 @@
             "sentiment": "negative",
             "kind": "experience",
             "title": "算大厂年薪落袋账",
-            "quote": "比如华子左右30多万的年薪，扣完税到手大概也就是二十五六万，可是在超一线城市，合租一个两居室最少都要3,000起，再加上衣食住行和一些娱乐消费，杂七杂八算下来，一年到头能剩下个10万块都已经顶天了。"
+            "quote": "比如华子左右30多万的年薪，扣完税到手大概也就是二十五六万，可是在超一线城市，合租一个两居室最少都要3,000起，再加上衣食住行和一些娱乐消费，杂七杂八算下来，一年到头能剩下个10万块都已经顶天了。",
+            "yearBucket": "y5",
+            "geneAffinity": [
+              "anchor",
+              "regret"
+            ]
           }
         ]
       }
@@ -1154,7 +1256,12 @@
           "sentiment": "positive",
           "kind": "opinion",
           "title": "县城公务员加积蓄舒服",
-          "quote": "县城里当个公务员已经属于上等人的生生活了，加上这些年大厂的收入积累，可以说很舒服了。"
+          "quote": "县城里当个公务员已经属于上等人的生生活了，加上这些年大厂的收入积累，可以说很舒服了。",
+          "yearBucket": "y5",
+          "geneAffinity": [
+            "leap",
+            "endurance"
+          ]
         },
         {
           "eventId": "civil-service-vs-private-ev-05",
@@ -1169,7 +1276,12 @@
           "sentiment": "positive",
           "kind": "experience",
           "title": "战友考军队文职",
-          "quote": "我认识县武装部一个小伙子就是应届生考上的，工资一个月9000多，非常高。"
+          "quote": "我认识县武装部一个小伙子就是应届生考上的，工资一个月9000多，非常高。",
+          "yearBucket": "y0",
+          "geneAffinity": [
+            "leap",
+            "endurance"
+          ]
         }
       ],
       "matchRule": {
@@ -1204,7 +1316,12 @@
           "sentiment": "negative",
           "kind": "experience",
           "title": "错失补贴申领资格",
-          "quote": "也因为我早早就缴了社保，彻底失去申领资格"
+          "quote": "也因为我早早就缴了社保，彻底失去申领资格",
+          "yearBucket": "y5",
+          "geneAffinity": [
+            "anchor",
+            "regret"
+          ]
         },
         {
           "eventId": "civil-service-vs-private-ev-03",
@@ -1219,7 +1336,11 @@
           "sentiment": "neutral",
           "kind": "opinion",
           "title": "量化报录比估认真对手",
-          "quote": "如果报录比1000你认真的对手大概就是150多人，300就是45个人"
+          "quote": "如果报录比1000你认真的对手大概就是150多人，300就是45个人",
+          "yearBucket": "y0",
+          "geneAffinity": [
+            "endurance"
+          ]
         }
       ],
       "matchRule": {
@@ -1254,7 +1375,12 @@
           "sentiment": "negative",
           "kind": "experience",
           "title": "往届考公两年落榜",
-          "quote": "我后来考公时，硬生生在千军万马中挤了两年，最后还是铩羽而归"
+          "quote": "我后来考公时，硬生生在千军万马中挤了两年，最后还是铩羽而归",
+          "yearBucket": "y5",
+          "geneAffinity": [
+            "anchor",
+            "regret"
+          ]
         },
         {
           "eventId": "civil-service-vs-private-ev-19",
@@ -1269,7 +1395,12 @@
           "sentiment": "negative",
           "kind": "experience",
           "title": "受够职场转身考公",
-          "quote": "但她受够了职场的生活，在大城市做白领比想像累得多，准备听父母的建议考公务员。"
+          "quote": "但她受够了职场的生活，在大城市做白领比想像累得多，准备听父母的建议考公务员。",
+          "yearBucket": "y0",
+          "geneAffinity": [
+            "anchor",
+            "regret"
+          ]
         }
       ],
       "matchRule": {
@@ -1294,7 +1425,12 @@
       "sentiment": "positive",
       "kind": "experience",
       "title": "工资到账的确定感",
-      "quote": "你不再害怕手机响，不再担心周一开会宣布裁员。"
+      "quote": "你不再害怕手机响，不再担心周一开会宣布裁员。",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "leap",
+        "endurance"
+      ]
     },
     "stayEvent": {
       "eventId": "civil-service-vs-private-ev-31",
@@ -1309,8 +1445,33 @@
       "sentiment": "positive",
       "kind": "experience",
       "title": "大厂三年年薪翻三倍",
-      "quote": "在第三次失利后，她选择入职互联网公司，三年时间从基层员工成长为项目负责人，年薪翻了三倍。"
+      "quote": "在第三次失利后，她选择入职互联网公司，三年时间从基层员工成长为项目负责人，年薪翻了三倍。",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "leap",
+        "endurance"
+      ]
     },
     "kanshanGentleLine": "哪有什么一劳永逸的铁饭碗呀。不管是编制给的底线，还是本事给的上限，认认真真把牌打好的人都值得鼓掌。"
+  },
+  "corpusStats": {
+    "rawAnswersCount": 323,
+    "verifiedEventsCount": 70,
+    "highVoteCount": 21,
+    "silentMajorityCount": 48
+  },
+  "fiveYearBaseline": {
+    "goCurve": [
+      64,
+      70,
+      74,
+      79
+    ],
+    "stayCurve": [
+      68,
+      62,
+      66,
+      74
+    ]
   }
 }

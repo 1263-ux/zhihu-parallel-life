@@ -1,6 +1,6 @@
 {
-  "version": "2.0.0",
-  "generatedAt": "2026-12-03T14:24:26.825Z",
+  "version": "2.1.0",
+  "generatedAt": "2026-12-04T05:55:22.298Z",
   "topics": [
     {
       "id": "bigtech-to-phd",
@@ -33,62 +33,62 @@
         "工作四年拿到了985博士录取，舍不得现在的年薪又怕以后后悔，该怎么选？",
         "想逃离互联网内卷去高校当老师，大龄辞职读博真的是避风港吗？"
       ],
-      "eventCount": 88,
-      "corpusCount": 47,
+      "eventCount": 109,
+      "corpusCount": 303,
       "scorecard": {
         "topicId": "bigtech-to-phd",
         "tier": "flagship",
         "playable": true,
-        "validatedAt": "2026-12-03T14:24:26.624Z",
+        "validatedAt": "2026-12-04T05:55:21.680Z",
         "overallPass": true,
         "passedAll": true,
         "gates": {
           "G0": {
             "pass": true,
             "passed": true,
-            "corpusCount": 47,
+            "corpusCount": 303,
             "minRequired": 30,
-            "distinctSources": 41,
-            "distinctQuestions": 41,
-            "lowVoteLe20Count": 26,
-            "highVoteGe50Count": 16,
+            "distinctSources": 253,
+            "distinctQuestions": 253,
+            "lowVoteLe20Count": 194,
+            "highVoteGe50Count": 80,
             "minVotes": 0,
-            "medianVotes": 19,
-            "maxVotes": 1460,
+            "medianVotes": 7,
+            "maxVotes": 145506,
             "details": []
           },
           "G1": {
             "pass": true,
-            "rawExtractedTotal": 114,
-            "rawGatePassed": 110,
-            "rawGatePassRate": 0.9649,
-            "shippedEventsCount": 88,
+            "rawExtractedTotal": 135,
+            "rawGatePassed": 131,
+            "rawGatePassRate": 0.9704,
+            "shippedEventsCount": 109,
             "shippedVerbatimRate": 1,
             "shippedLiteralSubstringRate": 1,
             "stagesCovered": 5,
             "stageCounts": {
-              "决定前": 48,
+              "决定前": 50,
               "第1年": 12,
-              "第2-3年": 7,
-              "毕业/结局": 6,
-              "之后": 15
+              "第2-3年": 12,
+              "毕业/结局": 17,
+              "之后": 18
             },
             "stanceCounts": {
-              "go": 23,
-              "stay": 48,
-              "mixed": 17
+              "go": 33,
+              "stay": 55,
+              "mixed": 21
             },
             "stanceRatios": {
-              "go": 0.261,
-              "stay": 0.545,
+              "go": 0.303,
+              "stay": 0.505,
               "mixed": 0.193
             },
             "details": [],
             "passed": true,
-            "verifiedEvents": 88,
+            "verifiedEvents": 109,
             "passRate": 1,
-            "goRatio": 0.261,
-            "stayRatio": 0.545
+            "goRatio": 0.303,
+            "stayRatio": 0.505
           },
           "G2": {
             "pass": true,
@@ -164,62 +164,62 @@
         "北漂每天通勤两小时身体吃不消，可老家几乎没有对口岗位，留还是回？",
         "30岁站在结婚定居的节点，留在一线拼上限还是回老家换松弛感？"
       ],
-      "eventCount": 56,
-      "corpusCount": 37,
+      "eventCount": 77,
+      "corpusCount": 320,
       "scorecard": {
         "topicId": "tier1-vs-hometown",
         "tier": "light",
         "playable": true,
-        "validatedAt": "2026-12-03T14:24:26.646Z",
+        "validatedAt": "2026-12-04T05:55:21.778Z",
         "overallPass": true,
         "passedAll": true,
         "gates": {
           "G0": {
             "pass": true,
             "passed": true,
-            "corpusCount": 37,
+            "corpusCount": 320,
             "minRequired": 20,
-            "distinctSources": 32,
-            "distinctQuestions": 32,
-            "lowVoteLe20Count": 28,
-            "highVoteGe50Count": 6,
+            "distinctSources": 269,
+            "distinctQuestions": 269,
+            "lowVoteLe20Count": 254,
+            "highVoteGe50Count": 36,
             "minVotes": 0,
             "medianVotes": 3,
-            "maxVotes": 217,
+            "maxVotes": 1043,
             "details": []
           },
           "G1": {
             "pass": true,
-            "rawExtractedTotal": 70,
-            "rawGatePassed": 70,
+            "rawExtractedTotal": 91,
+            "rawGatePassed": 91,
             "rawGatePassRate": 1,
-            "shippedEventsCount": 56,
+            "shippedEventsCount": 77,
             "shippedVerbatimRate": 1,
             "shippedLiteralSubstringRate": 1,
-            "stagesCovered": 4,
+            "stagesCovered": 5,
             "stageCounts": {
-              "决定前": 17,
-              "第1年": 25,
-              "第2-3年": 3,
-              "毕业/结局": 0,
-              "之后": 11
+              "决定前": 19,
+              "第1年": 30,
+              "第2-3年": 7,
+              "毕业/结局": 7,
+              "之后": 14
             },
             "stanceCounts": {
-              "go": 14,
-              "stay": 38,
-              "mixed": 4
+              "go": 24,
+              "stay": 45,
+              "mixed": 8
             },
             "stanceRatios": {
-              "go": 0.25,
-              "stay": 0.679,
-              "mixed": 0.071
+              "go": 0.312,
+              "stay": 0.584,
+              "mixed": 0.104
             },
             "details": [],
             "passed": true,
-            "verifiedEvents": 56,
+            "verifiedEvents": 77,
             "passRate": 1,
-            "goRatio": 0.25,
-            "stayRatio": 0.679
+            "goRatio": 0.312,
+            "stayRatio": 0.584
           },
           "G2": {
             "pass": true,
@@ -295,62 +295,62 @@
         "放弃高薪技术岗去市直机关拿稳当工资，三年后会羡慕留在外面的同学吗？",
         "全职备考还是先去私企上班边干边考？怕错过应届红利又怕脱产陪跑。"
       ],
-      "eventCount": 48,
-      "corpusCount": 39,
+      "eventCount": 70,
+      "corpusCount": 323,
       "scorecard": {
         "topicId": "civil-service-vs-private",
         "tier": "light",
         "playable": true,
-        "validatedAt": "2026-12-03T14:24:26.668Z",
+        "validatedAt": "2026-12-04T05:55:21.877Z",
         "overallPass": true,
         "passedAll": true,
         "gates": {
           "G0": {
             "pass": true,
             "passed": true,
-            "corpusCount": 39,
+            "corpusCount": 323,
             "minRequired": 20,
-            "distinctSources": 36,
-            "distinctQuestions": 36,
-            "lowVoteLe20Count": 32,
-            "highVoteGe50Count": 7,
+            "distinctSources": 282,
+            "distinctQuestions": 282,
+            "lowVoteLe20Count": 222,
+            "highVoteGe50Count": 71,
             "minVotes": 0,
-            "medianVotes": 3,
-            "maxVotes": 3527,
+            "medianVotes": 6,
+            "maxVotes": 9744,
             "details": []
           },
           "G1": {
             "pass": true,
-            "rawExtractedTotal": 75,
-            "rawGatePassed": 75,
+            "rawExtractedTotal": 97,
+            "rawGatePassed": 97,
             "rawGatePassRate": 1,
-            "shippedEventsCount": 48,
+            "shippedEventsCount": 70,
             "shippedVerbatimRate": 1,
             "shippedLiteralSubstringRate": 1,
             "stagesCovered": 5,
             "stageCounts": {
-              "决定前": 24,
-              "第1年": 6,
-              "第2-3年": 4,
-              "毕业/结局": 4,
-              "之后": 10
+              "决定前": 31,
+              "第1年": 9,
+              "第2-3年": 8,
+              "毕业/结局": 9,
+              "之后": 13
             },
             "stanceCounts": {
-              "go": 12,
-              "stay": 32,
-              "mixed": 4
+              "go": 22,
+              "stay": 40,
+              "mixed": 8
             },
             "stanceRatios": {
-              "go": 0.25,
-              "stay": 0.667,
-              "mixed": 0.083
+              "go": 0.314,
+              "stay": 0.571,
+              "mixed": 0.114
             },
             "details": [],
             "passed": true,
-            "verifiedEvents": 48,
+            "verifiedEvents": 70,
             "passRate": 1,
-            "goRatio": 0.25,
-            "stayRatio": 0.667
+            "goRatio": 0.314,
+            "stayRatio": 0.571
           },
           "G2": {
             "pass": true,
@@ -432,7 +432,7 @@
         "topicId": "pivot-to-ai",
         "tier": "light",
         "playable": true,
-        "validatedAt": "2026-12-03T14:24:26.700Z",
+        "validatedAt": "2026-12-04T05:55:21.957Z",
         "overallPass": true,
         "passedAll": true,
         "gates": {
@@ -563,7 +563,7 @@
         "topicId": "study-abroad-vs-domestic",
         "tier": "light",
         "playable": true,
-        "validatedAt": "2026-12-03T14:24:26.733Z",
+        "validatedAt": "2026-12-04T05:55:22.049Z",
         "overallPass": true,
         "passedAll": true,
         "gates": {
@@ -694,7 +694,7 @@
         "topicId": "love-vs-career",
         "tier": "light",
         "playable": true,
-        "validatedAt": "2026-12-03T14:24:26.761Z",
+        "validatedAt": "2026-12-04T05:55:22.115Z",
         "overallPass": true,
         "passedAll": true,
         "gates": {
@@ -825,7 +825,7 @@
         "topicId": "startup-vs-stable",
         "tier": "light",
         "playable": true,
-        "validatedAt": "2026-12-03T14:24:26.792Z",
+        "validatedAt": "2026-12-04T05:55:22.207Z",
         "overallPass": true,
         "passedAll": true,
         "gates": {
@@ -956,7 +956,7 @@
         "topicId": "marriage-vs-single",
         "tier": "light",
         "playable": true,
-        "validatedAt": "2026-12-03T14:24:26.824Z",
+        "validatedAt": "2026-12-04T05:55:22.285Z",
         "overallPass": true,
         "passedAll": true,
         "gates": {

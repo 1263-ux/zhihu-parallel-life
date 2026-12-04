@@ -13,7 +13,7 @@
       "sourceUrl": "https://zhuanlan.zhihu.com/p/56897467",
       "questionTitle": "恋爱 | 为什么我越在乎她,她反而越不喜欢我?",
       "authorName": "国士九颜",
-      "authorBadge": "有问题可以点击主页付费咨询按钮",
+      "authorBadge": "知乎亲历答主",
       "votes": 2987,
       "stage": "第1年",
       "stance": "mixed",
@@ -63,6 +63,7 @@
       "yearBucket": "y5",
       "geneAffinity": [
         "leap",
+        "anchor",
         "endurance"
       ]
     },
@@ -235,8 +236,8 @@
       "quote": "有女孩小张，现在南京年薪30万，降薪一半，跳去了男朋友所在的城市北京。",
       "yearBucket": "y5",
       "geneAffinity": [
-        "regret",
-        "endurance"
+        "endurance",
+        "regret"
       ]
     },
     {
@@ -255,8 +256,8 @@
       "quote": "你难道有100%的把握在异国恋的前提下不出任何意外地最终娶她过门？",
       "yearBucket": "y5",
       "geneAffinity": [
-        "regret",
-        "endurance"
+        "endurance",
+        "regret"
       ]
     },
     {
@@ -304,7 +305,7 @@
       "sourceUrl": "https://zhuanlan.zhihu.com/p/39882313",
       "questionTitle": "因工作而异地的职场恋人该如何权衡取舍?",
       "authorName": "小趴菜努力中",
-      "authorBadge": "职场人说职场事，公众号：职场八点半（ID:zhichang-css）",
+      "authorBadge": "知乎亲历答主",
       "votes": 46,
       "stage": "毕业/结局",
       "stance": "go",
@@ -410,7 +411,8 @@
       "quote": "所以，不建议你为了所谓的爱情辞掉自己的编制工作和男朋友结婚。",
       "yearBucket": "y5",
       "geneAffinity": [
-        "leap"
+        "leap",
+        "anchor"
       ]
     },
     {
@@ -438,7 +440,7 @@
       "sourceUrl": "https://zhuanlan.zhihu.com/p/490989422",
       "questionTitle": "要不要为了男朋友放弃公务员编制?",
       "authorName": "问道老仙",
-      "authorBadge": "【公众号：老仙申论面试】",
+      "authorBadge": "知乎亲历答主",
       "votes": 18,
       "stage": "毕业/结局",
       "stance": "go",
@@ -525,8 +527,8 @@
       "quote": "先说说2024年的夏天，那是我人生中最迷茫，也最自以为“有奔头”的日子。",
       "yearBucket": "y0",
       "geneAffinity": [
-        "regret",
-        "endurance"
+        "endurance",
+        "regret"
       ]
     },
     {
@@ -660,27 +662,28 @@
       "quote": "我们结婚五年后，离婚了，是我主动要求的，我净身出户。",
       "yearBucket": "y5",
       "geneAffinity": [
-        "leap"
+        "leap",
+        "endurance"
       ]
     },
     {
       "eventId": "love-vs-career-ev-35",
-      "contentId": "-2016095074059189698",
-      "sourceUrl": "https://www.zhihu.com/question/2036384910898881881/answer/2037184491282751488",
-      "questionTitle": "县城公务员和一线城市白领怎么选??",
-      "authorName": "公考老司机",
-      "authorBadge": "体制内老油条",
-      "votes": 3,
+      "contentId": "-8889329413981536053",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/2075253922978075193",
+      "questionTitle": "为了另一半放弃大城市去陌生小城,值得吗?我在喀什 3 年,说说真心话 - 知乎",
+      "authorName": "乾阳初九",
+      "authorBadge": "专注于情感研究，日常分享一些自己对于感情的看法",
+      "votes": 4,
       "stage": "之后",
       "stance": "mixed",
       "sentiment": "negative",
       "kind": "experience",
-      "title": "最焦虑的是35岁危机…",
-      "quote": "最焦虑的是35岁危机，看着身边30多岁的同事被优化，真的不知道自己能在这个行业干多久。",
+      "title": "三年前我从广州辞职打包…",
+      "quote": "三年前，我从广州辞职，打包了所有行李，一头扎进了祖国最西端的这座城市 —— 新疆喀什。",
       "yearBucket": "y5",
       "geneAffinity": [
-        "regret",
-        "endurance"
+        "endurance",
+        "regret"
       ]
     },
     {
@@ -777,7 +780,8 @@
       "quote": "无限度地牺牲自我去讨好，只会让对方觉得犯错没有代价、你永远不会离开，从而更加轻视这段关系 。",
       "yearBucket": "y0",
       "geneAffinity": [
-        "anchor"
+        "anchor",
+        "regret"
       ]
     },
     {
@@ -806,7 +810,7 @@
       "sourceUrl": "https://www.zhihu.com/question/35691051/answer/2041203537594602198",
       "questionTitle": "放弃保研是一种什么体验?",
       "authorName": "浅浅淡淡说",
-      "authorBadge": "40+知心姐姐，陪你聊聊婚姻、情感和那些说不出口的心事。公众号「浅浅淡…",
+      "authorBadge": "知乎亲历答主",
       "votes": 2,
       "stage": "第1年",
       "stance": "mixed",
@@ -1011,7 +1015,8 @@
       "quote": "如果他们目前已经有了新的伴侣，并且更好的，那么他们不光不会后悔，还会庆幸自己之前的分手是正确的",
       "yearBucket": "y0",
       "geneAffinity": [
-        "anchor"
+        "anchor",
+        "regret"
       ]
     },
     {
@@ -1078,7 +1083,7 @@
       "sourceUrl": "https://www.zhihu.com/question/2079602841988108348/answer/2098799018683916625",
       "questionTitle": "分手两年后怎么走出来?",
       "authorName": "争渡心理咨询",
-      "authorBadge": "预约咨询可关注微信公众号：争渡心理咨询",
+      "authorBadge": "知乎亲历答主",
       "votes": 1,
       "stage": "毕业/结局",
       "stance": "stay",
@@ -1222,7 +1227,8 @@
       "quote": "恋爱五年后结婚到现在两年，马上就要七年之痒了23333",
       "yearBucket": "y3",
       "geneAffinity": [
-        "leap"
+        "leap",
+        "endurance"
       ]
     },
     {

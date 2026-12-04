@@ -4,13 +4,22 @@ import { cleanZhihuUrl, normalizeStampDelta } from "./topicStore.mjs";
 const PREACHY_PATTERNS = [
   /你应该(?!先看|翻开)/,
   /你不应该/,
-  /你必须(?:选择|辞职|留下|考公|回国|回老家)/,
-  /唯一正确的(?:选择|道路|答案)/,
-  /千万别(?:去|选|辞职|读博|回老家|考公)/,
+  /你必须(?:选择|辞职|留下|考公|回国|回老家|选)/,
+  /唯一正确的(?:选择|道路|答案|路)/,
+  /唯一的出路/,
+  /千万别(?:去|选|辞职|读博|回老家|考公|转行|创业|结婚)/,
   /听我一句劝/,
+  /听我的准没错/,
   /绝对会后悔/,
-  /注定(?:失败|后悔|踩坑)/,
+  /一定会后悔一辈子/,
+  /这辈子完了/,
+  /彻底废了/,
+  /愚蠢的(?:选择|决定)/,
+  /只有傻子才/,
+  /注定(?:失败|后悔|踩坑|完蛋)/,
   /\d{1,2}(?:\.\d+)?%\s*的(?:人|博士|程序员|大厂人|应届生)(?:都|会)?(?:后悔|失败|成功)/,
+  /全网\s*\d+(?:\.\d+)?%\s*的人/,
+  /大数据(?:统计|显示).{0,10}\d+(?:\.\d+)?%/,
   /(?:八成|九成|七成)以上的人都后悔/,
   /我是(?:那位|这篇回答的)?答主/,
   /作为答主本人/,
@@ -260,6 +269,21 @@ export async function judgeAndHealStory({
       choices,
       ...(Array.isArray(basePage.slips) ? { slips: hydrateSlipsVerbatim(basePage.slips) } : {}),
       ...(healedStayBranch ? { stayBranch: healedStayBranch } : {}),
+      ...(draftPage.realitySlice && typeof draftPage.realitySlice === "object"
+        ? { realitySlice: draftPage.realitySlice }
+        : basePage.realitySlice
+          ? { realitySlice: basePage.realitySlice }
+          : {}),
+      ...(draftPage.parallelGhostLine && checkTextTone(draftPage.parallelGhostLine).ok
+        ? { parallelGhostLine: String(draftPage.parallelGhostLine).slice(0, 140) }
+        : basePage.parallelGhostLine
+          ? { parallelGhostLine: basePage.parallelGhostLine }
+          : {}),
+      ...(draftPage.clashVoices && typeof draftPage.clashVoices === "object"
+        ? { clashVoices: draftPage.clashVoices }
+        : basePage.clashVoices
+          ? { clashVoices: basePage.clashVoices }
+          : {}),
     };
   });
 
@@ -358,6 +382,12 @@ export async function judgeAndHealStory({
       pages: healedPages,
       endings: healedEndings,
       ...(baseStory?.parallelEcho ? { parallelEcho: structuredClone(baseStory.parallelEcho) } : {}),
+      ...(baseStory?.corpusStats ? { corpusStats: structuredClone(baseStory.corpusStats) } : {}),
+      ...(draftStory?.fiveYearForecast
+        ? { fiveYearForecast: draftStory.fiveYearForecast }
+        : baseStory?.fiveYearBaseline
+          ? { fiveYearBaseline: structuredClone(baseStory.fiveYearBaseline) }
+          : {}),
     },
     judge: {
       passed: !autoHealed,

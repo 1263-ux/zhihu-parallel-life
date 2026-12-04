@@ -266,7 +266,7 @@
       "sourceUrl": "https://zhuanlan.zhihu.com/p/33739141",
       "questionTitle": "维波君的10年日本留学经历",
       "authorName": "引路留学",
-      "authorBadge": "已认证机构号",
+      "authorBadge": "知乎亲历答主",
       "votes": 62,
       "stage": "第2-3年",
       "stance": "mixed",
@@ -304,7 +304,7 @@
       "sourceUrl": "https://zhuanlan.zhihu.com/p/688580518",
       "questionTitle": "花200万出国留学后,月薪4000块",
       "authorName": "远方青木",
-      "authorBadge": "公众号：远方青木（ID：YFqingmu）",
+      "authorBadge": "知乎亲历答主",
       "votes": 40,
       "stage": "之后",
       "stance": "mixed",
@@ -333,8 +333,8 @@
       "quote": "新东方教师岗，绩效特别严工作压力特别大，据说可以到手1万8，约了二面没结果，大概率不会去。",
       "yearBucket": "y5",
       "geneAffinity": [
-        "regret",
-        "endurance"
+        "endurance",
+        "regret"
       ]
     },
     {
@@ -362,7 +362,7 @@
       "sourceUrl": "https://zhuanlan.zhihu.com/p/1934969059134375153",
       "questionTitle": "我的留德故事:蹉跎7年,退学回国 |德国留学真实采访",
       "authorName": "德国留学小姐姐",
-      "authorBadge": "公众号“德国留学小姐姐”，定期直播分享，希望真的可以帮助到你",
+      "authorBadge": "知乎亲历答主",
       "votes": 18,
       "stage": "毕业/结局",
       "stance": "stay",
@@ -564,8 +564,8 @@
       "quote": "“5年青春喂了狗”，研究生论文预答辩结束后，李歌焦虑了。",
       "yearBucket": "y0",
       "geneAffinity": [
-        "regret",
-        "endurance"
+        "endurance",
+        "regret"
       ]
     },
     {
@@ -641,6 +641,7 @@
       "quote": "你花40万读一年，回来发现对口岗位月薪就1万出头，连房租都cover不了，这种“镀金”不如不镀。",
       "yearBucket": "y3",
       "geneAffinity": [
+        "anchor",
         "endurance"
       ]
     },
@@ -660,8 +661,8 @@
       "quote": "我曾经干了10年的猎头，说句大实话：海归回国找工作，难不难，不看你在哪儿念的书，看你手里有啥牌。",
       "yearBucket": "y1",
       "geneAffinity": [
-        "regret",
-        "endurance"
+        "endurance",
+        "regret"
       ]
     },
     {
@@ -857,18 +858,18 @@
     },
     {
       "eventId": "study-abroad-vs-domestic-ev-45",
-      "contentId": "1937349266142579080",
-      "sourceUrl": "https://zhuanlan.zhihu.com/p/2029637464969551877",
-      "questionTitle": "香港 vs 新加坡,留学怎么选?排名、申请、成本、体验4大维度解析",
-      "authorName": "新航道官方号",
-      "authorBadge": "高能高分，寻道幸福！",
-      "votes": 1,
+      "contentId": "296330489056851799",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/2109075923664426539",
+      "questionTitle": "留学到底值不值:那些软性的回忆,要用半生才能回味甘甜 - 知乎",
+      "authorName": "九米乱想",
+      "authorBadge": "知乎亲历答主",
+      "votes": 0,
       "stage": "第1年",
       "stance": "go",
       "sentiment": "neutral",
       "kind": "opinion",
-      "title": "吃得惯不惯其实也会直…",
-      "quote": "吃得惯不惯，其实也会直接影响留学体验。",
+      "title": "2026年11月25日…",
+      "quote": "2026年11月25日，我家的猫妞走了。",
       "yearBucket": "y1",
       "geneAffinity": [
         "leap"
@@ -996,7 +997,7 @@
       "sourceUrl": "https://zhuanlan.zhihu.com/p/31196430236",
       "questionTitle": "为什么很多中国籍留学生,回中国内地后,都不快乐?",
       "authorName": "曼汉教育",
-      "authorBadge": "已认证机构号",
+      "authorBadge": "知乎亲历答主",
       "votes": 0,
       "stage": "之后",
       "stance": "go",

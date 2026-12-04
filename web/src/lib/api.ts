@@ -259,16 +259,31 @@ function localDilemmaMatch(text: string, preferredTopicId?: string): DilemmaResp
   };
 }
 
+export interface AdaptiveProfileOptions {
+  gender?: "he" | "she";
+  userOpeningLine?: string;
+  personalityProfile?: {
+    archetypeName?: string;
+    genes?: Record<string, number>;
+  } | null;
+}
+
 export async function analyzeDilemma(
   text: string,
   preferredTopicId?: string,
+  options?: AdaptiveProfileOptions,
 ): Promise<DilemmaResponse> {
   try {
     const res = await fetchJsonWithTimeout<DilemmaResponse>(
       "./api/dilemma",
       {
         method: "POST",
-        body: JSON.stringify({ text, preferredTopicId }),
+        body: JSON.stringify({
+          text,
+          preferredTopicId,
+          gender: options?.gender,
+          personalityProfile: options?.personalityProfile,
+        }),
       },
       4500,
     );
@@ -292,13 +307,21 @@ export async function generatePersonalizedStory(
   dilemmaText: string,
   persona: Persona,
   pack: TopicPack,
+  options?: AdaptiveProfileOptions,
 ): Promise<StoryResponse> {
   try {
     const res = await fetchJsonWithTimeout<StoryResponse>(
       "./api/story",
       {
         method: "POST",
-        body: JSON.stringify({ topicId, dilemmaText, persona }),
+        body: JSON.stringify({
+          topicId,
+          dilemmaText,
+          userOpeningLine: options?.userOpeningLine || dilemmaText,
+          gender: options?.gender,
+          personalityProfile: options?.personalityProfile,
+          persona,
+        }),
       },
       4600,
     );
@@ -427,5 +450,171 @@ export async function fetchAuthStatus(): Promise<AuthMeResponse> {
     return await fetchJsonWithTimeout<AuthMeResponse>("./api/auth/zhihu/me", {}, 1500);
   } catch {
     return { enabled: false, authenticated: false, user: null };
+  }
+}
+
+export interface ParallelSelfChatApiPayload {
+  topicId: string;
+  message?: string;
+  messages?: Array<{ role: "user" | "assistant" | "parallel"; content: string; citedEventIds?: string[] }>;
+  chosenStance: Stance;
+  archetypeName?: string;
+  gender?: "he" | "she";
+  userOpeningLine?: string;
+  dilemmaText?: string;
+  history?: Array<{ role: "user" | "parallel-self"; text: string; citedEventIds?: string[] }>;
+}
+
+export interface ParallelSelfChatApiResponse {
+  topicId: string;
+  parallelStance: Stance;
+  reply: string;
+  citations: TopicPack["events"];
+  citedEventIds: string[];
+  mode: string;
+}
+
+export async function chatWithParallelSelfApi(
+  payload: ParallelSelfChatApiPayload,
+): Promise<ParallelSelfChatApiResponse | null> {
+  try {
+    return await fetchJsonWithTimeout<ParallelSelfChatApiResponse>(
+      "./api/parallel-self/chat",
+      {
+        method: "POST",
+        body: JSON.stringify(payload),
+      },
+      4500,
+    );
+  } catch {
+    return null;
+  }
+}
+
+export interface LedgerQueryParams {
+  tier?: "all" | "survivor" | "whisper";
+  stance?: "all" | Stance;
+  year?: "all" | "y0" | "y1" | "y3" | "y5";
+  gene?: "all" | "leap" | "anchor" | "endurance" | "regret";
+  q?: string;
+  limit?: number;
+}
+
+export interface LedgerQueryResponse {
+  topicId: string;
+  topicTitle: string;
+  totalEvents: number;
+  matchedCount: number;
+  stats: {
+    maxVotes: number;
+    medianVotes: number;
+    whisperCount: number;
+    survivorCount: number;
+    whisperPct: number;
+    stanceCounts: { go: number; stay: number; mixed: number };
+  };
+  events: TopicPack["events"];
+}
+
+export async function fetchTopicLedgerApi(
+  topicId: string,
+  params: LedgerQueryParams = {},
+): Promise<LedgerQueryResponse | null> {
+  try {
+    const qs = new URLSearchParams();
+    if (params.tier) qs.set("tier", params.tier);
+    if (params.stance) qs.set("stance", params.stance);
+    if (params.year) qs.set("year", params.year);
+    if (params.gene) qs.set("gene", params.gene);
+    if (params.q) qs.set("q", params.q);
+    if (params.limit) qs.set("limit", String(params.limit));
+    const suffix = qs.toString() ? `?${qs.toString()}` : "";
+    return await fetchJsonWithTimeout<LedgerQueryResponse>(
+      `./api/ledger/${encodeURIComponent(topicId)}${suffix}`,
+      {},
+      2500,
+    );
+  } catch {
+    return null;
+  }
+}
+
+export interface LiveSearchResponse {
+  ok: boolean;
+  query: string;
+  sourceMode: string;
+  matchedTopicId: string;
+  matchedTopicTitle: string;
+  confidence: number;
+  totalIndexedEvents: number;
+  matchedCount: number;
+  highVoteSurvivors: TopicPack["events"];
+  silentWhispers: TopicPack["events"];
+  results: TopicPack["events"];
+}
+
+export async function searchLiveAcrossPacksApi(
+  q: string,
+  limit = 10,
+): Promise<LiveSearchResponse | null> {
+  try {
+    const qs = new URLSearchParams({ q, limit: String(limit) });
+    return await fetchJsonWithTimeout<LiveSearchResponse>(
+      `./api/search/live?${qs.toString()}`,
+      {},
+      2500,
+    );
+  } catch {
+    return null;
+  }
+}
+
+export interface PeerTelemetryPageStat {
+  pageIndex: number;
+  goCount: number;
+  stayCount: number;
+  totalPeers: number;
+  goPct: number;
+  stayPct: number;
+}
+
+export interface PeerTelemetrySnapshot {
+  ok: boolean;
+  topicId: string;
+  privacyNote: string;
+  pages: PeerTelemetryPageStat[];
+  currentPage?: PeerTelemetryPageStat;
+}
+
+export async function recordChoiceTelemetryApi(payload: {
+  topicId: string;
+  pageIndex: number;
+  stance: Stance;
+}): Promise<PeerTelemetrySnapshot | null> {
+  try {
+    return await fetchJsonWithTimeout<PeerTelemetrySnapshot>(
+      "./api/telemetry/choice",
+      {
+        method: "POST",
+        body: JSON.stringify(payload),
+      },
+      1800,
+    );
+  } catch {
+    return null;
+  }
+}
+
+export async function fetchTopicTelemetryApi(
+  topicId: string,
+): Promise<PeerTelemetrySnapshot | null> {
+  try {
+    return await fetchJsonWithTimeout<PeerTelemetrySnapshot>(
+      `./api/telemetry/${encodeURIComponent(topicId)}`,
+      {},
+      1800,
+    );
+  } catch {
+    return null;
   }
 }

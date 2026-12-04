@@ -34,10 +34,11 @@ function syncWorkspaceAssetsToPublic(): void {
   fs.mkdirSync(artDir, { recursive: true });
   fs.mkdirSync(flowDir, { recursive: true });
 
-  // 1. Ensure anchor watercolor cover exists if cover-ginkgo.jpg is not yet present
+  // 1. Ensure anchor watercolor cover exists if neither cover-ginkgo.v6.jpg nor cover-ginkgo.jpg is present
   const anchorArt = path.join(REPO_ROOT, "docs", "assets", "art-direction-watercolor.jpg");
+  const coverV6Art = path.join(artDir, "cover-ginkgo.v6.jpg");
   const coverArt = path.join(artDir, "cover-ginkgo.jpg");
-  if (!fs.existsSync(coverArt) && fs.existsSync(anchorArt)) {
+  if (!fs.existsSync(coverV6Art) && !fs.existsSync(coverArt) && fs.existsSync(anchorArt)) {
     fs.copyFileSync(anchorArt, coverArt);
   }
 
@@ -76,30 +77,58 @@ function syncWorkspaceAssetsToPublic(): void {
   }
 
   // 5. Emit deterministic inventory manifest so UI & Remotion never hit 404s
+  //    Only rewrite available.json when the actual file inventory changes (avoids dirtying git on every build)
   const artFiles = fs.existsSync(artDir)
-    ? fs.readdirSync(artDir).filter((f) => !f.startsWith(".") && f !== "available.json")
+    ? fs
+        .readdirSync(artDir, { withFileTypes: true })
+        .filter((d) => d.isFile() && !d.name.startsWith(".") && d.name !== "available.json")
+        .map((d) => d.name)
+        .sort()
     : [];
   const flowFiles = fs.existsSync(flowDir)
-    ? fs.readdirSync(flowDir).filter((f) => !f.startsWith("."))
+    ? fs
+        .readdirSync(flowDir, { withFileTypes: true })
+        .filter((d) => d.isFile() && !d.name.startsWith("."))
+        .map((d) => d.name)
+        .sort()
     : [];
   const topicDirs = fs.existsSync(topicsDestDir)
     ? fs
         .readdirSync(topicsDestDir, { withFileTypes: true })
         .filter((d) => d.isDirectory())
         .map((d) => d.name)
+        .sort()
     : [];
 
-  const availablePayload = {
-    syncedAt: new Date().toISOString(),
-    artFiles,
-    flowFiles,
-    topicDirs,
-  };
-  fs.writeFileSync(
-    path.join(artDir, "available.json"),
-    JSON.stringify(availablePayload, null, 2),
-    "utf8",
-  );
+  const availPath = path.join(artDir, "available.json");
+  let shouldWrite = true;
+  let prevSyncedAt = "2026-12-04T00:00:00.000Z";
+  if (fs.existsSync(availPath)) {
+    try {
+      const prev = JSON.parse(fs.readFileSync(availPath, "utf8"));
+      if (typeof prev.syncedAt === "string") prevSyncedAt = prev.syncedAt;
+      const sameArt = JSON.stringify(prev.artFiles) === JSON.stringify(artFiles);
+      const sameFlow = JSON.stringify(prev.flowFiles) === JSON.stringify(flowFiles);
+      const sameTopics = JSON.stringify(prev.topicDirs) === JSON.stringify(topicDirs);
+      if (sameArt && sameFlow && sameTopics) {
+        shouldWrite = false;
+      }
+    } catch {
+      // Rewrite if corrupt
+    }
+  }
+
+  if (shouldWrite) {
+    const availablePayload = {
+      syncedAt: new Date().toISOString(),
+      artFiles,
+      flowFiles,
+      topicDirs,
+    };
+    fs.writeFileSync(availPath, JSON.stringify(availablePayload, null, 2) + "\n", "utf8");
+  } else {
+    void prevSyncedAt;
+  }
 }
 
 function parallelLifeSyncPlugin(): Plugin {
@@ -132,6 +161,33 @@ export default defineConfig({
     },
   },
   build: {
-    chunkSizeWarningLimit: 1600,
+    chunkSizeWarningLimit: 1200,
+    rollupOptions: {
+      output: {
+        manualChunks(id) {
+          if (id.includes("node_modules")) {
+            if (id.includes("mediabunny")) {
+              // Let Rollup keep mediabunny's native dynamic encoder chunks separate
+              return undefined;
+            }
+            if (id.includes("remotion") || id.includes("@remotion")) {
+              return "vendor-remotion";
+            }
+            if (id.includes("react-dom") || id.includes("/react/") || id.includes("\\react\\")) {
+              return "vendor-react";
+            }
+          }
+          if (
+            id.includes("/src/data/fallbackPacks") ||
+            id.includes("\\src\\data\\fallbackPacks") ||
+            id.includes("/src/lib/topicFateDecks") ||
+            id.includes("\\src\\lib\\topicFateDecks")
+          ) {
+            return "story-decks";
+          }
+          return undefined;
+        },
+      },
+    },
   },
 });

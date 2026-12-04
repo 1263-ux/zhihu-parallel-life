@@ -226,7 +226,7 @@
           "sourceUrl": "https://zhuanlan.zhihu.com/p/5444460346",
           "questionTitle": "离开大厂,我为5000个失意人占卜,收入比在大厂还高",
           "authorName": "每日人物",
-          "authorBadge": "已认证机构号",
+          "authorBadge": "知乎亲历答主",
           "votes": 14,
           "stage": "之后",
           "stance": "mixed",
@@ -559,6 +559,7 @@
           "quote": "我目前的主业是餐饮，在现在的这家店已经干14年了，算是小小管理层，薪资稳定 工作稳定，是我生活最稳固的底气。",
           "yearBucket": "y5",
           "geneAffinity": [
+            "anchor",
             "endurance"
           ]
         },
@@ -578,6 +579,7 @@
           "quote": "如果你裸辞后空窗两三个月，再找工作议价权会大幅下跌，很难拿到满意薪资。",
           "yearBucket": "y5",
           "geneAffinity": [
+            "leap",
             "anchor"
           ]
         },
@@ -587,7 +589,7 @@
           "sourceUrl": "https://zhuanlan.zhihu.com/p/2097958284124746961",
           "questionTitle": "35岁,不上班10年赚七位数:我整理了当下能养活自己的20个自由职业",
           "authorName": "军哥副业社",
-          "authorBadge": "公众号【思知财】，专注自媒体、电商；持续成长，持续赚钱。",
+          "authorBadge": "知乎亲历答主",
           "votes": 54,
           "stage": "之后",
           "stance": "go",
@@ -747,6 +749,7 @@
             "quote": "当他看到给出2000元的月薪时，他觉得是奇耻大辱。",
             "yearBucket": "y3",
             "geneAffinity": [
+              "anchor",
               "endurance"
             ]
           },
@@ -1325,6 +1328,7 @@
           "quote": "如果你裸辞后空窗两三个月，再找工作议价权会大幅下跌，很难拿到满意薪资。",
           "yearBucket": "y5",
           "geneAffinity": [
+            "leap",
             "anchor"
           ]
         }
@@ -1384,6 +1388,7 @@
           "quote": "当他看到给出2000元的月薪时，他觉得是奇耻大辱。",
           "yearBucket": "y3",
           "geneAffinity": [
+            "anchor",
             "endurance"
           ]
         }

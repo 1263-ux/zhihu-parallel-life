@@ -44,7 +44,7 @@
       "sourceUrl": "https://zhuanlan.zhihu.com/p/56897467",
       "questionTitle": "恋爱 | 为什么我越在乎她,她反而越不喜欢我?",
       "authorName": "国士九颜",
-      "authorBadge": "有问题可以点击主页付费咨询按钮",
+      "authorBadge": "知乎亲历答主",
       "votes": 2987,
       "stage": "第1年",
       "stance": "mixed",
@@ -94,6 +94,7 @@
       "yearBucket": "y5",
       "geneAffinity": [
         "leap",
+        "anchor",
         "endurance"
       ]
     },
@@ -249,7 +250,8 @@
       "quote": "恋爱五年后结婚到现在两年，马上就要七年之痒了23333",
       "yearBucket": "y3",
       "geneAffinity": [
-        "leap"
+        "leap",
+        "endurance"
       ]
     },
     {
@@ -355,718 +357,2531 @@
   "distribution": [
     {
       "eventId": "love-vs-career-ev-61",
-      "votes": 0,
-      "stance": "go",
-      "stage": "第1年",
-      "sentiment": "neutral",
-      "title": "我和我男朋友在一起了…",
+      "contentId": "5108819257702353684",
+      "sourceUrl": "https://www.zhihu.com/question/565308756/answer/3042525304",
+      "questionTitle": "和男友在一起六年异地三年,不知道继续坚持还是分手?",
       "authorName": "仔哥·知伴",
+      "authorBadge": "微博：旺仔不服妻 ；公众微信：旺仔解忧社",
+      "votes": 0,
+      "stage": "第1年",
+      "stance": "go",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "我和我男朋友在一起了…",
       "quote": "我和我男朋友在一起了6.7年嘛，感情挺好的。",
-      "sourceUrl": "https://www.zhihu.com/question/565308756/answer/3042525304"
+      "yearBucket": "y1",
+      "geneAffinity": [
+        "leap"
+      ],
+      "rank": 1,
+      "percentile": 0.015,
+      "band": "whisper"
     },
     {
       "eventId": "love-vs-career-ev-62",
-      "votes": 0,
-      "stance": "go",
-      "stage": "之后",
-      "sentiment": "positive",
-      "title": "这是值得你深思的问题…",
+      "contentId": "5643936356985002516",
+      "sourceUrl": "https://www.zhihu.com/question/661271348/answer/24101429211",
+      "questionTitle": "为了男朋友放弃自己的前途值得吗?",
       "authorName": "为了忘却的纪念",
+      "authorBadge": "知乎亲历答主",
+      "votes": 0,
+      "stage": "之后",
+      "stance": "go",
+      "sentiment": "positive",
+      "kind": "opinion",
+      "title": "这是值得你深思的问题…",
       "quote": "这是值得你深思的问题，你要把眼光放长远然后权衡利弊。",
-      "sourceUrl": "https://www.zhihu.com/question/661271348/answer/24101429211"
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "leap",
+        "endurance"
+      ],
+      "rank": 2,
+      "percentile": 0.031,
+      "band": "whisper"
     },
     {
       "eventId": "love-vs-career-ev-63",
-      "votes": 0,
-      "stance": "go",
-      "stage": "第2-3年",
-      "sentiment": "neutral",
-      "title": "恋爱五年后结婚到现在…",
+      "contentId": "3158483734301635867",
+      "sourceUrl": "https://www.zhihu.com/question/64402330/answer/673449776",
+      "questionTitle": "那些嫁给爱情的人,后来怎么样了?",
       "authorName": "sai",
+      "authorBadge": "追星狗",
+      "votes": 0,
+      "stage": "第2-3年",
+      "stance": "go",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "恋爱五年后结婚到现在…",
       "quote": "恋爱五年后结婚到现在两年，马上就要七年之痒了23333",
-      "sourceUrl": "https://www.zhihu.com/question/64402330/answer/673449776"
+      "yearBucket": "y3",
+      "geneAffinity": [
+        "leap",
+        "endurance"
+      ],
+      "rank": 3,
+      "percentile": 0.046,
+      "band": "whisper"
     },
     {
       "eventId": "love-vs-career-ev-64",
-      "votes": 0,
-      "stance": "go",
-      "stage": "毕业/结局",
-      "sentiment": "neutral",
-      "title": "我算是为了相爱而在一…",
+      "contentId": "-2541424188941664817",
+      "sourceUrl": "https://www.zhihu.com/question/8428477150/answer/69722184725",
+      "questionTitle": "因为相爱而结婚的你们,最后过的怎么样了?",
       "authorName": "木子",
+      "authorBadge": "知乎亲历答主",
+      "votes": 0,
+      "stage": "毕业/结局",
+      "stance": "go",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "我算是为了相爱而在一…",
       "quote": "我算是为了相爱而在一起而结婚，但也不完全是，也是相处了解过后觉得人品好，有责任感，水到渠成领证结婚的。",
-      "sourceUrl": "https://www.zhihu.com/question/8428477150/answer/69722184725"
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "leap"
+      ],
+      "rank": 4,
+      "percentile": 0.062,
+      "band": "whisper"
     },
     {
       "eventId": "love-vs-career-ev-65",
-      "votes": 0,
-      "stance": "stay",
-      "stage": "之后",
-      "sentiment": "negative",
-      "title": "放弃自己的生活选择追…",
+      "contentId": "-3068752817677680992",
+      "sourceUrl": "https://www.zhihu.com/question/478132114/answer/2104025925",
+      "questionTitle": "男朋友让我辞职去他在的城市陪他我应该去吗?",
       "authorName": "马二哈",
+      "authorBadge": "知乎亲历答主",
+      "votes": 0,
+      "stage": "之后",
+      "stance": "stay",
+      "sentiment": "negative",
+      "kind": "experience",
+      "title": "放弃自己的生活选择追…",
       "quote": "放弃自己的生活选择追随男朋友本是为了更好的沟通和相处，却没想到自己会那么后悔。",
-      "sourceUrl": "https://www.zhihu.com/question/478132114/answer/2104025925"
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
+      "rank": 5,
+      "percentile": 0.077,
+      "band": "whisper"
     },
     {
       "eventId": "love-vs-career-ev-43",
-      "votes": 1,
-      "stance": "go",
-      "stage": "第2-3年",
-      "sentiment": "positive",
-      "title": "借今天我生日的机会记…",
+      "contentId": "-7414157134092134712",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/600278419",
+      "questionTitle": "记录今天美好的一天",
       "authorName": "月乐天",
+      "authorBadge": "向往自由，热爱生活",
+      "votes": 1,
+      "stage": "第2-3年",
+      "stance": "go",
+      "sentiment": "positive",
+      "kind": "experience",
+      "title": "借今天我生日的机会记…",
       "quote": "借今天我生日的机会，记录和总结一下这一年的幸福生活",
-      "sourceUrl": "https://zhuanlan.zhihu.com/p/600278419"
+      "yearBucket": "y3",
+      "geneAffinity": [
+        "leap",
+        "endurance"
+      ],
+      "rank": 6,
+      "percentile": 0.092,
+      "band": "whisper"
     },
     {
       "eventId": "love-vs-career-ev-44",
-      "votes": 1,
-      "stance": "go",
-      "stage": "第1年",
-      "sentiment": "positive",
-      "title": "来这里一年了实话说并…",
+      "contentId": "6837312656224015072",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/268912764",
+      "questionTitle": "为了另一半 ,去了异乡的你 还快乐么",
       "authorName": "是小浣熊呀",
+      "authorBadge": "知乎亲历答主",
+      "votes": 1,
+      "stage": "第1年",
+      "stance": "go",
+      "sentiment": "positive",
+      "kind": "opinion",
+      "title": "来这里一年了实话说并…",
       "quote": "来这里一年了，实话说，并没有觉得幸福感增加了多少。",
-      "sourceUrl": "https://zhuanlan.zhihu.com/p/268912764"
+      "yearBucket": "y1",
+      "geneAffinity": [
+        "leap",
+        "endurance"
+      ],
+      "rank": 7,
+      "percentile": 0.108,
+      "band": "whisper"
     },
     {
       "eventId": "love-vs-career-ev-45",
-      "votes": 1,
-      "stance": "go",
-      "stage": "第1年",
-      "sentiment": "negative",
-      "title": "但我觉得异地恋不可怕…",
+      "contentId": "-5831801688677965912",
+      "sourceUrl": "https://www.zhihu.com/question/460020888/answer/1891736809",
+      "questionTitle": "男朋友因为学业要和我异国好几年,我提出等他回国后我们继续异地相等的时间,我的想法有问题吗?",
       "authorName": "花访蕊",
+      "authorBadge": "已有老公，无感情困扰，别私信了",
+      "votes": 1,
+      "stage": "第1年",
+      "stance": "go",
+      "sentiment": "negative",
+      "kind": "experience",
+      "title": "但我觉得异地恋不可怕…",
       "quote": "但，我觉得异地恋不可怕主要是要有一个明确可以在一起的时间，如果等着等着他不回来了就很惨。",
-      "sourceUrl": "https://www.zhihu.com/question/460020888/answer/1891736809"
+      "yearBucket": "y1",
+      "geneAffinity": [
+        "leap",
+        "regret"
+      ],
+      "rank": 8,
+      "percentile": 0.123,
+      "band": "whisper"
     },
     {
       "eventId": "love-vs-career-ev-46",
-      "votes": 1,
-      "stance": "go",
-      "stage": "毕业/结局",
-      "sentiment": "positive",
-      "title": "如果仅仅是因为你们两…",
+      "contentId": "-3683706122544113732",
+      "sourceUrl": "https://www.zhihu.com/question/493589084/answer/2181236326",
+      "questionTitle": "为了另一半放弃国内一本出国留学值得吗?",
       "authorName": "意大利土著",
+      "authorBadge": "知乎亲历答主",
+      "votes": 1,
+      "stage": "毕业/结局",
+      "stance": "go",
+      "sentiment": "positive",
+      "kind": "opinion",
+      "title": "如果仅仅是因为你们两…",
       "quote": "如果仅仅是因为你们两个只能一年见两次面，感觉很煎熬，真的很不值得。",
-      "sourceUrl": "https://www.zhihu.com/question/493589084/answer/2181236326"
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "leap",
+        "endurance"
+      ],
+      "rank": 9,
+      "percentile": 0.138,
+      "band": "whisper"
     },
     {
       "eventId": "love-vs-career-ev-47",
-      "votes": 1,
-      "stance": "go",
-      "stage": "之后",
-      "sentiment": "neutral",
-      "title": "他不会劝我减少工作在…",
+      "contentId": "7734043217815498301",
+      "sourceUrl": "https://www.zhihu.com/question/661882562/answer/2081908395142136213",
+      "questionTitle": "有没女主很清醒的小说?",
       "authorName": "麻烦给土豆",
+      "authorBadge": "知乎亲历答主",
+      "votes": 1,
+      "stage": "之后",
+      "stance": "go",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "他不会劝我减少工作在…",
       "quote": "他不会劝我减少工作，在我加班的时候不会抱怨陪伴时间太少。",
-      "sourceUrl": "https://www.zhihu.com/question/661882562/answer/2081908395142136213"
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "leap"
+      ],
+      "rank": 10,
+      "percentile": 0.154,
+      "band": "whisper"
     },
     {
       "eventId": "love-vs-career-ev-48",
-      "votes": 1,
-      "stance": "stay",
-      "stage": "第2-3年",
-      "sentiment": "negative",
-      "title": "2. 如果你选了其中…",
+      "contentId": "-6636921525719425703",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/1947798142008424123",
+      "questionTitle": "异地恋和本地稳定工作二选一?我劝你先算清这3笔账",
       "authorName": "哄哄",
+      "authorBadge": "知乎亲历答主",
+      "votes": 1,
+      "stage": "第2-3年",
+      "stance": "stay",
+      "sentiment": "negative",
+      "kind": "opinion",
+      "title": "2. 如果你选了其中…",
       "quote": "2. 如果你选了其中一个，3年后后悔了，能承担这个后果吗（比如重新找工作、重新开始一段感情）？",
-      "sourceUrl": "https://zhuanlan.zhihu.com/p/1947798142008424123"
+      "yearBucket": "y3",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
+      "rank": 11,
+      "percentile": 0.169,
+      "band": "whisper"
     },
     {
       "eventId": "love-vs-career-ev-49",
-      "votes": 1,
-      "stance": "stay",
-      "stage": "毕业/结局",
-      "sentiment": "neutral",
-      "title": "一个大致规律: 一段…",
+      "contentId": "-3514307066197301260",
+      "sourceUrl": "https://www.zhihu.com/question/592089171/answer/2988298478",
+      "questionTitle": "断崖式的分手,怎么走出来的。?",
       "authorName": "Jannie",
+      "authorBadge": "苏州大学 应用心理学硕士",
+      "votes": 1,
+      "stage": "毕业/结局",
+      "stance": "stay",
+      "sentiment": "neutral",
+      "kind": "opinion",
+      "title": "一个大致规律: 一段…",
       "quote": "一个大致规律: 一段超过3个月的爱情，分手后，至少需要一个月的时间恢复。",
-      "sourceUrl": "https://www.zhihu.com/question/592089171/answer/2988298478"
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "anchor"
+      ],
+      "rank": 12,
+      "percentile": 0.185,
+      "band": "whisper"
     },
     {
       "eventId": "love-vs-career-ev-50",
-      "votes": 1,
-      "stance": "stay",
-      "stage": "第1年",
-      "sentiment": "neutral",
-      "title": "蠢到我连试用期都没过…",
+      "contentId": "8701136506452021343",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/2019175047546295750",
+      "questionTitle": "为了他辞掉工作去杭州,是我最后悔的决定",
       "authorName": "向日葵姑娘的五年",
+      "authorBadge": "从友情背叛到婚姻止损的真实经历 5年踩坑总结避坑指南",
+      "votes": 1,
+      "stage": "第1年",
+      "stance": "stay",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "蠢到我连试用期都没过…",
       "quote": "蠢到我连试用期都没过完，就为了一个刚认识几个月的人，放弃了自己的事业。",
-      "sourceUrl": "https://zhuanlan.zhihu.com/p/2019175047546295750"
+      "yearBucket": "y1",
+      "geneAffinity": [
+        "anchor"
+      ],
+      "rank": 13,
+      "percentile": 0.2,
+      "band": "whisper"
     },
     {
       "eventId": "love-vs-career-ev-51",
-      "votes": 1,
-      "stance": "stay",
-      "stage": "第1年",
-      "sentiment": "neutral",
-      "title": "恰恰是因为真正好的爱…",
+      "contentId": "-5155264906404613783",
+      "sourceUrl": "https://www.zhihu.com/question/2017710458652602805/answer/2040605778260780924",
+      "questionTitle": "我是一名高三学生,在前途和爱情面前,我该选哪一个?",
       "authorName": "甘喆",
+      "authorBadge": "听见沉默，也记录回声",
+      "votes": 1,
+      "stage": "第1年",
+      "stance": "stay",
+      "sentiment": "neutral",
+      "kind": "opinion",
+      "title": "恰恰是因为真正好的爱…",
       "quote": "恰恰是因为，真正好的爱情，不应该让一个高三学生在“前途”和“爱情”之间做一道牺牲题。",
-      "sourceUrl": "https://www.zhihu.com/question/2017710458652602805/answer/2040605778260780924"
+      "yearBucket": "y1",
+      "geneAffinity": [
+        "anchor"
+      ],
+      "rank": 14,
+      "percentile": 0.215,
+      "band": "whisper"
     },
     {
       "eventId": "love-vs-career-ev-52",
-      "votes": 1,
-      "stance": "stay",
-      "stage": "决定前",
-      "sentiment": "neutral",
-      "title": "如果他们目前已经有了…",
+      "contentId": "1817180735897711028",
+      "sourceUrl": "https://www.zhihu.com/question/436232212/answer/1642742463",
+      "questionTitle": "想知道因为工作异地问题分开的情侣现在都怎么样?后悔吗?",
       "authorName": "宫崎狗沫",
+      "authorBadge": "B站知名UP主/游戏区视频作者/英雄联盟自制皮肤作者",
+      "votes": 1,
+      "stage": "决定前",
+      "stance": "stay",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "如果他们目前已经有了…",
       "quote": "如果他们目前已经有了新的伴侣，并且更好的，那么他们不光不会后悔，还会庆幸自己之前的分手是正确的",
-      "sourceUrl": "https://www.zhihu.com/question/436232212/answer/1642742463"
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
+      "rank": 15,
+      "percentile": 0.231,
+      "band": "whisper"
     },
     {
       "eventId": "love-vs-career-ev-53",
-      "votes": 1,
-      "stance": "stay",
-      "stage": "第2-3年",
-      "sentiment": "neutral",
-      "title": "很多人总觉得为了爱情…",
+      "contentId": "-7886403156720136963",
+      "sourceUrl": "https://www.zhihu.com/question/2028786538775945380/answer/2087926856767096689",
+      "questionTitle": "为了对象放弃自己的发展机会,值得吗?",
       "authorName": "雪落听风",
+      "authorBadge": "一个安静的倾听角落。只倾听，不评判，不鸡汤。 日间在线，晚间安眠，看到…",
+      "votes": 1,
+      "stage": "第2-3年",
+      "stance": "stay",
+      "sentiment": "neutral",
+      "kind": "opinion",
+      "title": "很多人总觉得为了爱情…",
       "quote": "很多人总觉得，为了爱情牺牲一下事业没关系，只要两个人能在一起就好。",
-      "sourceUrl": "https://www.zhihu.com/question/2028786538775945380/answer/2087926856767096689"
+      "yearBucket": "y3",
+      "geneAffinity": [
+        "anchor"
+      ],
+      "rank": 16,
+      "percentile": 0.246,
+      "band": "whisper"
     },
     {
       "eventId": "love-vs-career-ev-54",
-      "votes": 1,
-      "stance": "stay",
-      "stage": "决定前",
-      "sentiment": "neutral",
-      "title": "但那个决定让我认清了…",
+      "contentId": "-8150365463560086218",
+      "sourceUrl": "https://www.zhihu.com/question/1918721634342266229/answer/2032563416771080434",
+      "questionTitle": "“你曾经为了爱情放弃过什么?是否后悔?”?",
       "authorName": "小马快跑",
+      "authorBadge": "跟着小马快快跑",
+      "votes": 1,
+      "stage": "决定前",
+      "stance": "stay",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "但那个决定让我认清了…",
       "quote": "但那个决定让我认清了：爱情里过度牺牲，往往换不来珍惜。",
-      "sourceUrl": "https://www.zhihu.com/question/1918721634342266229/answer/2032563416771080434"
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "anchor"
+      ],
+      "rank": 17,
+      "percentile": 0.262,
+      "band": "whisper"
     },
     {
       "eventId": "love-vs-career-ev-55",
-      "votes": 1,
-      "stance": "stay",
-      "stage": "毕业/结局",
-      "sentiment": "positive",
-      "title": "无论多么重要的一份感…",
+      "contentId": "-5045983547756600939",
+      "sourceUrl": "https://www.zhihu.com/question/2081355310049117179/answer/2100465397594173558",
+      "questionTitle": "你爱我,你就该把你的存款、资产、财政大权、经济命脉交给我掌握,这种说法正确吗?",
       "authorName": "离开天空的你",
+      "authorBadge": "工人",
+      "votes": 1,
+      "stage": "毕业/结局",
+      "stance": "stay",
+      "sentiment": "positive",
+      "kind": "experience",
+      "title": "无论多么重要的一份感…",
       "quote": "无论多么重要的一份感情，人都不能因此丧失自己独立的人格，丧失自己经济的自由。",
-      "sourceUrl": "https://www.zhihu.com/question/2081355310049117179/answer/2100465397594173558"
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "anchor",
+        "endurance"
+      ],
+      "rank": 18,
+      "percentile": 0.277,
+      "band": "whisper"
     },
     {
       "eventId": "love-vs-career-ev-56",
-      "votes": 1,
-      "stance": "stay",
-      "stage": "毕业/结局",
-      "sentiment": "neutral",
-      "title": "在亲密关系中被分手的…",
+      "contentId": "4738106068301059331",
+      "sourceUrl": "https://www.zhihu.com/question/2079602841988108348/answer/2098799018683916625",
+      "questionTitle": "分手两年后怎么走出来?",
       "authorName": "争渡心理咨询",
+      "authorBadge": "知乎亲历答主",
+      "votes": 1,
+      "stage": "毕业/结局",
+      "stance": "stay",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "在亲密关系中被分手的…",
       "quote": "在亲密关系中被分手的我们，往往开始怀疑自己是否讨人喜爱。",
-      "sourceUrl": "https://www.zhihu.com/question/2079602841988108348/answer/2098799018683916625"
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "anchor"
+      ],
+      "rank": 19,
+      "percentile": 0.292,
+      "band": "whisper"
     },
     {
       "eventId": "love-vs-career-ev-57",
-      "votes": 1,
-      "stance": "mixed",
-      "stage": "决定前",
-      "sentiment": "neutral",
-      "title": "今年的我已经28岁了…",
+      "contentId": "3875565415537600358",
+      "sourceUrl": "https://www.zhihu.com/question/541310240/answer/2106480660177339511",
+      "questionTitle": "我是一名高三学生,在前途和爱情,我该选哪一个?",
       "authorName": "大大",
+      "authorBadge": "该变量未定义",
+      "votes": 1,
+      "stage": "决定前",
+      "stance": "mixed",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "今年的我已经28岁了…",
       "quote": "今年的我已经28岁了，和你差十岁，也差十年的经历。",
-      "sourceUrl": "https://www.zhihu.com/question/541310240/answer/2106480660177339511"
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "endurance"
+      ],
+      "rank": 20,
+      "percentile": 0.308,
+      "band": "whisper"
     },
     {
       "eventId": "love-vs-career-ev-58",
-      "votes": 1,
-      "stance": "mixed",
-      "stage": "决定前",
-      "sentiment": "neutral",
-      "title": "18岁的林清橪是我的…",
+      "contentId": "-7253181029028094521",
+      "sourceUrl": "https://www.zhihu.com/question/2063371140580505159/answer/2079898133262292822",
+      "questionTitle": "18岁高三,为喜欢的人放弃985,值得被理解吗?",
       "authorName": "利歪一",
+      "authorBadge": "渐入佳境",
+      "votes": 1,
+      "stage": "决定前",
+      "stance": "mixed",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "18岁的林清橪是我的…",
       "quote": "18岁的林清橪，是我的满心欢喜，是我的毕生执念。",
-      "sourceUrl": "https://www.zhihu.com/question/2063371140580505159/answer/2079898133262292822"
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "endurance"
+      ],
+      "rank": 21,
+      "percentile": 0.323,
+      "band": "whisper"
     },
     {
       "eventId": "love-vs-career-ev-59",
-      "votes": 1,
-      "stance": "mixed",
-      "stage": "第1年",
-      "sentiment": "neutral",
-      "title": "本人男比女友小一届异…",
+      "contentId": "1425444502183437133",
+      "sourceUrl": "https://www.zhihu.com/question/610619873/answer/3105886635",
+      "questionTitle": "二战考公、异地恋、姐弟恋、父母怎么平衡。?",
       "authorName": "风流总被雨打风吹去",
+      "authorBadge": "知乎亲历答主",
+      "votes": 1,
+      "stage": "第1年",
+      "stance": "mixed",
+      "sentiment": "neutral",
+      "kind": "opinion",
+      "title": "本人男比女友小一届异…",
       "quote": "本人男，比女友小一届，异地近10年，最远时相距1000多公里，大学刚毕业时父母希望回家乡考公。",
-      "sourceUrl": "https://www.zhihu.com/question/610619873/answer/3105886635"
+      "yearBucket": "y1",
+      "geneAffinity": [
+        "endurance"
+      ],
+      "rank": 22,
+      "percentile": 0.338,
+      "band": "whisper"
     },
     {
       "eventId": "love-vs-career-ev-60",
-      "votes": 1,
-      "stance": "mixed",
-      "stage": "决定前",
-      "sentiment": "neutral",
-      "title": "现在的薪资较之前已跳…",
+      "contentId": "5125289697033097819",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/1975210702277989717",
+      "questionTitle": "双城通勤的煎熬:周末夫妻与撕裂的家庭",
       "authorName": "路上记手帐",
+      "authorBadge": "知乎亲历答主",
+      "votes": 1,
+      "stage": "决定前",
+      "stance": "mixed",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "现在的薪资较之前已跳…",
       "quote": "现在的薪资较之前已跳涨了近50%，从1万出头升至1.7万左右。",
-      "sourceUrl": "https://zhuanlan.zhihu.com/p/1975210702277989717"
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "endurance"
+      ],
+      "rank": 23,
+      "percentile": 0.354,
+      "band": "whisper"
     },
     {
       "eventId": "love-vs-career-ev-36",
-      "votes": 2,
-      "stance": "go",
-      "stage": "第1年",
-      "sentiment": "neutral",
-      "title": "你会忍不住想如果我放…",
+      "contentId": "7167518395306692701",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/2082794609244103063",
+      "questionTitle": "异地恋的终点,未必是繁花,可能是一场孤注一掷的远嫁",
       "authorName": "样小猪",
+      "authorBadge": "勇敢切美好的青春，当然要往前走了",
+      "votes": 2,
+      "stage": "第1年",
+      "stance": "go",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "你会忍不住想如果我放…",
       "quote": "你会忍不住想：如果我放弃所有奔赴他的城市，往后吵架冷战，我该去哪里？",
-      "sourceUrl": "https://zhuanlan.zhihu.com/p/2082794609244103063"
+      "yearBucket": "y1",
+      "geneAffinity": [
+        "leap"
+      ],
+      "rank": 24,
+      "percentile": 0.369,
+      "band": "whisper"
     },
     {
       "eventId": "love-vs-career-ev-37",
-      "votes": 2,
-      "stance": "stay",
-      "stage": "毕业/结局",
-      "sentiment": "negative",
-      "title": "分手后痛苦了2年才能…",
+      "contentId": "7189172494601988804",
+      "sourceUrl": "https://www.zhihu.com/question/13748624601/answer/2028913504703227714",
+      "questionTitle": "爱一个人分手后多久可以不在痛苦,多久能释怀呢?",
       "authorName": "张雾",
+      "authorBadge": "你必坚固，无所惧怕。虽有黑暗，仍像清晨。",
+      "votes": 2,
+      "stage": "毕业/结局",
+      "stance": "stay",
+      "sentiment": "negative",
+      "kind": "experience",
+      "title": "分手后痛苦了2年才能…",
       "quote": "分手后痛苦了2年才能勉强让自己接受其他人，但偶尔还是会想起那个人来。",
-      "sourceUrl": "https://www.zhihu.com/question/13748624601/answer/2028913504703227714"
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
+      "rank": 25,
+      "percentile": 0.385,
+      "band": "whisper"
     },
     {
       "eventId": "love-vs-career-ev-38",
-      "votes": 2,
-      "stance": "stay",
-      "stage": "毕业/结局",
-      "sentiment": "neutral",
-      "title": "数据显示72%的周末…",
+      "contentId": "-8246430548398359054",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/2028572552499402385",
+      "questionTitle": "生活压力,“周末夫妻”越来越多了",
       "authorName": "海英成长记",
+      "authorBadge": "喜欢做自己，高兴就好",
+      "votes": 2,
+      "stage": "毕业/结局",
+      "stance": "stay",
+      "sentiment": "neutral",
+      "kind": "opinion",
+      "title": "数据显示72%的周末…",
       "quote": "数据显示，72%的周末夫妻都集中在长三角、珠三角这类经济发达地区，这些城市薪资看似更高，但生活成本也随之翻倍。",
-      "sourceUrl": "https://zhuanlan.zhihu.com/p/2028572552499402385"
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "anchor"
+      ],
+      "rank": 26,
+      "percentile": 0.4,
+      "band": "whisper"
     },
     {
       "eventId": "love-vs-career-ev-39",
-      "votes": 2,
-      "stance": "stay",
-      "stage": "之后",
-      "sentiment": "negative",
-      "title": "以后会不会后悔我说现…",
+      "contentId": "-5798415383252775806",
+      "sourceUrl": "https://www.zhihu.com/question/430766973/answer/1630186167",
+      "questionTitle": "陌生人你好,你会为了结束异地恋,选择放弃自己的工作吗?",
       "authorName": "酱酱小二货",
+      "authorBadge": "知乎亲历答主",
+      "votes": 2,
+      "stage": "之后",
+      "stance": "stay",
+      "sentiment": "negative",
+      "kind": "experience",
+      "title": "以后会不会后悔我说现…",
       "quote": "以后会不会后悔，我说现在不回去我后悔，以后的路我不知道。",
-      "sourceUrl": "https://www.zhihu.com/question/430766973/answer/1630186167"
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
+      "rank": 27,
+      "percentile": 0.415,
+      "band": "whisper"
     },
     {
       "eventId": "love-vs-career-ev-40",
-      "votes": 2,
-      "stance": "stay",
-      "stage": "决定前",
-      "sentiment": "neutral",
-      "title": "无限度地牺牲自我去讨…",
+      "contentId": "-3144173904415088730",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/1919292605939843461",
+      "questionTitle": "恋爱时女生很掉价的15个行为",
       "authorName": "栖词晚酒",
+      "authorBadge": "喜欢在夜深人静时写字， 用故事和文字疗愈自己，也温暖别人。",
+      "votes": 2,
+      "stage": "决定前",
+      "stance": "stay",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "无限度地牺牲自我去讨…",
       "quote": "无限度地牺牲自我去讨好，只会让对方觉得犯错没有代价、你永远不会离开，从而更加轻视这段关系 。",
-      "sourceUrl": "https://zhuanlan.zhihu.com/p/1919292605939843461"
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
+      "rank": 28,
+      "percentile": 0.431,
+      "band": "whisper"
     },
     {
       "eventId": "love-vs-career-ev-41",
-      "votes": 2,
-      "stance": "stay",
-      "stage": "毕业/结局",
-      "sentiment": "negative",
-      "title": "她在外受了委屈带着一…",
+      "contentId": "-265228637468048729",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/2107132918695051720",
+      "questionTitle": "很多年后回头才懂,我不是不爱,只是那时候,根本不会爱。",
       "authorName": "清新",
+      "authorBadge": "知乎亲历答主",
+      "votes": 2,
+      "stage": "毕业/结局",
+      "stance": "stay",
+      "sentiment": "negative",
+      "kind": "experience",
+      "title": "她在外受了委屈带着一…",
       "quote": "她在外受了委屈，带着一身疲惫回家，坐在我身边跟我倾诉。",
-      "sourceUrl": "https://zhuanlan.zhihu.com/p/2107132918695051720"
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
+      "rank": 29,
+      "percentile": 0.446,
+      "band": "whisper"
     },
     {
       "eventId": "love-vs-career-ev-42",
-      "votes": 2,
-      "stance": "mixed",
-      "stage": "第1年",
-      "sentiment": "neutral",
-      "title": "23岁的我以为自己很…",
+      "contentId": "-5577565524785299256",
+      "sourceUrl": "https://www.zhihu.com/question/35691051/answer/2041203537594602198",
+      "questionTitle": "放弃保研是一种什么体验?",
       "authorName": "浅浅淡淡说",
+      "authorBadge": "知乎亲历答主",
+      "votes": 2,
+      "stage": "第1年",
+      "stance": "mixed",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "23岁的我以为自己很…",
       "quote": "23岁的我，以为自己很成熟，谈了恋爱就认定是一辈子。",
-      "sourceUrl": "https://www.zhihu.com/question/35691051/answer/2041203537594602198"
+      "yearBucket": "y1",
+      "geneAffinity": [
+        "endurance"
+      ],
+      "rank": 30,
+      "percentile": 0.462,
+      "band": "whisper"
     },
     {
       "eventId": "love-vs-career-ev-34",
-      "votes": 3,
-      "stance": "go",
-      "stage": "毕业/结局",
-      "sentiment": "neutral",
-      "title": "我们结婚五年后离婚了…",
+      "contentId": "-7635096852457740806",
+      "sourceUrl": "https://www.zhihu.com/question/28078360/answer/371918245",
+      "questionTitle": "和彼此相爱的人结婚是一种什么样的体验?",
       "authorName": "黄小禾苗",
-      "quote": "我们结婚五年后，离婚了，是我主动要求的，我净身出户。",
-      "sourceUrl": "https://www.zhihu.com/question/28078360/answer/371918245"
-    },
-    {
-      "eventId": "love-vs-career-ev-35",
+      "authorBadge": "中国婚姻的赤脚医生",
       "votes": 3,
-      "stance": "mixed",
-      "stage": "之后",
-      "sentiment": "negative",
-      "title": "最焦虑的是35岁危机…",
-      "authorName": "公考老司机",
-      "quote": "最焦虑的是35岁危机，看着身边30多岁的同事被优化，真的不知道自己能在这个行业干多久。",
-      "sourceUrl": "https://www.zhihu.com/question/2036384910898881881/answer/2037184491282751488"
+      "stage": "毕业/结局",
+      "stance": "go",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "我们结婚五年后离婚了…",
+      "quote": "我们结婚五年后，离婚了，是我主动要求的，我净身出户。",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "leap",
+        "endurance"
+      ],
+      "rank": 31,
+      "percentile": 0.477,
+      "band": "whisper"
     },
     {
       "eventId": "love-vs-career-ev-31",
-      "votes": 4,
-      "stance": "go",
-      "stage": "第1年",
-      "sentiment": "positive",
-      "title": "「为了另一半放弃大城…",
+      "contentId": "-8889329413981536053",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/2075253922978075193",
+      "questionTitle": "为了另一半放弃大城市去陌生小城,值得吗?我在喀什 3 年,说说真心话",
       "authorName": "乾阳初九",
+      "authorBadge": "专注于情感研究，日常分享一些自己对于感情的看法",
+      "votes": 4,
+      "stage": "第1年",
+      "stance": "go",
+      "sentiment": "positive",
+      "kind": "opinion",
+      "title": "「为了另一半放弃大城…",
       "quote": "「为了另一半放弃大城市的发展，去陌生的小城市生活，值得吗？",
-      "sourceUrl": "https://zhuanlan.zhihu.com/p/2075253922978075193"
+      "yearBucket": "y1",
+      "geneAffinity": [
+        "leap",
+        "endurance"
+      ],
+      "rank": 32,
+      "percentile": 0.492,
+      "band": "whisper"
     },
     {
       "eventId": "love-vs-career-ev-32",
-      "votes": 4,
-      "stance": "mixed",
-      "stage": "第1年",
-      "sentiment": "neutral",
-      "title": "18年的时候拉深圳的…",
+      "contentId": "-5109256203608667283",
+      "sourceUrl": "https://www.zhihu.com/question/1897752061984084489/answer/1898672347663278245",
+      "questionTitle": "27岁深漂坦白局:降薪3W回西安伺候父母值吗?",
       "authorName": "派博士LLM",
+      "authorBadge": "务实求真",
+      "votes": 4,
+      "stage": "第1年",
+      "stance": "mixed",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "18年的时候拉深圳的…",
       "quote": "18年的时候，拉深圳的一个设计师回西安和我创业，这哥们是老西安人，好像是找了个湖南的老婆。",
-      "sourceUrl": "https://www.zhihu.com/question/1897752061984084489/answer/1898672347663278245"
+      "yearBucket": "y1",
+      "geneAffinity": [
+        "endurance"
+      ],
+      "rank": 33,
+      "percentile": 0.508,
+      "band": "whisper"
     },
     {
       "eventId": "love-vs-career-ev-33",
-      "votes": 4,
-      "stance": "mixed",
-      "stage": "决定前",
-      "sentiment": "neutral",
-      "title": "4年前我们经历了一场…",
+      "contentId": "5992691250480773258",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/2076442610395242565",
+      "questionTitle": "在大城市,“周末夫妻”越来越多",
       "authorName": "自律的浅浅",
+      "authorBadge": "成长干货|文案分享|好物分享",
+      "votes": 4,
+      "stage": "决定前",
+      "stance": "mixed",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "4年前我们经历了一场…",
       "quote": "4年前我们经历了一场跨城市搬家，虽然我是万般不愿意，但是实在也是没办法。",
-      "sourceUrl": "https://zhuanlan.zhihu.com/p/2076442610395242565"
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "endurance"
+      ],
+      "rank": 34,
+      "percentile": 0.523,
+      "band": "whisper"
+    },
+    {
+      "eventId": "love-vs-career-ev-35",
+      "contentId": "-8889329413981536053",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/2075253922978075193",
+      "questionTitle": "为了另一半放弃大城市去陌生小城,值得吗?我在喀什 3 年,说说真心话 - 知乎",
+      "authorName": "乾阳初九",
+      "authorBadge": "专注于情感研究，日常分享一些自己对于感情的看法",
+      "votes": 4,
+      "stage": "之后",
+      "stance": "mixed",
+      "sentiment": "negative",
+      "kind": "experience",
+      "title": "三年前我从广州辞职打包…",
+      "quote": "三年前，我从广州辞职，打包了所有行李，一头扎进了祖国最西端的这座城市 —— 新疆喀什。",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "endurance",
+        "regret"
+      ],
+      "rank": 35,
+      "percentile": 0.538,
+      "band": "whisper"
     },
     {
       "eventId": "love-vs-career-ev-29",
-      "votes": 6,
-      "stance": "mixed",
-      "stage": "毕业/结局",
-      "sentiment": "neutral",
-      "title": "15年我大学毕业当时…",
+      "contentId": "286321690316440186",
+      "sourceUrl": "https://www.zhihu.com/question/548599703/answer/2628987884",
+      "questionTitle": "公务员和爱情,如何选择才能不留遗憾?",
       "authorName": "方小律",
+      "authorBadge": "南京航空航天大学 法律硕士",
+      "votes": 6,
+      "stage": "毕业/结局",
+      "stance": "mixed",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "15年我大学毕业当时…",
       "quote": "15年，我大学毕业，当时面临者读研、公务员两项抉择。",
-      "sourceUrl": "https://www.zhihu.com/question/548599703/answer/2628987884"
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "endurance"
+      ],
+      "rank": 36,
+      "percentile": 0.554,
+      "band": "whisper"
     },
     {
       "eventId": "love-vs-career-ev-30",
-      "votes": 6,
-      "stance": "mixed",
-      "stage": "之后",
-      "sentiment": "neutral",
-      "title": "从2018年体面官宣…",
+      "contentId": "-1894076969985130044",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/2080970207204468008",
+      "questionTitle": "分手8年,一别两宽,马思纯从不提欧豪,如今才看懂她的清醒",
       "authorName": "谦逊的白玫瑰",
+      "authorBadge": "娱乐类爱好者",
+      "votes": 6,
+      "stage": "之后",
+      "stance": "mixed",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "从2018年体面官宣…",
       "quote": "从2018年体面官宣分开到现在，整整八年，两人没有互撕、没有捆绑、更没有谁靠谁的过往蹭流量。",
-      "sourceUrl": "https://zhuanlan.zhihu.com/p/2080970207204468008"
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "endurance"
+      ],
+      "rank": 37,
+      "percentile": 0.569,
+      "band": "whisper"
     },
     {
       "eventId": "love-vs-career-ev-28",
-      "votes": 7,
-      "stance": "go",
-      "stage": "第2-3年",
-      "sentiment": "neutral",
-      "title": "谈起未来展博说的三年…",
+      "contentId": "-1569001859362284936",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/647087043",
+      "questionTitle": "为爱放弃offer?从“宛瑜文学”,看留学生的爱情观",
       "authorName": "雅思天后刘薇",
+      "authorBadge": "英语教育专家，首批入驻京东人文馆的教育界人士。",
+      "votes": 7,
+      "stage": "第2-3年",
+      "stance": "go",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "谈起未来展博说的三年…",
       "quote": "谈起未来，展博说的：“三年后，我应该已经结婚了。",
-      "sourceUrl": "https://zhuanlan.zhihu.com/p/647087043"
+      "yearBucket": "y3",
+      "geneAffinity": [
+        "leap"
+      ],
+      "rank": 38,
+      "percentile": 0.585,
+      "band": "whisper"
     },
     {
       "eventId": "love-vs-career-ev-27",
-      "votes": 10,
-      "stance": "mixed",
-      "stage": "决定前",
-      "sentiment": "negative",
-      "title": "先说说2024年的夏…",
+      "contentId": "-2265416084602782097",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/2003818903655171947",
+      "questionTitle": "替兄弟们试过了,失业异地,大多数人都很难熬过去吧",
       "authorName": "青云",
+      "authorBadge": "道阻且长，行则将至。一个想躺躺不平的年轻人（目前是）",
+      "votes": 10,
+      "stage": "决定前",
+      "stance": "mixed",
+      "sentiment": "negative",
+      "kind": "experience",
+      "title": "先说说2024年的夏…",
       "quote": "先说说2024年的夏天，那是我人生中最迷茫，也最自以为“有奔头”的日子。",
-      "sourceUrl": "https://zhuanlan.zhihu.com/p/2003818903655171947"
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "endurance",
+        "regret"
+      ],
+      "rank": 39,
+      "percentile": 0.6,
+      "band": "whisper"
     },
     {
       "eventId": "love-vs-career-ev-26",
-      "votes": 13,
-      "stance": "mixed",
-      "stage": "之后",
-      "sentiment": "neutral",
-      "title": "别说他现在每年35万…",
+      "contentId": "-3017004411656358629",
+      "sourceUrl": "https://www.zhihu.com/question/531171536/answer/2476017240",
+      "questionTitle": "该不该为了男朋友放弃事业编?",
       "authorName": "肆惜",
+      "authorBadge": "北京理工大学 理学博士",
+      "votes": 13,
+      "stage": "之后",
+      "stance": "mixed",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "别说他现在每年35万…",
       "quote": "别说他现在每年35万，就算是以后每年350万，这跟你又有什么直接关系呢？",
-      "sourceUrl": "https://www.zhihu.com/question/531171536/answer/2476017240"
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "endurance"
+      ],
+      "rank": 40,
+      "percentile": 0.615,
+      "band": "whisper"
     },
     {
       "eventId": "love-vs-career-ev-24",
-      "votes": 15,
-      "stance": "stay",
-      "stage": "毕业/结局",
-      "sentiment": "neutral",
-      "title": "有啊想来给因异地恋而…",
+      "contentId": "4633440828000816299",
+      "sourceUrl": "https://www.zhihu.com/question/266818799/answer/1628923185",
+      "questionTitle": "有异地恋分手又成功复合的案例么?",
       "authorName": "Starry Aesthetic",
+      "authorBadge": "追求美学的文学僧",
+      "votes": 15,
+      "stage": "毕业/结局",
+      "stance": "stay",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "有啊想来给因异地恋而…",
       "quote": "有啊，想来给因异地恋而分手，一直都在反反复复折磨自己的知乎小伙伴们一点希望或者打打气～",
-      "sourceUrl": "https://www.zhihu.com/question/266818799/answer/1628923185"
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "anchor"
+      ],
+      "rank": 41,
+      "percentile": 0.631,
+      "band": "whisper"
     },
     {
       "eventId": "love-vs-career-ev-25",
-      "votes": 15,
-      "stance": "stay",
-      "stage": "第1年",
-      "sentiment": "neutral",
-      "title": "在暑假刚开始投入考研…",
+      "contentId": "-6700989711909861043",
+      "sourceUrl": "https://www.zhihu.com/question/270067488/answer/351839655",
+      "questionTitle": "大学4年异地恋,研究生3年异地恋,最后成功了,是靠什么成功的?",
       "authorName": "Mercy",
+      "authorBadge": "一只自动化的菜鸟",
+      "votes": 15,
+      "stage": "第1年",
+      "stance": "stay",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "在暑假刚开始投入考研…",
       "quote": "在暑假刚开始投入考研的时候，她提出了分手，或许是怕耽误她考研吧，又或许真的就没有真正的爱过我吧。",
-      "sourceUrl": "https://www.zhihu.com/question/270067488/answer/351839655"
+      "yearBucket": "y1",
+      "geneAffinity": [
+        "anchor"
+      ],
+      "rank": 42,
+      "percentile": 0.646,
+      "band": "whisper"
     },
     {
       "eventId": "love-vs-career-ev-23",
-      "votes": 18,
-      "stance": "go",
-      "stage": "毕业/结局",
-      "sentiment": "positive",
-      "title": "为了能和女朋友毕业后…",
+      "contentId": "-1648292031820731187",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/490989422",
+      "questionTitle": "要不要为了男朋友放弃公务员编制?",
       "authorName": "问道老仙",
+      "authorBadge": "知乎亲历答主",
+      "votes": 18,
+      "stage": "毕业/结局",
+      "stance": "go",
+      "sentiment": "positive",
+      "kind": "experience",
+      "title": "为了能和女朋友毕业后…",
       "quote": "为了能和女朋友毕业后在一起，大四报考广西的海事局，当年很顺利的高分上岸了。",
-      "sourceUrl": "https://zhuanlan.zhihu.com/p/490989422"
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "leap",
+        "endurance"
+      ],
+      "rank": 43,
+      "percentile": 0.662,
+      "band": "middle"
     },
     {
       "eventId": "love-vs-career-ev-22",
-      "votes": 20,
-      "stance": "go",
-      "stage": "毕业/结局",
-      "sentiment": "neutral",
-      "title": "几年来我都坚定不移毕…",
+      "contentId": "4096903725349840344",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/20746317",
+      "questionTitle": "选择留在一线城市奋斗的菇凉们你们后悔过吗",
       "authorName": "是困困啊",
+      "authorBadge": "知乎亲历答主",
+      "votes": 20,
+      "stage": "毕业/结局",
+      "stance": "go",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "几年来我都坚定不移毕…",
       "quote": "几年来，我都坚定不移毕业之后一定会回到父母身边，然后安安稳稳地结婚生子陪伴父母。",
-      "sourceUrl": "https://zhuanlan.zhihu.com/p/20746317"
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "leap"
+      ],
+      "rank": 44,
+      "percentile": 0.677,
+      "band": "middle"
     },
     {
       "eventId": "love-vs-career-ev-21",
-      "votes": 22,
-      "stance": "go",
-      "stage": "毕业/结局",
-      "sentiment": "neutral",
-      "title": "所以不建议你为了所谓…",
+      "contentId": "-2490761770339005108",
+      "sourceUrl": "https://www.zhihu.com/question/647077122/answer/3431175727",
+      "questionTitle": "体制内工作三年多,该不该辞职结束异地结婚?",
       "authorName": "公子品书",
+      "authorBadge": "法律职业资格证持证人",
+      "votes": 22,
+      "stage": "毕业/结局",
+      "stance": "go",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "所以不建议你为了所谓…",
       "quote": "所以，不建议你为了所谓的爱情辞掉自己的编制工作和男朋友结婚。",
-      "sourceUrl": "https://www.zhihu.com/question/647077122/answer/3431175727"
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "leap",
+        "anchor"
+      ],
+      "rank": 45,
+      "percentile": 0.692,
+      "band": "middle"
     },
     {
       "eventId": "love-vs-career-ev-20",
-      "votes": 28,
-      "stance": "go",
-      "stage": "之后",
-      "sentiment": "positive",
-      "title": "深圳读书深圳工作人脉…",
+      "contentId": "3144318438803267032",
+      "sourceUrl": "https://www.zhihu.com/question/591308119/answer/2957413379",
+      "questionTitle": "选择相爱的人在新城市重新开始,还是选择舒适的生活失去相爱的人?",
       "authorName": "维生素C",
+      "authorBadge": "笑对人生，嘿嘿嘿嘿嘿嘿嘿嘿嘿嘿",
+      "votes": 28,
+      "stage": "之后",
+      "stance": "go",
+      "sentiment": "positive",
+      "kind": "experience",
+      "title": "深圳读书深圳工作人脉…",
       "quote": "深圳读书深圳工作人脉和资源都在这，是我熟悉的城市，气候温暖，对我发展更友好；",
-      "sourceUrl": "https://www.zhihu.com/question/591308119/answer/2957413379"
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "leap",
+        "endurance"
+      ],
+      "rank": 46,
+      "percentile": 0.708,
+      "band": "middle"
     },
     {
       "eventId": "love-vs-career-ev-19",
-      "votes": 33,
-      "stance": "mixed",
-      "stage": "第1年",
-      "sentiment": "neutral",
-      "title": "因为此时我入职了一家…",
+      "contentId": "-2566660396673835548",
+      "sourceUrl": "https://www.zhihu.com/question/305636294/answer/2098103614007003079",
+      "questionTitle": "被裁员是什么感觉?",
       "authorName": "家有猛女",
+      "authorBadge": "又勇又菜，生猛可爱～ 曾经叱咤职场，现在回家带娃",
+      "votes": 33,
+      "stage": "第1年",
+      "stance": "mixed",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "因为此时我入职了一家…",
       "quote": "因为此时我入职了一家小图书公司，老板向我许下豪言壮语：3个月升你为经理，五年内就让你买房子。",
-      "sourceUrl": "https://www.zhihu.com/question/305636294/answer/2098103614007003079"
+      "yearBucket": "y1",
+      "geneAffinity": [
+        "endurance"
+      ],
+      "rank": 47,
+      "percentile": 0.723,
+      "band": "middle"
     },
     {
       "eventId": "love-vs-career-ev-17",
-      "votes": 41,
-      "stance": "stay",
-      "stage": "第1年",
-      "sentiment": "neutral",
-      "title": "她云南人 27岁 在…",
+      "contentId": "-1902864174227594017",
+      "sourceUrl": "https://www.zhihu.com/question/33843054/answer/1789429439",
+      "questionTitle": "和男朋友异地,双方都不愿意去对方城市,可是真的不想分,怎么破?",
       "authorName": "奶盖红茶",
+      "authorBadge": "我所有的温柔，藏在我的关注里",
+      "votes": 41,
+      "stage": "第1年",
+      "stance": "stay",
+      "sentiment": "neutral",
+      "kind": "opinion",
+      "title": "她云南人 27岁 在…",
       "quote": "她云南人 27岁 在杭州省级单位事业编 刚买了一辆小mini代步车 浙A绿牌",
-      "sourceUrl": "https://www.zhihu.com/question/33843054/answer/1789429439"
+      "yearBucket": "y1",
+      "geneAffinity": [
+        "anchor"
+      ],
+      "rank": 48,
+      "percentile": 0.738,
+      "band": "middle"
     },
     {
       "eventId": "love-vs-career-ev-18",
-      "votes": 41,
-      "stance": "mixed",
-      "stage": "第1年",
-      "sentiment": "neutral",
-      "title": "更别说薪资涨幅核心城…",
+      "contentId": "-5738674539904976570",
+      "sourceUrl": "https://www.zhihu.com/question/2023165523857351197/answer/2023355816825090899",
+      "questionTitle": "毕业了可是和女朋友不在同一个城市找到工作,是应该放弃很好的就业机会去找她,还是分开两地呢?",
       "authorName": "龙傲天",
+      "authorBadge": "无聊写点东西",
+      "votes": 41,
+      "stage": "第1年",
+      "stance": "mixed",
+      "sentiment": "neutral",
+      "kind": "opinion",
+      "title": "更别说薪资涨幅核心城…",
       "quote": "更别说薪资涨幅，核心城市的年均涨幅能到 20% 到 30%，中小城市每年涨幅连 10% 都不到。",
-      "sourceUrl": "https://www.zhihu.com/question/2023165523857351197/answer/2023355816825090899"
+      "yearBucket": "y1",
+      "geneAffinity": [
+        "endurance"
+      ],
+      "rank": 49,
+      "percentile": 0.754,
+      "band": "middle"
     },
     {
       "eventId": "love-vs-career-ev-16",
-      "votes": 46,
-      "stance": "go",
-      "stage": "毕业/结局",
-      "sentiment": "neutral",
-      "title": "既然是因工作而异地说…",
+      "contentId": "-1084802969163349161",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/39882313",
+      "questionTitle": "因工作而异地的职场恋人该如何权衡取舍?",
       "authorName": "小趴菜努力中",
+      "authorBadge": "知乎亲历答主",
+      "votes": 46,
+      "stage": "毕业/结局",
+      "stance": "go",
+      "sentiment": "neutral",
+      "kind": "opinion",
+      "title": "既然是因工作而异地说…",
       "quote": "既然是因工作而异地，说明你们曾经是不异地的，有过在一起真正相处的时间。",
-      "sourceUrl": "https://zhuanlan.zhihu.com/p/39882313"
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "leap"
+      ],
+      "rank": 50,
+      "percentile": 0.769,
+      "band": "middle"
     },
     {
       "eventId": "love-vs-career-ev-15",
-      "votes": 52,
-      "stance": "go",
-      "stage": "之后",
-      "sentiment": "positive",
-      "title": "但是从生活压力等角度…",
+      "contentId": "-7320009265302643447",
+      "sourceUrl": "https://www.zhihu.com/question/33843054/answer/1768479684",
+      "questionTitle": "和男朋友异地,双方都不愿意去对方城市,可是真的不想分,怎么破?",
       "authorName": "YIyi",
+      "authorBadge": "国家三级心理咨询师，擅长：情感分析、情绪疏导、亲子关系",
+      "votes": 52,
+      "stage": "之后",
+      "stance": "go",
+      "sentiment": "positive",
+      "kind": "opinion",
+      "title": "但是从生活压力等角度…",
       "quote": "但是从生活压力等角度看，肯定回到二三线城市生活会轻松幸福，这也没有问题。",
-      "sourceUrl": "https://www.zhihu.com/question/33843054/answer/1768479684"
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "leap",
+        "endurance"
+      ],
+      "rank": 51,
+      "percentile": 0.785,
+      "band": "survivor"
     },
     {
       "eventId": "love-vs-career-ev-14",
-      "votes": 57,
-      "stance": "mixed",
-      "stage": "之后",
-      "sentiment": "neutral",
-      "title": "我们已经于2025年…",
+      "contentId": "-3449746117103676088",
+      "sourceUrl": "https://www.zhihu.com/question/659263676/answer/3537201251",
+      "questionTitle": "女友要我辞去工作来上海,不然分手,怎么办?",
       "authorName": "伊米夏錵",
+      "authorBadge": "执着于交心且乐于助陌生人。",
+      "votes": 57,
+      "stage": "之后",
+      "stance": "mixed",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "我们已经于2025年…",
       "quote": "我们已经于2025年正月初三正式订婚了！",
-      "sourceUrl": "https://www.zhihu.com/question/659263676/answer/3537201251"
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "endurance"
+      ],
+      "rank": 52,
+      "percentile": 0.8,
+      "band": "survivor"
     },
     {
       "eventId": "love-vs-career-ev-12",
-      "votes": 58,
-      "stance": "mixed",
-      "stage": "之后",
-      "sentiment": "negative",
-      "title": "有女孩小张现在南京年…",
+      "contentId": "-4875325005797802474",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/142381411",
+      "questionTitle": "为了爱情而换城市,需要考虑什么?",
       "authorName": "幽哥",
+      "authorBadge": "知乎亲历答主",
+      "votes": 58,
+      "stage": "之后",
+      "stance": "mixed",
+      "sentiment": "negative",
+      "kind": "experience",
+      "title": "有女孩小张现在南京年…",
       "quote": "有女孩小张，现在南京年薪30万，降薪一半，跳去了男朋友所在的城市北京。",
-      "sourceUrl": "https://zhuanlan.zhihu.com/p/142381411"
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "endurance",
+        "regret"
+      ],
+      "rank": 53,
+      "percentile": 0.815,
+      "band": "survivor"
     },
     {
       "eventId": "love-vs-career-ev-13",
-      "votes": 58,
-      "stance": "mixed",
-      "stage": "之后",
-      "sentiment": "negative",
-      "title": "你难道有100%的把…",
+      "contentId": "-9040208433476457861",
+      "sourceUrl": "https://www.zhihu.com/question/324108520/answer/682810751",
+      "questionTitle": "异国真的可以成为分手的理由吗?",
       "authorName": "Clairad",
+      "authorBadge": "老师/程序员/俩娃父亲",
+      "votes": 58,
+      "stage": "之后",
+      "stance": "mixed",
+      "sentiment": "negative",
+      "kind": "opinion",
+      "title": "你难道有100%的把…",
       "quote": "你难道有100%的把握在异国恋的前提下不出任何意外地最终娶她过门？",
-      "sourceUrl": "https://www.zhihu.com/question/324108520/answer/682810751"
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "endurance",
+        "regret"
+      ],
+      "rank": 54,
+      "percentile": 0.831,
+      "band": "survivor"
     },
     {
       "eventId": "love-vs-career-ev-11",
-      "votes": 62,
-      "stance": "stay",
-      "stage": "毕业/结局",
-      "sentiment": "neutral",
-      "title": "分手可以有好多好多理…",
+      "contentId": "1960277528269139645",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/26780625",
+      "questionTitle": "我不接受异国恋,咱们分手吧!",
       "authorName": "知乎用户0WYk46",
+      "authorBadge": "知乎亲历答主",
+      "votes": 62,
+      "stage": "毕业/结局",
+      "stance": "stay",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "分手可以有好多好多理…",
       "quote": "分手可以有好多好多理由，多到我能这几页完全容纳不下，",
-      "sourceUrl": "https://zhuanlan.zhihu.com/p/26780625"
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "anchor"
+      ],
+      "rank": 55,
+      "percentile": 0.846,
+      "band": "survivor"
     },
     {
       "eventId": "love-vs-career-ev-10",
-      "votes": 73,
-      "stance": "go",
-      "stage": "第2-3年",
-      "sentiment": "positive",
-      "title": "到这里前三年我们都是…",
+      "contentId": "555174948803463559",
+      "sourceUrl": "https://www.zhihu.com/question/413403631/answer/1498087187",
+      "questionTitle": "异地恋熬过去真的就能走到一起吗?",
       "authorName": "水平云端",
+      "authorBadge": "人",
+      "votes": 73,
+      "stage": "第2-3年",
+      "stance": "go",
+      "sentiment": "positive",
+      "kind": "experience",
+      "title": "到这里前三年我们都是…",
       "quote": "到这里前三年我们都是在一起的，在成长的路上互相支持和陪伴，打怪升级。",
-      "sourceUrl": "https://www.zhihu.com/question/413403631/answer/1498087187"
+      "yearBucket": "y3",
+      "geneAffinity": [
+        "leap",
+        "endurance"
+      ],
+      "rank": 56,
+      "percentile": 0.862,
+      "band": "survivor"
     },
     {
       "eventId": "love-vs-career-ev-09",
-      "votes": 78,
-      "stance": "stay",
-      "stage": "第1年",
-      "sentiment": "neutral",
-      "title": "其实我一直觉得你的感…",
+      "contentId": "-9122023236854839657",
+      "sourceUrl": "https://www.zhihu.com/question/614078440/answer/3152747048",
+      "questionTitle": "面临职业上升期 + 婚恋峰值,如何平衡自己的情感需求和职业追求?",
       "authorName": "宏桑",
+      "authorBadge": "新知答主",
+      "votes": 78,
+      "stage": "第1年",
+      "stance": "stay",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "其实我一直觉得你的感…",
       "quote": "其实我一直觉得，你的感情关系和你本身的事业，是不能够产生冲突的。",
-      "sourceUrl": "https://www.zhihu.com/question/614078440/answer/3152747048"
+      "yearBucket": "y1",
+      "geneAffinity": [
+        "anchor"
+      ],
+      "rank": 57,
+      "percentile": 0.877,
+      "band": "survivor"
     },
     {
       "eventId": "love-vs-career-ev-08",
-      "votes": 83,
-      "stance": "stay",
-      "stage": "毕业/结局",
-      "sentiment": "neutral",
-      "title": "觉得自己是做出牺牲的…",
+      "contentId": "-584434659933997717",
+      "sourceUrl": "https://www.zhihu.com/question/413436297/answer/1444363368",
+      "questionTitle": "该不该为了男朋友放弃出国?",
       "authorName": "洛苏",
+      "authorBadge": "文化研究博士",
+      "votes": 83,
+      "stage": "毕业/结局",
+      "stance": "stay",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "觉得自己是做出牺牲的…",
       "quote": "觉得自己是做出牺牲的一方，因而也是更高尚的一方。",
-      "sourceUrl": "https://www.zhihu.com/question/413436297/answer/1444363368"
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "anchor"
+      ],
+      "rank": 58,
+      "percentile": 0.892,
+      "band": "survivor"
     },
     {
       "eventId": "love-vs-career-ev-07",
-      "votes": 91,
-      "stance": "go",
-      "stage": "毕业/结局",
-      "sentiment": "neutral",
-      "title": "结婚6年宝宝两岁我们…",
+      "contentId": "-8639285816457901347",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/37505089",
+      "questionTitle": "“当初嫁给爱情的你,现在幸福吗”,10个结婚多年的女人说了实话",
       "authorName": "李弯湾",
+      "authorBadge": "为真理站台，为弱小发声。咨询微信：liwanwan52088",
+      "votes": 91,
+      "stage": "毕业/结局",
+      "stance": "go",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "结婚6年宝宝两岁我们…",
       "quote": "结婚6年，宝宝两岁，我们感情虽然说不是一直很好，但是出现问题都及时的修补了。",
-      "sourceUrl": "https://zhuanlan.zhihu.com/p/37505089"
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "leap"
+      ],
+      "rank": 59,
+      "percentile": 0.908,
+      "band": "survivor"
     },
     {
       "eventId": "love-vs-career-ev-05",
-      "votes": 127,
-      "stance": "stay",
-      "stage": "决定前",
-      "sentiment": "neutral",
-      "title": "但倘若一个活得很好另…",
+      "contentId": "595595411777328565",
+      "sourceUrl": "https://www.zhihu.com/question/21132225/answer/17284134",
+      "questionTitle": "异地恋。方案1:女方妥协去男方城市工作。方案2:男方妥协去女方城市工作。方案1和2最后分手的概率哪个大?",
       "authorName": "吴小明",
+      "authorBadge": "编辑",
+      "votes": 127,
+      "stage": "决定前",
+      "stance": "stay",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "但倘若一个活得很好另…",
       "quote": "但倘若，一个活得很好，另一个一般，或更糟，那诸如：“我当初是牺牲自己的城市来陪你的！",
-      "sourceUrl": "https://www.zhihu.com/question/21132225/answer/17284134"
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "anchor"
+      ],
+      "rank": 60,
+      "percentile": 0.923,
+      "band": "survivor"
     },
     {
       "eventId": "love-vs-career-ev-06",
-      "votes": 127,
-      "stance": "mixed",
-      "stage": "毕业/结局",
-      "sentiment": "neutral",
-      "title": "25年我们想着是不是…",
+      "contentId": "-917502754795319482",
+      "sourceUrl": "https://www.zhihu.com/question/600385164/answer/3202883179",
+      "questionTitle": "要不要为了男朋友放弃公务员编?",
       "authorName": "知乎用户wrgCgu",
+      "authorBadge": "知乎亲历答主",
+      "votes": 127,
+      "stage": "毕业/结局",
+      "stance": "mixed",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "25年我们想着是不是…",
       "quote": "25年我们想着，是不是可以结婚了，十一期间我去见了他父母，一个月后，分手了。",
-      "sourceUrl": "https://www.zhihu.com/question/600385164/answer/3202883179"
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "endurance"
+      ],
+      "rank": 61,
+      "percentile": 0.938,
+      "band": "survivor"
     },
     {
       "eventId": "love-vs-career-ev-04",
-      "votes": 153,
-      "stance": "mixed",
-      "stage": "毕业/结局",
-      "sentiment": "positive",
-      "title": "2. 当你觉得对方不…",
+      "contentId": "2533137033159023228",
+      "sourceUrl": "https://www.zhihu.com/question/31421459/answer/614159375",
+      "questionTitle": "你从失败的恋爱关系中得到了哪些经验教训?",
       "authorName": "乐言",
+      "authorBadge": "咨询请加：leyanspeak",
+      "votes": 153,
+      "stage": "毕业/结局",
+      "stance": "mixed",
+      "sentiment": "positive",
+      "kind": "opinion",
+      "title": "2. 当你觉得对方不…",
       "quote": "2. 当你觉得对方不喜欢你，有80%的几率是对方真的没那么喜欢你",
-      "sourceUrl": "https://www.zhihu.com/question/31421459/answer/614159375"
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "endurance"
+      ],
+      "rank": 62,
+      "percentile": 0.954,
+      "band": "survivor"
     },
     {
       "eventId": "love-vs-career-ev-03",
-      "votes": 159,
-      "stance": "go",
-      "stage": "之后",
-      "sentiment": "positive",
-      "title": "要我说如果感情好完全…",
+      "contentId": "2309920080367982685",
+      "sourceUrl": "https://www.zhihu.com/question/516499860/answer/2348348757",
+      "questionTitle": "该不该为爱情放弃编制?",
       "authorName": "曾经年少",
+      "authorBadge": "曾梦想仗剑走天涯，看一看世界的繁华。",
+      "votes": 159,
+      "stage": "之后",
+      "stance": "go",
+      "sentiment": "positive",
+      "kind": "experience",
+      "title": "要我说如果感情好完全…",
       "quote": "要我说，如果感情好，完全可以放弃编制和男朋友开开心心在一起，人家还在省城呢。",
-      "sourceUrl": "https://www.zhihu.com/question/516499860/answer/2348348757"
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "leap",
+        "anchor",
+        "endurance"
+      ],
+      "rank": 63,
+      "percentile": 0.969,
+      "band": "survivor"
     },
     {
       "eventId": "love-vs-career-ev-02",
-      "votes": 383,
-      "stance": "stay",
-      "stage": "第1年",
-      "sentiment": "negative",
-      "title": "如果你们刚刚谈恋爱不…",
+      "contentId": "4811344242183537340",
+      "sourceUrl": "https://www.zhihu.com/question/455875401/answer/1949565212",
+      "questionTitle": "女孩子们,你们会愿意为了爱人放弃自己稳定的教师编制去他的城市工作生活吗?",
       "authorName": "17课代表",
+      "authorBadge": "知乎亲历答主",
+      "votes": 383,
+      "stage": "第1年",
+      "stance": "stay",
+      "sentiment": "negative",
+      "kind": "experience",
+      "title": "如果你们刚刚谈恋爱不…",
       "quote": "如果你们刚刚谈恋爱不久，我建议你千万不要放弃现在的工作和生活，去他的城市，因为你大概率会后悔。",
-      "sourceUrl": "https://www.zhihu.com/question/455875401/answer/1949565212"
+      "yearBucket": "y1",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
+      "rank": 64,
+      "percentile": 0.985,
+      "band": "survivor"
     },
     {
       "eventId": "love-vs-career-ev-01",
+      "contentId": "7305547057617483079",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/56897467",
+      "questionTitle": "恋爱 | 为什么我越在乎她,她反而越不喜欢我?",
+      "authorName": "国士九颜",
+      "authorBadge": "知乎亲历答主",
+      "votes": 2987,
+      "stage": "第1年",
+      "stance": "mixed",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "所以你会害怕很多东西…",
+      "quote": "所以，你会害怕很多东西，害怕自己的付出得不到回报；",
+      "yearBucket": "y1",
+      "geneAffinity": [
+        "endurance"
+      ],
+      "rank": 65,
+      "percentile": 1,
+      "band": "survivor"
+    }
+  ],
+  "points": [
+    {
+      "eventId": "love-vs-career-ev-01",
+      "title": "所以你会害怕很多东西…",
+      "quote": "所以，你会害怕很多东西，害怕自己的付出得不到回报；",
+      "authorName": "国士九颜",
+      "authorBadge": "知乎亲历答主",
       "votes": 2987,
       "stance": "mixed",
       "stage": "第1年",
-      "sentiment": "neutral",
-      "title": "所以你会害怕很多东西…",
-      "authorName": "国士九颜",
-      "quote": "所以，你会害怕很多东西，害怕自己的付出得不到回报；",
-      "sourceUrl": "https://zhuanlan.zhihu.com/p/56897467"
+      "yearBucket": "y1",
+      "geneAffinity": [
+        "endurance"
+      ],
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/56897467",
+      "tier": "survivor"
+    },
+    {
+      "eventId": "love-vs-career-ev-02",
+      "title": "如果你们刚刚谈恋爱不…",
+      "quote": "如果你们刚刚谈恋爱不久，我建议你千万不要放弃现在的工作和生活，去他的城市，因为你大概率会后悔。",
+      "authorName": "17课代表",
+      "authorBadge": "知乎亲历答主",
+      "votes": 383,
+      "stance": "stay",
+      "stage": "第1年",
+      "yearBucket": "y1",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
+      "sourceUrl": "https://www.zhihu.com/question/455875401/answer/1949565212",
+      "tier": "survivor"
+    },
+    {
+      "eventId": "love-vs-career-ev-03",
+      "title": "要我说如果感情好完全…",
+      "quote": "要我说，如果感情好，完全可以放弃编制和男朋友开开心心在一起，人家还在省城呢。",
+      "authorName": "曾经年少",
+      "authorBadge": "曾梦想仗剑走天涯，看一看世界的繁华。",
+      "votes": 159,
+      "stance": "go",
+      "stage": "之后",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "leap",
+        "anchor",
+        "endurance"
+      ],
+      "sourceUrl": "https://www.zhihu.com/question/516499860/answer/2348348757",
+      "tier": "survivor"
+    },
+    {
+      "eventId": "love-vs-career-ev-04",
+      "title": "2. 当你觉得对方不…",
+      "quote": "2. 当你觉得对方不喜欢你，有80%的几率是对方真的没那么喜欢你",
+      "authorName": "乐言",
+      "authorBadge": "咨询请加：leyanspeak",
+      "votes": 153,
+      "stance": "mixed",
+      "stage": "毕业/结局",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "endurance"
+      ],
+      "sourceUrl": "https://www.zhihu.com/question/31421459/answer/614159375",
+      "tier": "survivor"
+    },
+    {
+      "eventId": "love-vs-career-ev-05",
+      "title": "但倘若一个活得很好另…",
+      "quote": "但倘若，一个活得很好，另一个一般，或更糟，那诸如：“我当初是牺牲自己的城市来陪你的！",
+      "authorName": "吴小明",
+      "authorBadge": "编辑",
+      "votes": 127,
+      "stance": "stay",
+      "stage": "决定前",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "anchor"
+      ],
+      "sourceUrl": "https://www.zhihu.com/question/21132225/answer/17284134",
+      "tier": "survivor"
+    },
+    {
+      "eventId": "love-vs-career-ev-06",
+      "title": "25年我们想着是不是…",
+      "quote": "25年我们想着，是不是可以结婚了，十一期间我去见了他父母，一个月后，分手了。",
+      "authorName": "知乎用户wrgCgu",
+      "authorBadge": "知乎亲历答主",
+      "votes": 127,
+      "stance": "mixed",
+      "stage": "毕业/结局",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "endurance"
+      ],
+      "sourceUrl": "https://www.zhihu.com/question/600385164/answer/3202883179",
+      "tier": "survivor"
+    },
+    {
+      "eventId": "love-vs-career-ev-07",
+      "title": "结婚6年宝宝两岁我们…",
+      "quote": "结婚6年，宝宝两岁，我们感情虽然说不是一直很好，但是出现问题都及时的修补了。",
+      "authorName": "李弯湾",
+      "authorBadge": "为真理站台，为弱小发声。咨询微信：liwanwan52088",
+      "votes": 91,
+      "stance": "go",
+      "stage": "毕业/结局",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "leap"
+      ],
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/37505089",
+      "tier": "survivor"
+    },
+    {
+      "eventId": "love-vs-career-ev-08",
+      "title": "觉得自己是做出牺牲的…",
+      "quote": "觉得自己是做出牺牲的一方，因而也是更高尚的一方。",
+      "authorName": "洛苏",
+      "authorBadge": "文化研究博士",
+      "votes": 83,
+      "stance": "stay",
+      "stage": "毕业/结局",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "anchor"
+      ],
+      "sourceUrl": "https://www.zhihu.com/question/413436297/answer/1444363368",
+      "tier": "survivor"
+    },
+    {
+      "eventId": "love-vs-career-ev-09",
+      "title": "其实我一直觉得你的感…",
+      "quote": "其实我一直觉得，你的感情关系和你本身的事业，是不能够产生冲突的。",
+      "authorName": "宏桑",
+      "authorBadge": "新知答主",
+      "votes": 78,
+      "stance": "stay",
+      "stage": "第1年",
+      "yearBucket": "y1",
+      "geneAffinity": [
+        "anchor"
+      ],
+      "sourceUrl": "https://www.zhihu.com/question/614078440/answer/3152747048",
+      "tier": "survivor"
+    },
+    {
+      "eventId": "love-vs-career-ev-10",
+      "title": "到这里前三年我们都是…",
+      "quote": "到这里前三年我们都是在一起的，在成长的路上互相支持和陪伴，打怪升级。",
+      "authorName": "水平云端",
+      "authorBadge": "人",
+      "votes": 73,
+      "stance": "go",
+      "stage": "第2-3年",
+      "yearBucket": "y3",
+      "geneAffinity": [
+        "leap",
+        "endurance"
+      ],
+      "sourceUrl": "https://www.zhihu.com/question/413403631/answer/1498087187",
+      "tier": "survivor"
+    },
+    {
+      "eventId": "love-vs-career-ev-11",
+      "title": "分手可以有好多好多理…",
+      "quote": "分手可以有好多好多理由，多到我能这几页完全容纳不下，",
+      "authorName": "知乎用户0WYk46",
+      "authorBadge": "知乎亲历答主",
+      "votes": 62,
+      "stance": "stay",
+      "stage": "毕业/结局",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "anchor"
+      ],
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/26780625",
+      "tier": "survivor"
+    },
+    {
+      "eventId": "love-vs-career-ev-12",
+      "title": "有女孩小张现在南京年…",
+      "quote": "有女孩小张，现在南京年薪30万，降薪一半，跳去了男朋友所在的城市北京。",
+      "authorName": "幽哥",
+      "authorBadge": "知乎亲历答主",
+      "votes": 58,
+      "stance": "mixed",
+      "stage": "之后",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "endurance",
+        "regret"
+      ],
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/142381411",
+      "tier": "survivor"
+    },
+    {
+      "eventId": "love-vs-career-ev-13",
+      "title": "你难道有100%的把…",
+      "quote": "你难道有100%的把握在异国恋的前提下不出任何意外地最终娶她过门？",
+      "authorName": "Clairad",
+      "authorBadge": "老师/程序员/俩娃父亲",
+      "votes": 58,
+      "stance": "mixed",
+      "stage": "之后",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "endurance",
+        "regret"
+      ],
+      "sourceUrl": "https://www.zhihu.com/question/324108520/answer/682810751",
+      "tier": "survivor"
+    },
+    {
+      "eventId": "love-vs-career-ev-14",
+      "title": "我们已经于2025年…",
+      "quote": "我们已经于2025年正月初三正式订婚了！",
+      "authorName": "伊米夏錵",
+      "authorBadge": "执着于交心且乐于助陌生人。",
+      "votes": 57,
+      "stance": "mixed",
+      "stage": "之后",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "endurance"
+      ],
+      "sourceUrl": "https://www.zhihu.com/question/659263676/answer/3537201251",
+      "tier": "survivor"
+    },
+    {
+      "eventId": "love-vs-career-ev-15",
+      "title": "但是从生活压力等角度…",
+      "quote": "但是从生活压力等角度看，肯定回到二三线城市生活会轻松幸福，这也没有问题。",
+      "authorName": "YIyi",
+      "authorBadge": "国家三级心理咨询师，擅长：情感分析、情绪疏导、亲子关系",
+      "votes": 52,
+      "stance": "go",
+      "stage": "之后",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "leap",
+        "endurance"
+      ],
+      "sourceUrl": "https://www.zhihu.com/question/33843054/answer/1768479684",
+      "tier": "survivor"
+    },
+    {
+      "eventId": "love-vs-career-ev-16",
+      "title": "既然是因工作而异地说…",
+      "quote": "既然是因工作而异地，说明你们曾经是不异地的，有过在一起真正相处的时间。",
+      "authorName": "小趴菜努力中",
+      "authorBadge": "知乎亲历答主",
+      "votes": 46,
+      "stance": "go",
+      "stage": "毕业/结局",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "leap"
+      ],
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/39882313",
+      "tier": "mid"
+    },
+    {
+      "eventId": "love-vs-career-ev-17",
+      "title": "她云南人 27岁 在…",
+      "quote": "她云南人 27岁 在杭州省级单位事业编 刚买了一辆小mini代步车 浙A绿牌",
+      "authorName": "奶盖红茶",
+      "authorBadge": "我所有的温柔，藏在我的关注里",
+      "votes": 41,
+      "stance": "stay",
+      "stage": "第1年",
+      "yearBucket": "y1",
+      "geneAffinity": [
+        "anchor"
+      ],
+      "sourceUrl": "https://www.zhihu.com/question/33843054/answer/1789429439",
+      "tier": "mid"
+    },
+    {
+      "eventId": "love-vs-career-ev-18",
+      "title": "更别说薪资涨幅核心城…",
+      "quote": "更别说薪资涨幅，核心城市的年均涨幅能到 20% 到 30%，中小城市每年涨幅连 10% 都不到。",
+      "authorName": "龙傲天",
+      "authorBadge": "无聊写点东西",
+      "votes": 41,
+      "stance": "mixed",
+      "stage": "第1年",
+      "yearBucket": "y1",
+      "geneAffinity": [
+        "endurance"
+      ],
+      "sourceUrl": "https://www.zhihu.com/question/2023165523857351197/answer/2023355816825090899",
+      "tier": "mid"
+    },
+    {
+      "eventId": "love-vs-career-ev-19",
+      "title": "因为此时我入职了一家…",
+      "quote": "因为此时我入职了一家小图书公司，老板向我许下豪言壮语：3个月升你为经理，五年内就让你买房子。",
+      "authorName": "家有猛女",
+      "authorBadge": "又勇又菜，生猛可爱～ 曾经叱咤职场，现在回家带娃",
+      "votes": 33,
+      "stance": "mixed",
+      "stage": "第1年",
+      "yearBucket": "y1",
+      "geneAffinity": [
+        "endurance"
+      ],
+      "sourceUrl": "https://www.zhihu.com/question/305636294/answer/2098103614007003079",
+      "tier": "mid"
+    },
+    {
+      "eventId": "love-vs-career-ev-20",
+      "title": "深圳读书深圳工作人脉…",
+      "quote": "深圳读书深圳工作人脉和资源都在这，是我熟悉的城市，气候温暖，对我发展更友好；",
+      "authorName": "维生素C",
+      "authorBadge": "笑对人生，嘿嘿嘿嘿嘿嘿嘿嘿嘿嘿",
+      "votes": 28,
+      "stance": "go",
+      "stage": "之后",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "leap",
+        "endurance"
+      ],
+      "sourceUrl": "https://www.zhihu.com/question/591308119/answer/2957413379",
+      "tier": "mid"
+    },
+    {
+      "eventId": "love-vs-career-ev-21",
+      "title": "所以不建议你为了所谓…",
+      "quote": "所以，不建议你为了所谓的爱情辞掉自己的编制工作和男朋友结婚。",
+      "authorName": "公子品书",
+      "authorBadge": "法律职业资格证持证人",
+      "votes": 22,
+      "stance": "go",
+      "stage": "毕业/结局",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "leap",
+        "anchor"
+      ],
+      "sourceUrl": "https://www.zhihu.com/question/647077122/answer/3431175727",
+      "tier": "mid"
+    },
+    {
+      "eventId": "love-vs-career-ev-22",
+      "title": "几年来我都坚定不移毕…",
+      "quote": "几年来，我都坚定不移毕业之后一定会回到父母身边，然后安安稳稳地结婚生子陪伴父母。",
+      "authorName": "是困困啊",
+      "authorBadge": "知乎亲历答主",
+      "votes": 20,
+      "stance": "go",
+      "stage": "毕业/结局",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "leap"
+      ],
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/20746317",
+      "tier": "mid"
+    },
+    {
+      "eventId": "love-vs-career-ev-23",
+      "title": "为了能和女朋友毕业后…",
+      "quote": "为了能和女朋友毕业后在一起，大四报考广西的海事局，当年很顺利的高分上岸了。",
+      "authorName": "问道老仙",
+      "authorBadge": "知乎亲历答主",
+      "votes": 18,
+      "stance": "go",
+      "stage": "毕业/结局",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "leap",
+        "endurance"
+      ],
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/490989422",
+      "tier": "mid"
+    },
+    {
+      "eventId": "love-vs-career-ev-24",
+      "title": "有啊想来给因异地恋而…",
+      "quote": "有啊，想来给因异地恋而分手，一直都在反反复复折磨自己的知乎小伙伴们一点希望或者打打气～",
+      "authorName": "Starry Aesthetic",
+      "authorBadge": "追求美学的文学僧",
+      "votes": 15,
+      "stance": "stay",
+      "stage": "毕业/结局",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "anchor"
+      ],
+      "sourceUrl": "https://www.zhihu.com/question/266818799/answer/1628923185",
+      "tier": "whisper"
+    },
+    {
+      "eventId": "love-vs-career-ev-25",
+      "title": "在暑假刚开始投入考研…",
+      "quote": "在暑假刚开始投入考研的时候，她提出了分手，或许是怕耽误她考研吧，又或许真的就没有真正的爱过我吧。",
+      "authorName": "Mercy",
+      "authorBadge": "一只自动化的菜鸟",
+      "votes": 15,
+      "stance": "stay",
+      "stage": "第1年",
+      "yearBucket": "y1",
+      "geneAffinity": [
+        "anchor"
+      ],
+      "sourceUrl": "https://www.zhihu.com/question/270067488/answer/351839655",
+      "tier": "whisper"
+    },
+    {
+      "eventId": "love-vs-career-ev-26",
+      "title": "别说他现在每年35万…",
+      "quote": "别说他现在每年35万，就算是以后每年350万，这跟你又有什么直接关系呢？",
+      "authorName": "肆惜",
+      "authorBadge": "北京理工大学 理学博士",
+      "votes": 13,
+      "stance": "mixed",
+      "stage": "之后",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "endurance"
+      ],
+      "sourceUrl": "https://www.zhihu.com/question/531171536/answer/2476017240",
+      "tier": "whisper"
+    },
+    {
+      "eventId": "love-vs-career-ev-27",
+      "title": "先说说2024年的夏…",
+      "quote": "先说说2024年的夏天，那是我人生中最迷茫，也最自以为“有奔头”的日子。",
+      "authorName": "青云",
+      "authorBadge": "道阻且长，行则将至。一个想躺躺不平的年轻人（目前是）",
+      "votes": 10,
+      "stance": "mixed",
+      "stage": "决定前",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "endurance",
+        "regret"
+      ],
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/2003818903655171947",
+      "tier": "whisper"
+    },
+    {
+      "eventId": "love-vs-career-ev-28",
+      "title": "谈起未来展博说的三年…",
+      "quote": "谈起未来，展博说的：“三年后，我应该已经结婚了。",
+      "authorName": "雅思天后刘薇",
+      "authorBadge": "英语教育专家，首批入驻京东人文馆的教育界人士。",
+      "votes": 7,
+      "stance": "go",
+      "stage": "第2-3年",
+      "yearBucket": "y3",
+      "geneAffinity": [
+        "leap"
+      ],
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/647087043",
+      "tier": "whisper"
+    },
+    {
+      "eventId": "love-vs-career-ev-29",
+      "title": "15年我大学毕业当时…",
+      "quote": "15年，我大学毕业，当时面临者读研、公务员两项抉择。",
+      "authorName": "方小律",
+      "authorBadge": "南京航空航天大学 法律硕士",
+      "votes": 6,
+      "stance": "mixed",
+      "stage": "毕业/结局",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "endurance"
+      ],
+      "sourceUrl": "https://www.zhihu.com/question/548599703/answer/2628987884",
+      "tier": "whisper"
+    },
+    {
+      "eventId": "love-vs-career-ev-30",
+      "title": "从2018年体面官宣…",
+      "quote": "从2018年体面官宣分开到现在，整整八年，两人没有互撕、没有捆绑、更没有谁靠谁的过往蹭流量。",
+      "authorName": "谦逊的白玫瑰",
+      "authorBadge": "娱乐类爱好者",
+      "votes": 6,
+      "stance": "mixed",
+      "stage": "之后",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "endurance"
+      ],
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/2080970207204468008",
+      "tier": "whisper"
+    },
+    {
+      "eventId": "love-vs-career-ev-31",
+      "title": "「为了另一半放弃大城…",
+      "quote": "「为了另一半放弃大城市的发展，去陌生的小城市生活，值得吗？",
+      "authorName": "乾阳初九",
+      "authorBadge": "专注于情感研究，日常分享一些自己对于感情的看法",
+      "votes": 4,
+      "stance": "go",
+      "stage": "第1年",
+      "yearBucket": "y1",
+      "geneAffinity": [
+        "leap",
+        "endurance"
+      ],
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/2075253922978075193",
+      "tier": "whisper"
+    },
+    {
+      "eventId": "love-vs-career-ev-32",
+      "title": "18年的时候拉深圳的…",
+      "quote": "18年的时候，拉深圳的一个设计师回西安和我创业，这哥们是老西安人，好像是找了个湖南的老婆。",
+      "authorName": "派博士LLM",
+      "authorBadge": "务实求真",
+      "votes": 4,
+      "stance": "mixed",
+      "stage": "第1年",
+      "yearBucket": "y1",
+      "geneAffinity": [
+        "endurance"
+      ],
+      "sourceUrl": "https://www.zhihu.com/question/1897752061984084489/answer/1898672347663278245",
+      "tier": "whisper"
+    },
+    {
+      "eventId": "love-vs-career-ev-33",
+      "title": "4年前我们经历了一场…",
+      "quote": "4年前我们经历了一场跨城市搬家，虽然我是万般不愿意，但是实在也是没办法。",
+      "authorName": "自律的浅浅",
+      "authorBadge": "成长干货|文案分享|好物分享",
+      "votes": 4,
+      "stance": "mixed",
+      "stage": "决定前",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "endurance"
+      ],
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/2076442610395242565",
+      "tier": "whisper"
+    },
+    {
+      "eventId": "love-vs-career-ev-35",
+      "title": "三年前我从广州辞职打包…",
+      "quote": "三年前，我从广州辞职，打包了所有行李，一头扎进了祖国最西端的这座城市 —— 新疆喀什。",
+      "authorName": "乾阳初九",
+      "authorBadge": "专注于情感研究，日常分享一些自己对于感情的看法",
+      "votes": 4,
+      "stance": "mixed",
+      "stage": "之后",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "endurance",
+        "regret"
+      ],
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/2075253922978075193",
+      "tier": "whisper"
+    },
+    {
+      "eventId": "love-vs-career-ev-34",
+      "title": "我们结婚五年后离婚了…",
+      "quote": "我们结婚五年后，离婚了，是我主动要求的，我净身出户。",
+      "authorName": "黄小禾苗",
+      "authorBadge": "中国婚姻的赤脚医生",
+      "votes": 3,
+      "stance": "go",
+      "stage": "毕业/结局",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "leap",
+        "endurance"
+      ],
+      "sourceUrl": "https://www.zhihu.com/question/28078360/answer/371918245",
+      "tier": "whisper"
+    },
+    {
+      "eventId": "love-vs-career-ev-36",
+      "title": "你会忍不住想如果我放…",
+      "quote": "你会忍不住想：如果我放弃所有奔赴他的城市，往后吵架冷战，我该去哪里？",
+      "authorName": "样小猪",
+      "authorBadge": "勇敢切美好的青春，当然要往前走了",
+      "votes": 2,
+      "stance": "go",
+      "stage": "第1年",
+      "yearBucket": "y1",
+      "geneAffinity": [
+        "leap"
+      ],
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/2082794609244103063",
+      "tier": "whisper"
+    },
+    {
+      "eventId": "love-vs-career-ev-37",
+      "title": "分手后痛苦了2年才能…",
+      "quote": "分手后痛苦了2年才能勉强让自己接受其他人，但偶尔还是会想起那个人来。",
+      "authorName": "张雾",
+      "authorBadge": "你必坚固，无所惧怕。虽有黑暗，仍像清晨。",
+      "votes": 2,
+      "stance": "stay",
+      "stage": "毕业/结局",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
+      "sourceUrl": "https://www.zhihu.com/question/13748624601/answer/2028913504703227714",
+      "tier": "whisper"
+    },
+    {
+      "eventId": "love-vs-career-ev-38",
+      "title": "数据显示72%的周末…",
+      "quote": "数据显示，72%的周末夫妻都集中在长三角、珠三角这类经济发达地区，这些城市薪资看似更高，但生活成本也随之翻倍。",
+      "authorName": "海英成长记",
+      "authorBadge": "喜欢做自己，高兴就好",
+      "votes": 2,
+      "stance": "stay",
+      "stage": "毕业/结局",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "anchor"
+      ],
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/2028572552499402385",
+      "tier": "whisper"
+    },
+    {
+      "eventId": "love-vs-career-ev-39",
+      "title": "以后会不会后悔我说现…",
+      "quote": "以后会不会后悔，我说现在不回去我后悔，以后的路我不知道。",
+      "authorName": "酱酱小二货",
+      "authorBadge": "知乎亲历答主",
+      "votes": 2,
+      "stance": "stay",
+      "stage": "之后",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
+      "sourceUrl": "https://www.zhihu.com/question/430766973/answer/1630186167",
+      "tier": "whisper"
+    },
+    {
+      "eventId": "love-vs-career-ev-40",
+      "title": "无限度地牺牲自我去讨…",
+      "quote": "无限度地牺牲自我去讨好，只会让对方觉得犯错没有代价、你永远不会离开，从而更加轻视这段关系 。",
+      "authorName": "栖词晚酒",
+      "authorBadge": "喜欢在夜深人静时写字， 用故事和文字疗愈自己，也温暖别人。",
+      "votes": 2,
+      "stance": "stay",
+      "stage": "决定前",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/1919292605939843461",
+      "tier": "whisper"
+    },
+    {
+      "eventId": "love-vs-career-ev-41",
+      "title": "她在外受了委屈带着一…",
+      "quote": "她在外受了委屈，带着一身疲惫回家，坐在我身边跟我倾诉。",
+      "authorName": "清新",
+      "authorBadge": "知乎亲历答主",
+      "votes": 2,
+      "stance": "stay",
+      "stage": "毕业/结局",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/2107132918695051720",
+      "tier": "whisper"
+    },
+    {
+      "eventId": "love-vs-career-ev-42",
+      "title": "23岁的我以为自己很…",
+      "quote": "23岁的我，以为自己很成熟，谈了恋爱就认定是一辈子。",
+      "authorName": "浅浅淡淡说",
+      "authorBadge": "知乎亲历答主",
+      "votes": 2,
+      "stance": "mixed",
+      "stage": "第1年",
+      "yearBucket": "y1",
+      "geneAffinity": [
+        "endurance"
+      ],
+      "sourceUrl": "https://www.zhihu.com/question/35691051/answer/2041203537594602198",
+      "tier": "whisper"
+    },
+    {
+      "eventId": "love-vs-career-ev-43",
+      "title": "借今天我生日的机会记…",
+      "quote": "借今天我生日的机会，记录和总结一下这一年的幸福生活",
+      "authorName": "月乐天",
+      "authorBadge": "向往自由，热爱生活",
+      "votes": 1,
+      "stance": "go",
+      "stage": "第2-3年",
+      "yearBucket": "y3",
+      "geneAffinity": [
+        "leap",
+        "endurance"
+      ],
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/600278419",
+      "tier": "whisper"
+    },
+    {
+      "eventId": "love-vs-career-ev-44",
+      "title": "来这里一年了实话说并…",
+      "quote": "来这里一年了，实话说，并没有觉得幸福感增加了多少。",
+      "authorName": "是小浣熊呀",
+      "authorBadge": "知乎亲历答主",
+      "votes": 1,
+      "stance": "go",
+      "stage": "第1年",
+      "yearBucket": "y1",
+      "geneAffinity": [
+        "leap",
+        "endurance"
+      ],
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/268912764",
+      "tier": "whisper"
+    },
+    {
+      "eventId": "love-vs-career-ev-45",
+      "title": "但我觉得异地恋不可怕…",
+      "quote": "但，我觉得异地恋不可怕主要是要有一个明确可以在一起的时间，如果等着等着他不回来了就很惨。",
+      "authorName": "花访蕊",
+      "authorBadge": "已有老公，无感情困扰，别私信了",
+      "votes": 1,
+      "stance": "go",
+      "stage": "第1年",
+      "yearBucket": "y1",
+      "geneAffinity": [
+        "leap",
+        "regret"
+      ],
+      "sourceUrl": "https://www.zhihu.com/question/460020888/answer/1891736809",
+      "tier": "whisper"
+    },
+    {
+      "eventId": "love-vs-career-ev-46",
+      "title": "如果仅仅是因为你们两…",
+      "quote": "如果仅仅是因为你们两个只能一年见两次面，感觉很煎熬，真的很不值得。",
+      "authorName": "意大利土著",
+      "authorBadge": "知乎亲历答主",
+      "votes": 1,
+      "stance": "go",
+      "stage": "毕业/结局",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "leap",
+        "endurance"
+      ],
+      "sourceUrl": "https://www.zhihu.com/question/493589084/answer/2181236326",
+      "tier": "whisper"
+    },
+    {
+      "eventId": "love-vs-career-ev-47",
+      "title": "他不会劝我减少工作在…",
+      "quote": "他不会劝我减少工作，在我加班的时候不会抱怨陪伴时间太少。",
+      "authorName": "麻烦给土豆",
+      "authorBadge": "知乎亲历答主",
+      "votes": 1,
+      "stance": "go",
+      "stage": "之后",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "leap"
+      ],
+      "sourceUrl": "https://www.zhihu.com/question/661882562/answer/2081908395142136213",
+      "tier": "whisper"
+    },
+    {
+      "eventId": "love-vs-career-ev-48",
+      "title": "2. 如果你选了其中…",
+      "quote": "2. 如果你选了其中一个，3年后后悔了，能承担这个后果吗（比如重新找工作、重新开始一段感情）？",
+      "authorName": "哄哄",
+      "authorBadge": "知乎亲历答主",
+      "votes": 1,
+      "stance": "stay",
+      "stage": "第2-3年",
+      "yearBucket": "y3",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/1947798142008424123",
+      "tier": "whisper"
+    },
+    {
+      "eventId": "love-vs-career-ev-49",
+      "title": "一个大致规律: 一段…",
+      "quote": "一个大致规律: 一段超过3个月的爱情，分手后，至少需要一个月的时间恢复。",
+      "authorName": "Jannie",
+      "authorBadge": "苏州大学 应用心理学硕士",
+      "votes": 1,
+      "stance": "stay",
+      "stage": "毕业/结局",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "anchor"
+      ],
+      "sourceUrl": "https://www.zhihu.com/question/592089171/answer/2988298478",
+      "tier": "whisper"
+    },
+    {
+      "eventId": "love-vs-career-ev-50",
+      "title": "蠢到我连试用期都没过…",
+      "quote": "蠢到我连试用期都没过完，就为了一个刚认识几个月的人，放弃了自己的事业。",
+      "authorName": "向日葵姑娘的五年",
+      "authorBadge": "从友情背叛到婚姻止损的真实经历 5年踩坑总结避坑指南",
+      "votes": 1,
+      "stance": "stay",
+      "stage": "第1年",
+      "yearBucket": "y1",
+      "geneAffinity": [
+        "anchor"
+      ],
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/2019175047546295750",
+      "tier": "whisper"
+    },
+    {
+      "eventId": "love-vs-career-ev-51",
+      "title": "恰恰是因为真正好的爱…",
+      "quote": "恰恰是因为，真正好的爱情，不应该让一个高三学生在“前途”和“爱情”之间做一道牺牲题。",
+      "authorName": "甘喆",
+      "authorBadge": "听见沉默，也记录回声",
+      "votes": 1,
+      "stance": "stay",
+      "stage": "第1年",
+      "yearBucket": "y1",
+      "geneAffinity": [
+        "anchor"
+      ],
+      "sourceUrl": "https://www.zhihu.com/question/2017710458652602805/answer/2040605778260780924",
+      "tier": "whisper"
+    },
+    {
+      "eventId": "love-vs-career-ev-52",
+      "title": "如果他们目前已经有了…",
+      "quote": "如果他们目前已经有了新的伴侣，并且更好的，那么他们不光不会后悔，还会庆幸自己之前的分手是正确的",
+      "authorName": "宫崎狗沫",
+      "authorBadge": "B站知名UP主/游戏区视频作者/英雄联盟自制皮肤作者",
+      "votes": 1,
+      "stance": "stay",
+      "stage": "决定前",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
+      "sourceUrl": "https://www.zhihu.com/question/436232212/answer/1642742463",
+      "tier": "whisper"
+    },
+    {
+      "eventId": "love-vs-career-ev-53",
+      "title": "很多人总觉得为了爱情…",
+      "quote": "很多人总觉得，为了爱情牺牲一下事业没关系，只要两个人能在一起就好。",
+      "authorName": "雪落听风",
+      "authorBadge": "一个安静的倾听角落。只倾听，不评判，不鸡汤。 日间在线，晚间安眠，看到…",
+      "votes": 1,
+      "stance": "stay",
+      "stage": "第2-3年",
+      "yearBucket": "y3",
+      "geneAffinity": [
+        "anchor"
+      ],
+      "sourceUrl": "https://www.zhihu.com/question/2028786538775945380/answer/2087926856767096689",
+      "tier": "whisper"
+    },
+    {
+      "eventId": "love-vs-career-ev-54",
+      "title": "但那个决定让我认清了…",
+      "quote": "但那个决定让我认清了：爱情里过度牺牲，往往换不来珍惜。",
+      "authorName": "小马快跑",
+      "authorBadge": "跟着小马快快跑",
+      "votes": 1,
+      "stance": "stay",
+      "stage": "决定前",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "anchor"
+      ],
+      "sourceUrl": "https://www.zhihu.com/question/1918721634342266229/answer/2032563416771080434",
+      "tier": "whisper"
+    },
+    {
+      "eventId": "love-vs-career-ev-55",
+      "title": "无论多么重要的一份感…",
+      "quote": "无论多么重要的一份感情，人都不能因此丧失自己独立的人格，丧失自己经济的自由。",
+      "authorName": "离开天空的你",
+      "authorBadge": "工人",
+      "votes": 1,
+      "stance": "stay",
+      "stage": "毕业/结局",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "anchor",
+        "endurance"
+      ],
+      "sourceUrl": "https://www.zhihu.com/question/2081355310049117179/answer/2100465397594173558",
+      "tier": "whisper"
+    },
+    {
+      "eventId": "love-vs-career-ev-56",
+      "title": "在亲密关系中被分手的…",
+      "quote": "在亲密关系中被分手的我们，往往开始怀疑自己是否讨人喜爱。",
+      "authorName": "争渡心理咨询",
+      "authorBadge": "知乎亲历答主",
+      "votes": 1,
+      "stance": "stay",
+      "stage": "毕业/结局",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "anchor"
+      ],
+      "sourceUrl": "https://www.zhihu.com/question/2079602841988108348/answer/2098799018683916625",
+      "tier": "whisper"
+    },
+    {
+      "eventId": "love-vs-career-ev-57",
+      "title": "今年的我已经28岁了…",
+      "quote": "今年的我已经28岁了，和你差十岁，也差十年的经历。",
+      "authorName": "大大",
+      "authorBadge": "该变量未定义",
+      "votes": 1,
+      "stance": "mixed",
+      "stage": "决定前",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "endurance"
+      ],
+      "sourceUrl": "https://www.zhihu.com/question/541310240/answer/2106480660177339511",
+      "tier": "whisper"
+    },
+    {
+      "eventId": "love-vs-career-ev-58",
+      "title": "18岁的林清橪是我的…",
+      "quote": "18岁的林清橪，是我的满心欢喜，是我的毕生执念。",
+      "authorName": "利歪一",
+      "authorBadge": "渐入佳境",
+      "votes": 1,
+      "stance": "mixed",
+      "stage": "决定前",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "endurance"
+      ],
+      "sourceUrl": "https://www.zhihu.com/question/2063371140580505159/answer/2079898133262292822",
+      "tier": "whisper"
+    },
+    {
+      "eventId": "love-vs-career-ev-59",
+      "title": "本人男比女友小一届异…",
+      "quote": "本人男，比女友小一届，异地近10年，最远时相距1000多公里，大学刚毕业时父母希望回家乡考公。",
+      "authorName": "风流总被雨打风吹去",
+      "authorBadge": "知乎亲历答主",
+      "votes": 1,
+      "stance": "mixed",
+      "stage": "第1年",
+      "yearBucket": "y1",
+      "geneAffinity": [
+        "endurance"
+      ],
+      "sourceUrl": "https://www.zhihu.com/question/610619873/answer/3105886635",
+      "tier": "whisper"
+    },
+    {
+      "eventId": "love-vs-career-ev-60",
+      "title": "现在的薪资较之前已跳…",
+      "quote": "现在的薪资较之前已跳涨了近50%，从1万出头升至1.7万左右。",
+      "authorName": "路上记手帐",
+      "authorBadge": "知乎亲历答主",
+      "votes": 1,
+      "stance": "mixed",
+      "stage": "决定前",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "endurance"
+      ],
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/1975210702277989717",
+      "tier": "whisper"
+    },
+    {
+      "eventId": "love-vs-career-ev-61",
+      "title": "我和我男朋友在一起了…",
+      "quote": "我和我男朋友在一起了6.7年嘛，感情挺好的。",
+      "authorName": "仔哥·知伴",
+      "authorBadge": "微博：旺仔不服妻 ；公众微信：旺仔解忧社",
+      "votes": 0,
+      "stance": "go",
+      "stage": "第1年",
+      "yearBucket": "y1",
+      "geneAffinity": [
+        "leap"
+      ],
+      "sourceUrl": "https://www.zhihu.com/question/565308756/answer/3042525304",
+      "tier": "whisper"
+    },
+    {
+      "eventId": "love-vs-career-ev-62",
+      "title": "这是值得你深思的问题…",
+      "quote": "这是值得你深思的问题，你要把眼光放长远然后权衡利弊。",
+      "authorName": "为了忘却的纪念",
+      "authorBadge": "知乎亲历答主",
+      "votes": 0,
+      "stance": "go",
+      "stage": "之后",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "leap",
+        "endurance"
+      ],
+      "sourceUrl": "https://www.zhihu.com/question/661271348/answer/24101429211",
+      "tier": "whisper"
+    },
+    {
+      "eventId": "love-vs-career-ev-63",
+      "title": "恋爱五年后结婚到现在…",
+      "quote": "恋爱五年后结婚到现在两年，马上就要七年之痒了23333",
+      "authorName": "sai",
+      "authorBadge": "追星狗",
+      "votes": 0,
+      "stance": "go",
+      "stage": "第2-3年",
+      "yearBucket": "y3",
+      "geneAffinity": [
+        "leap",
+        "endurance"
+      ],
+      "sourceUrl": "https://www.zhihu.com/question/64402330/answer/673449776",
+      "tier": "whisper"
+    },
+    {
+      "eventId": "love-vs-career-ev-64",
+      "title": "我算是为了相爱而在一…",
+      "quote": "我算是为了相爱而在一起而结婚，但也不完全是，也是相处了解过后觉得人品好，有责任感，水到渠成领证结婚的。",
+      "authorName": "木子",
+      "authorBadge": "知乎亲历答主",
+      "votes": 0,
+      "stance": "go",
+      "stage": "毕业/结局",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "leap"
+      ],
+      "sourceUrl": "https://www.zhihu.com/question/8428477150/answer/69722184725",
+      "tier": "whisper"
+    },
+    {
+      "eventId": "love-vs-career-ev-65",
+      "title": "放弃自己的生活选择追…",
+      "quote": "放弃自己的生活选择追随男朋友本是为了更好的沟通和相处，却没想到自己会那么后悔。",
+      "authorName": "马二哈",
+      "authorBadge": "知乎亲历答主",
+      "votes": 0,
+      "stance": "stay",
+      "stage": "之后",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
+      "sourceUrl": "https://www.zhihu.com/question/478132114/answer/2104025925",
+      "tier": "whisper"
     }
   ]
 }

@@ -42,7 +42,12 @@
           "sentiment": "negative",
           "kind": "experience",
           "title": "三点五小时通勤想辞职",
-          "quote": "每天从郊区跑来市区上班，天天要来回摇地铁通勤时间3个半小时，每天上班都想辞职，每天都感觉度日如年"
+          "quote": "每天从郊区跑来市区上班，天天要来回摇地铁通勤时间3个半小时，每天上班都想辞职，每天都感觉度日如年",
+          "yearBucket": "y0",
+          "geneAffinity": [
+            "anchor",
+            "regret"
+          ]
         },
         {
           "eventId": "tier1-vs-hometown-ev-53",
@@ -57,7 +62,12 @@
           "sentiment": "positive",
           "kind": "experience",
           "title": "回老家晒太阳住通透房",
-          "quote": "然后这次我回老家发现，原来我们家是东西南北通透的，从早到晚都能晒到太阳"
+          "quote": "然后这次我回老家发现，原来我们家是东西南北通透的，从早到晚都能晒到太阳",
+          "yearBucket": "y1",
+          "geneAffinity": [
+            "leap",
+            "endurance"
+          ]
         },
         {
           "eventId": "tier1-vs-hometown-ev-20",
@@ -65,14 +75,19 @@
           "sourceUrl": "https://zhuanlan.zhihu.com/p/2070973147004909177",
           "questionTitle": "这几年没什么人叫喊“逃离北上广”了",
           "authorName": "忍辱学外语",
-          "authorBadge": "联系作者，找同名公众号。",
+          "authorBadge": "知乎亲历答主",
           "votes": 5,
           "stage": "决定前",
           "stance": "stay",
           "sentiment": "negative",
           "kind": "opinion",
           "title": "无根基勿仓促回乡",
-          "quote": "没有亲友兜底、没有本地资源加持，仅凭一腔疲惫仓促回乡，大概率只会落得处处碰壁。"
+          "quote": "没有亲友兜底、没有本地资源加持，仅凭一腔疲惫仓促回乡，大概率只会落得处处碰壁。",
+          "yearBucket": "y0",
+          "geneAffinity": [
+            "anchor",
+            "regret"
+          ]
         }
       ],
       "choices": [
@@ -202,22 +217,33 @@
           "sentiment": "negative",
           "kind": "experience",
           "title": "收入腰斩从头做起",
-          "quote": "工作上，小城市岗位行业有限，能跨行入职已是万幸，所以也不得不从基础的岗位做起。然后收入也几乎腰斩"
+          "quote": "工作上，小城市岗位行业有限，能跨行入职已是万幸，所以也不得不从基础的岗位做起。然后收入也几乎腰斩",
+          "yearBucket": "y1",
+          "geneAffinity": [
+            "leap",
+            "anchor",
+            "regret"
+          ]
         },
         {
           "eventId": "tier1-vs-hometown-ev-18",
-          "contentId": "-3980122705940957362",
-          "sourceUrl": "https://zhuanlan.zhihu.com/p/2012896801036973719",
-          "questionTitle": "30岁遇到的最大骗局:回老家躺平",
-          "authorName": "网易看客",
-          "authorBadge": "看看这个荒诞而有趣的世界。公众号：pic163",
-          "votes": 43,
+          "contentId": "-6750028243520785363",
+          "sourceUrl": "https://www.zhihu.com/question/517801716/answer/3561944966",
+          "questionTitle": "从大城市回到小城市你后悔了吗? - 知乎",
+          "authorName": "呵呵哒",
+          "authorBadge": "生活不止眼前的苟且，还有未来的苟且",
+          "votes": 66,
           "stage": "第1年",
           "stance": "stay",
           "sentiment": "negative",
           "kind": "experience",
-          "title": "老家相亲人情压力",
-          "quote": "就算你最开始就知道这个人跟你聊不到一起，你也不能一口回绝，要“给多一点大家彼此接触的机会”。"
+          "title": "入职前去银行办工资卡填…",
+          "quote": "入职前去银行办工资卡，填写个人信息时，工作人员看着我的年龄与未婚的状态，笑着问我，是不是大城市回来的，我尴尬地笑了。",
+          "yearBucket": "y1",
+          "geneAffinity": [
+            "anchor",
+            "regret"
+          ]
         },
         {
           "eventId": "tier1-vs-hometown-ev-46",
@@ -232,7 +258,12 @@
           "sentiment": "negative",
           "kind": "experience",
           "title": "县城求职碰壁",
-          "quote": "县城根本不需要你这种“专业能力强”的人。"
+          "quote": "县城根本不需要你这种“专业能力强”的人。",
+          "yearBucket": "y1",
+          "geneAffinity": [
+            "anchor",
+            "regret"
+          ]
         }
       ],
       "choices": [
@@ -456,7 +487,12 @@
             "sentiment": "positive",
             "kind": "experience",
             "title": "拼车通勤后决定留下养老",
-            "quote": "我还是坚持下来了，我不在乎领导的感受每天按时上下班，并且在小区找了一个固定邻居拼车上下班，三十五分钟到公司"
+            "quote": "我还是坚持下来了，我不在乎领导的感受每天按时上下班，并且在小区找了一个固定邻居拼车上下班，三十五分钟到公司",
+            "yearBucket": "y1",
+            "geneAffinity": [
+              "anchor",
+              "endurance"
+            ]
           },
           {
             "eventId": "tier1-vs-hometown-ev-34",
@@ -471,7 +507,13 @@
             "sentiment": "negative",
             "kind": "experience",
             "title": "初到一线狼狈期",
-            "quote": "房租贵，通勤累，加班多，犯错多，也背过锅，熬过很长一段看不到结果的日子。"
+            "quote": "房租贵，通勤累，加班多，犯错多，也背过锅，熬过很长一段看不到结果的日子。",
+            "yearBucket": "y1",
+            "geneAffinity": [
+              "anchor",
+              "endurance",
+              "regret"
+            ]
           },
           {
             "eventId": "tier1-vs-hometown-ev-35",
@@ -486,7 +528,12 @@
             "sentiment": "positive",
             "kind": "opinion",
             "title": "一线带来升级机会",
-            "quote": "它给了我更复杂的项目，更高要求的老板，更强的同事，更大的客户，更快的行业变化，也给了我一次次被迫升级的机会。"
+            "quote": "它给了我更复杂的项目，更高要求的老板，更强的同事，更大的客户，更快的行业变化，也给了我一次次被迫升级的机会。",
+            "yearBucket": "y3",
+            "geneAffinity": [
+              "anchor",
+              "endurance"
+            ]
           }
         ]
       }
@@ -519,7 +566,12 @@
           "sentiment": "positive",
           "kind": "experience",
           "title": "回乡生活节奏明显加快",
-          "quote": "不只是兼顾工作和生活，阿龙的人生进度也因为回乡明显加快"
+          "quote": "不只是兼顾工作和生活，阿龙的人生进度也因为回乡明显加快",
+          "yearBucket": "y5",
+          "geneAffinity": [
+            "leap",
+            "endurance"
+          ]
         },
         {
           "eventId": "tier1-vs-hometown-ev-41",
@@ -527,14 +579,19 @@
           "sourceUrl": "https://zhuanlan.zhihu.com/p/1972639575080997863",
           "questionTitle": "逃离广州半年,我成了这样……",
           "authorName": "本宫林衣",
-          "authorBadge": "公众号：广州林衣。弯弓征战作男儿，梦里曾经与画眉。",
+          "authorBadge": "知乎亲历答主",
           "votes": 9,
           "stage": "之后",
           "stance": "go",
           "sentiment": "positive",
           "kind": "experience",
           "title": "穿衣随意生活接地气",
-          "quote": "这是我十几年来第一次感觉到世俗的、脚踏实地的生活！"
+          "quote": "这是我十几年来第一次感觉到世俗的、脚踏实地的生活！",
+          "yearBucket": "y5",
+          "geneAffinity": [
+            "leap",
+            "endurance"
+          ]
         },
         {
           "eventId": "tier1-vs-hometown-ev-43",
@@ -542,14 +599,19 @@
           "sourceUrl": "https://zhuanlan.zhihu.com/p/1972639575080997863",
           "questionTitle": "逃离广州半年,我成了这样……",
           "authorName": "本宫林衣",
-          "authorBadge": "公众号：广州林衣。弯弓征战作男儿，梦里曾经与画眉。",
+          "authorBadge": "知乎亲历答主",
           "votes": 9,
           "stage": "之后",
           "stance": "stay",
           "sentiment": "negative",
           "kind": "experience",
           "title": "老家缺目标感如牢笼",
-          "quote": "这对于躺平养生的人来说，的确是好选择；但对于“有抱负”的人来说，久了也像牢笼。"
+          "quote": "这对于躺平养生的人来说，的确是好选择；但对于“有抱负”的人来说，久了也像牢笼。",
+          "yearBucket": "y5",
+          "geneAffinity": [
+            "anchor",
+            "regret"
+          ]
         }
       ],
       "choices": [
@@ -773,7 +835,12 @@
             "sentiment": "negative",
             "kind": "experience",
             "title": "调研后决心引AI",
-            "quote": "去年年底我和董事长去一线城市调研走访，返程路上我两不谋而合"
+            "quote": "去年年底我和董事长去一线城市调研走访，返程路上我两不谋而合",
+            "yearBucket": "y5",
+            "geneAffinity": [
+              "anchor",
+              "regret"
+            ]
           },
           {
             "eventId": "tier1-vs-hometown-ev-36",
@@ -788,7 +855,12 @@
             "sentiment": "negative",
             "kind": "opinion",
             "title": "家乡岗位天花板低",
-            "quote": "如果本地产业结构比较窄，岗位层级有限，薪资天花板清晰，你很可能工作几年后发现：不是你不努力，而是这个市场本身没有给你更高报价的空间。"
+            "quote": "如果本地产业结构比较窄，岗位层级有限，薪资天花板清晰，你很可能工作几年后发现：不是你不努力，而是这个市场本身没有给你更高报价的空间。",
+            "yearBucket": "y5",
+            "geneAffinity": [
+              "leap",
+              "regret"
+            ]
           },
           {
             "eventId": "tier1-vs-hometown-ev-50",
@@ -803,7 +875,12 @@
             "sentiment": "negative",
             "kind": "opinion",
             "title": "一线城市普通人是干电池",
-            "quote": "每个普通大学生都会平等的成为一块干电池，等待价值被榨干后由后来者补上"
+            "quote": "每个普通大学生都会平等的成为一块干电池，等待价值被榨干后由后来者补上",
+            "yearBucket": "y0",
+            "geneAffinity": [
+              "anchor",
+              "regret"
+            ]
           }
         ]
       }
@@ -836,7 +913,11 @@
           "sentiment": "neutral",
           "kind": "opinion",
           "title": "老C返乡的得失",
-          "quote": "老C的岗位，是通用定价。他回老家没错，他只是没算到天花板那么低。"
+          "quote": "老C的岗位，是通用定价。他回老家没错，他只是没算到天花板那么低。",
+          "yearBucket": "y5",
+          "geneAffinity": [
+            "leap"
+          ]
         },
         {
           "eventId": "tier1-vs-hometown-ev-42",
@@ -844,14 +925,19 @@
           "sourceUrl": "https://zhuanlan.zhihu.com/p/1972639575080997863",
           "questionTitle": "逃离广州半年,我成了这样……",
           "authorName": "本宫林衣",
-          "authorBadge": "公众号：广州林衣。弯弓征战作男儿，梦里曾经与画眉。",
+          "authorBadge": "知乎亲历答主",
           "votes": 9,
           "stage": "之后",
           "stance": "go",
           "sentiment": "positive",
           "kind": "experience",
           "title": "老家亲情归属感强",
-          "quote": "同时，老家人情紧密，更有亲情感和归属感。"
+          "quote": "同时，老家人情紧密，更有亲情感和归属感。",
+          "yearBucket": "y5",
+          "geneAffinity": [
+            "leap",
+            "endurance"
+          ]
         },
         {
           "eventId": "tier1-vs-hometown-ev-36",
@@ -866,7 +952,12 @@
           "sentiment": "negative",
           "kind": "opinion",
           "title": "家乡岗位天花板低",
-          "quote": "如果本地产业结构比较窄，岗位层级有限，薪资天花板清晰，你很可能工作几年后发现：不是你不努力，而是这个市场本身没有给你更高报价的空间。"
+          "quote": "如果本地产业结构比较窄，岗位层级有限，薪资天花板清晰，你很可能工作几年后发现：不是你不努力，而是这个市场本身没有给你更高报价的空间。",
+          "yearBucket": "y5",
+          "geneAffinity": [
+            "leap",
+            "regret"
+          ]
         }
       ],
       "choices": [
@@ -1090,7 +1181,12 @@
             "sentiment": "positive",
             "kind": "opinion",
             "title": "一线带来升级机会",
-            "quote": "它给了我更复杂的项目，更高要求的老板，更强的同事，更大的客户，更快的行业变化，也给了我一次次被迫升级的机会。"
+            "quote": "它给了我更复杂的项目，更高要求的老板，更强的同事，更大的客户，更快的行业变化，也给了我一次次被迫升级的机会。",
+            "yearBucket": "y3",
+            "geneAffinity": [
+              "anchor",
+              "endurance"
+            ]
           },
           {
             "eventId": "tier1-vs-hometown-ev-29",
@@ -1105,7 +1201,12 @@
             "sentiment": "negative",
             "kind": "opinion",
             "title": "D姐回老家的落差",
-            "quote": "她回来是对的——她回去那八个月，不是降薪，是资产清零。"
+            "quote": "她回来是对的——她回去那八个月，不是降薪，是资产清零。",
+            "yearBucket": "y5",
+            "geneAffinity": [
+              "anchor",
+              "regret"
+            ]
           },
           {
             "eventId": "tier1-vs-hometown-ev-05",
@@ -1120,7 +1221,12 @@
             "sentiment": "positive",
             "kind": "opinion",
             "title": "一线多元与独立生活",
-            "quote": "可能会更加倾向于按照个人的意愿去生活。"
+            "quote": "可能会更加倾向于按照个人的意愿去生活。",
+            "yearBucket": "y0",
+            "geneAffinity": [
+              "anchor",
+              "endurance"
+            ]
           }
         ]
       }
@@ -1154,7 +1260,12 @@
           "sentiment": "negative",
           "kind": "opinion",
           "title": "家乡岗位天花板低",
-          "quote": "如果本地产业结构比较窄，岗位层级有限，薪资天花板清晰，你很可能工作几年后发现：不是你不努力，而是这个市场本身没有给你更高报价的空间。"
+          "quote": "如果本地产业结构比较窄，岗位层级有限，薪资天花板清晰，你很可能工作几年后发现：不是你不努力，而是这个市场本身没有给你更高报价的空间。",
+          "yearBucket": "y5",
+          "geneAffinity": [
+            "leap",
+            "regret"
+          ]
         },
         {
           "eventId": "tier1-vs-hometown-ev-56",
@@ -1169,7 +1280,12 @@
           "sentiment": "positive",
           "kind": "opinion",
           "title": "赣州千元够吃饭",
-          "quote": "我在江西赣州，我哪怕一个月挣1000块钱，都够我吃饭了，我在老家大房子住的还舒服"
+          "quote": "我在江西赣州，我哪怕一个月挣1000块钱，都够我吃饭了，我在老家大房子住的还舒服",
+          "yearBucket": "y0",
+          "geneAffinity": [
+            "leap",
+            "endurance"
+          ]
         }
       ],
       "matchRule": {
@@ -1197,14 +1313,19 @@
           "sourceUrl": "https://zhuanlan.zhihu.com/p/2070973147004909177",
           "questionTitle": "这几年没什么人叫喊“逃离北上广”了",
           "authorName": "忍辱学外语",
-          "authorBadge": "联系作者，找同名公众号。",
+          "authorBadge": "知乎亲历答主",
           "votes": 5,
           "stage": "之后",
           "stance": "stay",
           "sentiment": "negative",
           "kind": "opinion",
           "title": "不懂潜规则易翻车",
-          "quote": "乖巧本分、毫无坏心，从头到尾没犯过大错，却险些丢掉性命。"
+          "quote": "乖巧本分、毫无坏心，从头到尾没犯过大错，却险些丢掉性命。",
+          "yearBucket": "y5",
+          "geneAffinity": [
+            "anchor",
+            "regret"
+          ]
         },
         {
           "eventId": "tier1-vs-hometown-ev-01",
@@ -1219,7 +1340,12 @@
           "sentiment": "negative",
           "kind": "experience",
           "title": "夫妻想卖房逃离广州",
-          "quote": "偶尔也会出差三五天才回家，最近队友说很累，“不想干了”把郊区房子卖掉，想逃离广州回老家三线小城市。"
+          "quote": "偶尔也会出差三五天才回家，最近队友说很累，“不想干了”把郊区房子卖掉，想逃离广州回老家三线小城市。",
+          "yearBucket": "y0",
+          "geneAffinity": [
+            "endurance",
+            "regret"
+          ]
         }
       ],
       "matchRule": {
@@ -1254,7 +1380,12 @@
           "sentiment": "negative",
           "kind": "opinion",
           "title": "D姐回老家的落差",
-          "quote": "她回来是对的——她回去那八个月，不是降薪，是资产清零。"
+          "quote": "她回来是对的——她回去那八个月，不是降薪，是资产清零。",
+          "yearBucket": "y5",
+          "geneAffinity": [
+            "anchor",
+            "regret"
+          ]
         },
         {
           "eventId": "tier1-vs-hometown-ev-40",
@@ -1269,7 +1400,11 @@
           "sentiment": "neutral",
           "kind": "opinion",
           "title": "无核心优势难有竞争力",
-          "quote": "如果你没有任何拿得出手的核心优势和特长，你就不具备任何竞争力。"
+          "quote": "如果你没有任何拿得出手的核心优势和特长，你就不具备任何竞争力。",
+          "yearBucket": "y5",
+          "geneAffinity": [
+            "anchor"
+          ]
         }
       ],
       "matchRule": {
@@ -1294,7 +1429,12 @@
       "sentiment": "positive",
       "kind": "experience",
       "title": "回老家晒太阳住通透房",
-      "quote": "然后这次我回老家发现，原来我们家是东西南北通透的，从早到晚都能晒到太阳"
+      "quote": "然后这次我回老家发现，原来我们家是东西南北通透的，从早到晚都能晒到太阳",
+      "yearBucket": "y1",
+      "geneAffinity": [
+        "leap",
+        "endurance"
+      ]
     },
     "stayEvent": {
       "eventId": "tier1-vs-hometown-ev-35",
@@ -1309,8 +1449,33 @@
       "sentiment": "positive",
       "kind": "opinion",
       "title": "一线带来升级机会",
-      "quote": "它给了我更复杂的项目，更高要求的老板，更强的同事，更大的客户，更快的行业变化，也给了我一次次被迫升级的机会。"
+      "quote": "它给了我更复杂的项目，更高要求的老板，更强的同事，更大的客户，更快的行业变化，也给了我一次次被迫升级的机会。",
+      "yearBucket": "y3",
+      "geneAffinity": [
+        "anchor",
+        "endurance"
+      ]
     },
     "kanshanGentleLine": "别信网上非黑即白的地域站队啦。无论留在牌桌还是转身回家，能让你晚上踏实睡着的地方，就是对的坐标。"
+  },
+  "corpusStats": {
+    "rawAnswersCount": 320,
+    "verifiedEventsCount": 77,
+    "highVoteCount": 29,
+    "silentMajorityCount": 43
+  },
+  "fiveYearBaseline": {
+    "goCurve": [
+      66,
+      60,
+      68,
+      78
+    ],
+    "stayCurve": [
+      62,
+      68,
+      72,
+      76
+    ]
   }
 }

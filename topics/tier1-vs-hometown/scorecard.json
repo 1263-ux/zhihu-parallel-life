@@ -2,56 +2,56 @@
   "topicId": "tier1-vs-hometown",
   "tier": "light",
   "playable": true,
-  "validatedAt": "2026-12-03T14:24:26.646Z",
+  "validatedAt": "2026-12-04T05:55:21.778Z",
   "overallPass": true,
   "passedAll": true,
   "gates": {
     "G0": {
       "pass": true,
       "passed": true,
-      "corpusCount": 37,
+      "corpusCount": 320,
       "minRequired": 20,
-      "distinctSources": 32,
-      "distinctQuestions": 32,
-      "lowVoteLe20Count": 28,
-      "highVoteGe50Count": 6,
+      "distinctSources": 269,
+      "distinctQuestions": 269,
+      "lowVoteLe20Count": 254,
+      "highVoteGe50Count": 36,
       "minVotes": 0,
       "medianVotes": 3,
-      "maxVotes": 217,
+      "maxVotes": 1043,
       "details": []
     },
     "G1": {
       "pass": true,
-      "rawExtractedTotal": 70,
-      "rawGatePassed": 70,
+      "rawExtractedTotal": 91,
+      "rawGatePassed": 91,
       "rawGatePassRate": 1,
-      "shippedEventsCount": 56,
+      "shippedEventsCount": 77,
       "shippedVerbatimRate": 1,
       "shippedLiteralSubstringRate": 1,
-      "stagesCovered": 4,
+      "stagesCovered": 5,
       "stageCounts": {
-        "决定前": 17,
-        "第1年": 25,
-        "第2-3年": 3,
-        "毕业/结局": 0,
-        "之后": 11
+        "决定前": 19,
+        "第1年": 30,
+        "第2-3年": 7,
+        "毕业/结局": 7,
+        "之后": 14
       },
       "stanceCounts": {
-        "go": 14,
-        "stay": 38,
-        "mixed": 4
+        "go": 24,
+        "stay": 45,
+        "mixed": 8
       },
       "stanceRatios": {
-        "go": 0.25,
-        "stay": 0.679,
-        "mixed": 0.071
+        "go": 0.312,
+        "stay": 0.584,
+        "mixed": 0.104
       },
       "details": [],
       "passed": true,
-      "verifiedEvents": 56,
+      "verifiedEvents": 77,
       "passRate": 1,
-      "goRatio": 0.25,
-      "stayRatio": 0.679
+      "goRatio": 0.312,
+      "stayRatio": 0.584
     },
     "G2": {
       "pass": true,

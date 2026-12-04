@@ -2,7 +2,7 @@
   "topicId": "tier1-vs-hometown",
   "model": "zhida-fast-1p5",
   "generatedAt": "2026-12-01T17:15:01.949Z",
-  "count": 56,
+  "count": 77,
   "extractionStats": {
     "itemsEvaluated": 36,
     "cacheHits": 19,
@@ -11,10 +11,11 @@
     "jsonFails": 0,
     "latencyP50Ms": null,
     "latencyP90Ms": null,
-    "rawExtractedTotal": 70,
-    "rawGatePassed": 70,
+    "rawExtractedTotal": 91,
+    "rawGatePassed": 91,
     "droppedFailedCount": 0,
-    "rawGatePassRate": 1
+    "rawGatePassRate": 1,
+    "shippedEventsCount": 77
   },
   "events": [
     {
@@ -30,7 +31,12 @@
       "sentiment": "negative",
       "kind": "experience",
       "title": "夫妻想卖房逃离广州",
-      "quote": "偶尔也会出差三五天才回家，最近队友说很累，“不想干了”把郊区房子卖掉，想逃离广州回老家三线小城市。"
+      "quote": "偶尔也会出差三五天才回家，最近队友说很累，“不想干了”把郊区房子卖掉，想逃离广州回老家三线小城市。",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "endurance",
+        "regret"
+      ]
     },
     {
       "eventId": "tier1-vs-hometown-ev-02",
@@ -45,7 +51,12 @@
       "sentiment": "negative",
       "kind": "experience",
       "title": "三点五小时通勤想辞职",
-      "quote": "每天从郊区跑来市区上班，天天要来回摇地铁通勤时间3个半小时，每天上班都想辞职，每天都感觉度日如年"
+      "quote": "每天从郊区跑来市区上班，天天要来回摇地铁通勤时间3个半小时，每天上班都想辞职，每天都感觉度日如年",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ]
     },
     {
       "eventId": "tier1-vs-hometown-ev-03",
@@ -60,7 +71,12 @@
       "sentiment": "negative",
       "kind": "opinion",
       "title": "怕教育与职业受限进退两难",
-      "quote": "如果回去小城市，孩子的教育怎么办？以后两个人的职业发展受限怎么办？回到小城市我们能干嘛，进退两难？"
+      "quote": "如果回去小城市，孩子的教育怎么办？以后两个人的职业发展受限怎么办？回到小城市我们能干嘛，进退两难？",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "endurance",
+        "regret"
+      ]
     },
     {
       "eventId": "tier1-vs-hometown-ev-04",
@@ -75,7 +91,12 @@
       "sentiment": "positive",
       "kind": "experience",
       "title": "拼车通勤后决定留下养老",
-      "quote": "我还是坚持下来了，我不在乎领导的感受每天按时上下班，并且在小区找了一个固定邻居拼车上下班，三十五分钟到公司"
+      "quote": "我还是坚持下来了，我不在乎领导的感受每天按时上下班，并且在小区找了一个固定邻居拼车上下班，三十五分钟到公司",
+      "yearBucket": "y1",
+      "geneAffinity": [
+        "anchor",
+        "endurance"
+      ]
     },
     {
       "eventId": "tier1-vs-hometown-ev-05",
@@ -90,7 +111,12 @@
       "sentiment": "positive",
       "kind": "opinion",
       "title": "一线多元与独立生活",
-      "quote": "可能会更加倾向于按照个人的意愿去生活。"
+      "quote": "可能会更加倾向于按照个人的意愿去生活。",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "anchor",
+        "endurance"
+      ]
     },
     {
       "eventId": "tier1-vs-hometown-ev-06",
@@ -105,7 +131,12 @@
       "sentiment": "negative",
       "kind": "opinion",
       "title": "一线高房租与自理成本",
-      "quote": "收入的大部分都用来支付房租。"
+      "quote": "收入的大部分都用来支付房租。",
+      "yearBucket": "y1",
+      "geneAffinity": [
+        "endurance",
+        "regret"
+      ]
     },
     {
       "eventId": "tier1-vs-hometown-ev-07",
@@ -120,7 +151,12 @@
       "sentiment": "positive",
       "kind": "experience",
       "title": "朋友侄女老家房车备齐",
-      "quote": "家里房、车父母都已经帮其置齐，不仅不用承担房租压力"
+      "quote": "家里房、车父母都已经帮其置齐，不仅不用承担房租压力",
+      "yearBucket": "y1",
+      "geneAffinity": [
+        "leap",
+        "endurance"
+      ]
     },
     {
       "eventId": "tier1-vs-hometown-ev-08",
@@ -135,7 +171,12 @@
       "sentiment": "negative",
       "kind": "opinion",
       "title": "老家薪资打三折",
-      "quote": "容易出现“薪资打三折、专业不对口”的现象。"
+      "quote": "容易出现“薪资打三折、专业不对口”的现象。",
+      "yearBucket": "y3",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ]
     },
     {
       "eventId": "tier1-vs-hometown-ev-09",
@@ -150,7 +191,12 @@
       "sentiment": "negative",
       "kind": "opinion",
       "title": "底层无关系难突围",
-      "quote": "如果你家族在下层、底层且没关系，作为应届毕业生你往上蹦一蹦的可能性微乎其微"
+      "quote": "如果你家族在下层、底层且没关系，作为应届毕业生你往上蹦一蹦的可能性微乎其微",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ]
     },
     {
       "eventId": "tier1-vs-hometown-ev-10",
@@ -165,7 +211,11 @@
       "sentiment": "neutral",
       "kind": "opinion",
       "title": "中层无技能挤不进",
-      "quote": "而中层的16%，作为应届生没特殊技能是挤不进去的。"
+      "quote": "而中层的16%，作为应届生没特殊技能是挤不进去的。",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "anchor"
+      ]
     },
     {
       "eventId": "tier1-vs-hometown-ev-11",
@@ -180,7 +230,12 @@
       "sentiment": "positive",
       "kind": "opinion",
       "title": "结构所迫往外跑",
-      "quote": "所以，这种情况你得往外跑。"
+      "quote": "所以，这种情况你得往外跑。",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "leap",
+        "endurance"
+      ]
     },
     {
       "eventId": "tier1-vs-hometown-ev-12",
@@ -195,7 +250,12 @@
       "sentiment": "negative",
       "kind": "experience",
       "title": "调研后决心引AI",
-      "quote": "去年年底我和董事长去一线城市调研走访，返程路上我两不谋而合"
+      "quote": "去年年底我和董事长去一线城市调研走访，返程路上我两不谋而合",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ]
     },
     {
       "eventId": "tier1-vs-hometown-ev-13",
@@ -210,7 +270,12 @@
       "sentiment": "negative",
       "kind": "experience",
       "title": "回家是逃离与妥协",
-      "quote": "回家既是逃离不属于自己的浮华，也是对自己的无奈妥协。"
+      "quote": "回家既是逃离不属于自己的浮华，也是对自己的无奈妥协。",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "endurance",
+        "regret"
+      ]
     },
     {
       "eventId": "tier1-vs-hometown-ev-14",
@@ -225,7 +290,13 @@
       "sentiment": "negative",
       "kind": "experience",
       "title": "收入腰斩从头做起",
-      "quote": "工作上，小城市岗位行业有限，能跨行入职已是万幸，所以也不得不从基础的岗位做起。然后收入也几乎腰斩"
+      "quote": "工作上，小城市岗位行业有限，能跨行入职已是万幸，所以也不得不从基础的岗位做起。然后收入也几乎腰斩",
+      "yearBucket": "y1",
+      "geneAffinity": [
+        "leap",
+        "anchor",
+        "regret"
+      ]
     },
     {
       "eventId": "tier1-vs-hometown-ev-15",
@@ -240,7 +311,12 @@
       "sentiment": "negative",
       "kind": "experience",
       "title": "人情网络复杂难适应",
-      "quote": "但老家的公司，就真的是半殖民地半封建社会了，人情网络也错综复杂"
+      "quote": "但老家的公司，就真的是半殖民地半封建社会了，人情网络也错综复杂",
+      "yearBucket": "y1",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ]
     },
     {
       "eventId": "tier1-vs-hometown-ev-16",
@@ -255,37 +331,53 @@
       "sentiment": "negative",
       "kind": "experience",
       "title": "大龄单身格外扎眼",
-      "quote": "但回了老家就完全不一样了，大龄单身的异样属性非常明显"
+      "quote": "但回了老家就完全不一样了，大龄单身的异样属性非常明显",
+      "yearBucket": "y1",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ]
     },
     {
       "eventId": "tier1-vs-hometown-ev-17",
-      "contentId": "-3980122705940957362",
-      "sourceUrl": "https://zhuanlan.zhihu.com/p/2012896801036973719",
-      "questionTitle": "30岁遇到的最大骗局:回老家躺平",
-      "authorName": "网易看客",
-      "authorBadge": "看看这个荒诞而有趣的世界。公众号：pic163",
-      "votes": 43,
+      "contentId": "8410233144253155412",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/619854233",
+      "questionTitle": "逃离广州回三线城市的焦虑 - 知乎",
+      "authorName": "逃离地球的妞",
+      "authorBadge": "知乎亲历答主",
+      "votes": 217,
       "stage": "决定前",
       "stance": "stay",
       "sentiment": "negative",
       "kind": "experience",
-      "title": "室友回老家后萌生去意",
-      "quote": "她走之后，我搬到了公司所在的郊区，感觉生活也停滞不前，唯一的办法似乎只剩下离开。"
+      "title": "每次想辞职都安慰自己这…",
+      "quote": "每次想辞职都安慰自己这份工还挺休闲的，再坚持坚持，坚持小孩大一点就好了，等我还完房贷就可以躺平了，坚持坚持，天天打鸡血自我安慰！",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "anchor",
+        "endurance",
+        "regret"
+      ]
     },
     {
       "eventId": "tier1-vs-hometown-ev-18",
-      "contentId": "-3980122705940957362",
-      "sourceUrl": "https://zhuanlan.zhihu.com/p/2012896801036973719",
-      "questionTitle": "30岁遇到的最大骗局:回老家躺平",
-      "authorName": "网易看客",
-      "authorBadge": "看看这个荒诞而有趣的世界。公众号：pic163",
-      "votes": 43,
+      "contentId": "-6750028243520785363",
+      "sourceUrl": "https://www.zhihu.com/question/517801716/answer/3561944966",
+      "questionTitle": "从大城市回到小城市你后悔了吗? - 知乎",
+      "authorName": "呵呵哒",
+      "authorBadge": "生活不止眼前的苟且，还有未来的苟且",
+      "votes": 66,
       "stage": "第1年",
       "stance": "stay",
       "sentiment": "negative",
       "kind": "experience",
-      "title": "老家相亲人情压力",
-      "quote": "就算你最开始就知道这个人跟你聊不到一起，你也不能一口回绝，要“给多一点大家彼此接触的机会”。"
+      "title": "入职前去银行办工资卡填…",
+      "quote": "入职前去银行办工资卡，填写个人信息时，工作人员看着我的年龄与未婚的状态，笑着问我，是不是大城市回来的，我尴尬地笑了。",
+      "yearBucket": "y1",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ]
     },
     {
       "eventId": "tier1-vs-hometown-ev-19",
@@ -300,7 +392,12 @@
       "sentiment": "negative",
       "kind": "experience",
       "title": "大厂裁员后算账躺平",
-      "quote": "存款3万2，房租每月2800，饭费每天50，还能躺平……三个月。"
+      "quote": "存款3万2，房租每月2800，饭费每天50，还能躺平……三个月。",
+      "yearBucket": "y1",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ]
     },
     {
       "eventId": "tier1-vs-hometown-ev-20",
@@ -308,14 +405,19 @@
       "sourceUrl": "https://zhuanlan.zhihu.com/p/2070973147004909177",
       "questionTitle": "这几年没什么人叫喊“逃离北上广”了",
       "authorName": "忍辱学外语",
-      "authorBadge": "联系作者，找同名公众号。",
+      "authorBadge": "知乎亲历答主",
       "votes": 5,
       "stage": "决定前",
       "stance": "stay",
       "sentiment": "negative",
       "kind": "opinion",
       "title": "无根基勿仓促回乡",
-      "quote": "没有亲友兜底、没有本地资源加持，仅凭一腔疲惫仓促回乡，大概率只会落得处处碰壁。"
+      "quote": "没有亲友兜底、没有本地资源加持，仅凭一腔疲惫仓促回乡，大概率只会落得处处碰壁。",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ]
     },
     {
       "eventId": "tier1-vs-hometown-ev-21",
@@ -323,14 +425,19 @@
       "sourceUrl": "https://zhuanlan.zhihu.com/p/2070973147004909177",
       "questionTitle": "这几年没什么人叫喊“逃离北上广”了",
       "authorName": "忍辱学外语",
-      "authorBadge": "联系作者，找同名公众号。",
+      "authorBadge": "知乎亲历答主",
       "votes": 5,
       "stage": "第1年",
       "stance": "stay",
       "sentiment": "negative",
       "kind": "opinion",
       "title": "一线技能小城失灵",
-      "quote": "你在北上广做的新潮行业、掌握的前沿技能，回到小城毫无用武之地"
+      "quote": "你在北上广做的新潮行业、掌握的前沿技能，回到小城毫无用武之地",
+      "yearBucket": "y1",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ]
     },
     {
       "eventId": "tier1-vs-hometown-ev-22",
@@ -338,14 +445,19 @@
       "sourceUrl": "https://zhuanlan.zhihu.com/p/2070973147004909177",
       "questionTitle": "这几年没什么人叫喊“逃离北上广”了",
       "authorName": "忍辱学外语",
-      "authorBadge": "联系作者，找同名公众号。",
+      "authorBadge": "知乎亲历答主",
       "votes": 5,
       "stage": "之后",
       "stance": "stay",
       "sentiment": "negative",
       "kind": "opinion",
       "title": "不懂潜规则易翻车",
-      "quote": "乖巧本分、毫无坏心，从头到尾没犯过大错，却险些丢掉性命。"
+      "quote": "乖巧本分、毫无坏心，从头到尾没犯过大错，却险些丢掉性命。",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ]
     },
     {
       "eventId": "tier1-vs-hometown-ev-23",
@@ -360,7 +472,12 @@
       "sentiment": "negative",
       "kind": "experience",
       "title": "返乡求职不对口",
-      "quote": "刚回来时，还是想按照以前的工作经验走，但发现并不容易，最后也没成功。"
+      "quote": "刚回来时，还是想按照以前的工作经验走，但发现并不容易，最后也没成功。",
+      "yearBucket": "y1",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ]
     },
     {
       "eventId": "tier1-vs-hometown-ev-24",
@@ -375,7 +492,12 @@
       "sentiment": "negative",
       "kind": "experience",
       "title": "生鲜公司不到一年离职",
-      "quote": "和我最初的想法不太一样，产品、节奏、理念都有差距。"
+      "quote": "和我最初的想法不太一样，产品、节奏、理念都有差距。",
+      "yearBucket": "y1",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ]
     },
     {
       "eventId": "tier1-vs-hometown-ev-25",
@@ -390,7 +512,12 @@
       "sentiment": "negative",
       "kind": "experience",
       "title": "转行二手车仍焦虑",
-      "quote": "有时候一两个月没成交，很着急，也会怀疑是不是要换方向。"
+      "quote": "有时候一两个月没成交，很着急，也会怀疑是不是要换方向。",
+      "yearBucket": "y3",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ]
     },
     {
       "eventId": "tier1-vs-hometown-ev-26",
@@ -405,7 +532,12 @@
       "sentiment": "positive",
       "kind": "experience",
       "title": "回乡生活节奏明显加快",
-      "quote": "不只是兼顾工作和生活，阿龙的人生进度也因为回乡明显加快"
+      "quote": "不只是兼顾工作和生活，阿龙的人生进度也因为回乡明显加快",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "leap",
+        "endurance"
+      ]
     },
     {
       "eventId": "tier1-vs-hometown-ev-27",
@@ -420,7 +552,13 @@
       "sentiment": "positive",
       "kind": "opinion",
       "title": "家庭资源助返乡",
-      "quote": "如果老家父母有人脉、房产稳定，能协助你考编、安排稳定工作：回老家是一条稳妥路线"
+      "quote": "如果老家父母有人脉、房产稳定，能协助你考编、安排稳定工作：回老家是一条稳妥路线",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "leap",
+        "anchor",
+        "endurance"
+      ]
     },
     {
       "eventId": "tier1-vs-hometown-ev-28",
@@ -435,7 +573,11 @@
       "sentiment": "neutral",
       "kind": "opinion",
       "title": "老C返乡的得失",
-      "quote": "老C的岗位，是通用定价。他回老家没错，他只是没算到天花板那么低。"
+      "quote": "老C的岗位，是通用定价。他回老家没错，他只是没算到天花板那么低。",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "leap"
+      ]
     },
     {
       "eventId": "tier1-vs-hometown-ev-29",
@@ -450,7 +592,12 @@
       "sentiment": "negative",
       "kind": "opinion",
       "title": "D姐回老家的落差",
-      "quote": "她回来是对的——她回去那八个月，不是降薪，是资产清零。"
+      "quote": "她回来是对的——她回去那八个月，不是降薪，是资产清零。",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ]
     },
     {
       "eventId": "tier1-vs-hometown-ev-30",
@@ -465,7 +612,12 @@
       "sentiment": "positive",
       "kind": "experience",
       "title": "回县城初感天堂",
-      "quote": "他没有996、没有KPI，睡觉都香了。"
+      "quote": "他没有996、没有KPI，睡觉都香了。",
+      "yearBucket": "y1",
+      "geneAffinity": [
+        "leap",
+        "endurance"
+      ]
     },
     {
       "eventId": "tier1-vs-hometown-ev-31",
@@ -480,7 +632,12 @@
       "sentiment": "negative",
       "kind": "experience",
       "title": "半年后想回杭州",
-      "quote": "兄弟，我快抑郁了，我想回来。"
+      "quote": "兄弟，我快抑郁了，我想回来。",
+      "yearBucket": "y1",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ]
     },
     {
       "eventId": "tier1-vs-hometown-ev-32",
@@ -495,7 +652,12 @@
       "sentiment": "negative",
       "kind": "experience",
       "title": "孩子入园无门路",
-      "quote": "折腾了几天也没门路，去问就是名额满了插不进。"
+      "quote": "折腾了几天也没门路，去问就是名额满了插不进。",
+      "yearBucket": "y1",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ]
     },
     {
       "eventId": "tier1-vs-hometown-ev-33",
@@ -510,7 +672,12 @@
       "sentiment": "negative",
       "kind": "experience",
       "title": "好岗位项目被垄断",
-      "quote": "那些好岗位、好项目，基本都攥在他口中所说的“婆罗门”的手里。"
+      "quote": "那些好岗位、好项目，基本都攥在他口中所说的“婆罗门”的手里。",
+      "yearBucket": "y1",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ]
     },
     {
       "eventId": "tier1-vs-hometown-ev-34",
@@ -525,7 +692,13 @@
       "sentiment": "negative",
       "kind": "experience",
       "title": "初到一线狼狈期",
-      "quote": "房租贵，通勤累，加班多，犯错多，也背过锅，熬过很长一段看不到结果的日子。"
+      "quote": "房租贵，通勤累，加班多，犯错多，也背过锅，熬过很长一段看不到结果的日子。",
+      "yearBucket": "y1",
+      "geneAffinity": [
+        "anchor",
+        "endurance",
+        "regret"
+      ]
     },
     {
       "eventId": "tier1-vs-hometown-ev-35",
@@ -540,7 +713,12 @@
       "sentiment": "positive",
       "kind": "opinion",
       "title": "一线带来升级机会",
-      "quote": "它给了我更复杂的项目，更高要求的老板，更强的同事，更大的客户，更快的行业变化，也给了我一次次被迫升级的机会。"
+      "quote": "它给了我更复杂的项目，更高要求的老板，更强的同事，更大的客户，更快的行业变化，也给了我一次次被迫升级的机会。",
+      "yearBucket": "y3",
+      "geneAffinity": [
+        "anchor",
+        "endurance"
+      ]
     },
     {
       "eventId": "tier1-vs-hometown-ev-36",
@@ -555,7 +733,12 @@
       "sentiment": "negative",
       "kind": "opinion",
       "title": "家乡岗位天花板低",
-      "quote": "如果本地产业结构比较窄，岗位层级有限，薪资天花板清晰，你很可能工作几年后发现：不是你不努力，而是这个市场本身没有给你更高报价的空间。"
+      "quote": "如果本地产业结构比较窄，岗位层级有限，薪资天花板清晰，你很可能工作几年后发现：不是你不努力，而是这个市场本身没有给你更高报价的空间。",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "leap",
+        "regret"
+      ]
     },
     {
       "eventId": "tier1-vs-hometown-ev-37",
@@ -570,7 +753,12 @@
       "sentiment": "negative",
       "kind": "experience",
       "title": "省会被裁返乡无果",
-      "quote": "失业后，他接连找了两个多月的工作，一无所获。"
+      "quote": "失业后，他接连找了两个多月的工作，一无所获。",
+      "yearBucket": "y1",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ]
     },
     {
       "eventId": "tier1-vs-hometown-ev-38",
@@ -585,7 +773,12 @@
       "sentiment": "negative",
       "kind": "experience",
       "title": "老家投简历仍无着落",
-      "quote": "投了简历，打了十几个咨询电话，结果连一份像样的、能养家糊口的工作都没捞着。"
+      "quote": "投了简历，打了十几个咨询电话，结果连一份像样的、能养家糊口的工作都没捞着。",
+      "yearBucket": "y1",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ]
     },
     {
       "eventId": "tier1-vs-hometown-ev-39",
@@ -600,7 +793,12 @@
       "sentiment": "negative",
       "kind": "experience",
       "title": "三十出头求职受挫",
-      "quote": "我才刚三十出头啊，居然连一份工作都找不到，我活得太失败了。"
+      "quote": "我才刚三十出头啊，居然连一份工作都找不到，我活得太失败了。",
+      "yearBucket": "y1",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ]
     },
     {
       "eventId": "tier1-vs-hometown-ev-40",
@@ -615,7 +813,11 @@
       "sentiment": "neutral",
       "kind": "opinion",
       "title": "无核心优势难有竞争力",
-      "quote": "如果你没有任何拿得出手的核心优势和特长，你就不具备任何竞争力。"
+      "quote": "如果你没有任何拿得出手的核心优势和特长，你就不具备任何竞争力。",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "anchor"
+      ]
     },
     {
       "eventId": "tier1-vs-hometown-ev-41",
@@ -623,14 +825,19 @@
       "sourceUrl": "https://zhuanlan.zhihu.com/p/1972639575080997863",
       "questionTitle": "逃离广州半年,我成了这样……",
       "authorName": "本宫林衣",
-      "authorBadge": "公众号：广州林衣。弯弓征战作男儿，梦里曾经与画眉。",
+      "authorBadge": "知乎亲历答主",
       "votes": 9,
       "stage": "之后",
       "stance": "go",
       "sentiment": "positive",
       "kind": "experience",
       "title": "穿衣随意生活接地气",
-      "quote": "这是我十几年来第一次感觉到世俗的、脚踏实地的生活！"
+      "quote": "这是我十几年来第一次感觉到世俗的、脚踏实地的生活！",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "leap",
+        "endurance"
+      ]
     },
     {
       "eventId": "tier1-vs-hometown-ev-42",
@@ -638,14 +845,19 @@
       "sourceUrl": "https://zhuanlan.zhihu.com/p/1972639575080997863",
       "questionTitle": "逃离广州半年,我成了这样……",
       "authorName": "本宫林衣",
-      "authorBadge": "公众号：广州林衣。弯弓征战作男儿，梦里曾经与画眉。",
+      "authorBadge": "知乎亲历答主",
       "votes": 9,
       "stage": "之后",
       "stance": "go",
       "sentiment": "positive",
       "kind": "experience",
       "title": "老家亲情归属感强",
-      "quote": "同时，老家人情紧密，更有亲情感和归属感。"
+      "quote": "同时，老家人情紧密，更有亲情感和归属感。",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "leap",
+        "endurance"
+      ]
     },
     {
       "eventId": "tier1-vs-hometown-ev-43",
@@ -653,14 +865,19 @@
       "sourceUrl": "https://zhuanlan.zhihu.com/p/1972639575080997863",
       "questionTitle": "逃离广州半年,我成了这样……",
       "authorName": "本宫林衣",
-      "authorBadge": "公众号：广州林衣。弯弓征战作男儿，梦里曾经与画眉。",
+      "authorBadge": "知乎亲历答主",
       "votes": 9,
       "stage": "之后",
       "stance": "stay",
       "sentiment": "negative",
       "kind": "experience",
       "title": "老家缺目标感如牢笼",
-      "quote": "这对于躺平养生的人来说，的确是好选择；但对于“有抱负”的人来说，久了也像牢笼。"
+      "quote": "这对于躺平养生的人来说，的确是好选择；但对于“有抱负”的人来说，久了也像牢笼。",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ]
     },
     {
       "eventId": "tier1-vs-hometown-ev-44",
@@ -668,14 +885,19 @@
       "sourceUrl": "https://zhuanlan.zhihu.com/p/1972639575080997863",
       "questionTitle": "逃离广州半年,我成了这样……",
       "authorName": "本宫林衣",
-      "authorBadge": "公众号：广州林衣。弯弓征战作男儿，梦里曾经与画眉。",
+      "authorBadge": "知乎亲历答主",
       "votes": 9,
       "stage": "之后",
       "stance": "stay",
       "sentiment": "negative",
       "kind": "experience",
       "title": "回老家半年赚钱难",
-      "quote": "老家赚钱有多难，我住了半年深有体会。"
+      "quote": "老家赚钱有多难，我住了半年深有体会。",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ]
     },
     {
       "eventId": "tier1-vs-hometown-ev-45",
@@ -690,7 +912,12 @@
       "sentiment": "negative",
       "kind": "opinion",
       "title": "小城安稳岗轮不到",
-      "quote": "普通家庭无本地资源者，小城市“安稳岗”往往轮不到外人"
+      "quote": "普通家庭无本地资源者，小城市“安稳岗”往往轮不到外人",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ]
     },
     {
       "eventId": "tier1-vs-hometown-ev-46",
@@ -705,7 +932,12 @@
       "sentiment": "negative",
       "kind": "experience",
       "title": "县城求职碰壁",
-      "quote": "县城根本不需要你这种“专业能力强”的人。"
+      "quote": "县城根本不需要你这种“专业能力强”的人。",
+      "yearBucket": "y1",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ]
     },
     {
       "eventId": "tier1-vs-hometown-ev-47",
@@ -720,7 +952,12 @@
       "sentiment": "negative",
       "kind": "experience",
       "title": "薪资不到北京三分之一",
-      "quote": "老周托关系进了一家地方公司，工资不到北京的三分之一，每天要给领导端茶倒水，领导亲戚的孩子来实习，还是他带。"
+      "quote": "老周托关系进了一家地方公司，工资不到北京的三分之一，每天要给领导端茶倒水，领导亲戚的孩子来实习，还是他带。",
+      "yearBucket": "y1",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ]
     },
     {
       "eventId": "tier1-vs-hometown-ev-48",
@@ -735,7 +972,12 @@
       "sentiment": "negative",
       "kind": "experience",
       "title": "县城圈子小难跳槽",
-      "quote": "你在一家公司不听话，全县城的老板都会知道。"
+      "quote": "你在一家公司不听话，全县城的老板都会知道。",
+      "yearBucket": "y1",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ]
     },
     {
       "eventId": "tier1-vs-hometown-ev-49",
@@ -750,7 +992,12 @@
       "sentiment": "negative",
       "kind": "experience",
       "title": "被讽没关系就没用",
-      "quote": "你们这些从外面回来的，以为自己厉害？在这里，没关系，就是没用。"
+      "quote": "你们这些从外面回来的，以为自己厉害？在这里，没关系，就是没用。",
+      "yearBucket": "y1",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ]
     },
     {
       "eventId": "tier1-vs-hometown-ev-50",
@@ -765,7 +1012,12 @@
       "sentiment": "negative",
       "kind": "opinion",
       "title": "一线城市普通人是干电池",
-      "quote": "每个普通大学生都会平等的成为一块干电池，等待价值被榨干后由后来者补上"
+      "quote": "每个普通大学生都会平等的成为一块干电池，等待价值被榨干后由后来者补上",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ]
     },
     {
       "eventId": "tier1-vs-hometown-ev-51",
@@ -780,7 +1032,11 @@
       "sentiment": "neutral",
       "kind": "opinion",
       "title": "一线扎根门槛高",
-      "quote": "想在一线城市体面生存，家里要能托底，起码能出个首付"
+      "quote": "想在一线城市体面生存，家里要能托底，起码能出个首付",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "anchor"
+      ]
     },
     {
       "eventId": "tier1-vs-hometown-ev-52",
@@ -795,7 +1051,11 @@
       "sentiment": "neutral",
       "kind": "opinion",
       "title": "县城工作须过得去",
-      "quote": "需要你能在当地找到一份还可以的工作，最起码不至于是摇奶茶、送外卖"
+      "quote": "需要你能在当地找到一份还可以的工作，最起码不至于是摇奶茶、送外卖",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "leap"
+      ]
     },
     {
       "eventId": "tier1-vs-hometown-ev-53",
@@ -810,7 +1070,12 @@
       "sentiment": "positive",
       "kind": "experience",
       "title": "回老家晒太阳住通透房",
-      "quote": "然后这次我回老家发现，原来我们家是东西南北通透的，从早到晚都能晒到太阳"
+      "quote": "然后这次我回老家发现，原来我们家是东西南北通透的，从早到晚都能晒到太阳",
+      "yearBucket": "y1",
+      "geneAffinity": [
+        "leap",
+        "endurance"
+      ]
     },
     {
       "eventId": "tier1-vs-hometown-ev-54",
@@ -825,7 +1090,12 @@
       "sentiment": "negative",
       "kind": "experience",
       "title": "村里没年轻人待久无聊",
-      "quote": "第二重感受：待久了会有点无聊，因为村里没有年轻人，都去外面打工去了"
+      "quote": "第二重感受：待久了会有点无聊，因为村里没有年轻人，都去外面打工去了",
+      "yearBucket": "y1",
+      "geneAffinity": [
+        "leap",
+        "regret"
+      ]
     },
     {
       "eventId": "tier1-vs-hometown-ev-55",
@@ -840,7 +1110,13 @@
       "sentiment": "positive",
       "kind": "opinion",
       "title": "同学房贷月供千余元",
-      "quote": "我同学他们的房贷基本上都只要1000多一个月，也就是你月薪3000就能供得起一套房子"
+      "quote": "我同学他们的房贷基本上都只要1000多一个月，也就是你月薪3000就能供得起一套房子",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "leap",
+        "anchor",
+        "endurance"
+      ]
     },
     {
       "eventId": "tier1-vs-hometown-ev-56",
@@ -855,7 +1131,415 @@
       "sentiment": "positive",
       "kind": "opinion",
       "title": "赣州千元够吃饭",
-      "quote": "我在江西赣州，我哪怕一个月挣1000块钱，都够我吃饭了，我在老家大房子住的还舒服"
+      "quote": "我在江西赣州，我哪怕一个月挣1000块钱，都够我吃饭了，我在老家大房子住的还舒服",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "leap",
+        "endurance"
+      ]
+    },
+    {
+      "eventId": "tier1-vs-hometown-ev-57",
+      "contentId": "-443718302373941104",
+      "sourceUrl": "https://www.zhihu.com/question/1950710221153501705/answer/1953918743919960999",
+      "questionTitle": "上海30岁夫妻攒了300个,该回二线老家吗? - 知乎",
+      "authorName": "无涯",
+      "authorBadge": "高级后台开发工程师、Gameplay 程序员",
+      "votes": 95,
+      "stage": "第2-3年",
+      "stance": "go",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "我知道既要又要不好但…",
+      "quote": "我知道既要又要不好，但是没办法，我心理上还是接受不了，那就继续持币观望呗（也因此让我避免了站在最心动想要买房的22年的房价山顶上）。",
+      "yearBucket": "y3",
+      "geneAffinity": [
+        "leap"
+      ]
+    },
+    {
+      "eventId": "tier1-vs-hometown-ev-58",
+      "contentId": "-8933730014968900001",
+      "sourceUrl": "https://www.zhihu.com/question/49732788/answer/199149724",
+      "questionTitle": "压力这么大,你为什么留在北上广深这样的一线城市? - 知乎",
+      "authorName": "拓界铁犁",
+      "authorBadge": "内卷的反义词，是外拓",
+      "votes": 969,
+      "stage": "第1年",
+      "stance": "go",
+      "sentiment": "negative",
+      "kind": "experience",
+      "title": "对于一个农村人而言如…",
+      "quote": "对于一个农村人而言，如果自己的能力在一线即便压力大点可以混下去，那么在一线二线三线过下去的难度，其实差距并不大。",
+      "yearBucket": "y1",
+      "geneAffinity": [
+        "leap",
+        "regret"
+      ]
+    },
+    {
+      "eventId": "tier1-vs-hometown-ev-59",
+      "contentId": "-3741432894137150613",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/23921867",
+      "questionTitle": "我“逃离北上广”两年,谈谈变化和感受 - 知乎",
+      "authorName": "AIinside企业智能",
+      "authorBadge": "浙江大学 信息与通信工程硕士",
+      "votes": 191,
+      "stage": "毕业/结局",
+      "stance": "go",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "毕业后和很多同学一样…",
+      "quote": "毕业后和很多同学一样，想去大城市打拼，来到了上海工作，一呆就是8年，期间结婚生子，当然，还有买房。",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "leap"
+      ]
+    },
+    {
+      "eventId": "tier1-vs-hometown-ev-60",
+      "contentId": "-8377465221036649150",
+      "sourceUrl": "https://www.zhihu.com/question/615940880/answer/1909361967606506226",
+      "questionTitle": "上海工作了6年发现买不起房,回老家真的是唯一出路吗? - 知乎",
+      "authorName": "无涯",
+      "authorBadge": "高级后台开发工程师、Gameplay 程序员",
+      "votes": 51,
+      "stage": "之后",
+      "stance": "go",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "我在上海混了四五年的…",
+      "quote": "我在上海混了四五年的时候，工资也才每月 2w 左右，一年就 30 出头，面对那会儿还猛猛涨的房价一筹莫展，也在疯狂考虑回二线。",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "leap",
+        "endurance"
+      ]
+    },
+    {
+      "eventId": "tier1-vs-hometown-ev-61",
+      "contentId": "-4053190040400272118",
+      "sourceUrl": "https://www.zhihu.com/question/458100351/answer/1877167857",
+      "questionTitle": "一线城市程序员工作氛围是什么样的? - 知乎",
+      "authorName": "老白兔碎碎念",
+      "authorBadge": "养老摸鱼爱好者",
+      "votes": 322,
+      "stage": "第2-3年",
+      "stance": "go",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "人在深圳坐标腾讯而且…",
+      "quote": "人在深圳，坐标腾讯，而且我很特别，是一个刚从二线城市跳槽到腾讯的大龄码农，我唯一的感觉就是卷，真的卷太多了",
+      "yearBucket": "y3",
+      "geneAffinity": [
+        "leap"
+      ]
+    },
+    {
+      "eventId": "tier1-vs-hometown-ev-62",
+      "contentId": "7892669905087496121",
+      "sourceUrl": "https://www.zhihu.com/question/3344466205/answer/2095870092575883459",
+      "questionTitle": "在上海漂了6年了,自己现在也三十多岁了,根本看不到买得起房的希望,还有必要继续在上海待着吗? - 知乎",
+      "authorName": "發發發",
+      "authorBadge": "知乎亲历答主",
+      "votes": 6,
+      "stage": "决定前",
+      "stance": "go",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "只能去经济发达的地方…",
+      "quote": "只能去经济发达的地方找工作 ，回老家，四线城市，就业不行 考公千军万马，工资也一般 ，就上海苟着 徐徐图之。",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "leap"
+      ]
+    },
+    {
+      "eventId": "tier1-vs-hometown-ev-63",
+      "contentId": "-1481474189546242256",
+      "sourceUrl": "https://www.zhihu.com/question/660113557/answer/1953862697033663014",
+      "questionTitle": "在外打工有必要回老家买房吗? - 知乎",
+      "authorName": "小张聊职场",
+      "authorBadge": "专治职场焦虑和选择困难，助你找到职业方向。",
+      "votes": 3,
+      "stage": "第1年",
+      "stance": "go",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "今天想和大家聊聊为什…",
+      "quote": "今天想和大家聊聊，为什么我们最终选择在老家买房，而不是继续留在上海卷下去？",
+      "yearBucket": "y1",
+      "geneAffinity": [
+        "leap"
+      ]
+    },
+    {
+      "eventId": "tier1-vs-hometown-ev-64",
+      "contentId": "1325447288932459494",
+      "sourceUrl": "https://www.zhihu.com/question/9508544439/answer/1996355396051432849",
+      "questionTitle": "上海的房子今年或者明年可以入手了吗? - 知乎",
+      "authorName": "沪上老番教授",
+      "authorBadge": "知乎亲历答主",
+      "votes": 5,
+      "stage": "毕业/结局",
+      "stance": "go",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "其实到底是在上海买房…",
+      "quote": "其实到底是在上海买房子还是回老家，他个人还是比较倾向于回老家的。",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "leap"
+      ]
+    },
+    {
+      "eventId": "tier1-vs-hometown-ev-65",
+      "contentId": "-4784836736442323386",
+      "sourceUrl": "https://www.zhihu.com/question/861113726/answer/5948127163",
+      "questionTitle": "有北漂后回老家的吗?老家生活方式还适应吗?比如季节,饮食,人际关系,工作及心理等等问题如何面对? - 知乎",
+      "authorName": "村头的舔狗",
+      "authorBadge": "知乎亲历答主",
+      "votes": 4,
+      "stage": "第2-3年",
+      "stance": "go",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "绝大多数北漂的人也不…",
+      "quote": "绝大多数北漂的人也不是觉得北京有多好，就是纯粹觉得老家没啥能干的，自己好歹念了十几年书，回老家一个月辛辛苦苦挣三千块都费劲，心理上肯定是不好接受。",
+      "yearBucket": "y3",
+      "geneAffinity": [
+        "leap"
+      ]
+    },
+    {
+      "eventId": "tier1-vs-hometown-ev-66",
+      "contentId": "7415478370443911510",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/712750759",
+      "questionTitle": "35岁以后重回一线城市打拼是一种什么体验? - 知乎",
+      "authorName": "易旻昊",
+      "authorBadge": "知乎亲历答主",
+      "votes": 1,
+      "stage": "毕业/结局",
+      "stance": "go",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "其实论薪资待遇在刚刚…",
+      "quote": "其实，论薪资待遇，在刚刚毕业的3年里，一线城市和三线城市差别不会很大。",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "leap"
+      ]
+    },
+    {
+      "eventId": "tier1-vs-hometown-ev-67",
+      "contentId": "8388801622381388476",
+      "sourceUrl": "https://www.zhihu.com/question/338929243/answer/776954825",
+      "questionTitle": "那些逃离北上广的人后悔吗,有过遗憾吗? - 知乎",
+      "authorName": "理想国",
+      "authorBadge": "追逐理想",
+      "votes": 148,
+      "stage": "毕业/结局",
+      "stance": "stay",
+      "sentiment": "negative",
+      "kind": "experience",
+      "title": "对于北上广深的压力我…",
+      "quote": "对于北上广深的压力我认为很多人将他妖魔化了，一提起北上广深就是无尽的加班，就是巨大的压力，就是阴暗潮湿的地下室或者拥挤不堪的群租房。",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ]
+    },
+    {
+      "eventId": "tier1-vs-hometown-ev-68",
+      "contentId": "-6169391207337867431",
+      "sourceUrl": "https://www.zhihu.com/question/662960829/answer/1956110729473143859",
+      "questionTitle": "我们第一代沪漂离开了上海,下一代真的又要走我们的老路来上海吗? - 知乎",
+      "authorName": "达叔天演论",
+      "authorBadge": "公号：达叔天演论，创业者，投资人，医疗项目+自媒体+房产投资",
+      "votes": 77,
+      "stage": "第1年",
+      "stance": "stay",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "有钱人拼命卷穷人则有…",
+      "quote": "有钱人拼命卷，穷人则有些认命了，开始快乐教育，想着以后从事蓝领工作。",
+      "yearBucket": "y1",
+      "geneAffinity": [
+        "anchor"
+      ]
+    },
+    {
+      "eventId": "tier1-vs-hometown-ev-69",
+      "contentId": "-8046105084575839270",
+      "sourceUrl": "https://www.zhihu.com/question/2111408441185117843/answer/2111424185520088245",
+      "questionTitle": "找工作,工作内容相似,但工资比之前的低4000,你会觉得这是在走下坡路吗? - 知乎",
+      "authorName": "dylm",
+      "authorBadge": "知乎亲历答主",
+      "votes": 2,
+      "stage": "决定前",
+      "stance": "stay",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "一线北上广深的程序员…",
+      "quote": "一线北上广深的程序员，继续再北上广深找工作，工资塌方式下降是非常常见的，之前2W的，现在1W5甚至更低。",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "anchor"
+      ]
+    },
+    {
+      "eventId": "tier1-vs-hometown-ev-70",
+      "contentId": "4357908104516596654",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/2101945890441269553",
+      "questionTitle": "岁末劝婚季:回不去的家乡,交不出的答卷 - 知乎",
+      "authorName": "上帝的笔误",
+      "authorBadge": "专注心理情感类分析，感情里没有纯粹无辜，大多只是权衡后的结果。\n在这里，让灵魂找到一",
+      "votes": 2,
+      "stage": "毕业/结局",
+      "stance": "stay",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "虽然在外辛苦但是自己…",
+      "quote": "虽然在外辛苦，但是自己明白我回不去了，回不去还比较落后的家乡，回不去曾经的纯粹。",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "anchor"
+      ]
+    },
+    {
+      "eventId": "tier1-vs-hometown-ev-71",
+      "contentId": "5486057487694443719",
+      "sourceUrl": "https://www.zhihu.com/question/614869211/answer/2106430824451138384",
+      "questionTitle": "你现在有什么烦恼吗? - 知乎",
+      "authorName": "风华雪月",
+      "authorBadge": "知乎亲历答主",
+      "votes": 4,
+      "stage": "第1年",
+      "stance": "stay",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "家是回不去了我把父母…",
+      "quote": "家是回不去了，我把父母拉黑并断联，我父母和弟弟催我回家，想到我父母对我凶残地殴打，我是不会回去的。",
+      "yearBucket": "y1",
+      "geneAffinity": [
+        "anchor"
+      ]
+    },
+    {
+      "eventId": "tier1-vs-hometown-ev-72",
+      "contentId": "8308395648897447844",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/2024955150008075334",
+      "questionTitle": "应届生求职是选择在大城市卷还是去小城市躺平? - 知乎",
+      "authorName": "沐星宇",
+      "authorBadge": "知乎亲历答主",
+      "votes": 1,
+      "stage": "之后",
+      "stance": "stay",
+      "sentiment": "negative",
+      "kind": "experience",
+      "title": "◦躺不平的幻象小城市…",
+      "quote": "◦“躺不平”的幻象： 小城市的好工作（如电网、烟草、公务员）往往“一个萝卜一个坑”，竞争同样激烈，且更依赖人情世故。",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ]
+    },
+    {
+      "eventId": "tier1-vs-hometown-ev-73",
+      "contentId": "8616026060093958986",
+      "sourceUrl": "https://www.zhihu.com/question/1924379980915279349/answer/1943591154152081085",
+      "questionTitle": "大家如何理解“县城婆罗门”群体? - 知乎",
+      "authorName": "秋风",
+      "authorBadge": "万事销身外，生涯在镜中。惟将两鬓雪，明日对秋风。",
+      "votes": 2,
+      "stage": "毕业/结局",
+      "stance": "stay",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "很多打工人都有个执念…",
+      "quote": "很多打工人都有个执念：只要离开北上广深的内卷漩涡，回到老家小县城，就能摆脱 “牛马” 身份，抬头做人。",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "anchor"
+      ]
+    },
+    {
+      "eventId": "tier1-vs-hometown-ev-74",
+      "contentId": "6477592617940745104",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/1944416723932526028",
+      "questionTitle": "结束深漂10年半回老家省会的感悟 - 知乎",
+      "authorName": "如果云知道",
+      "authorBadge": "深漂10多年的安徽人，喜欢我的文章，就记得关注我。会经常更新",
+      "votes": 3,
+      "stage": "第1年",
+      "stance": "mixed",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "2025年7月21日…",
+      "quote": "2025年7月21日，我正式结束深漂10年半回到了老家省会合肥市。",
+      "yearBucket": "y1",
+      "geneAffinity": [
+        "endurance"
+      ]
+    },
+    {
+      "eventId": "tier1-vs-hometown-ev-75",
+      "contentId": "-3419069260163590628",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/2072681995466023904",
+      "questionTitle": "找工作别只看工资:算完“性价比”你就懂了 - 知乎",
+      "authorName": "晨起看世界",
+      "authorBadge": "佛系女子",
+      "votes": 0,
+      "stage": "第2-3年",
+      "stance": "mixed",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "有个真实的例子一位女…",
+      "quote": "有个真实的例子：一位女生拒了深圳年薪高15万的工作，选择回中部省会。",
+      "yearBucket": "y3",
+      "geneAffinity": [
+        "endurance"
+      ]
+    },
+    {
+      "eventId": "tier1-vs-hometown-ev-76",
+      "contentId": "5098829291095416159",
+      "sourceUrl": "https://www.zhihu.com/question/638802324/answer/3356625703",
+      "questionTitle": "想换城市,工资至少腰斩,是否该离开呢? - 知乎",
+      "authorName": "魏巍",
+      "authorBadge": "知乎亲历答主",
+      "votes": 0,
+      "stage": "毕业/结局",
+      "stance": "mixed",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "那我们从他人想象的你…",
+      "quote": "那我们从他人想象的你回去的生活探讨一下吧。",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "endurance"
+      ]
+    },
+    {
+      "eventId": "tier1-vs-hometown-ev-77",
+      "contentId": "-1144972855812022903",
+      "sourceUrl": "https://www.zhihu.com/question/516040504/answer/1977685056182040444",
+      "questionTitle": "大部分大城市打工人,最后的归宿是什么? - 知乎",
+      "authorName": "知忽",
+      "authorBadge": "知乎亲历答主",
+      "votes": 27,
+      "stage": "之后",
+      "stance": "mixed",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "下面列举一些常见的情…",
+      "quote": "下面列举一些常见的情况，给出自己的一些分析，希望对大家能有所帮助，本文只适合于体制外工作的同学。",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "endurance"
+      ]
     }
   ]
 }

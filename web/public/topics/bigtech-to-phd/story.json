@@ -42,7 +42,12 @@
           "sentiment": "positive",
           "kind": "experience",
           "title": "元宵节获全奖offer",
-          "quote": "过了个不安的春节后，在元宵节那天拿到了梦寐以求的西海岸某公立前十学校的全奖offer。"
+          "quote": "过了个不安的春节后，在元宵节那天拿到了梦寐以求的西海岸某公立前十学校的全奖offer。",
+          "yearBucket": "y0",
+          "geneAffinity": [
+            "leap",
+            "endurance"
+          ]
         },
         {
           "eventId": "bigtech-to-phd-ev-21",
@@ -57,7 +62,12 @@
           "sentiment": "negative",
           "kind": "experience",
           "title": "算账少百万收入",
-          "quote": "为了读博，我的代价是未来4到5年我少了一百多万的收入"
+          "quote": "为了读博，我的代价是未来4到5年我少了一百多万的收入",
+          "yearBucket": "y0",
+          "geneAffinity": [
+            "anchor",
+            "regret"
+          ]
         },
         {
           "eventId": "bigtech-to-phd-ev-01",
@@ -72,7 +82,11 @@
           "sentiment": "neutral",
           "kind": "experience",
           "title": "对读博心存顾虑",
-          "quote": "当时外界对读博这个事情一片唱衰之声，并且我个人之前在硕士组里的一些经历让我对读研读博这个事情有较强的PTSD。"
+          "quote": "当时外界对读博这个事情一片唱衰之声，并且我个人之前在硕士组里的一些经历让我对读研读博这个事情有较强的PTSD。",
+          "yearBucket": "y0",
+          "geneAffinity": [
+            "endurance"
+          ]
         }
       ],
       "choices": [
@@ -202,7 +216,12 @@
           "sentiment": "negative",
           "kind": "experience",
           "title": "首年空转无成果",
-          "quote": "坐在实验室从早坐到晚，看文献看到眼睛发酸，做PPT改到凌晨三点，一天下来腰酸背痛，回头一看什么成果都没有。"
+          "quote": "坐在实验室从早坐到晚，看文献看到眼睛发酸，做PPT改到凌晨三点，一天下来腰酸背痛，回头一看什么成果都没有。",
+          "yearBucket": "y1",
+          "geneAffinity": [
+            "anchor",
+            "regret"
+          ]
         },
         {
           "eventId": "bigtech-to-phd-ev-51",
@@ -217,7 +236,11 @@
           "sentiment": "neutral",
           "kind": "experience",
           "title": "博士工资少但做实验上头",
-          "quote": "现在做实验真的上头（因此博士那点工资根本不够我造，每个月都是穷光蛋，勉强能够做到月光，倒也不用父母给钱了）"
+          "quote": "现在做实验真的上头（因此博士那点工资根本不够我造，每个月都是穷光蛋，勉强能够做到月光，倒也不用父母给钱了）",
+          "yearBucket": "y1",
+          "geneAffinity": [
+            "endurance"
+          ]
         },
         {
           "eventId": "bigtech-to-phd-ev-24",
@@ -232,7 +255,12 @@
           "sentiment": "positive",
           "kind": "opinion",
           "title": "职场人读博内驱力更强",
-          "quote": "经历过职场毒打的成年人，清楚自己想要什么，能扛得住科研压力、坐得住冷板凳，极少出现摆烂、退学的情况。"
+          "quote": "经历过职场毒打的成年人，清楚自己想要什么，能扛得住科研压力、坐得住冷板凳，极少出现摆烂、退学的情况。",
+          "yearBucket": "y1",
+          "geneAffinity": [
+            "leap",
+            "endurance"
+          ]
         }
       ],
       "choices": [
@@ -456,7 +484,11 @@
             "sentiment": "neutral",
             "kind": "opinion",
             "title": "博士在大厂发展顺",
-            "quote": "早就升了两级，比我高一级，在业务团队，负责一个产品，每年都有强论文产出，且业务产出也很多，活得很好"
+            "quote": "早就升了两级，比我高一级，在业务团队，负责一个产品，每年都有强论文产出，且业务产出也很多，活得很好",
+            "yearBucket": "y0",
+            "geneAffinity": [
+              "anchor"
+            ]
           },
           {
             "eventId": "bigtech-to-phd-ev-33",
@@ -471,7 +503,13 @@
             "sentiment": "negative",
             "kind": "experience",
             "title": "不愿加班绩效偏低",
-            "quote": "有些时候，因为我不愿意长期加班，绩效甚至还不如部分校招员工。"
+            "quote": "有些时候，因为我不愿意长期加班，绩效甚至还不如部分校招员工。",
+            "yearBucket": "y0",
+            "geneAffinity": [
+              "anchor",
+              "endurance",
+              "regret"
+            ]
           },
           {
             "eventId": "bigtech-to-phd-ev-56",
@@ -486,7 +524,12 @@
             "sentiment": "negative",
             "kind": "experience",
             "title": "在职备考四个月",
-            "quote": "备考的日子是无比规律也无比辛苦的，白天上班晚上学习的日子坚持了四个月。"
+            "quote": "备考的日子是无比规律也无比辛苦的，白天上班晚上学习的日子坚持了四个月。",
+            "yearBucket": "y0",
+            "geneAffinity": [
+              "endurance",
+              "regret"
+            ]
           }
         ]
       }
@@ -519,7 +562,12 @@
           "sentiment": "negative",
           "kind": "experience",
           "title": "状态迟钝不想出门",
-          "quote": "朋友叫你出去吃饭你不太想动，周末也不想出门，觉得哪都不想去，但待在实验室又干不下去。"
+          "quote": "朋友叫你出去吃饭你不太想动，周末也不想出门，觉得哪都不想去，但待在实验室又干不下去。",
+          "yearBucket": "y3",
+          "geneAffinity": [
+            "anchor",
+            "regret"
+          ]
         },
         {
           "eventId": "bigtech-to-phd-ev-41",
@@ -534,7 +582,12 @@
           "sentiment": "negative",
           "kind": "experience",
           "title": "论文连拒陷自我怀疑",
-          "quote": "第二篇论文被所有可以想到的期刊拒稿，在之后的一年时间里，被拒被拒被拒成为生活的全部"
+          "quote": "第二篇论文被所有可以想到的期刊拒稿，在之后的一年时间里，被拒被拒被拒成为生活的全部",
+          "yearBucket": "y3",
+          "geneAffinity": [
+            "anchor",
+            "regret"
+          ]
         },
         {
           "eventId": "bigtech-to-phd-ev-28",
@@ -549,7 +602,13 @@
           "sentiment": "negative",
           "kind": "opinion",
           "title": "错导师天坑专业风险",
-          "quote": "如果一步走错，跟了不对的导师，选了天坑专业，学校名气不大，很可能，四年到五年的读博时光就付诸流水了。"
+          "quote": "如果一步走错，跟了不对的导师，选了天坑专业，学校名气不大，很可能，四年到五年的读博时光就付诸流水了。",
+          "yearBucket": "y3",
+          "geneAffinity": [
+            "anchor",
+            "endurance",
+            "regret"
+          ]
         }
       ],
       "choices": [
@@ -773,7 +832,12 @@
             "sentiment": "negative",
             "kind": "experience",
             "title": "绩效普通升职无望",
-            "quote": "一年半没有产出，绩效普通，无法升职，然后遇到公司变动，持续流转"
+            "quote": "一年半没有产出，绩效普通，无法升职，然后遇到公司变动，持续流转",
+            "yearBucket": "y5",
+            "geneAffinity": [
+              "anchor",
+              "regret"
+            ]
           },
           {
             "eventId": "bigtech-to-phd-ev-05",
@@ -788,7 +852,12 @@
             "sentiment": "negative",
             "kind": "opinion",
             "title": "35岁年龄红线",
-            "quote": "公务员选调、二本以上高校教职、国企校招，基本都卡35岁。"
+            "quote": "公务员选调、二本以上高校教职、国企校招，基本都卡35岁。",
+            "yearBucket": "y0",
+            "geneAffinity": [
+              "anchor",
+              "regret"
+            ]
           },
           {
             "eventId": "bigtech-to-phd-ev-73",
@@ -803,7 +872,12 @@
             "sentiment": "negative",
             "kind": "opinion",
             "title": "互联网缩招裁撤人才计划",
-            "quote": "现在好了，互联网不但缩招还裁员，人才计划基本都是大模型相关，其他研究方向hc少得可怜"
+            "quote": "现在好了，互联网不但缩招还裁员，人才计划基本都是大模型相关，其他研究方向hc少得可怜",
+            "yearBucket": "y0",
+            "geneAffinity": [
+              "anchor",
+              "regret"
+            ]
           }
         ]
       }
@@ -836,7 +910,12 @@
           "sentiment": "positive",
           "kind": "experience",
           "title": "毕业教书后又做博后",
-          "quote": "毕业后发现随便找个学校教书不要太轻松，正想继续干下去又有熟人介绍出去做一站博后，补贴加工资一年几十w，心动了就去了。"
+          "quote": "毕业后发现随便找个学校教书不要太轻松，正想继续干下去又有熟人介绍出去做一站博后，补贴加工资一年几十w，心动了就去了。",
+          "yearBucket": "y5",
+          "geneAffinity": [
+            "leap",
+            "endurance"
+          ]
         },
         {
           "eventId": "bigtech-to-phd-ev-39",
@@ -851,7 +930,12 @@
           "sentiment": "negative",
           "kind": "experience",
           "title": "收入锐减学术幻想落空",
-          "quote": "稳定确实稳定，不用赶大促、不用凌晨救火，但是收入直接砍到原来的三分之一"
+          "quote": "稳定确实稳定，不用赶大促、不用凌晨救火，但是收入直接砍到原来的三分之一",
+          "yearBucket": "y5",
+          "geneAffinity": [
+            "anchor",
+            "regret"
+          ]
         },
         {
           "eventId": "bigtech-to-phd-ev-87",
@@ -866,7 +950,12 @@
           "sentiment": "positive",
           "kind": "opinion",
           "title": "博士求职看成果上限高",
-          "quote": "博士毕业后求职主要看成果，成果好的话可以谈的上限会高很多"
+          "quote": "博士毕业后求职主要看成果，成果好的话可以谈的上限会高很多",
+          "yearBucket": "y5",
+          "geneAffinity": [
+            "leap",
+            "endurance"
+          ]
         }
       ],
       "choices": [
@@ -1090,7 +1179,12 @@
             "sentiment": "negative",
             "kind": "opinion",
             "title": "代价大于收益",
-            "quote": "绝大多数辞职读博的人，最后都会发现：付出的代价比预想的大，得到的收益比预想的少。"
+            "quote": "绝大多数辞职读博的人，最后都会发现：付出的代价比预想的大，得到的收益比预想的少。",
+            "yearBucket": "y5",
+            "geneAffinity": [
+              "anchor",
+              "regret"
+            ]
           },
           {
             "eventId": "bigtech-to-phd-ev-78",
@@ -1105,7 +1199,12 @@
             "sentiment": "neutral",
             "kind": "experience",
             "title": "转述稳定研究所去向",
-            "quote": "一位回老家研究所工作，年薪不到50万，但工作稳定。"
+            "quote": "一位回老家研究所工作，年薪不到50万，但工作稳定。",
+            "yearBucket": "y0",
+            "geneAffinity": [
+              "anchor",
+              "endurance"
+            ]
           },
           {
             "eventId": "bigtech-to-phd-ev-64",
@@ -1120,7 +1219,12 @@
             "sentiment": "positive",
             "kind": "experience",
             "title": "离职返司仍受重用",
-            "quote": "破格重回我司，工资相比离职时涨薪30%，持续带之前的团队"
+            "quote": "破格重回我司，工资相比离职时涨薪30%，持续带之前的团队",
+            "yearBucket": "y0",
+            "geneAffinity": [
+              "anchor",
+              "endurance"
+            ]
           }
         ]
       }
@@ -1154,7 +1258,12 @@
           "sentiment": "positive",
           "kind": "opinion",
           "title": "博士求职看成果上限高",
-          "quote": "博士毕业后求职主要看成果，成果好的话可以谈的上限会高很多"
+          "quote": "博士毕业后求职主要看成果，成果好的话可以谈的上限会高很多",
+          "yearBucket": "y5",
+          "geneAffinity": [
+            "leap",
+            "endurance"
+          ]
         },
         {
           "eventId": "bigtech-to-phd-ev-82",
@@ -1169,7 +1278,12 @@
           "sentiment": "positive",
           "kind": "experience",
           "title": "请假受阻仍爬泰山",
-          "quote": "黄金周想出去玩，给他请个假，他不想我出去玩，说什么责任，什么耽误时间担责之类的……"
+          "quote": "黄金周想出去玩，给他请个假，他不想我出去玩，说什么责任，什么耽误时间担责之类的……",
+          "yearBucket": "y0",
+          "geneAffinity": [
+            "leap",
+            "endurance"
+          ]
         }
       ],
       "matchRule": {
@@ -1204,7 +1318,11 @@
           "sentiment": "positive",
           "kind": "experience",
           "title": "三年毕业获最佳论文",
-          "quote": "导师全力支持我提前提交thesis，安排答辩，在第三年末顺利毕业，并且拿到学院当年best thesis"
+          "quote": "导师全力支持我提前提交thesis，安排答辩，在第三年末顺利毕业，并且拿到学院当年best thesis",
+          "yearBucket": "y5",
+          "geneAffinity": [
+            "endurance"
+          ]
         },
         {
           "eventId": "bigtech-to-phd-ev-03",
@@ -1219,7 +1337,11 @@
           "sentiment": "neutral",
           "kind": "experience",
           "title": "放弃先攒钱再读博",
-          "quote": "所以我一开始甚至想的是先去大厂上一段时间班再去读博"
+          "quote": "所以我一开始甚至想的是先去大厂上一段时间班再去读博",
+          "yearBucket": "y0",
+          "geneAffinity": [
+            "endurance"
+          ]
         }
       ],
       "matchRule": {
@@ -1254,7 +1376,12 @@
           "sentiment": "negative",
           "kind": "experience",
           "title": "提前毕业求职无回音",
-          "quote": "毕业就面临失业，因为提前毕业，好多论文还没有正式发表，找工作遇到了巨大的障碍"
+          "quote": "毕业就面临失业，因为提前毕业，好多论文还没有正式发表，找工作遇到了巨大的障碍",
+          "yearBucket": "y5",
+          "geneAffinity": [
+            "anchor",
+            "regret"
+          ]
         },
         {
           "eventId": "bigtech-to-phd-ev-22",
@@ -1269,7 +1396,12 @@
           "sentiment": "negative",
           "kind": "experience",
           "title": "博士月入仅数千",
-          "quote": "月均总计约3400元。年收入在4-5万之间"
+          "quote": "月均总计约3400元。年收入在4-5万之间",
+          "yearBucket": "y0",
+          "geneAffinity": [
+            "anchor",
+            "regret"
+          ]
         }
       ],
       "matchRule": {
@@ -1294,7 +1426,12 @@
       "sentiment": "positive",
       "kind": "opinion",
       "title": "定下读博铁律",
-      "quote": "这个博士我需要读的相对开心一点，如果真给自己搞抑郁了我需要可以随时quit或者转硕毕业的权力。"
+      "quote": "这个博士我需要读的相对开心一点，如果真给自己搞抑郁了我需要可以随时quit或者转硕毕业的权力。",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "leap",
+        "endurance"
+      ]
     },
     "stayEvent": {
       "eventId": "bigtech-to-phd-ev-05",
@@ -1309,8 +1446,33 @@
       "sentiment": "negative",
       "kind": "opinion",
       "title": "35岁年龄红线",
-      "quote": "公务员选调、二本以上高校教职、国企校招，基本都卡35岁。"
+      "quote": "公务员选调、二本以上高校教职、国企校招，基本都卡35岁。",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ]
     },
     "kanshanGentleLine": "前四页我嘴欠逗你的。真话只有一句：没有哪条路能免掉颠簸，但把暗坑看清了再迈步的人，走哪边都不算输。"
+  },
+  "corpusStats": {
+    "rawAnswersCount": 303,
+    "verifiedEventsCount": 109,
+    "highVoteCount": 68,
+    "silentMajorityCount": 37
+  },
+  "fiveYearBaseline": {
+    "goCurve": [
+      58,
+      48,
+      64,
+      84
+    ],
+    "stayCurve": [
+      72,
+      74,
+      68,
+      73
+    ]
   }
 }

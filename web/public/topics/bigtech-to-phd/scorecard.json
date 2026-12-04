@@ -2,56 +2,56 @@
   "topicId": "bigtech-to-phd",
   "tier": "flagship",
   "playable": true,
-  "validatedAt": "2026-12-03T14:24:26.624Z",
+  "validatedAt": "2026-12-04T05:55:21.680Z",
   "overallPass": true,
   "passedAll": true,
   "gates": {
     "G0": {
       "pass": true,
       "passed": true,
-      "corpusCount": 47,
+      "corpusCount": 303,
       "minRequired": 30,
-      "distinctSources": 41,
-      "distinctQuestions": 41,
-      "lowVoteLe20Count": 26,
-      "highVoteGe50Count": 16,
+      "distinctSources": 253,
+      "distinctQuestions": 253,
+      "lowVoteLe20Count": 194,
+      "highVoteGe50Count": 80,
       "minVotes": 0,
-      "medianVotes": 19,
-      "maxVotes": 1460,
+      "medianVotes": 7,
+      "maxVotes": 145506,
       "details": []
     },
     "G1": {
       "pass": true,
-      "rawExtractedTotal": 114,
-      "rawGatePassed": 110,
-      "rawGatePassRate": 0.9649,
-      "shippedEventsCount": 88,
+      "rawExtractedTotal": 135,
+      "rawGatePassed": 131,
+      "rawGatePassRate": 0.9704,
+      "shippedEventsCount": 109,
       "shippedVerbatimRate": 1,
       "shippedLiteralSubstringRate": 1,
       "stagesCovered": 5,
       "stageCounts": {
-        "决定前": 48,
+        "决定前": 50,
         "第1年": 12,
-        "第2-3年": 7,
-        "毕业/结局": 6,
-        "之后": 15
+        "第2-3年": 12,
+        "毕业/结局": 17,
+        "之后": 18
       },
       "stanceCounts": {
-        "go": 23,
-        "stay": 48,
-        "mixed": 17
+        "go": 33,
+        "stay": 55,
+        "mixed": 21
       },
       "stanceRatios": {
-        "go": 0.261,
-        "stay": 0.545,
+        "go": 0.303,
+        "stay": 0.505,
         "mixed": 0.193
       },
       "details": [],
       "passed": true,
-      "verifiedEvents": 88,
+      "verifiedEvents": 109,
       "passRate": 1,
-      "goRatio": 0.261,
-      "stayRatio": 0.545
+      "goRatio": 0.303,
+      "stayRatio": 0.505
     },
     "G2": {
       "pass": true,

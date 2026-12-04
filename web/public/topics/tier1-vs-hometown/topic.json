@@ -50,5 +50,7 @@
     "hometown-evening",
     "crossroad-mist",
     "ending-morning"
-  ]
+  ],
+  "corpusCount": 320,
+  "eventCount": 77
 }

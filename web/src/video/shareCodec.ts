@@ -33,6 +33,12 @@ type CompactCardTuple = [
   string, // 9: sceneTag (chosen nextSceneTag!)
 ];
 
+type CompactReplayMetaTuple = [
+  string, // 0: archetypeName
+  string, // 1: endingBadgeTitle
+  string, // 2: gender ("he" | "she" | "")
+];
+
 type CompactReplayTupleV2 = [
   1,
   string, // 1: topicId
@@ -46,46 +52,80 @@ type CompactReplayTupleV2 = [
   [number, number, number, number], // 9: stamps
   [number, number, number, number], // 10: spectrum [total, median, max, whisper]
   CompactCardTuple[], // 11: cards
+  CompactReplayMetaTuple?, // 12: optional v7 metadata (backward-compatible!)
 ];
 
 export function encodeReplayHash(payload: ReplayPayload): string {
   const opening = payload.openingLine || payload.dilemma;
   const gentle = payload.kanshanGentleLine || payload.kanshanReflection;
-  const tuple: CompactReplayTupleV2 = [
-    1,
-    payload.topicId,
-    payload.topicTitle,
-    opening.slice(0, 96),
-    payload.stageLabel.slice(0, 48),
-    payload.endingTitle.slice(0, 48),
-    payload.endingStance,
-    payload.closingQuote.slice(0, 110),
-    gentle.slice(0, 140),
-    [
-      payload.stamps.savings,
-      payload.stamps.passion,
-      payload.stamps.timeline,
-      payload.stamps.fallback,
-    ],
-    [
-      payload.spectrumStats.total,
-      payload.spectrumStats.medianVotes,
-      payload.spectrumStats.maxVotes,
-      payload.spectrumStats.whisperCount,
-    ],
-    payload.cards.slice(0, 4).map((c) => [
-      c.stage,
-      c.pageTitle.slice(0, 32),
-      c.choiceLabel.slice(0, 44),
-      c.eventTitle.slice(0, 28),
-      c.quote.slice(0, 96),
-      (c.authorName || "知乎用户").slice(0, 20),
-      c.votes,
-      c.sentiment === "positive" ? "p" : c.sentiment === "negative" ? "n" : "u",
-      c.stance === "go" ? "g" : c.stance === "stay" ? "s" : "m",
-      c.sceneTag,
-    ]),
+  const hasMeta = Boolean(payload.archetypeName || payload.endingBadgeTitle || payload.gender);
+  const cardsTuple: CompactCardTuple[] = payload.cards.slice(0, 4).map((c) => [
+    c.stage,
+    c.pageTitle.slice(0, 32),
+    c.choiceLabel.slice(0, 44),
+    c.eventTitle.slice(0, 28),
+    c.quote.slice(0, 96),
+    (c.authorName || "知乎用户").slice(0, 20),
+    c.votes,
+    c.sentiment === "positive" ? "p" : c.sentiment === "negative" ? "n" : "u",
+    c.stance === "go" ? "g" : c.stance === "stay" ? "s" : "m",
+    c.sceneTag,
+  ]);
+  const metaTuple: CompactReplayMetaTuple = [
+    (payload.archetypeName || "").slice(0, 24),
+    (payload.endingBadgeTitle || "").slice(0, 24),
+    payload.gender === "she" || payload.gender === "he" ? payload.gender : "",
   ];
+  const tuple: CompactReplayTupleV2 = hasMeta
+    ? [
+        1,
+        payload.topicId,
+        payload.topicTitle,
+        opening.slice(0, 96),
+        payload.stageLabel.slice(0, 48),
+        payload.endingTitle.slice(0, 48),
+        payload.endingStance,
+        payload.closingQuote.slice(0, 110),
+        gentle.slice(0, 140),
+        [
+          payload.stamps.savings,
+          payload.stamps.passion,
+          payload.stamps.timeline,
+          payload.stamps.fallback,
+        ],
+        [
+          payload.spectrumStats.total,
+          payload.spectrumStats.medianVotes,
+          payload.spectrumStats.maxVotes,
+          payload.spectrumStats.whisperCount,
+        ],
+        cardsTuple,
+        metaTuple,
+      ]
+    : [
+        1,
+        payload.topicId,
+        payload.topicTitle,
+        opening.slice(0, 96),
+        payload.stageLabel.slice(0, 48),
+        payload.endingTitle.slice(0, 48),
+        payload.endingStance,
+        payload.closingQuote.slice(0, 110),
+        gentle.slice(0, 140),
+        [
+          payload.stamps.savings,
+          payload.stamps.passion,
+          payload.stamps.timeline,
+          payload.stamps.fallback,
+        ],
+        [
+          payload.spectrumStats.total,
+          payload.spectrumStats.medianVotes,
+          payload.spectrumStats.maxVotes,
+          payload.spectrumStats.whisperCount,
+        ],
+        cardsTuple,
+      ];
 
   const json = JSON.stringify(tuple);
   const bytes = new TextEncoder().encode(json);
@@ -123,6 +163,8 @@ export function decodeReplayHash(hashOrToken: string): ReplayPayload | null {
 
     const openingLine = String(parsed[3] ?? "");
     const kanshanLine = String(parsed[8] ?? "");
+    const meta = Array.isArray(parsed[12]) ? parsed[12] : null;
+    const rawGender = meta ? String(meta[2] ?? "") : "";
 
     return {
       v: 1,
@@ -131,6 +173,9 @@ export function decodeReplayHash(hashOrToken: string): ReplayPayload | null {
       dilemma: openingLine,
       openingLine,
       stageLabel: String(parsed[4] ?? ""),
+      ...(meta && meta[0] ? { archetypeName: String(meta[0]) } : {}),
+      ...(meta && meta[1] ? { endingBadgeTitle: String(meta[1]) } : {}),
+      ...(rawGender === "he" || rawGender === "she" ? { gender: rawGender } : {}),
       endingTitle: String(parsed[5] ?? "平行终章"),
       endingStance: toStance(String(parsed[6] ?? "mixed")),
       closingQuote: String(parsed[7] ?? ""),

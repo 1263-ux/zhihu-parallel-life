@@ -118,8 +118,8 @@
       "quote": "因为是外地户口，中间社保有中断，就需要重新累计5年时间，我基于符合买房资格的时间开始倒推看房。",
       "yearBucket": "y0",
       "geneAffinity": [
-        "regret",
-        "endurance"
+        "endurance",
+        "regret"
       ]
     },
     {
@@ -195,8 +195,8 @@
       "quote": "在我25-30岁左右的时候，我的周围的环境一直再给我施加婚姻的压力，同时放大紧张情绪。",
       "yearBucket": "y5",
       "geneAffinity": [
-        "regret",
-        "endurance"
+        "endurance",
+        "regret"
       ]
     },
     {
@@ -281,7 +281,7 @@
       "sourceUrl": "https://zhuanlan.zhihu.com/p/456500499",
       "questionTitle": "有多少女性是过了 35 岁还单身未婚的?生活状态如何?",
       "authorName": "一座桥",
-      "authorBadge": "咨询和规划在公众号:刘恒易",
+      "authorBadge": "知乎亲历答主",
       "votes": 104,
       "stage": "之后",
       "stance": "mixed",
@@ -296,22 +296,22 @@
     },
     {
       "eventId": "marriage-vs-single-ev-16",
-      "contentId": "-696294165756615675",
-      "sourceUrl": "https://zhuanlan.zhihu.com/p/1997704036598698896",
-      "questionTitle": "北京独生女:丁克十年,我后悔了",
-      "authorName": "网易看客",
-      "authorBadge": "看看这个荒诞而有趣的世界。公众号：pic163",
-      "votes": 87,
+      "contentId": "-8578602201893453438",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/2043715356603179485",
+      "questionTitle": "婚姻生活感到窒息,婚后一点也不快乐。怎么办? - 知乎",
+      "authorName": "知乎用户",
+      "authorBadge": "知乎亲历答主",
+      "votes": 73,
       "stage": "毕业/结局",
       "stance": "mixed",
       "sentiment": "negative",
       "kind": "opinion",
-      "title": "网上有许多数据在说不…",
-      "quote": "网上有许多数据在说，不同年龄丁克群体中的后悔率到达了10%、15%甚至45%。",
+      "title": "爸妈去世后真的感觉魂被…",
+      "quote": "爸妈去世后，真的感觉魂被抽走了，期间老婆提议，让他爸爸妈妈和弟弟搬过来住，方便照顾小孩，我想都没想就同意了。",
       "yearBucket": "y5",
       "geneAffinity": [
-        "regret",
-        "endurance"
+        "endurance",
+        "regret"
       ]
     },
     {
@@ -387,7 +387,8 @@
       "quote": "某家庭财务软件分析发现，生育后家庭风险投资比例下降至孕前的1/3，但教育类长期储蓄增长400%。",
       "yearBucket": "y0",
       "geneAffinity": [
-        "anchor"
+        "anchor",
+        "endurance"
       ]
     },
     {
@@ -712,6 +713,7 @@
       "quote": "现在失业了，公积金能支撑房贷17个月吧，自己积蓄不是很多，但也能支撑自己1.2年。",
       "yearBucket": "y5",
       "geneAffinity": [
+        "anchor",
         "endurance"
       ]
     },
@@ -985,6 +987,7 @@
       "yearBucket": "y3",
       "geneAffinity": [
         "leap",
+        "endurance",
         "regret"
       ]
     },

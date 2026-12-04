@@ -241,13 +241,358 @@ const TOPIC_V5_ENRICHMENTS: Record<
     kanshanGentleLine:
       "哪有什么一劳永逸的岸呀。你今天每一次认真的权衡，都是在给五年后的自己攒底气。",
   },
+  "pivot-to-ai": {
+    pages: [
+      {
+        sceneTag: "night-desk",
+        go: {
+          nextSceneTag: "lab-lamp",
+          roastMood: "soften",
+          kanshanRoast:
+            "把下班刷短视频的时间全换成调接口和看报错日志，这股狠劲先给你记一功。",
+        },
+        stay: {
+          nextSceneTag: "night-desk",
+          roastMood: "sip-tea",
+          kanshanRoast:
+            "不交两万块智商税、先拿老板的老业务练手——这波稳健操作我给满分。",
+        },
+      },
+      {
+        sceneTag: "lab-lamp",
+        go: {
+          nextSceneTag: "lab-lamp",
+          roastMood: "sigh",
+          kanshanRoast:
+            "五十份简历换来三个已读不回还肯继续改仓库，你总算摸到真工程门槛了。",
+        },
+        stay: {
+          nextSceneTag: "rain-convenience",
+          roastMood: "eye-roll",
+          kanshanRoast:
+            "把三天报表缩成两小时千万别声张太快，不然明天老板就给你加双倍KPI咯。",
+        },
+      },
+      {
+        sceneTag: "rain-convenience",
+        go: {
+          nextSceneTag: "train-sunset",
+          roastMood: "soften",
+          kanshanRoast:
+            "泡沫退潮后还能替公司真金白银省下成本的人，从来不怕模型每周换代。",
+        },
+        stay: {
+          nextSceneTag: "night-desk",
+          roastMood: "sip-tea",
+          kanshanRoast:
+            "懂五年行业黑话又会搭自动化工作流，这碗复合饭可比纯卷算法香多了。",
+        },
+      },
+      {
+        sceneTag: "train-sunset",
+        go: {
+          nextSceneTag: "morning-window",
+          roastMood: "soften",
+          kanshanRoast:
+            "从外行硬啃成能扛生产系统的老手，这四年的报错日志没白熬。",
+        },
+        stay: {
+          nextSceneTag: "morning-window",
+          roastMood: "soften",
+          kanshanRoast:
+            "没跟风裸辞也稳稳吃到了技术红利，适合自己节奏的转型才最抗周期。",
+        },
+      },
+    ],
+    echoTitle: "殊途 · 同归：技术浪潮退去后留下的真手艺",
+    echoInsight:
+      "全力跨界的人在工程深水区补齐业务课，守住本行的人把新工具长成了护城河——真正值钱的从来不是风口标签，而是解决真问题的能力。",
+    kanshanGentleLine:
+      "别怕自己入场晚。每一次技术浪潮里，最后站稳脚跟的都是把小事做扎实的人。",
+  },
+  "study-abroad-vs-domestic": {
+    pages: [
+      {
+        sceneTag: "night-desk",
+        go: {
+          nextSceneTag: "pack-box",
+          roastMood: "eye-roll",
+          kanshanRoast:
+            "汇率刚算完三遍就敢点确认缴纳押金，看来你是真想去异国超市练厨艺了！",
+        },
+        stay: {
+          nextSceneTag: "night-desk",
+          roastMood: "sip-tea",
+          kanshanRoast:
+            "把几十万学费留在卡里吃利息、直接进组攒三年工龄，这算盘珠子打得够响。",
+        },
+      },
+      {
+        sceneTag: "lab-lamp",
+        go: {
+          nextSceneTag: "rain-convenience",
+          roastMood: "sigh",
+          kanshanRoast:
+            "赶完英文Due在雨夜自己煮挂面的时候，才懂什么叫花钱买一场高密度成年礼。",
+        },
+        stay: {
+          nextSceneTag: "lab-lamp",
+          roastMood: "sip-tea",
+          kanshanRoast:
+            "朋友圈看同学晒欧洲雪景是有点酸，但看看自己涨起来的年终奖又瞬间治愈了。",
+        },
+      },
+      {
+        sceneTag: "rain-convenience",
+        go: {
+          nextSceneTag: "train-sunset",
+          roastMood: "soften",
+          kanshanRoast:
+            "跨时区凌晨三点投秋招还没崩心态，这身抗压皮实劲儿早就值回半张机票了。",
+        },
+        stay: {
+          nextSceneTag: "train-sunset",
+          roastMood: "soften",
+          kanshanRoast:
+            "别人还在倒时差海投时你已经独立带项目了，时间差换来的身位很实在。",
+        },
+      },
+      {
+        sceneTag: "train-sunset",
+        go: {
+          nextSceneTag: "morning-window",
+          roastMood: "soften",
+          kanshanRoast:
+            "不再拿起薪除学费算回本周期了？恭喜你，那段独自闯世界的底气已经长进骨头里。",
+        },
+        stay: {
+          nextSceneTag: "morning-window",
+          roastMood: "soften",
+          kanshanRoast:
+            "没花那笔留学预算，你也靠实战攒出了随时能买机票看世界的自由。",
+        },
+      },
+    ],
+    echoTitle: "殊途 · 同归：五十万预算买回的两种开阔",
+    echoInsight:
+      "远渡重洋的人用孤独换来了在陌生规则里求生的韧性，留在主场的人用实战攒下了踏实的行业筹码——见天地与见自己，本就不止一条航线。",
+    kanshanGentleLine:
+      "世界不会因为一张机票突然变简单，也不会因为留在原地就关上窗户。你认真走过的路都算数。",
+  },
+  "love-vs-career": {
+    pages: [
+      {
+        sceneTag: "train-sunset",
+        go: {
+          nextSceneTag: "pack-box",
+          roastMood: "sigh",
+          kanshanRoast:
+            "退掉攒了三年人脉的城市工位去奔赴同城——记得把自己的简历也一起打包好呀。",
+        },
+        stay: {
+          nextSceneTag: "night-desk",
+          roastMood: "sip-tea",
+          kanshanRoast:
+            "高铁票积分都快攒成白金卡了，守住上升期饭碗的清醒我先替你点个赞。",
+        },
+      },
+      {
+        sceneTag: "rain-convenience",
+        go: {
+          nextSceneTag: "rain-convenience",
+          roastMood: "eye-roll",
+          kanshanRoast:
+            "终于不用周日晚上在检票口抹眼泪了，但新城市面试压薪水的时候可别委屈往肚里咽。",
+        },
+        stay: {
+          nextSceneTag: "lab-lamp",
+          roastMood: "sigh",
+          kanshanRoast:
+            "升职庆功宴散场后对着屏幕吃一人份外卖，异地恋最怕的果然不是距离是时差。",
+        },
+      },
+      {
+        sceneTag: "night-desk",
+        go: {
+          nextSceneTag: "train-sunset",
+          roastMood: "soften",
+          kanshanRoast:
+            "在新城市重新长出了自己的朋友圈和主业底盘，这才是真正的双向奔赴嘛。",
+        },
+        stay: {
+          nextSceneTag: "train-sunset",
+          roastMood: "soften",
+          kanshanRoast:
+            "约定了明确汇合时间表而不是无限消耗，成熟大人的感情就该这么敞亮。",
+        },
+      },
+      {
+        sceneTag: "train-sunset",
+        go: {
+          nextSceneTag: "morning-window",
+          roastMood: "soften",
+          kanshanRoast:
+            "当年担心的牺牲感没变成怨气，因为你从来没把自我一块儿交出去。",
+        },
+        stay: {
+          nextSceneTag: "morning-window",
+          roastMood: "soften",
+          kanshanRoast:
+            "先站稳自己的脚跟再去拥抱别人，无论结局哪一种，你都没有辜负当年的自己。",
+        },
+      },
+    ],
+    echoTitle: "殊途 · 同归：晚点高铁与不曾熄灭的独立灯火",
+    echoInsight:
+      "奔赴同城的人在烟火日常里重建事业坐标，留守主场的人在成长阵痛里确认爱的边界——最好的亲密关系，从来不需要以弄丢自己为赎金。",
+    kanshanGentleLine:
+      "勇敢去爱和勇敢爱自己从来不冲突。只要手心里还握着随时出发的能力，选哪座城都不算输。",
+  },
+  "startup-vs-stable": {
+    pages: [
+      {
+        sceneTag: "night-desk",
+        go: {
+          nextSceneTag: "pack-box",
+          roastMood: "eye-roll",
+          kanshanRoast:
+            "刚交完工牌就觉得自己是乔布斯分斯了？下个月全额自缴社保的时候可别肉疼喂！",
+        },
+        stay: {
+          nextSceneTag: "night-desk",
+          roastMood: "sip-tea",
+          kanshanRoast:
+            "白天用公司咖啡机续命，晚上回家偷偷搞副业MVP——这波旱涝保收属实让你玩明白了。",
+        },
+      },
+      {
+        sceneTag: "rain-convenience",
+        go: {
+          nextSceneTag: "lab-lamp",
+          roastMood: "sigh",
+          kanshanRoast:
+            "以前在大厂只管写核心逻辑，现在连开发票和催尾款都得自己上，自由的标价挺真实吧？",
+        },
+        stay: {
+          nextSceneTag: "rain-convenience",
+          roastMood: "eye-roll",
+          kanshanRoast:
+            "看着周报里八百字的跨部门对齐黑话叹气，但月底工资到账提示音还是挺悦耳的。",
+        },
+      },
+      {
+        sceneTag: "lab-lamp",
+        go: {
+          nextSceneTag: "train-sunset",
+          roastMood: "soften",
+          kanshanRoast:
+            "砍掉虚荣排面、守住正向现金流闭环，活下来的小而美比PPT独角兽酷多了。",
+        },
+        stay: {
+          nextSceneTag: "train-sunset",
+          roastMood: "sip-tea",
+          kanshanRoast:
+            "主业稳拿高绩效、下班保有随时单干的客户池，这安全垫厚得我都羡慕。",
+        },
+      },
+      {
+        sceneTag: "train-sunset",
+        go: {
+          nextSceneTag: "morning-window",
+          roastMood: "soften",
+          kanshanRoast:
+            "不再羡慕别人的大厂职级抬头，能自己决定周三下午去晒太阳，就是你的勋章。",
+        },
+        stay: {
+          nextSceneTag: "morning-window",
+          roastMood: "soften",
+          kanshanRoast:
+            "把平台当杠杆而不是拐杖，留在牌桌上稳扎稳打的人同样掌着自己的方向盘。",
+        },
+      },
+    ],
+    echoTitle: "殊途 · 同归：工牌内外都在修炼的反脆弱账本",
+    echoInsight:
+      "裸辞单干的人在风浪里学会了敬畏现金流，留在平台的人在周期里攒足了随时独立的手艺——所谓自由，不是没有老板，而是随时拥有说不的底气。",
+    kanshanGentleLine:
+      "不管是做一艘闯海的快艇，还是在大船上练好掌舵，只要账本清醒、手艺在身，风往哪吹都不慌。",
+  },
+  "marriage-vs-single": {
+    pages: [
+      {
+        sceneTag: "night-desk",
+        go: {
+          nextSceneTag: "train-sunset",
+          roastMood: "soften",
+          kanshanRoast:
+            "不是为了应付过年催婚才点头，是真想和这个人搭伙过日子——那看山先备好份子钱啦。",
+        },
+        stay: {
+          nextSceneTag: "morning-window",
+          roastMood: "sip-tea",
+          kanshanRoast:
+            "把催婚亲戚群一键折叠，周末睡到自然醒去逛花市——高质量独身的快乐谁懂啊。",
+        },
+      },
+      {
+        sceneTag: "rain-convenience",
+        go: {
+          nextSceneTag: "night-desk",
+          roastMood: "sigh",
+          kanshanRoast:
+            "浪漫滤镜一过就是谁洗碗和两家过年回谁家的辩论赛，烟火气里全是沟通学分。",
+        },
+        stay: {
+          nextSceneTag: "rain-convenience",
+          roastMood: "sigh",
+          kanshanRoast:
+            "平时自由得像风，就是半夜发烧自己爬起来找退烧药的时候，确实有点考验心态。",
+        },
+      },
+      {
+        sceneTag: "lab-lamp",
+        go: {
+          nextSceneTag: "train-sunset",
+          roastMood: "soften",
+          kanshanRoast:
+            "给彼此留出独处半小时的树洞空间，搭伙过日子最舒服的状态就是亲密有间。",
+        },
+        stay: {
+          nextSceneTag: "lab-lamp",
+          roastMood: "soften",
+          kanshanRoast:
+            "重疾险、体检卡和三五老友搭子全配齐，你把一个人的抗风险系统搭得比谁都稳。",
+        },
+      },
+      {
+        sceneTag: "train-sunset",
+        go: {
+          nextSceneTag: "morning-window",
+          roastMood: "soften",
+          kanshanRoast:
+            "风雨夜回家永远有盏留给你的玄关灯，这份热气腾腾的羁绊，值得你当初的勇敢。",
+        },
+        stay: {
+          nextSceneTag: "morning-window",
+          roastMood: "soften",
+          kanshanRoast:
+            "不因年龄数字仓促交卷，三十五岁的清晨阳光洒在自己的书桌上，体面又敞亮。",
+        },
+      },
+    ],
+    echoTitle: "殊途 · 同归：两扇窗里的万家灯火与自在人间",
+    echoInsight:
+      "步入婚姻的人在琐碎磨合里修出了并肩抗风浪的默契，选择独身的人在清醒规划里活出了丰盈舒展的秩序——幸福从没有标准课时表。",
+    kanshanGentleLine:
+      "三十岁不是交卷铃声，只是你终于看清自己想要什么生活的开场哨。两个人热闹好，一个人清欢也好。",
+  },
 };
 
 function extractEchoKeyword(openingLine: string): string | null {
   const clean = openingLine.trim();
   if (!clean) return null;
   const match = clean.match(
-    /(熬夜|裸辞|读博|30岁|35岁|深圳|北京|上海|广州|首付|老家|考公|选调|应届|大厂|迷茫|后悔|房贷|加班)/,
+    /(熬夜|裸辞|读博|30岁|35岁|深圳|北京|上海|广州|首付|老家|考公|选调|应届|大厂|转行|大模型|留学|异地|创业|自由职业|结婚|催婚|单身|独身|迷茫|后悔|房贷|加班)/,
   );
   return match ? match[1] : null;
 }

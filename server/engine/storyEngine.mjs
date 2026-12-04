@@ -1,6 +1,117 @@
 import { checkTextTone, judgeAndHealStory } from "./judge.mjs";
 
-function personalizeStoryDeterministically(canonicalPack, _dilemmaText, persona) {
+const YEAR_BUCKETS_BY_PAGE = ["y0", "y1", "y3", "y5"];
+const SLICE_KINDS_BY_PAGE = ["wechat", "sms-bill", "email", "memo"];
+
+function dominantGeneFromProfile(personalityProfile) {
+  const genes = personalityProfile?.genes;
+  if (!genes || typeof genes !== "object") return "";
+  const entries = ["leap", "anchor", "endurance", "regret"].map((k) => [k, Number(genes[k] ?? 50)]);
+  entries.sort((a, b) => b[1] - a[1]);
+  return entries[0]?.[0] || "";
+}
+
+function buildParallelEnrichments(canonicalPack, { gender = "", personalityProfile = null, openingLine = "" } = {}) {
+  const events = canonicalPack.events || [];
+  const topicTitle = canonicalPack.topic?.title || "人生岔路";
+  const domGene = dominantGeneFromProfile(personalityProfile);
+  const archetypeName = String(personalityProfile?.archetypeName || "").trim();
+  const baseCurve = canonicalPack.story?.fiveYearBaseline || {
+    goCurve: [62, 54, 68, 82],
+    stayCurve: [68, 72, 70, 76],
+  };
+
+  const genes = personalityProfile?.genes || {};
+  const leapShift = Math.round((Number(genes.leap ?? 50) - 50) * 0.14);
+  const anchorShift = Math.round((Number(genes.anchor ?? 50) - 50) * 0.14);
+  const clampCurve = (n) => Math.max(25, Math.min(96, Math.round(n)));
+
+  const goCurve = (baseCurve.goCurve || [62, 54, 68, 82]).map((v, idx) =>
+    clampCurve(v + (idx >= 2 ? leapShift : Math.round(leapShift * 0.5))),
+  );
+  const stayCurve = (baseCurve.stayCurve || [68, 72, 70, 76]).map((v, idx) =>
+    clampCurve(v + (idx <= 1 ? anchorShift : Math.round(anchorShift * 0.6))),
+  );
+
+  const highPool = [...events].filter((e) => Number(e.votes || 0) >= 50).sort((a, b) => b.votes - a.votes);
+  const lowPool = [...events].filter((e) => Number(e.votes || 0) <= 20).sort((a, b) => a.votes - b.votes);
+
+  const pickEventForPage = (pool, pageIdx) => {
+    if (!pool.length) return events[pageIdx % Math.max(1, events.length)] || null;
+    const yb = YEAR_BUCKETS_BY_PAGE[pageIdx] || "y1";
+    const geneMatched = domGene
+      ? pool.filter((e) => Array.isArray(e.geneAffinity) && e.geneAffinity.includes(domGene) && e.yearBucket === yb)
+      : [];
+    if (geneMatched.length) return geneMatched[pageIdx % geneMatched.length];
+    const yearMatched = pool.filter((e) => e.yearBucket === yb);
+    if (yearMatched.length) return yearMatched[pageIdx % yearMatched.length];
+    return pool[pageIdx % pool.length];
+  };
+
+  const sliceTemplates = [
+    {
+      kind: "wechat",
+      sender: "置顶好友",
+      timestamp: "23:42",
+      body: `刚看你还在纠结「${openingLine ? openingLine.slice(0, 22) : topicTitle}」，不管最后拍板哪条路，周末出来吃顿热乎的。`,
+    },
+    {
+      kind: "sms-bill",
+      sender: "银行动账通知",
+      timestamp: "09:15",
+      body: `【月度账单提醒】第 1 年磨合期收支已结算，应急储备金水位稳定${archetypeName ? `（${archetypeName}账本）` : ""}。`,
+    },
+    {
+      kind: "email",
+      sender: "阶段回执",
+      timestamp: "18:06",
+      body: `关于《${topicTitle}》第 3 年深水区的阶段确认函：褪去最初滤镜后，你留下的真实作品开始算数了。`,
+    },
+    {
+      kind: "memo",
+      sender: "深夜备忘录",
+      timestamp: "01:18",
+      body: `写给五年前站在岔路口的${gender === "she" ? "她" : gender === "he" ? "他" : "自己"}：不必美化没走的那条路，你走过的每一步都没白费。`,
+    },
+  ];
+
+  const ghostTemplates = [
+    "平行时空的另一端，那个选了相反方向的你，今晚也在窗前算着同一笔得失账。",
+    "第 2 年的雨夜里，另一条时间线上的你少了一份焦灼，但也多了一句没说出口的『如果当初』。",
+    "走到第 3 年深水区，两条平行轨迹的滤镜都碎了，剩下的全靠各自的心气撑着。",
+    "第 4 年破晓时分，平行世界的你发来信号：原来两条路殊途同归，都是和自己和解。",
+  ];
+
+  const pageExtras = [0, 1, 2, 3].map((idx) => ({
+    realitySlice: {
+      ...sliceTemplates[idx],
+      kind: SLICE_KINDS_BY_PAGE[idx],
+    },
+    parallelGhostLine: ghostTemplates[idx],
+    clashVoices: {
+      highVoteSurvivor: pickEventForPage(highPool, idx),
+      silentWhisper: pickEventForPage(lowPool, idx),
+    },
+  }));
+
+  return {
+    fiveYearForecast: {
+      years: ["第1年", "第2年", "第3年", "第4年"],
+      goCurve,
+      stayCurve,
+      dominantGene: domGene || "endurance",
+      archetypeName: archetypeName || "清醒漫游者",
+    },
+    pageExtras,
+  };
+}
+
+function personalizeStoryDeterministically(
+  canonicalPack,
+  dilemmaText,
+  persona,
+  { gender = "", personalityProfile = null } = {},
+) {
   const story = structuredClone(canonicalPack.story);
 
   if (persona?.initialStamps && typeof persona.initialStamps === "object") {
@@ -10,7 +121,29 @@ function personalizeStoryDeterministically(canonicalPack, _dilemmaText, persona)
       timeline: Number(persona.initialStamps.timeline ?? story.initialStamps.timeline),
       fallback: Number(persona.initialStamps.fallback ?? story.initialStamps.fallback),
     };
+  } else if (personalityProfile?.genes && typeof personalityProfile.genes === "object") {
+    const g = personalityProfile.genes;
+    const clamp = (v) => Math.max(30, Math.min(92, Math.round(v)));
+    story.initialStamps = {
+      savings: clamp(story.initialStamps.savings + (Number(g.anchor ?? 50) - 50) * 0.15),
+      passion: clamp(story.initialStamps.passion + (Number(g.leap ?? 50) - 50) * 0.15),
+      timeline: clamp(story.initialStamps.timeline + (Number(g.endurance ?? 50) - 50) * 0.12),
+      fallback: clamp(story.initialStamps.fallback + (Number(g.anchor ?? 50) - 50) * 0.12),
+    };
   }
+
+  const enrich = buildParallelEnrichments(canonicalPack, {
+    gender,
+    personalityProfile,
+    openingLine: dilemmaText,
+  });
+  story.fiveYearForecast = enrich.fiveYearForecast;
+  story.pages = (story.pages || []).map((p, idx) => ({
+    ...p,
+    realitySlice: p.realitySlice || enrich.pageExtras[idx]?.realitySlice,
+    parallelGhostLine: p.parallelGhostLine || enrich.pageExtras[idx]?.parallelGhostLine,
+    clashVoices: p.clashVoices || enrich.pageExtras[idx]?.clashVoices,
+  }));
 
   return story;
 }
@@ -24,6 +157,9 @@ function personalizeStoryDeterministically(canonicalPack, _dilemmaText, persona)
 export async function generatePersonalizedStory({
   topicId,
   dilemmaText = "",
+  userOpeningLine = "",
+  gender = "",
+  personalityProfile = null,
   persona = null,
   topicStore,
   llmRouter,
@@ -56,12 +192,22 @@ export async function generatePersonalizedStory({
     };
   }
 
-  const cleanDilemma = String(dilemmaText || "").trim().slice(0, 320);
+  const effectiveOpening = String(userOpeningLine || dilemmaText || "").trim().slice(0, 320);
+  const normGender = gender === "she" || gender === "he" ? gender : "";
+  const enrich = buildParallelEnrichments(pack, {
+    gender: normGender,
+    personalityProfile,
+    openingLine: effectiveOpening,
+  });
 
-  // Fast deterministic personalization when no user-specific dilemma is supplied
-  if (!cleanDilemma && !persona?.stageLabel) {
+  // Fast deterministic personalization when no user-specific dilemma or profile is supplied
+  if (!effectiveOpening && !persona?.stageLabel && !personalityProfile?.archetypeName) {
+    const detDraft = personalizeStoryDeterministically(pack, "", persona, {
+      gender: normGender,
+      personalityProfile,
+    });
     const judged = await judgeAndHealStory({
-      draftStory: pack.story,
+      draftStory: detDraft,
       canonicalPack: pack,
     });
     return {
@@ -75,8 +221,17 @@ export async function generatePersonalizedStory({
     };
   }
 
-  // Compact verified event catalog (ONLY eventId + metadata + short snippet — quotes hydrated by judge!)
-  const eventMenu = pack.events.slice(0, 20).map((ev) => ({
+  // Compact verified event catalog prioritized by dominant personality gene when present
+  const domGene = dominantGeneFromProfile(personalityProfile);
+  const prioritizedEvents = domGene
+    ? [...pack.events].sort((a, b) => {
+        const hitA = Array.isArray(a.geneAffinity) && a.geneAffinity.includes(domGene) ? 1 : 0;
+        const hitB = Array.isArray(b.geneAffinity) && b.geneAffinity.includes(domGene) ? 1 : 0;
+        return hitB - hitA;
+      })
+    : pack.events;
+
+  const eventMenu = prioritizedEvents.slice(0, 20).map((ev) => ({
     eventId: ev.eventId,
     stage: ev.stage,
     stance: ev.stance,
@@ -96,18 +251,23 @@ export async function generatePersonalizedStory({
     task: "story-personalize",
     cachePayload: {
       topicId: pack.topic.id,
-      dilemmaText: cleanDilemma,
+      dilemmaText: effectiveOpening,
+      gender: normGender,
+      archetype: personalityProfile?.archetypeName || "",
       stageLabel: persona?.stageLabel || "",
     },
     messages: [
       {
         role: "system",
         content:
-          "你是暖纸水彩互动绘本《如果当初·知乎平行人生》的叙事编织者。根据用户处境定制4页第二人称绘本叙事。铁律：1.每页citedEventIds只能从给定候选eventId列表中原样挑选1-2个，严禁自造ID、严禁改写原话；2.语气温润克制，只呈现两难账本，绝不说教、绝不出现“你应该/必须/XX%的人后悔”；3.每页提供2个有温度的选择（go与stay方向）。严格只输出JSON。",
+          "你是暖纸水彩互动绘本《如果当初·知乎平行人生》的叙事编织者。根据用户处境与性格底色定制4页第二人称绘本叙事。铁律：1.每页citedEventIds只能从给定候选eventId列表中原样挑选1-2个，严禁自造ID、严禁改写原话；2.语气温润克制，只呈现两难账本，绝不说教、绝不出现“你应该/必须/XX%的人后悔”；3.每页提供2个有温度的选择（go与stay方向）。严格只输出JSON。",
       },
       {
         role: "user",
-        content: `议题：《${pack.topic.title}》\n用户纠结：「${cleanDilemma || pack.topic.subtitle}」\n主角画像：${JSON.stringify({
+        content: `议题：《${pack.topic.title}》\n用户纠结：「${effectiveOpening || pack.topic.subtitle}」\n主角设定：${JSON.stringify({
+          gender: normGender ? (normGender === "she" ? "她/女性视角细节" : "他/男性视角细节") : "通用第二人称",
+          archetypeName: personalityProfile?.archetypeName || "",
+          dominantGene: domGene || "",
           stageLabel: persona?.stageLabel || "",
           coreTension: persona?.coreTension || "",
           concernTags: persona?.concernTags || [],
@@ -117,7 +277,10 @@ export async function generatePersonalizedStory({
   });
 
   if (!llmResp.ok || !llmResp.data) {
-    const detDraft = personalizeStoryDeterministically(pack, cleanDilemma, persona);
+    const detDraft = personalizeStoryDeterministically(pack, effectiveOpening, persona, {
+      gender: normGender,
+      personalityProfile,
+    });
     const judged = await judgeAndHealStory({
       draftStory: detDraft,
       canonicalPack: pack,
@@ -126,7 +289,7 @@ export async function generatePersonalizedStory({
       topicId: pack.topic.id,
       story: {
         ...judged.story,
-        ...(cleanDilemma ? { userOpeningLine: cleanDilemma } : {}),
+        ...(effectiveOpening ? { userOpeningLine: effectiveOpening } : {}),
       },
       judge: judged.judge,
       mode: "fallback",
@@ -136,9 +299,18 @@ export async function generatePersonalizedStory({
     };
   }
 
+  const rawPages = Array.isArray(llmResp.data.pages) ? llmResp.data.pages : [];
+  const enrichedPages = [0, 1, 2, 3].map((idx) => ({
+    ...(rawPages[idx] || {}),
+    realitySlice: rawPages[idx]?.realitySlice || enrich.pageExtras[idx]?.realitySlice,
+    parallelGhostLine: rawPages[idx]?.parallelGhostLine || enrich.pageExtras[idx]?.parallelGhostLine,
+    clashVoices: enrich.pageExtras[idx]?.clashVoices,
+  }));
+
   const mergedDraft = {
     initialStamps: persona?.initialStamps || pack.story.initialStamps,
-    pages: Array.isArray(llmResp.data.pages) ? llmResp.data.pages : [],
+    fiveYearForecast: enrich.fiveYearForecast,
+    pages: enrichedPages,
     endings: Array.isArray(llmResp.data.endings) ? llmResp.data.endings : pack.story.endings,
   };
 
@@ -155,7 +327,7 @@ export async function generatePersonalizedStory({
     topicId: pack.topic.id,
     story: {
       ...judged.story,
-      ...(cleanDilemma ? { userOpeningLine: cleanDilemma } : {}),
+      ...(effectiveOpening ? { userOpeningLine: effectiveOpening } : {}),
     },
     judge: judged.judge,
     mode: "llm",
@@ -292,6 +464,7 @@ export async function answerMentorQuestion({
   question = "",
   stance = "all",
   dilemmaText = "",
+  excludeEventIds = [],
   topicStore,
   llmRouter,
 }) {
@@ -300,21 +473,30 @@ export async function answerMentorQuestion({
   if (!pack || !pack.events.length) return null;
 
   const normalizedStance = ["go", "stay", "mixed"].includes(stance) ? stance : "all";
-  const pool = normalizedStance === "all"
+  const excluded = new Set(Array.isArray(excludeEventIds) ? excludeEventIds.map(String) : []);
+  const basePool = normalizedStance === "all"
     ? pack.events
     : pack.events.filter((e) => e.stance === normalizedStance);
-  const candidates = pool.length >= 2 ? pool : pack.events;
+  const freshPool = basePool.filter((e) => !excluded.has(e.eventId));
+  const candidates = freshPool.length >= 2 ? freshPool : basePool.length >= 2 ? basePool : pack.events;
 
   const cleanQ = String(question || "").trim().slice(0, 240) || "这条路三年后最大的真实落差是什么？";
 
-  // Score candidate events by character overlap + contrast in votes
-  const qChars = new Set(cleanQ.replace(/\s+/g, "").split(""));
+  // Score candidate events by keyword/intent + character overlap + low-vote contrast
+  const askMoney = /(钱|薪|收入|存款|房租|首付|账|补助|成本)/.test(cleanQ);
+  const askRegret = /(后悔|值得|重来|当初|落差)/.test(cleanQ);
+  const askHard = /(崩溃|熬|难|焦虑|失眠|压力|低谷)/.test(cleanQ);
+
+  const qChars = new Set(cleanQ.replace(/[\s？?！!，,。.]/g, "").split(""));
   const scored = candidates.map((ev) => {
     let overlap = 0;
     for (const ch of qChars) {
       if (ev.quote.includes(ch) || ev.title.includes(ch)) overlap++;
     }
-    return { ev, score: overlap + (ev.votes <= 15 ? 0.4 : 0.2) };
+    if (askMoney && /(万|千|薪|钱|房租|存款|补助|收入|成本)/.test(ev.quote)) overlap += 4;
+    if (askRegret && /(后悔|值得|庆幸|落差|选择|当初)/.test(ev.quote)) overlap += 4;
+    if (askHard && (ev.sentiment === "negative" || /(熬|难|焦虑|压力|失眠|累)/.test(ev.quote))) overlap += 4;
+    return { ev, score: overlap + (ev.votes <= 20 ? 0.5 : 0.2) };
   });
   scored.sort((a, b) => b.score - a.score);
   const topCitations = scored.slice(0, 3).map((s) => s.ev);
@@ -327,9 +509,17 @@ export async function answerMentorQuestion({
   };
   const groupName = stanceLabelMap[normalizedStance];
 
+  const intentLead = askMoney
+    ? "翻开关于收入与现实成本的账页"
+    : askHard
+      ? "回到那些最难熬的深夜时刻"
+      : askRegret
+        ? "关于「三年后回看究竟后不后悔」"
+        : `在《${pack.topic.title}》已收录的真实记录里`;
+
   const fallbackAnswer = topCitations.length >= 2
-    ? `在《${pack.topic.title}》已收录的真实记录里，${groupName}留下了两面值得对照的切片：一位答主（${topCitations[0].votes}赞，${topCitations[0].stage}）提到「${topCitations[0].quote}」；另一位答主（${topCitations[1].votes}赞，${topCitations[1].stage}）则记录了「${topCitations[1].quote}」。把这两份具体账单放在一起看，比单纯听一句“去或留”更有参考价值。`
-    : `在已收录的知乎亲历中，有答主（${topCitations[0].votes}赞）真实记录道：「${topCitations[0].quote}」。你可以点击下方卡片回看完整原答语境。`;
+    ? `${intentLead}，${groupName}留下了两面值得对照的切片：一位答主（@${topCitations[0].authorName}，${topCitations[0].votes}赞，${topCitations[0].stage}）提到「${topCitations[0].quote}」；另一位答主（@${topCitations[1].authorName}，${topCitations[1].votes}赞，${topCitations[1].stage}）则记录了「${topCitations[1].quote}」。把这两份具体账单放在一起看，比单纯听一句“去或留”更有参考价值。`
+    : `${intentLead}，有答主（@${topCitations[0].authorName}，${topCitations[0].votes}赞）真实记录道：「${topCitations[0].quote}」。你可以点击下方卡片回看完整原答语境。`;
 
   const disclaimer = "基于已校验知乎真实回答归纳，不代表或冒充任何单一答主；点击引文可直达知乎原答。";
 
@@ -393,5 +583,236 @@ export async function answerMentorQuestion({
     provider: "fallback",
     cached: false,
     latencyMs: Date.now() - startedAt,
+  };
+}
+
+/**
+ * Multi-Turn Context-Aware Parallel-Self Dialogue: POST /api/parallel-self/chat
+ * Portrays the player's OWN 3-years-later alternate self on the unchosen timeline
+ * (never impersonating any real Zhihu user), grounded in verified Zhihu quotes.
+ */
+export async function chatWithParallelSelf({
+  topicId,
+  message = "",
+  messages = null,
+  history = [],
+  chosenStance = "go",
+  archetypeName = "",
+  gender = "",
+  userOpeningLine = "",
+  dilemmaText = "",
+  choicesMade = [],
+  topicStore,
+  llmRouter,
+}) {
+  const startedAt = Date.now();
+  const pack = topicStore.getTopicPack(topicId);
+  if (!pack || !pack.events.length) return null;
+
+  // Support both `{ message, history }` and OpenAI-style `{ messages: [{ role, content }] }`
+  let derivedMsg = String(message || "").trim();
+  let normalizedHistory = Array.isArray(history) ? [...history] : [];
+  if (Array.isArray(messages) && messages.length > 0) {
+    const mapped = messages.map((m) => ({
+      role: m?.role === "assistant" || m?.role === "parallel" ? "parallel" : "user",
+      text: String(m?.content ?? m?.text ?? "").trim(),
+      citedEventIds: Array.isArray(m?.citedEventIds) ? m.citedEventIds : undefined,
+    }));
+    if (!derivedMsg) {
+      for (let i = mapped.length - 1; i >= 0; i--) {
+        if (mapped[i].role === "user" && mapped[i].text) {
+          derivedMsg = mapped[i].text;
+          normalizedHistory = mapped.slice(0, i);
+          break;
+        }
+      }
+    } else if (normalizedHistory.length === 0) {
+      normalizedHistory = mapped;
+    }
+  }
+
+  const effectiveDilemma = String(userOpeningLine || dilemmaText || "").trim();
+  const normGender = gender === "she" || gender === "he" ? gender : "";
+  const oppositeStance = chosenStance === "stay" ? "go" : "stay";
+  const oppositeLabel = oppositeStance === "go" ? "当年转身出发" : "当年选择留守";
+  const cleanMsg = derivedMsg.slice(0, 260) || "这三年你过得还好吗？";
+
+  // Collect already-cited eventIds from previous chat turns so multi-turn replies never repeat quotes
+  const usedIds = new Set();
+  const safeHistory = normalizedHistory.slice(-6);
+  for (const turn of safeHistory) {
+    if (Array.isArray(turn?.citedEventIds)) {
+      for (const id of turn.citedEventIds) usedIds.add(String(id));
+    }
+  }
+
+  const mentorBase = await answerMentorQuestion({
+    topicId: pack.topic.id,
+    question: cleanMsg,
+    stance: oppositeStance,
+    dilemmaText: effectiveDilemma,
+    excludeEventIds: [...usedIds],
+    topicStore,
+    llmRouter: { completeJson: async () => ({ ok: false }) }, // fast candidate selection first
+  });
+
+  const topCitations = mentorBase?.citations || pack.events.slice(0, 2);
+  const c0 = topCitations[0] || pack.events[0];
+  const c1 = topCitations[1] || pack.events[1] || c0;
+
+  const turnIdx = safeHistory.filter((t) => t?.role === "user").length;
+  const askMoney = /(钱|薪|收入|存款|房租|首付|账|补助)/.test(cleanMsg);
+  const askHard = /(崩溃|熬|难|焦虑|失眠|哭|压力)/.test(cleanMsg);
+  const askAdvice = /(劝|建议|回到今天|怎么选|冲还是留)/.test(cleanMsg);
+
+  let fallbackReply;
+  if (askMoney) {
+    fallbackReply = `跟你说实账吧——作为${oppositeLabel}的你，这三年账面上的冷暖最诚实。我常想起知乎上 @${c0.authorName}（${c0.votes}赞）写的那句实话：「${c0.quote}」。钱的增速和心理安全感确实很难两全，但只要提前留好应急垫，日子比想象中抗造。`;
+  } else if (askHard) {
+    fallbackReply = `最难熬的那几个凌晨我也怀疑过自己${archetypeName ? `（毕竟咱们都是「${archetypeName}」的底色）` : ""}。后来翻到知乎答主 @${c0.authorName}（${c0.votes}赞）记录的「${c0.quote}」，突然觉得不孤单了——熬过前两年的排异期后，呼吸真的会顺畅很多。`;
+  } else if (askAdvice) {
+    fallbackReply = `就算站在三年后，我也不会替你按头选哪一边。你看 @${c0.authorName}（${c0.votes}赞）经历了「${c0.quote}」，而 @${c1.authorName}（${c1.votes}赞）也走出了自己的节奏。不管你选留守还是出发，别替没走的那条路透支今晚的睡眠就够了。`;
+  } else {
+    fallbackReply =
+      turnIdx === 0
+        ? `收到你的信号啦。在《${pack.topic.title}》选了另一边的这三年，滤镜早褪干净了，但也没后悔。就像知乎亲历者 @${c0.authorName}（${c0.votes}赞）说的：「${c0.quote}」——换一套烦恼换一种自由，你那边呢？`
+        : `听懂你追问的点了。这边的日常就像 @${c0.authorName}（${c0.votes}赞）写的那样：「${c0.quote}」，加上 @${c1.authorName}（${c1.votes}赞）提到的「${c1.quote}」，没有满分爽文，但每一步都算数。`;
+  }
+
+  const historyDigest = safeHistory
+    .map((t) => `${t?.role === "user" ? "当下的我" : "3年后的我"}: ${String(t?.text || "").slice(0, 90)}`)
+    .join("\n");
+  const choiceDigest = Array.isArray(choicesMade)
+    ? choicesMade.slice(0, 4).map((c, i) => `第${i + 1}年:${c?.label || c?.stance || ""}`).join("；")
+    : "";
+
+  const llmResp = await llmRouter.completeJson({
+    task: "parallel-self-chat",
+    cachePayload: {
+      topicId: pack.topic.id,
+      oppositeStance,
+      turnIdx,
+      cleanMsg,
+      historyDigest: historyDigest.slice(-180),
+    },
+    messages: [
+      {
+        role: "system",
+        content:
+          "你扮演「3年后在平行宇宙选择了另一条路的用户自己」，正在深夜和当下的自己温和连线。铁律：1.只能扮演用户未来的平行分身，引用下方知乎原话时必须明确以第三方引述（如“我常想起知乎答主提到的…”），严禁冒充真实知乎答主本人；2.绝不说教、绝不替用户做决定、绝不编造统计比例；3.紧扣前序对话上下文自然接话（80-145字）。严格只输出JSON: {\"reply\":\"回复正文\",\"citedEventIds\":[\"id1\",\"id2\"]}",
+      },
+      {
+        role: "user",
+        content: `议题：《${pack.topic.title}》\n平行分身立场：${oppositeLabel}（${oppositeStance}）${normGender ? ` · ${normGender === "she" ? "女性视角" : "男性视角"}` : ""}\n用户人格原型：${archetypeName || "探索者"}\n最初纠结：「${effectiveDilemma.slice(0, 100)}」\n${choiceDigest ? `已走轨迹：${choiceDigest}\n` : ""}${historyDigest ? `前序对话：\n${historyDigest}\n` : ""}当下的我最新追问：「${cleanMsg}」\n可引述的真实知乎切片：\n${JSON.stringify(
+          topCitations.map((c) => ({
+            eventId: c.eventId,
+            authorName: c.authorName,
+            votes: c.votes,
+            stage: c.stage,
+            quote: c.quote,
+          })),
+        )}`,
+      },
+    ],
+  });
+
+  if (llmResp.ok && typeof llmResp.data?.reply === "string") {
+    const cand = llmResp.data.reply.trim();
+    if (cand.length >= 20 && checkTextTone(cand).ok) {
+      const eventsById = new Map(pack.events.map((e) => [e.eventId, e]));
+      const picked = Array.isArray(llmResp.data.citedEventIds)
+        ? llmResp.data.citedEventIds.map((id) => eventsById.get(String(id))).filter(Boolean)
+        : [];
+      const citations = picked.length > 0 ? picked.slice(0, 2) : topCitations.slice(0, 2);
+      return {
+        topicId: pack.topic.id,
+        parallelStance: oppositeStance,
+        reply: cand.slice(0, 280),
+        citations,
+        citedEventIds: citations.map((c) => c.eventId),
+        mode: "llm",
+        provider: llmResp.provider,
+        cached: Boolean(llmResp.cached),
+        latencyMs: Date.now() - startedAt,
+      };
+    }
+  }
+
+  const finalCits = topCitations.slice(0, 2);
+  return {
+    topicId: pack.topic.id,
+    parallelStance: oppositeStance,
+    reply: fallbackReply,
+    citations: finalCits,
+    citedEventIds: finalCits.map((c) => c.eventId),
+    mode: "fallback",
+    provider: "fallback",
+    cached: false,
+    latencyMs: Date.now() - startedAt,
+  };
+}
+
+/**
+ * Filtered Zhihu Real-Life Ledger Query: GET /api/ledger/:topicId
+ */
+export function queryTopicLedger({
+  topicId,
+  vote = "all",
+  tier = "",
+  stance = "all",
+  year = "all",
+  gene = "all",
+  q = "",
+  limit = 80,
+  topicStore,
+}) {
+  const pack = topicStore.getTopicPack(topicId);
+  if (!pack) return null;
+
+  const effectiveVote = tier && tier !== "all" ? tier : vote;
+  const maxLimit = Math.max(1, Math.min(200, Number(limit) || 80));
+  const queryLower = String(q || "").trim().toLowerCase();
+  const allEvents = pack.events || [];
+  const filtered = allEvents.filter((ev) => {
+    if (effectiveVote === "survivor" && ev.votes < 50) return false;
+    if (effectiveVote === "whisper" && ev.votes > 20) return false;
+    if (stance !== "all" && ["go", "stay", "mixed"].includes(stance) && ev.stance !== stance) {
+      return false;
+    }
+    if (year !== "all" && ev.yearBucket && ev.yearBucket !== year) return false;
+    if (
+      gene !== "all" &&
+      Array.isArray(ev.geneAffinity) &&
+      !ev.geneAffinity.includes(gene)
+    ) {
+      return false;
+    }
+    if (
+      queryLower &&
+      !`${ev.quote} ${ev.title} ${ev.authorName} ${ev.stage}`.toLowerCase().includes(queryLower)
+    ) {
+      return false;
+    }
+    return true;
+  });
+
+  const total = Math.max(1, allEvents.length);
+  const whisperCount = allEvents.filter((e) => e.votes <= 20).length;
+  const survivorCount = allEvents.filter((e) => e.votes >= 50).length;
+
+  return {
+    topicId: pack.topic.id,
+    topicTitle: pack.topic.title,
+    totalEvents: allEvents.length,
+    matchedCount: filtered.length,
+    stats: {
+      maxVotes: pack.spectrum.maxVotes ?? 0,
+      medianVotes: pack.spectrum.medianVotes ?? 0,
+      whisperCount,
+      survivorCount,
+      whisperPct: Math.round((whisperCount / total) * 100),
+      stanceCounts: pack.spectrum.stanceCounts || { go: 0, stay: 0, mixed: 0 },
+    },
+    events: filtered.slice(0, maxLimit),
   };
 }

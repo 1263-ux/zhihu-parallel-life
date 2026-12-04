@@ -130,6 +130,7 @@
       "quote": "我目前的主业是餐饮，在现在的这家店已经干14年了，算是小小管理层，薪资稳定 工作稳定，是我生活最稳固的底气。",
       "yearBucket": "y5",
       "geneAffinity": [
+        "anchor",
         "endurance"
       ]
     },
@@ -277,7 +278,7 @@
       "sourceUrl": "https://www.zhihu.com/question/459134357/answer/2108199746104041703",
       "questionTitle": "程序员下班以后做什么副业合适?",
       "authorName": "文山",
-      "authorBadge": "职场人都在关注的公众号：职场侠",
+      "authorBadge": "知乎亲历答主",
       "votes": 0,
       "stage": "之后",
       "stance": "go",
@@ -297,7 +298,7 @@
       "sourceUrl": "https://zhuanlan.zhihu.com/p/2055027978581565587",
       "questionTitle": "37岁,从大厂离职,我靠这套“一人公司”闭环月入10W,这5点真没人和你说过",
       "authorName": "C姐自媒体",
-      "authorBadge": "公众号：C姐自媒体 、 C姐说 ，+v：cjie8811",
+      "authorBadge": "知乎亲历答主",
       "votes": 0,
       "stage": "第1年",
       "stance": "stay",
@@ -355,630 +356,2229 @@
   "distribution": [
     {
       "eventId": "startup-vs-stable-ev-51",
-      "votes": 0,
-      "stance": "go",
-      "stage": "决定前",
-      "sentiment": "neutral",
-      "title": "第三个月前同事说他那…",
+      "contentId": "-6131637294667657692",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/2025954052047906435",
+      "questionTitle": "裸辞创业失败,负债20万,我是如何爬出来的?",
       "authorName": "青梅煮茶",
+      "authorBadge": "不要叫我单身狗，请叫我孤狼。",
+      "votes": 0,
+      "stage": "决定前",
+      "stance": "go",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "第三个月前同事说他那…",
       "quote": "第三个月，前同事说他那边有个大客户要签，合同金额15万，让我准备方案。",
-      "sourceUrl": "https://zhuanlan.zhihu.com/p/2025954052047906435"
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "leap"
+      ],
+      "rank": 1,
+      "percentile": 0.018,
+      "band": "whisper"
     },
     {
       "eventId": "startup-vs-stable-ev-52",
-      "votes": 0,
-      "stance": "go",
-      "stage": "决定前",
-      "sentiment": "neutral",
-      "title": "目前从央企离职一年的…",
+      "contentId": "1221894415193699648",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/2066259743933518100",
+      "questionTitle": "小镇做题家进了央企,我却裸辞开了一人公司,第一年就纯赚10万",
       "authorName": "丁小翼",
+      "authorBadge": "知乎亲历答主",
+      "votes": 0,
+      "stage": "决定前",
+      "stance": "go",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "目前从央企离职一年的…",
       "quote": "目前从央企离职一年的时间，自己的一人公司盈利10万元。",
-      "sourceUrl": "https://zhuanlan.zhihu.com/p/2066259743933518100"
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "leap"
+      ],
+      "rank": 2,
+      "percentile": 0.035,
+      "band": "whisper"
     },
     {
       "eventId": "startup-vs-stable-ev-53",
-      "votes": 0,
-      "stance": "go",
-      "stage": "第2-3年",
-      "sentiment": "positive",
-      "title": "在18-21年的三年…",
+      "contentId": "-367386490984960862",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/521997557",
+      "questionTitle": "自由职业3年后,又回到了职场 I 100个远程工作者",
       "authorName": "远程工作指南",
+      "authorBadge": "你可以比你想象的更自由。科技/远程办公/自由职业/互联网",
+      "votes": 0,
+      "stage": "第2-3年",
+      "stance": "go",
+      "sentiment": "positive",
+      "kind": "experience",
+      "title": "在18-21年的三年…",
       "quote": "在18-21年的三年自由职业中，我体验的广度够广，甚至尝试了一些非技术的东西。",
-      "sourceUrl": "https://zhuanlan.zhihu.com/p/521997557"
+      "yearBucket": "y3",
+      "geneAffinity": [
+        "leap",
+        "endurance"
+      ],
+      "rank": 3,
+      "percentile": 0.053,
+      "band": "whisper"
     },
     {
       "eventId": "startup-vs-stable-ev-54",
-      "votes": 0,
-      "stance": "go",
-      "stage": "第1年",
-      "sentiment": "positive",
-      "title": "所以我也来好好总结一…",
+      "contentId": "4194228305586500257",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/1937164342966587956",
+      "questionTitle": "2023年度总结|自由职业第一年,我更加坚定不回职场上班的想法",
       "authorName": "一个王炸炸",
+      "authorBadge": "已从职场裸辞，现靠写作变现35W+，分享搞事业日常，全网同名",
+      "votes": 0,
+      "stage": "第1年",
+      "stance": "go",
+      "sentiment": "positive",
+      "kind": "experience",
+      "title": "所以我也来好好总结一…",
       "quote": "所以，我也来好好总结一下2023年，记录我自媒体轻创业、成为自由职业者的第一年。",
-      "sourceUrl": "https://zhuanlan.zhihu.com/p/1937164342966587956"
+      "yearBucket": "y1",
+      "geneAffinity": [
+        "leap",
+        "endurance"
+      ],
+      "rank": 4,
+      "percentile": 0.07,
+      "band": "whisper"
     },
     {
       "eventId": "startup-vs-stable-ev-55",
-      "votes": 0,
-      "stance": "go",
-      "stage": "之后",
-      "sentiment": "positive",
-      "title": "字如其名Toptal…",
+      "contentId": "-3209825631056288704",
+      "sourceUrl": "https://www.zhihu.com/question/459134357/answer/2108199746104041703",
+      "questionTitle": "程序员下班以后做什么副业合适?",
       "authorName": "文山",
+      "authorBadge": "知乎亲历答主",
+      "votes": 0,
+      "stage": "之后",
+      "stance": "go",
+      "sentiment": "positive",
+      "kind": "opinion",
+      "title": "字如其名Toptal…",
       "quote": "字如其名，Toptal是全球精英自由职业者平台，成立于2010年。",
-      "sourceUrl": "https://www.zhihu.com/question/459134357/answer/2108199746104041703"
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "leap",
+        "endurance"
+      ],
+      "rank": 5,
+      "percentile": 0.088,
+      "band": "whisper"
     },
     {
       "eventId": "startup-vs-stable-ev-56",
-      "votes": 0,
-      "stance": "stay",
-      "stage": "第1年",
-      "sentiment": "negative",
-      "title": "那时候35岁就像一道…",
+      "contentId": "9042901620137580502",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/2055027978581565587",
+      "questionTitle": "37岁,从大厂离职,我靠这套“一人公司”闭环月入10W,这5点真没人和你说过",
       "authorName": "C姐自媒体",
+      "authorBadge": "知乎亲历答主",
+      "votes": 0,
+      "stage": "第1年",
+      "stance": "stay",
+      "sentiment": "negative",
+      "kind": "experience",
+      "title": "那时候35岁就像一道…",
       "quote": "那时候，35岁就像一道悬在头顶的铡刀，所有人都在焦虑：如果被裁了，我还能干什么？",
-      "sourceUrl": "https://zhuanlan.zhihu.com/p/2055027978581565587"
+      "yearBucket": "y1",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
+      "rank": 6,
+      "percentile": 0.105,
+      "band": "whisper"
     },
     {
       "eventId": "startup-vs-stable-ev-57",
-      "votes": 0,
-      "stance": "stay",
-      "stage": "第1年",
-      "sentiment": "negative",
-      "title": "认知行为疗法的研究证…",
+      "contentId": "7631489160811987106",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/2105105316652367872",
+      "questionTitle": "我们为何恐惧不确定?自由职业者的实操应对指南",
       "authorName": "小雇-自由职业者",
+      "authorBadge": "新服务消费平台。在小雇，每个人都可以把能力爱好变成赚钱的事业",
+      "votes": 0,
+      "stage": "第1年",
+      "stance": "stay",
+      "sentiment": "negative",
+      "kind": "opinion",
+      "title": "认知行为疗法的研究证…",
       "quote": "认知行为疗法的研究证实，具象化拆解可使焦虑水平下降40%以上，模糊感消失后，威胁感会同步减弱。",
-      "sourceUrl": "https://zhuanlan.zhihu.com/p/2105105316652367872"
+      "yearBucket": "y1",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
+      "rank": 7,
+      "percentile": 0.123,
+      "band": "whisper"
     },
     {
       "eventId": "startup-vs-stable-ev-39",
-      "votes": 1,
-      "stance": "go",
-      "stage": "毕业/结局",
-      "sentiment": "positive",
-      "title": "但现实是80%尝试自…",
+      "contentId": "-6459226786210991497",
+      "sourceUrl": "https://www.zhihu.com/question/13809729616/answer/2071543743203877071",
+      "questionTitle": "和上班族相比,自由职业真的好吗?",
       "authorName": "夏木与三三努力",
+      "authorBadge": "专注分享职场认知｜情感观察员｜专注职场人的生存与情感觉醒。",
+      "votes": 1,
+      "stage": "毕业/结局",
+      "stance": "go",
+      "sentiment": "positive",
+      "kind": "opinion",
+      "title": "但现实是80%尝试自…",
       "quote": "但现实是，80%尝试自由职业的人，3年内会回归职场。",
-      "sourceUrl": "https://www.zhihu.com/question/13809729616/answer/2071543743203877071"
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "leap",
+        "endurance"
+      ],
+      "rank": 8,
+      "percentile": 0.14,
+      "band": "whisper"
     },
     {
       "eventId": "startup-vs-stable-ev-40",
-      "votes": 1,
-      "stance": "go",
-      "stage": "第2-3年",
-      "sentiment": "positive",
-      "title": "25岁的自由从业者林…",
+      "contentId": "6090402172691790137",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/2047390669593907470",
+      "questionTitle": "选择自由职业的年轻人:挣脱打卡制度之后,自律与焦虑双向交织",
       "authorName": "拾事",
+      "authorBadge": "打捞平凡人生",
+      "votes": 1,
+      "stage": "第2-3年",
+      "stance": "go",
+      "sentiment": "positive",
+      "kind": "opinion",
+      "title": "25岁的自由从业者林…",
       "quote": "25岁的自由从业者林言，曾经是标准的职场打工人。",
-      "sourceUrl": "https://zhuanlan.zhihu.com/p/2047390669593907470"
+      "yearBucket": "y3",
+      "geneAffinity": [
+        "leap",
+        "endurance"
+      ],
+      "rank": 9,
+      "percentile": 0.158,
+      "band": "whisper"
     },
     {
       "eventId": "startup-vs-stable-ev-41",
-      "votes": 1,
-      "stance": "go",
-      "stage": "之后",
-      "sentiment": "neutral",
-      "title": "算下来我在单个项目上…",
+      "contentId": "-7511693697426213016",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/2104414353600598101",
+      "questionTitle": "跑通多个高 ROI 项目后,我发现创业最不值钱的是钱,最值钱的是它",
       "authorName": "不一样的王大灿",
+      "authorBadge": "创业4年，98年",
+      "votes": 1,
+      "stage": "之后",
+      "stance": "go",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "算下来我在单个项目上…",
       "quote": "算下来，我在单个项目上投入的时间，可能不到总周期的10%。",
-      "sourceUrl": "https://zhuanlan.zhihu.com/p/2104414353600598101"
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "leap"
+      ],
+      "rank": 10,
+      "percentile": 0.175,
+      "band": "whisper"
     },
     {
       "eventId": "startup-vs-stable-ev-42",
-      "votes": 1,
-      "stance": "go",
-      "stage": "之后",
-      "sentiment": "positive",
-      "title": "自由职业每月基础开销…",
+      "contentId": "-304434715657387657",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/2106282091264661174",
+      "questionTitle": "自由职业记录vlog1",
       "authorName": "不会画图请找我",
+      "authorBadge": "淘宝搜店铺:不会画图请找我，生信分析员，会员招收中",
+      "votes": 1,
+      "stage": "之后",
+      "stance": "go",
+      "sentiment": "positive",
+      "kind": "experience",
+      "title": "自由职业每月基础开销…",
       "quote": "自由职业每月基础开销我测算的是7000元",
-      "sourceUrl": "https://zhuanlan.zhihu.com/p/2106282091264661174"
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "leap",
+        "endurance"
+      ],
+      "rank": 11,
+      "percentile": 0.193,
+      "band": "whisper"
     },
     {
       "eventId": "startup-vs-stable-ev-43",
-      "votes": 1,
-      "stance": "go",
-      "stage": "决定前",
-      "sentiment": "neutral",
-      "title": "私域变现知识付费等模…",
+      "contentId": "-1857587735434147957",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/2102010657130522306",
+      "questionTitle": "别再做自媒体了!这是写给普通人的最清醒劝退文",
       "authorName": "小宇热点分享",
+      "authorBadge": "副业和热点分享达人~ 专注分享普通人可落地的副业干货与避坑经验和兴趣分…",
+      "votes": 1,
+      "stage": "决定前",
+      "stance": "go",
+      "sentiment": "neutral",
+      "kind": "opinion",
+      "title": "私域变现知识付费等模…",
       "quote": "私域变现、知识付费等模式，更是需要极强的专业能力和粉丝信任度，99%的普通人根本无法实现。",
-      "sourceUrl": "https://zhuanlan.zhihu.com/p/2102010657130522306"
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "leap"
+      ],
+      "rank": 12,
+      "percentile": 0.211,
+      "band": "whisper"
     },
     {
       "eventId": "startup-vs-stable-ev-44",
-      "votes": 1,
-      "stance": "stay",
-      "stage": "毕业/结局",
-      "sentiment": "neutral",
-      "title": "房贷是最隐蔽的返贫通…",
+      "contentId": "4578913168505854755",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/2068000609920460255",
+      "questionTitle": "中年返贫,三件套别碰:你以为的「稳」,正在吞掉你的半生积蓄",
       "authorName": "蔚蓝枫叶",
+      "authorBadge": "知乎亲历答主",
+      "votes": 1,
+      "stage": "毕业/结局",
+      "stance": "stay",
+      "sentiment": "neutral",
+      "kind": "opinion",
+      "title": "房贷是最隐蔽的返贫通…",
       "quote": "房贷是最隐蔽的返贫通道：你以为是买「家」，其实是被锁进一个30年的现金流牢笼。",
-      "sourceUrl": "https://zhuanlan.zhihu.com/p/2068000609920460255"
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "anchor"
+      ],
+      "rank": 13,
+      "percentile": 0.228,
+      "band": "whisper"
     },
     {
       "eventId": "startup-vs-stable-ev-45",
-      "votes": 1,
-      "stance": "stay",
-      "stage": "之后",
-      "sentiment": "negative",
-      "title": "很多人踩坑就是拿最好…",
+      "contentId": "-1237264186038703524",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/2105695835405148899",
+      "questionTitle": "裸辞全职自媒体之前,先算清楚 3 笔账(收入、社保、税务)",
       "authorName": "游小姐Youny",
+      "authorBadge": "✨自媒体创业者✨10+年财税顾问",
+      "votes": 1,
+      "stage": "之后",
+      "stance": "stay",
+      "sentiment": "negative",
+      "kind": "experience",
+      "title": "很多人踩坑就是拿最好…",
       "quote": "很多人踩坑就是拿最好那一个月的收入，去对标现在稳定的工资。",
-      "sourceUrl": "https://zhuanlan.zhihu.com/p/2105695835405148899"
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
+      "rank": 14,
+      "percentile": 0.246,
+      "band": "whisper"
     },
     {
       "eventId": "startup-vs-stable-ev-46",
-      "votes": 1,
-      "stance": "stay",
-      "stage": "之后",
-      "sentiment": "negative",
-      "title": "他将这些痛苦的挫败焦…",
+      "contentId": "4260163396657524905",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/1991506189817767689",
+      "questionTitle": "从大厂弃子到 $13,000 月营收:被裁员后,我靠“裸奔式创业”在 4 个月内完成了翻盘",
       "authorName": "凯k",
+      "authorBadge": "知乎亲历答主",
+      "votes": 1,
+      "stage": "之后",
+      "stance": "stay",
+      "sentiment": "negative",
+      "kind": "opinion",
+      "title": "他将这些痛苦的挫败焦…",
       "quote": "他将这些痛苦的挫败、焦虑甚至被裁员的心路历程全部公开",
-      "sourceUrl": "https://zhuanlan.zhihu.com/p/1991506189817767689"
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
+      "rank": 15,
+      "percentile": 0.263,
+      "band": "whisper"
     },
     {
       "eventId": "startup-vs-stable-ev-47",
-      "votes": 1,
-      "stance": "mixed",
-      "stage": "第1年",
-      "sentiment": "neutral",
-      "title": "比如我设想5年后的我…",
+      "contentId": "-3151809449668543897",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/940766980",
+      "questionTitle": "辞职创业3年,我又滚回去上班了......",
       "authorName": "白龙笔记",
+      "authorBadge": "知乎亲历答主",
+      "votes": 1,
+      "stage": "第1年",
+      "stance": "mixed",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "比如我设想5年后的我…",
       "quote": "比如我设想5年后的我自己，年入500万，有自己的公司，团队控制在10人以内。",
-      "sourceUrl": "https://zhuanlan.zhihu.com/p/940766980"
+      "yearBucket": "y1",
+      "geneAffinity": [
+        "endurance"
+      ],
+      "rank": 16,
+      "percentile": 0.281,
+      "band": "whisper"
     },
     {
       "eventId": "startup-vs-stable-ev-48",
-      "votes": 1,
-      "stance": "mixed",
-      "stage": "第1年",
-      "sentiment": "neutral",
-      "title": "6月底我离开了工作8…",
+      "contentId": "-1790802026031329160",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/2094446416949265208",
+      "questionTitle": "36岁,离开大厂100天,我食言了",
       "authorName": "唐韧",
+      "authorBadge": "知乎亲历答主",
+      "votes": 1,
+      "stage": "第1年",
+      "stance": "mixed",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "6月底我离开了工作8…",
       "quote": "6月底，我离开了工作8年的世界500强，开了自己的公司「橙子有解」，主要做企业AI落地。",
-      "sourceUrl": "https://zhuanlan.zhihu.com/p/2094446416949265208"
+      "yearBucket": "y1",
+      "geneAffinity": [
+        "endurance"
+      ],
+      "rank": 17,
+      "percentile": 0.298,
+      "band": "whisper"
     },
     {
       "eventId": "startup-vs-stable-ev-49",
-      "votes": 1,
-      "stance": "mixed",
-      "stage": "决定前",
-      "sentiment": "neutral",
-      "title": "我30岁辞职做跨境电…",
+      "contentId": "3019566245953382349",
+      "sourceUrl": "https://www.zhihu.com/question/509388610/answer/2055008942225470317",
+      "questionTitle": "30岁的年纪,想辞职全职干自媒体,创业,还来得及吗?",
       "authorName": "zhia33oNQ",
+      "authorBadge": "知乎亲历答主",
+      "votes": 1,
+      "stage": "决定前",
+      "stance": "mixed",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "我30岁辞职做跨境电…",
       "quote": "我30岁辞职做跨境电商，前3个月收入为0，第4个月开始有单，第6个月才赶上上班的工资。",
-      "sourceUrl": "https://www.zhihu.com/question/509388610/answer/2055008942225470317"
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "endurance"
+      ],
+      "rank": 18,
+      "percentile": 0.316,
+      "band": "whisper"
     },
     {
       "eventId": "startup-vs-stable-ev-50",
-      "votes": 1,
-      "stance": "mixed",
-      "stage": "毕业/结局",
-      "sentiment": "neutral",
-      "title": "你以为50%是公平其…",
+      "contentId": "-4820048058795722187",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/2106693690123089263",
+      "questionTitle": "第一章第3节 公司设立:股权与税务",
       "authorName": "大羽-创业者笔记",
+      "authorBadge": "方向对了，慢一点就很快。 陪创业者理股权、做合规、练心力。",
+      "votes": 1,
+      "stage": "毕业/结局",
+      "stance": "mixed",
+      "sentiment": "neutral",
+      "kind": "opinion",
+      "title": "你以为50%是公平其…",
       "quote": "你以为50%是公平，其实它是在给公司埋一颗随时会响的雷。",
-      "sourceUrl": "https://zhuanlan.zhihu.com/p/2106693690123089263"
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "endurance"
+      ],
+      "rank": 19,
+      "percentile": 0.333,
+      "band": "whisper"
     },
     {
       "eventId": "startup-vs-stable-ev-33",
-      "votes": 2,
-      "stance": "go",
-      "stage": "第2-3年",
-      "sentiment": "neutral",
-      "title": "时间最长的职业就是干…",
+      "contentId": "-9072113284894232433",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/1910351319912420375",
+      "questionTitle": "创业过的人,再想回去给人打工,回不去了......",
       "authorName": "徘徊十三月",
+      "authorBadge": "一个总爱捧着书、有点自命清高的普通人",
+      "votes": 2,
+      "stage": "第2-3年",
+      "stance": "go",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "时间最长的职业就是干…",
       "quote": "时间最长的职业就是干美发，整整做了5年，后来由于颈椎病的原因干不了了。",
-      "sourceUrl": "https://zhuanlan.zhihu.com/p/1910351319912420375"
+      "yearBucket": "y3",
+      "geneAffinity": [
+        "leap"
+      ],
+      "rank": 20,
+      "percentile": 0.351,
+      "band": "whisper"
     },
     {
       "eventId": "startup-vs-stable-ev-34",
-      "votes": 2,
-      "stance": "go",
-      "stage": "第1年",
-      "sentiment": "negative",
-      "title": "她说凡是普通打工的表…",
+      "contentId": "-6525529692742095665",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/700848001",
+      "questionTitle": "大厂中年人的迷茫与纠结:继续打工没有出路,辞职创业九死一生。",
       "authorName": "lily在探寻",
+      "authorBadge": "二本毕业的大厂运营",
+      "votes": 2,
+      "stage": "第1年",
+      "stance": "go",
+      "sentiment": "negative",
+      "kind": "opinion",
+      "title": "她说凡是普通打工的表…",
       "quote": "她说：凡是普通打工的，表面上看起来很稳定，其实一旦到了35岁，没有一个是不后悔的。",
-      "sourceUrl": "https://zhuanlan.zhihu.com/p/700848001"
+      "yearBucket": "y1",
+      "geneAffinity": [
+        "leap",
+        "anchor",
+        "regret"
+      ],
+      "rank": 21,
+      "percentile": 0.368,
+      "band": "whisper"
     },
     {
       "eventId": "startup-vs-stable-ev-35",
-      "votes": 2,
-      "stance": "go",
-      "stage": "毕业/结局",
-      "sentiment": "neutral",
-      "title": "中国 OPC 发展调…",
+      "contentId": "-3098255341347464035",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/2057468913764640462",
+      "questionTitle": "辞掉50万年薪,做“一人公司”三个月:我劝你先看清这5个真相",
       "authorName": "玄同科技",
+      "authorBadge": "知乎亲历答主",
+      "votes": 2,
+      "stage": "毕业/结局",
+      "stance": "go",
+      "sentiment": "neutral",
+      "kind": "opinion",
+      "title": "中国 OPC 发展调…",
       "quote": "《中国 OPC 发展调研报告 2026》显示，一人公司创业者中超 44% 来自互联网大厂。",
-      "sourceUrl": "https://zhuanlan.zhihu.com/p/2057468913764640462"
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "leap"
+      ],
+      "rank": 22,
+      "percentile": 0.386,
+      "band": "whisper"
     },
     {
       "eventId": "startup-vs-stable-ev-36",
-      "votes": 2,
-      "stance": "stay",
-      "stage": "决定前",
-      "sentiment": "negative",
-      "title": "醒来后丈夫心疼地劝她…",
+      "contentId": "-1564464999561548651",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/1993361648463922793",
+      "questionTitle": "我42岁,辞职信写了又删:中年人的“安全屋”外,真有黄金万两吗?",
       "authorName": "梦影书语",
+      "authorBadge": "回忆在时间里褪色，像一本受潮的日记。",
+      "votes": 2,
+      "stage": "决定前",
+      "stance": "stay",
+      "sentiment": "negative",
+      "kind": "experience",
+      "title": "醒来后丈夫心疼地劝她…",
       "quote": "醒来后，丈夫心疼地劝她 “放弃吧”，她却摇摇头：“再难，我也想试试。",
-      "sourceUrl": "https://zhuanlan.zhihu.com/p/1993361648463922793"
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
+      "rank": 23,
+      "percentile": 0.404,
+      "band": "whisper"
     },
     {
       "eventId": "startup-vs-stable-ev-37",
-      "votes": 2,
-      "stance": "mixed",
-      "stage": "第1年",
-      "sentiment": "neutral",
-      "title": "26岁负债37万这是…",
+      "contentId": "-5664578807642820474",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/25840507670",
+      "questionTitle": "“90后创业失败3次后,总结出的4个血泪教训(附2024轻资产避坑指南)”",
       "authorName": "小流星",
+      "authorBadge": "知乎亲历答主",
+      "votes": 2,
+      "stage": "第1年",
+      "stance": "mixed",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "26岁负债37万这是…",
       "quote": "“26岁，负债37万，这是我用3次创业失败换来的认知升级。",
-      "sourceUrl": "https://zhuanlan.zhihu.com/p/25840507670"
+      "yearBucket": "y1",
+      "geneAffinity": [
+        "endurance"
+      ],
+      "rank": 24,
+      "percentile": 0.421,
+      "band": "whisper"
     },
     {
       "eventId": "startup-vs-stable-ev-38",
-      "votes": 2,
-      "stance": "mixed",
-      "stage": "决定前",
-      "sentiment": "negative",
-      "title": "朋友谈薪被压1000…",
+      "contentId": "-998747289460577937",
+      "sourceUrl": "https://www.zhihu.com/question/499423868/answer/1940519009561867239",
+      "questionTitle": "面试被压薪资了怎么办?",
       "authorName": "老职",
+      "authorBadge": "知乎亲历答主",
+      "votes": 2,
+      "stage": "决定前",
+      "stance": "mixed",
+      "sentiment": "negative",
+      "kind": "opinion",
+      "title": "朋友谈薪被压1000…",
       "quote": "朋友谈薪被压1000块，HR那副“你很计较”的表情是不是让你觉得既委屈又愤怒？",
-      "sourceUrl": "https://www.zhihu.com/question/499423868/answer/1940519009561867239"
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "endurance",
+        "regret"
+      ],
+      "rank": 25,
+      "percentile": 0.439,
+      "band": "whisper"
     },
     {
       "eventId": "startup-vs-stable-ev-30",
-      "votes": 3,
-      "stance": "go",
-      "stage": "毕业/结局",
-      "sentiment": "positive",
-      "title": "2026年1月复盘自…",
+      "contentId": "-6390563776483015276",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/2055426392322582481",
+      "questionTitle": "替大家试过了,只工作不上班,月入过万真的很爽",
       "authorName": "自律的浅浅",
+      "authorBadge": "成长干货|文案分享|好物分享",
+      "votes": 3,
+      "stage": "毕业/结局",
+      "stance": "go",
+      "sentiment": "positive",
+      "kind": "opinion",
+      "title": "2026年1月复盘自…",
       "quote": "2026年1月复盘：自媒体月入6万，全职妈妈做自由职业搞钱真的太香了",
-      "sourceUrl": "https://zhuanlan.zhihu.com/p/2055426392322582481"
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "leap",
+        "endurance"
+      ],
+      "rank": 26,
+      "percentile": 0.456,
+      "band": "whisper"
     },
     {
       "eventId": "startup-vs-stable-ev-31",
-      "votes": 3,
-      "stance": "go",
-      "stage": "第2-3年",
-      "sentiment": "positive",
-      "title": "我是一个从负债15万…",
+      "contentId": "-4995667667497528083",
+      "sourceUrl": "https://www.zhihu.com/question/1925868494475489485/answer/1948497107196547458",
+      "questionTitle": "程序员辞掉税前23k的工作,去做3k自由职业可行吗?",
       "authorName": "君哥日志",
+      "authorBadge": "广告行业 经营者",
+      "votes": 3,
+      "stage": "第2-3年",
+      "stance": "go",
+      "sentiment": "positive",
+      "kind": "experience",
+      "title": "我是一个从负债15万…",
       "quote": "我是一个从负债15万3千2百到年入326万8千的农村废物，见过太多程序员被所谓的\"自由职业\"忽悠瘸了。",
-      "sourceUrl": "https://www.zhihu.com/question/1925868494475489485/answer/1948497107196547458"
+      "yearBucket": "y3",
+      "geneAffinity": [
+        "leap",
+        "endurance"
+      ],
+      "rank": 27,
+      "percentile": 0.474,
+      "band": "whisper"
     },
     {
       "eventId": "startup-vs-stable-ev-32",
-      "votes": 3,
-      "stance": "stay",
-      "stage": "第2-3年",
-      "sentiment": "negative",
-      "title": "但等我真正做自媒体的…",
+      "contentId": "6132215173524165626",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/2097378892315206473",
+      "questionTitle": "亲试:别把全职自媒体,当成裸辞后的退路",
       "authorName": "小王今天进步了嘛",
+      "authorBadge": "已婚未育找不到工作的小王，想躺平却躺不平。 在知乎聊聊我的个人经历以及…",
+      "votes": 3,
+      "stage": "第2-3年",
+      "stance": "stay",
+      "sentiment": "negative",
+      "kind": "experience",
+      "title": "但等我真正做自媒体的…",
       "quote": "但等我真正做自媒体的时候，却发现真的很难。",
-      "sourceUrl": "https://zhuanlan.zhihu.com/p/2097378892315206473"
+      "yearBucket": "y3",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
+      "rank": 28,
+      "percentile": 0.491,
+      "band": "whisper"
     },
     {
       "eventId": "startup-vs-stable-ev-28",
-      "votes": 4,
-      "stance": "mixed",
-      "stage": "决定前",
-      "sentiment": "negative",
-      "title": "创业四年我不过是把之…",
+      "contentId": "5280441488314820835",
+      "sourceUrl": "https://www.zhihu.com/question/21728466/answer/117149058679",
+      "questionTitle": "做自由职业是种怎样的体验?",
       "authorName": "林安的会客厅",
+      "authorBadge": "给予抵抗的方式：沉默 缓慢 独处",
+      "votes": 4,
+      "stage": "决定前",
+      "stance": "mixed",
+      "sentiment": "negative",
+      "kind": "experience",
+      "title": "创业四年我不过是把之…",
       "quote": "创业四年，我不过是把之前8年积累的能力和资源，综合运用到一个商业项目里而已。",
-      "sourceUrl": "https://www.zhihu.com/question/21728466/answer/117149058679"
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "endurance",
+        "regret"
+      ],
+      "rank": 29,
+      "percentile": 0.509,
+      "band": "whisper"
     },
     {
       "eventId": "startup-vs-stable-ev-29",
-      "votes": 4,
-      "stance": "mixed",
-      "stage": "第1年",
-      "sentiment": "neutral",
-      "title": "按目前的进度来说99…",
+      "contentId": "-6080306272386724646",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/2098050487585084499",
+      "questionTitle": "独立游戏周报:裸辞独游,算清工期后,我发现了自己的摆烂机制",
       "authorName": "康同学",
+      "authorBadge": "知乎亲历答主",
+      "votes": 4,
+      "stage": "第1年",
+      "stance": "mixed",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "按目前的进度来说99…",
       "quote": "按目前的进度来说，99%不可能在12月底前做出一个符合我预期的完整Demo。",
-      "sourceUrl": "https://zhuanlan.zhihu.com/p/2098050487585084499"
+      "yearBucket": "y1",
+      "geneAffinity": [
+        "endurance"
+      ],
+      "rank": 30,
+      "percentile": 0.526,
+      "band": "whisper"
     },
     {
       "eventId": "startup-vs-stable-ev-27",
-      "votes": 5,
-      "stance": "stay",
-      "stage": "第2-3年",
-      "sentiment": "negative",
-      "title": "有个28岁的主播怀孕…",
+      "contentId": "-5823797742795776063",
+      "sourceUrl": "https://www.zhihu.com/question/12829679694/answer/2051418152773457279",
+      "questionTitle": "为什么近些年「自由职业者」越来越多,但许多人最终又选择回归职场?",
       "authorName": "觅语嫣然醉",
+      "authorBadge": "教师资格证持证人",
+      "votes": 5,
+      "stage": "第2-3年",
+      "stance": "stay",
+      "sentiment": "negative",
+      "kind": "opinion",
+      "title": "有个28岁的主播怀孕…",
       "quote": "有个28岁的主播，怀孕后收入锐减，还得每月交1300多的社保，压力山大。",
-      "sourceUrl": "https://www.zhihu.com/question/12829679694/answer/2051418152773457279"
+      "yearBucket": "y3",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
+      "rank": 31,
+      "percentile": 0.544,
+      "band": "whisper"
     },
     {
       "eventId": "startup-vs-stable-ev-26",
-      "votes": 7,
-      "stance": "stay",
-      "stage": "毕业/结局",
-      "sentiment": "negative",
-      "title": "现在大环境特别差互联…",
+      "contentId": "-2838362086881926543",
+      "sourceUrl": "https://www.zhihu.com/question/1897995329418289980/answer/2104290910582335085",
+      "questionTitle": "已经31岁了,当今形式下,老老实实的上班,还是辞职创业搏一搏好呢?",
       "authorName": "人宅",
+      "authorBadge": "资深UnrealEngine引擎研发-目前在为梦想而努力",
+      "votes": 7,
+      "stage": "毕业/结局",
+      "stance": "stay",
+      "sentiment": "negative",
+      "kind": "experience",
+      "title": "现在大环境特别差互联…",
       "quote": "现在大环境特别差，互联网创业者成吨成吨的倒闭加破产。",
-      "sourceUrl": "https://www.zhihu.com/question/1897995329418289980/answer/2104290910582335085"
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
+      "rank": 32,
+      "percentile": 0.561,
+      "band": "whisper"
     },
     {
       "eventId": "startup-vs-stable-ev-24",
-      "votes": 8,
-      "stance": "go",
-      "stage": "之后",
-      "sentiment": "neutral",
-      "title": "浅浅从2024年8月…",
+      "contentId": "8208734334943407217",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/2061961616682438962",
+      "questionTitle": "不上班月入过万,靠5份收入养活自己,适合普通人的搞钱副业",
       "authorName": "自律的浅浅",
+      "authorBadge": "成长干货|文案分享|好物分享",
+      "votes": 8,
+      "stage": "之后",
+      "stance": "go",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "浅浅从2024年8月…",
       "quote": "浅浅从2024年8月份开始，基本上每个月自媒体平均收入都有过万，所以我才敢说自己月入过万。",
-      "sourceUrl": "https://zhuanlan.zhihu.com/p/2061961616682438962"
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "leap"
+      ],
+      "rank": 33,
+      "percentile": 0.579,
+      "band": "whisper"
     },
     {
       "eventId": "startup-vs-stable-ev-25",
-      "votes": 8,
-      "stance": "mixed",
-      "stage": "之后",
-      "sentiment": "neutral",
-      "title": "现在想想这逻辑就很离…",
+      "contentId": "8785986631451258062",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/1992184246266257475",
+      "questionTitle": "去大厂当螺丝钉,还是去小厂做\"全能战士\"?",
       "authorName": "wjjj",
+      "authorBadge": "知乎亲历答主",
+      "votes": 8,
+      "stage": "之后",
+      "stance": "mixed",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "现在想想这逻辑就很离…",
       "quote": "现在想想，这逻辑就很离谱，其实一个月多个2,3千的，一年也多不了多少，捡了芝麻丢了西瓜。",
-      "sourceUrl": "https://zhuanlan.zhihu.com/p/1992184246266257475"
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "endurance"
+      ],
+      "rank": 34,
+      "percentile": 0.596,
+      "band": "whisper"
     },
     {
       "eventId": "startup-vs-stable-ev-23",
-      "votes": 10,
-      "stance": "mixed",
-      "stage": "第2-3年",
-      "sentiment": "neutral",
-      "title": "当他看到给出2000…",
+      "contentId": "7109336214402525299",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/2100871939329992530",
+      "questionTitle": "11.3",
       "authorName": "懂懂不懂",
+      "authorBadge": "知乎亲历答主",
+      "votes": 10,
+      "stage": "第2-3年",
+      "stance": "mixed",
+      "sentiment": "neutral",
+      "kind": "opinion",
+      "title": "当他看到给出2000…",
       "quote": "当他看到给出2000元的月薪时，他觉得是奇耻大辱。",
-      "sourceUrl": "https://zhuanlan.zhihu.com/p/2100871939329992530"
+      "yearBucket": "y3",
+      "geneAffinity": [
+        "anchor",
+        "endurance"
+      ],
+      "rank": 35,
+      "percentile": 0.614,
+      "band": "whisper"
     },
     {
       "eventId": "startup-vs-stable-ev-22",
-      "votes": 13,
-      "stance": "stay",
-      "stage": "之后",
-      "sentiment": "neutral",
-      "title": "如果你裸辞后空窗两三…",
+      "contentId": "-2040402707026560070",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/2054246221791901650",
+      "questionTitle": "2026 年就业环境下,普通人到底要不要裸辞?",
       "authorName": "十二",
+      "authorBadge": "山高自由客行路，水深自有渡船人",
+      "votes": 13,
+      "stage": "之后",
+      "stance": "stay",
+      "sentiment": "neutral",
+      "kind": "opinion",
+      "title": "如果你裸辞后空窗两三…",
       "quote": "如果你裸辞后空窗两三个月，再找工作议价权会大幅下跌，很难拿到满意薪资。",
-      "sourceUrl": "https://zhuanlan.zhihu.com/p/2054246221791901650"
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "leap",
+        "anchor"
+      ],
+      "rank": 36,
+      "percentile": 0.632,
+      "band": "whisper"
     },
     {
       "eventId": "startup-vs-stable-ev-20",
-      "votes": 14,
-      "stance": "mixed",
-      "stage": "之后",
-      "sentiment": "neutral",
-      "title": "2019年从大厂离职…",
+      "contentId": "-933405318901679294",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/5444460346",
+      "questionTitle": "离开大厂,我为5000个失意人占卜,收入比在大厂还高",
       "authorName": "每日人物",
+      "authorBadge": "知乎亲历答主",
+      "votes": 14,
+      "stage": "之后",
+      "stance": "mixed",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "2019年从大厂离职…",
       "quote": "2019年从大厂离职后，我选择全职做塔罗师，有些孤注一掷。",
-      "sourceUrl": "https://zhuanlan.zhihu.com/p/5444460346"
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "endurance"
+      ],
+      "rank": 37,
+      "percentile": 0.649,
+      "band": "whisper"
     },
     {
       "eventId": "startup-vs-stable-ev-21",
-      "votes": 14,
-      "stance": "mixed",
-      "stage": "之后",
-      "sentiment": "neutral",
-      "title": "从最初一个月200多…",
+      "contentId": "6901818913259366391",
+      "sourceUrl": "https://www.zhihu.com/question/12829679694/answer/2102090505836351585",
+      "questionTitle": "为什么近些年「自由职业者」越来越多,但许多人最终又选择回归职场?",
       "authorName": "知识重构者",
+      "authorBadge": "伊利诺伊大学香槟分校 图书馆与信息科学硕士",
+      "votes": 14,
+      "stage": "之后",
+      "stance": "mixed",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "从最初一个月200多…",
       "quote": "从最初一个月200多元（2026年5月），到现在一个月只剩下7元（2026年9月）。",
-      "sourceUrl": "https://www.zhihu.com/question/12829679694/answer/2102090505836351585"
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "endurance"
+      ],
+      "rank": 38,
+      "percentile": 0.667,
+      "band": "whisper"
     },
     {
       "eventId": "startup-vs-stable-ev-19",
-      "votes": 19,
-      "stance": "mixed",
-      "stage": "第2-3年",
-      "sentiment": "neutral",
-      "title": "光每月4500元的房…",
+      "contentId": "-5937461152812520093",
+      "sourceUrl": "https://www.zhihu.com/question/2002523096029082826/answer/2054170521282024804",
+      "questionTitle": "裸辞是不是很爽?",
       "authorName": "山百合",
+      "authorBadge": "感恩遇见，开心就好。",
+      "votes": 19,
+      "stage": "第2-3年",
+      "stance": "mixed",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "光每月4500元的房…",
       "quote": "光每月4500元的房租固定费用，就让我当时变得无比发慌。",
-      "sourceUrl": "https://www.zhihu.com/question/2002523096029082826/answer/2054170521282024804"
+      "yearBucket": "y3",
+      "geneAffinity": [
+        "endurance"
+      ],
+      "rank": 39,
+      "percentile": 0.684,
+      "band": "middle"
     },
     {
       "eventId": "startup-vs-stable-ev-18",
-      "votes": 20,
-      "stance": "mixed",
-      "stage": "第1年",
-      "sentiment": "neutral",
-      "title": "如何向别人解释我这个…",
+      "contentId": "6946980096746857358",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/1915736733582102940",
+      "questionTitle": "离职转AI独立开发半年,我感受到了真正的生活",
       "authorName": "金蝉蝉挖机",
+      "authorBadge": "一枚程序媛。",
+      "votes": 20,
+      "stage": "第1年",
+      "stance": "mixed",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "如何向别人解释我这个…",
       "quote": "如何向别人解释我这个2000年出生的\"孩子\"，毕业仅仅半年就对光鲜的互联网工作心生倦意？",
-      "sourceUrl": "https://zhuanlan.zhihu.com/p/1915736733582102940"
+      "yearBucket": "y1",
+      "geneAffinity": [
+        "endurance"
+      ],
+      "rank": 40,
+      "percentile": 0.702,
+      "band": "middle"
     },
     {
       "eventId": "startup-vs-stable-ev-17",
-      "votes": 26,
-      "stance": "go",
-      "stage": "之后",
-      "sentiment": "neutral",
-      "title": "而且4月裸辞到现在也…",
+      "contentId": "7849814885536080080",
+      "sourceUrl": "https://www.zhihu.com/question/1937464771885634197/answer/1938155119582639205",
+      "questionTitle": "96年,存款40个,4月裸辞后,失业到现在,怎么办?",
       "authorName": "童先生",
+      "authorBadge": "新知答主",
+      "votes": 26,
+      "stage": "之后",
+      "stance": "go",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "而且4月裸辞到现在也…",
       "quote": "而且4月裸辞到现在，也就4个月的时间，中途还出去旅游了休息2个月，等于实际只找了2个月的工作。",
-      "sourceUrl": "https://www.zhihu.com/question/1937464771885634197/answer/1938155119582639205"
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "leap"
+      ],
+      "rank": 41,
+      "percentile": 0.719,
+      "band": "middle"
     },
     {
       "eventId": "startup-vs-stable-ev-16",
-      "votes": 44,
-      "stance": "stay",
-      "stage": "第1年",
-      "sentiment": "negative",
-      "title": "这些焦虑都是正常的但…",
+      "contentId": "-7078854243327761225",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/2094729711993742061",
+      "questionTitle": "真的别怕换工作",
       "authorName": "李慢慢",
+      "authorBadge": "制造业11年，管理6年，前研发经理 职场干货/搞钱/认知/AI/女性突…",
+      "votes": 44,
+      "stage": "第1年",
+      "stance": "stay",
+      "sentiment": "negative",
+      "kind": "opinion",
+      "title": "这些焦虑都是正常的但…",
       "quote": "这些焦虑都是正常的，但是焦虑是一种很弱的情绪，它几乎不会给你带来任何正向的东西。",
-      "sourceUrl": "https://zhuanlan.zhihu.com/p/2094729711993742061"
+      "yearBucket": "y1",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
+      "rank": 42,
+      "percentile": 0.737,
+      "band": "middle"
     },
     {
       "eventId": "startup-vs-stable-ev-15",
-      "votes": 48,
-      "stance": "stay",
-      "stage": "毕业/结局",
-      "sentiment": "negative",
-      "title": "手里握着300万却看…",
+      "contentId": "2602738904056338131",
+      "sourceUrl": "https://www.zhihu.com/question/6382329611/answer/2096174371173937645",
+      "questionTitle": "如果你有300万存款,你敢辞职躺平吗?",
       "authorName": "表演式加班",
+      "authorBadge": "36 岁职场老炮｜看透职场人情世故 帮你躲开职场暗坑，拆解实用高效工作…",
+      "votes": 48,
+      "stage": "毕业/结局",
+      "stance": "stay",
+      "sentiment": "negative",
+      "kind": "opinion",
+      "title": "手里握着300万却看…",
       "quote": "手里握着300万，却看着数字不断缩水，这种确定性的衰败，会不断的滋生焦虑。",
-      "sourceUrl": "https://www.zhihu.com/question/6382329611/answer/2096174371173937645"
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
+      "rank": 43,
+      "percentile": 0.754,
+      "band": "middle"
     },
     {
       "eventId": "startup-vs-stable-ev-14",
-      "votes": 49,
-      "stance": "go",
-      "stage": "第2-3年",
-      "sentiment": "neutral",
-      "title": "一直希望能写一篇月入…",
+      "contentId": "-2100039947724229996",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/690818647",
+      "questionTitle": "26岁不上班月入过万,靠5份自由职业养活自己太爽了",
       "authorName": "清风晓陆",
+      "authorBadge": "知乎亲历答主",
+      "votes": 49,
+      "stage": "第2-3年",
+      "stance": "go",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "一直希望能写一篇月入…",
       "quote": "一直希望能写一篇“月入过万”的文章，但自媒体写作3年，我还停留在四位数。",
-      "sourceUrl": "https://zhuanlan.zhihu.com/p/690818647"
+      "yearBucket": "y3",
+      "geneAffinity": [
+        "leap"
+      ],
+      "rank": 44,
+      "percentile": 0.772,
+      "band": "middle"
     },
     {
       "eventId": "startup-vs-stable-ev-12",
-      "votes": 54,
-      "stance": "go",
-      "stage": "之后",
-      "sentiment": "positive",
-      "title": "今天我整理了20个不…",
+      "contentId": "7453855245480053027",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/2097958284124746961",
+      "questionTitle": "35岁,不上班10年赚七位数:我整理了当下能养活自己的20个自由职业",
       "authorName": "军哥副业社",
+      "authorBadge": "知乎亲历答主",
+      "votes": 54,
+      "stage": "之后",
+      "stance": "go",
+      "sentiment": "positive",
+      "kind": "experience",
+      "title": "今天我整理了20个不…",
       "quote": "今天我整理了20个，不上班，也能让你活得更幸福的自由职业。",
-      "sourceUrl": "https://zhuanlan.zhihu.com/p/2097958284124746961"
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "leap",
+        "endurance"
+      ],
+      "rank": 45,
+      "percentile": 0.789,
+      "band": "survivor"
     },
     {
       "eventId": "startup-vs-stable-ev-13",
-      "votes": 54,
-      "stance": "mixed",
-      "stage": "第2-3年",
-      "sentiment": "neutral",
-      "title": "那时候一个朋友发了张…",
+      "contentId": "3573439220655356546",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/2018279744970454056",
+      "questionTitle": "年入没有45W死磕这8个地方",
       "authorName": "你好脾气好暴呀",
+      "authorBadge": "知乎亲历答主",
+      "votes": 54,
+      "stage": "第2-3年",
+      "stance": "mixed",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "那时候一个朋友发了张…",
       "quote": "那时候一个朋友发了张截图，后台流水45万，我以为他在炫耀，后来他说：你知道吗？",
-      "sourceUrl": "https://zhuanlan.zhihu.com/p/2018279744970454056"
+      "yearBucket": "y3",
+      "geneAffinity": [
+        "endurance"
+      ],
+      "rank": 46,
+      "percentile": 0.807,
+      "band": "survivor"
     },
     {
       "eventId": "startup-vs-stable-ev-10",
-      "votes": 57,
-      "stance": "go",
-      "stage": "第2-3年",
-      "sentiment": "positive",
-      "title": "光鲜的外表时间自由地…",
+      "contentId": "-839888413525685509",
+      "sourceUrl": "https://www.zhihu.com/question/309486167/answer/3516045223",
+      "questionTitle": "国内自由职业者真实现状是什么样子的?",
       "authorName": "大盗33号",
+      "authorBadge": "知乎亲历答主",
+      "votes": 57,
+      "stage": "第2-3年",
+      "stance": "go",
+      "sentiment": "positive",
+      "kind": "opinion",
+      "title": "光鲜的外表时间自由地…",
       "quote": "光鲜的外表：时间自由、地点自由，有钱有闲，到处旅游，尝试各种兴趣爱好，没有生活压力。",
-      "sourceUrl": "https://www.zhihu.com/question/309486167/answer/3516045223"
+      "yearBucket": "y3",
+      "geneAffinity": [
+        "leap",
+        "endurance"
+      ],
+      "rank": 47,
+      "percentile": 0.825,
+      "band": "survivor"
     },
     {
       "eventId": "startup-vs-stable-ev-11",
-      "votes": 57,
-      "stance": "mixed",
-      "stage": "决定前",
-      "sentiment": "neutral",
-      "title": "35 岁以上失业人员…",
+      "contentId": "-4383809046782303501",
+      "sourceUrl": "https://www.zhihu.com/question/2040840990693532887/answer/2101243996765008114",
+      "questionTitle": "35岁职场危机越来越普遍,不敢跳槽、不敢失业,中年职场人如何规划职业下半场?",
       "authorName": "盐多必不失",
+      "authorBadge": "PMP 项目管理专业人士资格证持证人",
+      "votes": 57,
+      "stage": "决定前",
+      "stance": "mixed",
+      "sentiment": "neutral",
+      "kind": "opinion",
+      "title": "35 岁以上失业人员…",
       "quote": "35 岁以上失业人员再就业后，薪资水平平均下降 27.6%，远高于 30 岁以下群体的 12.4%。",
-      "sourceUrl": "https://www.zhihu.com/question/2040840990693532887/answer/2101243996765008114"
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "endurance"
+      ],
+      "rank": 48,
+      "percentile": 0.842,
+      "band": "survivor"
     },
     {
       "eventId": "startup-vs-stable-ev-09",
-      "votes": 76,
-      "stance": "go",
-      "stage": "之后",
-      "sentiment": "positive",
-      "title": "是实现财务自由人生价…",
+      "contentId": "7485056364256213287",
+      "sourceUrl": "https://www.zhihu.com/question/446600499/answer/1947745365433516317",
+      "questionTitle": "打工永远没有出头之日,放弃一切去创业有必要吗?",
       "authorName": "阿凯财富论",
+      "authorBadge": "知乎亲历答主",
+      "votes": 76,
+      "stage": "之后",
+      "stance": "go",
+      "sentiment": "positive",
+      "kind": "opinion",
+      "title": "是实现财务自由人生价…",
       "quote": "是实现财务自由、人生价值、迎娶白富美、走上人生巅峰的唯一通道。",
-      "sourceUrl": "https://www.zhihu.com/question/446600499/answer/1947745365433516317"
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "leap",
+        "endurance"
+      ],
+      "rank": 49,
+      "percentile": 0.86,
+      "band": "survivor"
     },
     {
       "eventId": "startup-vs-stable-ev-08",
-      "votes": 89,
-      "stance": "go",
-      "stage": "毕业/结局",
-      "sentiment": "positive",
-      "title": "在上文的样本数据中可…",
+      "contentId": "3966452720623564129",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/41944408",
+      "questionTitle": "自由职业生存现状:每天都很焦虑,但不想回去上班",
       "authorName": "林安的会客厅",
+      "authorBadge": "给予抵抗的方式：沉默 缓慢 独处",
+      "votes": 89,
+      "stage": "毕业/结局",
+      "stance": "go",
+      "sentiment": "positive",
+      "kind": "opinion",
+      "title": "在上文的样本数据中可…",
       "quote": "在上文的样本数据中，可以看出在此次参与调查的自由职业人群中，30岁以下的年轻人占77%，也就是本科毕业8年以内的人。",
-      "sourceUrl": "https://zhuanlan.zhihu.com/p/41944408"
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "leap",
+        "endurance"
+      ],
+      "rank": 50,
+      "percentile": 0.877,
+      "band": "survivor"
     },
     {
       "eventId": "startup-vs-stable-ev-07",
-      "votes": 102,
-      "stance": "mixed",
-      "stage": "第1年",
-      "sentiment": "neutral",
-      "title": "Tibo 认为既然有…",
+      "contentId": "8971975315147586690",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/1986807520476550527",
+      "questionTitle": "5年裸辞失败,转身套现$8,000,000:一个独立开发者从“闭门造车”到“商业闭环”的深层复盘",
       "authorName": "木卫一",
+      "authorBadge": "为摸鱼健康工作50年（牛马版）",
+      "votes": 102,
+      "stage": "第1年",
+      "stance": "mixed",
+      "sentiment": "neutral",
+      "kind": "opinion",
+      "title": "Tibo 认为既然有…",
       "quote": "Tibo 认为，既然有 90% 的失败率，那么缩短单次实验周期就是唯一的胜率算法。",
-      "sourceUrl": "https://zhuanlan.zhihu.com/p/1986807520476550527"
+      "yearBucket": "y1",
+      "geneAffinity": [
+        "endurance"
+      ],
+      "rank": 51,
+      "percentile": 0.895,
+      "band": "survivor"
     },
     {
       "eventId": "startup-vs-stable-ev-06",
-      "votes": 106,
-      "stance": "stay",
-      "stage": "决定前",
-      "sentiment": "neutral",
-      "title": "缘由是不能把自己的现…",
+      "contentId": "-3575208924695061771",
+      "sourceUrl": "https://www.zhihu.com/question/13725868605/answer/2104536604249534718",
+      "questionTitle": "打工只能活着,想创业,又没人带,也没有原始的资本积累,怎么破局,大佬们指点指点?",
       "authorName": "墨苍离",
+      "authorBadge": "文明其精神，野蛮其意志。世故其言行，耿直其理想。",
+      "votes": 106,
+      "stage": "决定前",
+      "stance": "stay",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "缘由是不能把自己的现…",
       "quote": "缘由是，不能把自己的现金流当成一个企业管理的人，也管理不好企业的财务和现金流。",
-      "sourceUrl": "https://www.zhihu.com/question/13725868605/answer/2104536604249534718"
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "anchor"
+      ],
+      "rank": 52,
+      "percentile": 0.912,
+      "band": "survivor"
     },
     {
       "eventId": "startup-vs-stable-ev-05",
-      "votes": 200,
-      "stance": "mixed",
-      "stage": "之后",
-      "sentiment": "neutral",
-      "title": "我目前的主业是餐饮在…",
+      "contentId": "346306362050301786",
+      "sourceUrl": "https://www.zhihu.com/question/2064829238373509045/answer/2106904857085007515",
+      "questionTitle": "假如自媒体每月能稳定赚一至三千,你会放弃月薪一到两万的工作吗?",
       "authorName": "水果篮子兔兔耳",
+      "authorBadge": "我是餐饮从业者，已经深耕这个行业20年。爱生活，爱养花，爱有点小文艺范…",
+      "votes": 200,
+      "stage": "之后",
+      "stance": "mixed",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "我目前的主业是餐饮在…",
       "quote": "我目前的主业是餐饮，在现在的这家店已经干14年了，算是小小管理层，薪资稳定 工作稳定，是我生活最稳固的底气。",
-      "sourceUrl": "https://www.zhihu.com/question/2064829238373509045/answer/2106904857085007515"
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "anchor",
+        "endurance"
+      ],
+      "rank": 53,
+      "percentile": 0.93,
+      "band": "survivor"
     },
     {
       "eventId": "startup-vs-stable-ev-04",
-      "votes": 377,
-      "stance": "mixed",
-      "stage": "第2-3年",
-      "sentiment": "neutral",
-      "title": "通常求职跳槽的平均薪…",
+      "contentId": "-381432976580530863",
+      "sourceUrl": "https://www.zhihu.com/question/20883020/answer/3200152873",
+      "questionTitle": "面试最后一关谈期望薪资时, HR压价该怎么应对?",
       "authorName": "洛洛聊职场",
+      "authorBadge": "打怪升级",
+      "votes": 377,
+      "stage": "第2-3年",
+      "stance": "mixed",
+      "sentiment": "neutral",
+      "kind": "opinion",
+      "title": "通常求职跳槽的平均薪…",
       "quote": "通常求职跳槽的平均薪酬增幅，要在15%以上，这样才能抵消因此带来的潜在风险成本。",
-      "sourceUrl": "https://www.zhihu.com/question/20883020/answer/3200152873"
+      "yearBucket": "y3",
+      "geneAffinity": [
+        "endurance"
+      ],
+      "rank": 54,
+      "percentile": 0.947,
+      "band": "survivor"
     },
     {
       "eventId": "startup-vs-stable-ev-03",
-      "votes": 425,
-      "stance": "mixed",
-      "stage": "毕业/结局",
-      "sentiment": "neutral",
-      "title": "第二天我们直接收到了…",
+      "contentId": "-160262899873723645",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/552596693",
+      "questionTitle": "我从百度辞去年入50w的产品经理,成立了四百击|一个90后女创业者的10年",
       "authorName": "产品经理艺雯",
+      "authorBadge": "前百度高级PM，建筑专业0基础转行，求职咨询请看主页置顶文章",
+      "votes": 425,
+      "stage": "毕业/结局",
+      "stance": "mixed",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "第二天我们直接收到了…",
       "quote": "第二天我们直接收到了5000元的学费，第一个学生买了我们1v1的十个小时。",
-      "sourceUrl": "https://zhuanlan.zhihu.com/p/552596693"
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "endurance"
+      ],
+      "rank": 55,
+      "percentile": 0.965,
+      "band": "survivor"
     },
     {
       "eventId": "startup-vs-stable-ev-02",
-      "votes": 865,
-      "stance": "stay",
-      "stage": "之后",
-      "sentiment": "neutral",
-      "title": "不过类似6天赔光90…",
+      "contentId": "6868982325859939388",
+      "sourceUrl": "https://www.zhihu.com/question/1928031858928646088/answer/1962839151360583588",
+      "questionTitle": "如何评价勇哥说餐饮?",
       "authorName": "MACHSPEED",
+      "authorBadge": "知乎亲历答主",
+      "votes": 865,
+      "stage": "之后",
+      "stance": "stay",
+      "sentiment": "neutral",
+      "kind": "opinion",
+      "title": "不过类似6天赔光90…",
       "quote": "不过类似6天赔光90万这种人形负债，也是合理的。",
-      "sourceUrl": "https://www.zhihu.com/question/1928031858928646088/answer/1962839151360583588"
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "anchor"
+      ],
+      "rank": 56,
+      "percentile": 0.982,
+      "band": "survivor"
     },
     {
       "eventId": "startup-vs-stable-ev-01",
+      "contentId": "4178961366282768500",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/696388156",
+      "questionTitle": "离开大厂创业一年,从未受过这么大的打击!",
+      "authorName": "程序员鱼皮",
+      "authorBadge": "开源项目《ai-guide》 作者",
+      "votes": 1864,
+      "stage": "决定前",
+      "stance": "go",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "时间过得真快呀转眼间…",
+      "quote": "时间过得真快呀，转眼间我从腾讯出来、自主创业竟然已经整整一年了！",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "leap"
+      ],
+      "rank": 57,
+      "percentile": 1,
+      "band": "survivor"
+    }
+  ],
+  "points": [
+    {
+      "eventId": "startup-vs-stable-ev-01",
+      "title": "时间过得真快呀转眼间…",
+      "quote": "时间过得真快呀，转眼间我从腾讯出来、自主创业竟然已经整整一年了！",
+      "authorName": "程序员鱼皮",
+      "authorBadge": "开源项目《ai-guide》 作者",
       "votes": 1864,
       "stance": "go",
       "stage": "决定前",
-      "sentiment": "neutral",
-      "title": "时间过得真快呀转眼间…",
-      "authorName": "程序员鱼皮",
-      "quote": "时间过得真快呀，转眼间我从腾讯出来、自主创业竟然已经整整一年了！",
-      "sourceUrl": "https://zhuanlan.zhihu.com/p/696388156"
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "leap"
+      ],
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/696388156",
+      "tier": "survivor"
+    },
+    {
+      "eventId": "startup-vs-stable-ev-02",
+      "title": "不过类似6天赔光90…",
+      "quote": "不过类似6天赔光90万这种人形负债，也是合理的。",
+      "authorName": "MACHSPEED",
+      "authorBadge": "知乎亲历答主",
+      "votes": 865,
+      "stance": "stay",
+      "stage": "之后",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "anchor"
+      ],
+      "sourceUrl": "https://www.zhihu.com/question/1928031858928646088/answer/1962839151360583588",
+      "tier": "survivor"
+    },
+    {
+      "eventId": "startup-vs-stable-ev-03",
+      "title": "第二天我们直接收到了…",
+      "quote": "第二天我们直接收到了5000元的学费，第一个学生买了我们1v1的十个小时。",
+      "authorName": "产品经理艺雯",
+      "authorBadge": "前百度高级PM，建筑专业0基础转行，求职咨询请看主页置顶文章",
+      "votes": 425,
+      "stance": "mixed",
+      "stage": "毕业/结局",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "endurance"
+      ],
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/552596693",
+      "tier": "survivor"
+    },
+    {
+      "eventId": "startup-vs-stable-ev-04",
+      "title": "通常求职跳槽的平均薪…",
+      "quote": "通常求职跳槽的平均薪酬增幅，要在15%以上，这样才能抵消因此带来的潜在风险成本。",
+      "authorName": "洛洛聊职场",
+      "authorBadge": "打怪升级",
+      "votes": 377,
+      "stance": "mixed",
+      "stage": "第2-3年",
+      "yearBucket": "y3",
+      "geneAffinity": [
+        "endurance"
+      ],
+      "sourceUrl": "https://www.zhihu.com/question/20883020/answer/3200152873",
+      "tier": "survivor"
+    },
+    {
+      "eventId": "startup-vs-stable-ev-05",
+      "title": "我目前的主业是餐饮在…",
+      "quote": "我目前的主业是餐饮，在现在的这家店已经干14年了，算是小小管理层，薪资稳定 工作稳定，是我生活最稳固的底气。",
+      "authorName": "水果篮子兔兔耳",
+      "authorBadge": "我是餐饮从业者，已经深耕这个行业20年。爱生活，爱养花，爱有点小文艺范…",
+      "votes": 200,
+      "stance": "mixed",
+      "stage": "之后",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "anchor",
+        "endurance"
+      ],
+      "sourceUrl": "https://www.zhihu.com/question/2064829238373509045/answer/2106904857085007515",
+      "tier": "survivor"
+    },
+    {
+      "eventId": "startup-vs-stable-ev-06",
+      "title": "缘由是不能把自己的现…",
+      "quote": "缘由是，不能把自己的现金流当成一个企业管理的人，也管理不好企业的财务和现金流。",
+      "authorName": "墨苍离",
+      "authorBadge": "文明其精神，野蛮其意志。世故其言行，耿直其理想。",
+      "votes": 106,
+      "stance": "stay",
+      "stage": "决定前",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "anchor"
+      ],
+      "sourceUrl": "https://www.zhihu.com/question/13725868605/answer/2104536604249534718",
+      "tier": "survivor"
+    },
+    {
+      "eventId": "startup-vs-stable-ev-07",
+      "title": "Tibo 认为既然有…",
+      "quote": "Tibo 认为，既然有 90% 的失败率，那么缩短单次实验周期就是唯一的胜率算法。",
+      "authorName": "木卫一",
+      "authorBadge": "为摸鱼健康工作50年（牛马版）",
+      "votes": 102,
+      "stance": "mixed",
+      "stage": "第1年",
+      "yearBucket": "y1",
+      "geneAffinity": [
+        "endurance"
+      ],
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/1986807520476550527",
+      "tier": "survivor"
+    },
+    {
+      "eventId": "startup-vs-stable-ev-08",
+      "title": "在上文的样本数据中可…",
+      "quote": "在上文的样本数据中，可以看出在此次参与调查的自由职业人群中，30岁以下的年轻人占77%，也就是本科毕业8年以内的人。",
+      "authorName": "林安的会客厅",
+      "authorBadge": "给予抵抗的方式：沉默 缓慢 独处",
+      "votes": 89,
+      "stance": "go",
+      "stage": "毕业/结局",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "leap",
+        "endurance"
+      ],
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/41944408",
+      "tier": "survivor"
+    },
+    {
+      "eventId": "startup-vs-stable-ev-09",
+      "title": "是实现财务自由人生价…",
+      "quote": "是实现财务自由、人生价值、迎娶白富美、走上人生巅峰的唯一通道。",
+      "authorName": "阿凯财富论",
+      "authorBadge": "知乎亲历答主",
+      "votes": 76,
+      "stance": "go",
+      "stage": "之后",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "leap",
+        "endurance"
+      ],
+      "sourceUrl": "https://www.zhihu.com/question/446600499/answer/1947745365433516317",
+      "tier": "survivor"
+    },
+    {
+      "eventId": "startup-vs-stable-ev-10",
+      "title": "光鲜的外表时间自由地…",
+      "quote": "光鲜的外表：时间自由、地点自由，有钱有闲，到处旅游，尝试各种兴趣爱好，没有生活压力。",
+      "authorName": "大盗33号",
+      "authorBadge": "知乎亲历答主",
+      "votes": 57,
+      "stance": "go",
+      "stage": "第2-3年",
+      "yearBucket": "y3",
+      "geneAffinity": [
+        "leap",
+        "endurance"
+      ],
+      "sourceUrl": "https://www.zhihu.com/question/309486167/answer/3516045223",
+      "tier": "survivor"
+    },
+    {
+      "eventId": "startup-vs-stable-ev-11",
+      "title": "35 岁以上失业人员…",
+      "quote": "35 岁以上失业人员再就业后，薪资水平平均下降 27.6%，远高于 30 岁以下群体的 12.4%。",
+      "authorName": "盐多必不失",
+      "authorBadge": "PMP 项目管理专业人士资格证持证人",
+      "votes": 57,
+      "stance": "mixed",
+      "stage": "决定前",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "endurance"
+      ],
+      "sourceUrl": "https://www.zhihu.com/question/2040840990693532887/answer/2101243996765008114",
+      "tier": "survivor"
+    },
+    {
+      "eventId": "startup-vs-stable-ev-12",
+      "title": "今天我整理了20个不…",
+      "quote": "今天我整理了20个，不上班，也能让你活得更幸福的自由职业。",
+      "authorName": "军哥副业社",
+      "authorBadge": "知乎亲历答主",
+      "votes": 54,
+      "stance": "go",
+      "stage": "之后",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "leap",
+        "endurance"
+      ],
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/2097958284124746961",
+      "tier": "survivor"
+    },
+    {
+      "eventId": "startup-vs-stable-ev-13",
+      "title": "那时候一个朋友发了张…",
+      "quote": "那时候一个朋友发了张截图，后台流水45万，我以为他在炫耀，后来他说：你知道吗？",
+      "authorName": "你好脾气好暴呀",
+      "authorBadge": "知乎亲历答主",
+      "votes": 54,
+      "stance": "mixed",
+      "stage": "第2-3年",
+      "yearBucket": "y3",
+      "geneAffinity": [
+        "endurance"
+      ],
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/2018279744970454056",
+      "tier": "survivor"
+    },
+    {
+      "eventId": "startup-vs-stable-ev-14",
+      "title": "一直希望能写一篇月入…",
+      "quote": "一直希望能写一篇“月入过万”的文章，但自媒体写作3年，我还停留在四位数。",
+      "authorName": "清风晓陆",
+      "authorBadge": "知乎亲历答主",
+      "votes": 49,
+      "stance": "go",
+      "stage": "第2-3年",
+      "yearBucket": "y3",
+      "geneAffinity": [
+        "leap"
+      ],
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/690818647",
+      "tier": "mid"
+    },
+    {
+      "eventId": "startup-vs-stable-ev-15",
+      "title": "手里握着300万却看…",
+      "quote": "手里握着300万，却看着数字不断缩水，这种确定性的衰败，会不断的滋生焦虑。",
+      "authorName": "表演式加班",
+      "authorBadge": "36 岁职场老炮｜看透职场人情世故 帮你躲开职场暗坑，拆解实用高效工作…",
+      "votes": 48,
+      "stance": "stay",
+      "stage": "毕业/结局",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
+      "sourceUrl": "https://www.zhihu.com/question/6382329611/answer/2096174371173937645",
+      "tier": "mid"
+    },
+    {
+      "eventId": "startup-vs-stable-ev-16",
+      "title": "这些焦虑都是正常的但…",
+      "quote": "这些焦虑都是正常的，但是焦虑是一种很弱的情绪，它几乎不会给你带来任何正向的东西。",
+      "authorName": "李慢慢",
+      "authorBadge": "制造业11年，管理6年，前研发经理 职场干货/搞钱/认知/AI/女性突…",
+      "votes": 44,
+      "stance": "stay",
+      "stage": "第1年",
+      "yearBucket": "y1",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/2094729711993742061",
+      "tier": "mid"
+    },
+    {
+      "eventId": "startup-vs-stable-ev-17",
+      "title": "而且4月裸辞到现在也…",
+      "quote": "而且4月裸辞到现在，也就4个月的时间，中途还出去旅游了休息2个月，等于实际只找了2个月的工作。",
+      "authorName": "童先生",
+      "authorBadge": "新知答主",
+      "votes": 26,
+      "stance": "go",
+      "stage": "之后",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "leap"
+      ],
+      "sourceUrl": "https://www.zhihu.com/question/1937464771885634197/answer/1938155119582639205",
+      "tier": "mid"
+    },
+    {
+      "eventId": "startup-vs-stable-ev-18",
+      "title": "如何向别人解释我这个…",
+      "quote": "如何向别人解释我这个2000年出生的\"孩子\"，毕业仅仅半年就对光鲜的互联网工作心生倦意？",
+      "authorName": "金蝉蝉挖机",
+      "authorBadge": "一枚程序媛。",
+      "votes": 20,
+      "stance": "mixed",
+      "stage": "第1年",
+      "yearBucket": "y1",
+      "geneAffinity": [
+        "endurance"
+      ],
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/1915736733582102940",
+      "tier": "mid"
+    },
+    {
+      "eventId": "startup-vs-stable-ev-19",
+      "title": "光每月4500元的房…",
+      "quote": "光每月4500元的房租固定费用，就让我当时变得无比发慌。",
+      "authorName": "山百合",
+      "authorBadge": "感恩遇见，开心就好。",
+      "votes": 19,
+      "stance": "mixed",
+      "stage": "第2-3年",
+      "yearBucket": "y3",
+      "geneAffinity": [
+        "endurance"
+      ],
+      "sourceUrl": "https://www.zhihu.com/question/2002523096029082826/answer/2054170521282024804",
+      "tier": "mid"
+    },
+    {
+      "eventId": "startup-vs-stable-ev-20",
+      "title": "2019年从大厂离职…",
+      "quote": "2019年从大厂离职后，我选择全职做塔罗师，有些孤注一掷。",
+      "authorName": "每日人物",
+      "authorBadge": "知乎亲历答主",
+      "votes": 14,
+      "stance": "mixed",
+      "stage": "之后",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "endurance"
+      ],
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/5444460346",
+      "tier": "whisper"
+    },
+    {
+      "eventId": "startup-vs-stable-ev-21",
+      "title": "从最初一个月200多…",
+      "quote": "从最初一个月200多元（2026年5月），到现在一个月只剩下7元（2026年9月）。",
+      "authorName": "知识重构者",
+      "authorBadge": "伊利诺伊大学香槟分校 图书馆与信息科学硕士",
+      "votes": 14,
+      "stance": "mixed",
+      "stage": "之后",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "endurance"
+      ],
+      "sourceUrl": "https://www.zhihu.com/question/12829679694/answer/2102090505836351585",
+      "tier": "whisper"
+    },
+    {
+      "eventId": "startup-vs-stable-ev-22",
+      "title": "如果你裸辞后空窗两三…",
+      "quote": "如果你裸辞后空窗两三个月，再找工作议价权会大幅下跌，很难拿到满意薪资。",
+      "authorName": "十二",
+      "authorBadge": "山高自由客行路，水深自有渡船人",
+      "votes": 13,
+      "stance": "stay",
+      "stage": "之后",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "leap",
+        "anchor"
+      ],
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/2054246221791901650",
+      "tier": "whisper"
+    },
+    {
+      "eventId": "startup-vs-stable-ev-23",
+      "title": "当他看到给出2000…",
+      "quote": "当他看到给出2000元的月薪时，他觉得是奇耻大辱。",
+      "authorName": "懂懂不懂",
+      "authorBadge": "知乎亲历答主",
+      "votes": 10,
+      "stance": "mixed",
+      "stage": "第2-3年",
+      "yearBucket": "y3",
+      "geneAffinity": [
+        "anchor",
+        "endurance"
+      ],
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/2100871939329992530",
+      "tier": "whisper"
+    },
+    {
+      "eventId": "startup-vs-stable-ev-24",
+      "title": "浅浅从2024年8月…",
+      "quote": "浅浅从2024年8月份开始，基本上每个月自媒体平均收入都有过万，所以我才敢说自己月入过万。",
+      "authorName": "自律的浅浅",
+      "authorBadge": "成长干货|文案分享|好物分享",
+      "votes": 8,
+      "stance": "go",
+      "stage": "之后",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "leap"
+      ],
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/2061961616682438962",
+      "tier": "whisper"
+    },
+    {
+      "eventId": "startup-vs-stable-ev-25",
+      "title": "现在想想这逻辑就很离…",
+      "quote": "现在想想，这逻辑就很离谱，其实一个月多个2,3千的，一年也多不了多少，捡了芝麻丢了西瓜。",
+      "authorName": "wjjj",
+      "authorBadge": "知乎亲历答主",
+      "votes": 8,
+      "stance": "mixed",
+      "stage": "之后",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "endurance"
+      ],
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/1992184246266257475",
+      "tier": "whisper"
+    },
+    {
+      "eventId": "startup-vs-stable-ev-26",
+      "title": "现在大环境特别差互联…",
+      "quote": "现在大环境特别差，互联网创业者成吨成吨的倒闭加破产。",
+      "authorName": "人宅",
+      "authorBadge": "资深UnrealEngine引擎研发-目前在为梦想而努力",
+      "votes": 7,
+      "stance": "stay",
+      "stage": "毕业/结局",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
+      "sourceUrl": "https://www.zhihu.com/question/1897995329418289980/answer/2104290910582335085",
+      "tier": "whisper"
+    },
+    {
+      "eventId": "startup-vs-stable-ev-27",
+      "title": "有个28岁的主播怀孕…",
+      "quote": "有个28岁的主播，怀孕后收入锐减，还得每月交1300多的社保，压力山大。",
+      "authorName": "觅语嫣然醉",
+      "authorBadge": "教师资格证持证人",
+      "votes": 5,
+      "stance": "stay",
+      "stage": "第2-3年",
+      "yearBucket": "y3",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
+      "sourceUrl": "https://www.zhihu.com/question/12829679694/answer/2051418152773457279",
+      "tier": "whisper"
+    },
+    {
+      "eventId": "startup-vs-stable-ev-28",
+      "title": "创业四年我不过是把之…",
+      "quote": "创业四年，我不过是把之前8年积累的能力和资源，综合运用到一个商业项目里而已。",
+      "authorName": "林安的会客厅",
+      "authorBadge": "给予抵抗的方式：沉默 缓慢 独处",
+      "votes": 4,
+      "stance": "mixed",
+      "stage": "决定前",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "endurance",
+        "regret"
+      ],
+      "sourceUrl": "https://www.zhihu.com/question/21728466/answer/117149058679",
+      "tier": "whisper"
+    },
+    {
+      "eventId": "startup-vs-stable-ev-29",
+      "title": "按目前的进度来说99…",
+      "quote": "按目前的进度来说，99%不可能在12月底前做出一个符合我预期的完整Demo。",
+      "authorName": "康同学",
+      "authorBadge": "知乎亲历答主",
+      "votes": 4,
+      "stance": "mixed",
+      "stage": "第1年",
+      "yearBucket": "y1",
+      "geneAffinity": [
+        "endurance"
+      ],
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/2098050487585084499",
+      "tier": "whisper"
+    },
+    {
+      "eventId": "startup-vs-stable-ev-30",
+      "title": "2026年1月复盘自…",
+      "quote": "2026年1月复盘：自媒体月入6万，全职妈妈做自由职业搞钱真的太香了",
+      "authorName": "自律的浅浅",
+      "authorBadge": "成长干货|文案分享|好物分享",
+      "votes": 3,
+      "stance": "go",
+      "stage": "毕业/结局",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "leap",
+        "endurance"
+      ],
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/2055426392322582481",
+      "tier": "whisper"
+    },
+    {
+      "eventId": "startup-vs-stable-ev-31",
+      "title": "我是一个从负债15万…",
+      "quote": "我是一个从负债15万3千2百到年入326万8千的农村废物，见过太多程序员被所谓的\"自由职业\"忽悠瘸了。",
+      "authorName": "君哥日志",
+      "authorBadge": "广告行业 经营者",
+      "votes": 3,
+      "stance": "go",
+      "stage": "第2-3年",
+      "yearBucket": "y3",
+      "geneAffinity": [
+        "leap",
+        "endurance"
+      ],
+      "sourceUrl": "https://www.zhihu.com/question/1925868494475489485/answer/1948497107196547458",
+      "tier": "whisper"
+    },
+    {
+      "eventId": "startup-vs-stable-ev-32",
+      "title": "但等我真正做自媒体的…",
+      "quote": "但等我真正做自媒体的时候，却发现真的很难。",
+      "authorName": "小王今天进步了嘛",
+      "authorBadge": "已婚未育找不到工作的小王，想躺平却躺不平。 在知乎聊聊我的个人经历以及…",
+      "votes": 3,
+      "stance": "stay",
+      "stage": "第2-3年",
+      "yearBucket": "y3",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/2097378892315206473",
+      "tier": "whisper"
+    },
+    {
+      "eventId": "startup-vs-stable-ev-33",
+      "title": "时间最长的职业就是干…",
+      "quote": "时间最长的职业就是干美发，整整做了5年，后来由于颈椎病的原因干不了了。",
+      "authorName": "徘徊十三月",
+      "authorBadge": "一个总爱捧着书、有点自命清高的普通人",
+      "votes": 2,
+      "stance": "go",
+      "stage": "第2-3年",
+      "yearBucket": "y3",
+      "geneAffinity": [
+        "leap"
+      ],
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/1910351319912420375",
+      "tier": "whisper"
+    },
+    {
+      "eventId": "startup-vs-stable-ev-34",
+      "title": "她说凡是普通打工的表…",
+      "quote": "她说：凡是普通打工的，表面上看起来很稳定，其实一旦到了35岁，没有一个是不后悔的。",
+      "authorName": "lily在探寻",
+      "authorBadge": "二本毕业的大厂运营",
+      "votes": 2,
+      "stance": "go",
+      "stage": "第1年",
+      "yearBucket": "y1",
+      "geneAffinity": [
+        "leap",
+        "anchor",
+        "regret"
+      ],
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/700848001",
+      "tier": "whisper"
+    },
+    {
+      "eventId": "startup-vs-stable-ev-35",
+      "title": "中国 OPC 发展调…",
+      "quote": "《中国 OPC 发展调研报告 2026》显示，一人公司创业者中超 44% 来自互联网大厂。",
+      "authorName": "玄同科技",
+      "authorBadge": "知乎亲历答主",
+      "votes": 2,
+      "stance": "go",
+      "stage": "毕业/结局",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "leap"
+      ],
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/2057468913764640462",
+      "tier": "whisper"
+    },
+    {
+      "eventId": "startup-vs-stable-ev-36",
+      "title": "醒来后丈夫心疼地劝她…",
+      "quote": "醒来后，丈夫心疼地劝她 “放弃吧”，她却摇摇头：“再难，我也想试试。",
+      "authorName": "梦影书语",
+      "authorBadge": "回忆在时间里褪色，像一本受潮的日记。",
+      "votes": 2,
+      "stance": "stay",
+      "stage": "决定前",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/1993361648463922793",
+      "tier": "whisper"
+    },
+    {
+      "eventId": "startup-vs-stable-ev-37",
+      "title": "26岁负债37万这是…",
+      "quote": "“26岁，负债37万，这是我用3次创业失败换来的认知升级。",
+      "authorName": "小流星",
+      "authorBadge": "知乎亲历答主",
+      "votes": 2,
+      "stance": "mixed",
+      "stage": "第1年",
+      "yearBucket": "y1",
+      "geneAffinity": [
+        "endurance"
+      ],
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/25840507670",
+      "tier": "whisper"
+    },
+    {
+      "eventId": "startup-vs-stable-ev-38",
+      "title": "朋友谈薪被压1000…",
+      "quote": "朋友谈薪被压1000块，HR那副“你很计较”的表情是不是让你觉得既委屈又愤怒？",
+      "authorName": "老职",
+      "authorBadge": "知乎亲历答主",
+      "votes": 2,
+      "stance": "mixed",
+      "stage": "决定前",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "endurance",
+        "regret"
+      ],
+      "sourceUrl": "https://www.zhihu.com/question/499423868/answer/1940519009561867239",
+      "tier": "whisper"
+    },
+    {
+      "eventId": "startup-vs-stable-ev-39",
+      "title": "但现实是80%尝试自…",
+      "quote": "但现实是，80%尝试自由职业的人，3年内会回归职场。",
+      "authorName": "夏木与三三努力",
+      "authorBadge": "专注分享职场认知｜情感观察员｜专注职场人的生存与情感觉醒。",
+      "votes": 1,
+      "stance": "go",
+      "stage": "毕业/结局",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "leap",
+        "endurance"
+      ],
+      "sourceUrl": "https://www.zhihu.com/question/13809729616/answer/2071543743203877071",
+      "tier": "whisper"
+    },
+    {
+      "eventId": "startup-vs-stable-ev-40",
+      "title": "25岁的自由从业者林…",
+      "quote": "25岁的自由从业者林言，曾经是标准的职场打工人。",
+      "authorName": "拾事",
+      "authorBadge": "打捞平凡人生",
+      "votes": 1,
+      "stance": "go",
+      "stage": "第2-3年",
+      "yearBucket": "y3",
+      "geneAffinity": [
+        "leap",
+        "endurance"
+      ],
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/2047390669593907470",
+      "tier": "whisper"
+    },
+    {
+      "eventId": "startup-vs-stable-ev-41",
+      "title": "算下来我在单个项目上…",
+      "quote": "算下来，我在单个项目上投入的时间，可能不到总周期的10%。",
+      "authorName": "不一样的王大灿",
+      "authorBadge": "创业4年，98年",
+      "votes": 1,
+      "stance": "go",
+      "stage": "之后",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "leap"
+      ],
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/2104414353600598101",
+      "tier": "whisper"
+    },
+    {
+      "eventId": "startup-vs-stable-ev-42",
+      "title": "自由职业每月基础开销…",
+      "quote": "自由职业每月基础开销我测算的是7000元",
+      "authorName": "不会画图请找我",
+      "authorBadge": "淘宝搜店铺:不会画图请找我，生信分析员，会员招收中",
+      "votes": 1,
+      "stance": "go",
+      "stage": "之后",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "leap",
+        "endurance"
+      ],
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/2106282091264661174",
+      "tier": "whisper"
+    },
+    {
+      "eventId": "startup-vs-stable-ev-43",
+      "title": "私域变现知识付费等模…",
+      "quote": "私域变现、知识付费等模式，更是需要极强的专业能力和粉丝信任度，99%的普通人根本无法实现。",
+      "authorName": "小宇热点分享",
+      "authorBadge": "副业和热点分享达人~ 专注分享普通人可落地的副业干货与避坑经验和兴趣分…",
+      "votes": 1,
+      "stance": "go",
+      "stage": "决定前",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "leap"
+      ],
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/2102010657130522306",
+      "tier": "whisper"
+    },
+    {
+      "eventId": "startup-vs-stable-ev-44",
+      "title": "房贷是最隐蔽的返贫通…",
+      "quote": "房贷是最隐蔽的返贫通道：你以为是买「家」，其实是被锁进一个30年的现金流牢笼。",
+      "authorName": "蔚蓝枫叶",
+      "authorBadge": "知乎亲历答主",
+      "votes": 1,
+      "stance": "stay",
+      "stage": "毕业/结局",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "anchor"
+      ],
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/2068000609920460255",
+      "tier": "whisper"
+    },
+    {
+      "eventId": "startup-vs-stable-ev-45",
+      "title": "很多人踩坑就是拿最好…",
+      "quote": "很多人踩坑就是拿最好那一个月的收入，去对标现在稳定的工资。",
+      "authorName": "游小姐Youny",
+      "authorBadge": "✨自媒体创业者✨10+年财税顾问",
+      "votes": 1,
+      "stance": "stay",
+      "stage": "之后",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/2105695835405148899",
+      "tier": "whisper"
+    },
+    {
+      "eventId": "startup-vs-stable-ev-46",
+      "title": "他将这些痛苦的挫败焦…",
+      "quote": "他将这些痛苦的挫败、焦虑甚至被裁员的心路历程全部公开",
+      "authorName": "凯k",
+      "authorBadge": "知乎亲历答主",
+      "votes": 1,
+      "stance": "stay",
+      "stage": "之后",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/1991506189817767689",
+      "tier": "whisper"
+    },
+    {
+      "eventId": "startup-vs-stable-ev-47",
+      "title": "比如我设想5年后的我…",
+      "quote": "比如我设想5年后的我自己，年入500万，有自己的公司，团队控制在10人以内。",
+      "authorName": "白龙笔记",
+      "authorBadge": "知乎亲历答主",
+      "votes": 1,
+      "stance": "mixed",
+      "stage": "第1年",
+      "yearBucket": "y1",
+      "geneAffinity": [
+        "endurance"
+      ],
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/940766980",
+      "tier": "whisper"
+    },
+    {
+      "eventId": "startup-vs-stable-ev-48",
+      "title": "6月底我离开了工作8…",
+      "quote": "6月底，我离开了工作8年的世界500强，开了自己的公司「橙子有解」，主要做企业AI落地。",
+      "authorName": "唐韧",
+      "authorBadge": "知乎亲历答主",
+      "votes": 1,
+      "stance": "mixed",
+      "stage": "第1年",
+      "yearBucket": "y1",
+      "geneAffinity": [
+        "endurance"
+      ],
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/2094446416949265208",
+      "tier": "whisper"
+    },
+    {
+      "eventId": "startup-vs-stable-ev-49",
+      "title": "我30岁辞职做跨境电…",
+      "quote": "我30岁辞职做跨境电商，前3个月收入为0，第4个月开始有单，第6个月才赶上上班的工资。",
+      "authorName": "zhia33oNQ",
+      "authorBadge": "知乎亲历答主",
+      "votes": 1,
+      "stance": "mixed",
+      "stage": "决定前",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "endurance"
+      ],
+      "sourceUrl": "https://www.zhihu.com/question/509388610/answer/2055008942225470317",
+      "tier": "whisper"
+    },
+    {
+      "eventId": "startup-vs-stable-ev-50",
+      "title": "你以为50%是公平其…",
+      "quote": "你以为50%是公平，其实它是在给公司埋一颗随时会响的雷。",
+      "authorName": "大羽-创业者笔记",
+      "authorBadge": "方向对了，慢一点就很快。 陪创业者理股权、做合规、练心力。",
+      "votes": 1,
+      "stance": "mixed",
+      "stage": "毕业/结局",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "endurance"
+      ],
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/2106693690123089263",
+      "tier": "whisper"
+    },
+    {
+      "eventId": "startup-vs-stable-ev-51",
+      "title": "第三个月前同事说他那…",
+      "quote": "第三个月，前同事说他那边有个大客户要签，合同金额15万，让我准备方案。",
+      "authorName": "青梅煮茶",
+      "authorBadge": "不要叫我单身狗，请叫我孤狼。",
+      "votes": 0,
+      "stance": "go",
+      "stage": "决定前",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "leap"
+      ],
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/2025954052047906435",
+      "tier": "whisper"
+    },
+    {
+      "eventId": "startup-vs-stable-ev-52",
+      "title": "目前从央企离职一年的…",
+      "quote": "目前从央企离职一年的时间，自己的一人公司盈利10万元。",
+      "authorName": "丁小翼",
+      "authorBadge": "知乎亲历答主",
+      "votes": 0,
+      "stance": "go",
+      "stage": "决定前",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "leap"
+      ],
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/2066259743933518100",
+      "tier": "whisper"
+    },
+    {
+      "eventId": "startup-vs-stable-ev-53",
+      "title": "在18-21年的三年…",
+      "quote": "在18-21年的三年自由职业中，我体验的广度够广，甚至尝试了一些非技术的东西。",
+      "authorName": "远程工作指南",
+      "authorBadge": "你可以比你想象的更自由。科技/远程办公/自由职业/互联网",
+      "votes": 0,
+      "stance": "go",
+      "stage": "第2-3年",
+      "yearBucket": "y3",
+      "geneAffinity": [
+        "leap",
+        "endurance"
+      ],
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/521997557",
+      "tier": "whisper"
+    },
+    {
+      "eventId": "startup-vs-stable-ev-54",
+      "title": "所以我也来好好总结一…",
+      "quote": "所以，我也来好好总结一下2023年，记录我自媒体轻创业、成为自由职业者的第一年。",
+      "authorName": "一个王炸炸",
+      "authorBadge": "已从职场裸辞，现靠写作变现35W+，分享搞事业日常，全网同名",
+      "votes": 0,
+      "stance": "go",
+      "stage": "第1年",
+      "yearBucket": "y1",
+      "geneAffinity": [
+        "leap",
+        "endurance"
+      ],
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/1937164342966587956",
+      "tier": "whisper"
+    },
+    {
+      "eventId": "startup-vs-stable-ev-55",
+      "title": "字如其名Toptal…",
+      "quote": "字如其名，Toptal是全球精英自由职业者平台，成立于2010年。",
+      "authorName": "文山",
+      "authorBadge": "知乎亲历答主",
+      "votes": 0,
+      "stance": "go",
+      "stage": "之后",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "leap",
+        "endurance"
+      ],
+      "sourceUrl": "https://www.zhihu.com/question/459134357/answer/2108199746104041703",
+      "tier": "whisper"
+    },
+    {
+      "eventId": "startup-vs-stable-ev-56",
+      "title": "那时候35岁就像一道…",
+      "quote": "那时候，35岁就像一道悬在头顶的铡刀，所有人都在焦虑：如果被裁了，我还能干什么？",
+      "authorName": "C姐自媒体",
+      "authorBadge": "知乎亲历答主",
+      "votes": 0,
+      "stance": "stay",
+      "stage": "第1年",
+      "yearBucket": "y1",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/2055027978581565587",
+      "tier": "whisper"
+    },
+    {
+      "eventId": "startup-vs-stable-ev-57",
+      "title": "认知行为疗法的研究证…",
+      "quote": "认知行为疗法的研究证实，具象化拆解可使焦虑水平下降40%以上，模糊感消失后，威胁感会同步减弱。",
+      "authorName": "小雇-自由职业者",
+      "authorBadge": "新服务消费平台。在小雇，每个人都可以把能力爱好变成赚钱的事业",
+      "votes": 0,
+      "stance": "stay",
+      "stage": "第1年",
+      "yearBucket": "y1",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/2105105316652367872",
+      "tier": "whisper"
     }
   ]
 }

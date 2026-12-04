@@ -526,9 +526,10 @@ test("6. Stateless Zhihu Hackathon OAuth Flow (Lossless 64-bit uid & Zero Token 
   }
 });
 
-test("7. Security Scan: Zero Hardcoded Secrets in server/ and deploy/", () => {
+test("7. Security Scan: Zero Hardcoded Secrets in server/, deploy/, and scripts/", () => {
   const secretRegexes = [
     /sk-[A-Za-z0-9]{20,}/,
+    /AQ\.Ab8[A-Za-z0-9_-]{20,}/,
     /ZHIHU_ACCESS_SECRET[ \t]*=[ \t]*["']?[A-Za-z0-9_-]{12,}/,
     /LLM_API_KEY[ \t]*=[ \t]*["']?[A-Za-z0-9_-]{12,}/,
   ];
@@ -555,4 +556,232 @@ test("7. Security Scan: Zero Hardcoded Secrets in server/ and deploy/", () => {
 
   walkScan(path.join(ROOT_DIR, "server"));
   walkScan(path.join(ROOT_DIR, "deploy"));
+  walkScan(path.join(ROOT_DIR, "scripts"));
+});
+
+test("8. All 8 Playable Topics Purified & GET /api/ledger/:topicId Filtering", async () => {
+  const app = createAppServer({ env: {}, rootDir: ROOT_DIR });
+  const srv = await listenEphemeral(app.server);
+  const instRe = /(搜狐|新浪|论文编译|投必得|经纬天地|公考培训|留学中介)/;
+
+  try {
+    const topicsRes = await getJson(`${srv.baseUrl}/api/topics`);
+    assert.equal(topicsRes.status, 200);
+    const playable = topicsRes.json.topics.filter((t) => t.playable);
+    assert.equal(playable.length, 8, "Expected all 8 topics to be playable");
+
+    for (const t of playable) {
+      const ledgerRes = await getJson(
+        `${srv.baseUrl}/api/ledger/${t.id}?vote=whisper`,
+      );
+      assert.equal(ledgerRes.status, 200);
+      assert.ok(ledgerRes.json.totalEvents >= 12);
+      assert.ok(ledgerRes.json.matchedCount >= 1);
+      for (const ev of ledgerRes.json.events) {
+        assert.ok(ev.votes <= 20, "whisper filter must enforce votes <= 20");
+        assert.ok(
+          !instRe.test(ev.authorName),
+          `Institutional account leaked in ${t.id}: ${ev.authorName}`,
+        );
+      }
+    }
+  } finally {
+    await srv.close();
+  }
+});
+
+test("9. Multi-Turn Parallel-Self Chat (/api/parallel-self/chat) Context & Non-Repeating Citations", async () => {
+  const app = createAppServer({ env: {}, rootDir: ROOT_DIR });
+  const srv = await listenEphemeral(app.server);
+
+  try {
+    const turn1 = await postJson(`${srv.baseUrl}/api/parallel-self/chat`, {
+      topicId: "bigtech-to-phd",
+      chosenStance: "stay",
+      archetypeName: "微光里的现实筑墙人",
+      dilemmaText: "30岁在大厂熬夜，要不要裸辞去读博？",
+      message: "说实话，当年转身去读博的你，现在每个月收入和存款怎么样？",
+      history: [],
+    });
+    assert.equal(turn1.status, 200);
+    assert.equal(turn1.json.parallelStance, "go");
+    assert.ok(turn1.json.reply.length >= 24);
+    assert.ok(Array.isArray(turn1.json.citations) && turn1.json.citations.length >= 1);
+
+    const turn2 = await postJson(`${srv.baseUrl}/api/parallel-self/chat`, {
+      topicId: "bigtech-to-phd",
+      chosenStance: "stay",
+      archetypeName: "微光里的现实筑墙人",
+      dilemmaText: "30岁在大厂熬夜，要不要裸辞去读博？",
+      message: "最崩溃难熬的那天晚上，你是怎么扛过来的？",
+      history: [
+        { role: "user", text: "收入和存款怎么样？" },
+        {
+          role: "parallel-self",
+          text: turn1.json.reply,
+          citedEventIds: turn1.json.citedEventIds,
+        },
+      ],
+    });
+    assert.equal(turn2.status, 200);
+    assert.notEqual(turn2.json.reply, turn1.json.reply);
+    assert.notEqual(
+      turn2.json.citedEventIds[0],
+      turn1.json.citedEventIds[0],
+      "Second turn should rotate to fresh verified citations",
+    );
+  } finally {
+    await srv.close();
+  }
+});
+
+test("10. HTTP 206 Partial Content Byte-Range Video Streaming (.mp4)", async () => {
+  const app = createAppServer({
+    env: {},
+    rootDir: ROOT_DIR,
+    staticDir: path.join(ROOT_DIR, "web", "public"),
+  });
+  const srv = await listenEphemeral(app.server);
+
+  try {
+    const rangeRes = await fetch(`${srv.baseUrl}/flow/cover-ginkgo.mp4`, {
+      headers: { Range: "bytes=0-1023" },
+    });
+    assert.equal(rangeRes.status, 206);
+    assert.equal(rangeRes.headers.get("accept-ranges"), "bytes");
+    assert.match(String(rangeRes.headers.get("content-range")), /^bytes 0-1023\/\d+$/);
+    const buf = Buffer.from(await rangeRes.arrayBuffer());
+    assert.equal(buf.length, 1024);
+  } finally {
+    await srv.close();
+  }
+});
+
+test("11. Adaptive Personality/Gender Story Enrichments & Hardened Judge Patterns", async () => {
+  const app = createAppServer({
+    env: { ALLOW_TEST_JUDGE_HOOK: "1" },
+    rootDir: ROOT_DIR,
+  });
+  const srv = await listenEphemeral(app.server);
+
+  try {
+    const dil = await postJson(`${srv.baseUrl}/api/dilemma`, {
+      text: "传统行业干了五年工资见顶，想零基础转行做大模型开发",
+      gender: "she",
+      personalityProfile: {
+        archetypeName: "破局跃迁客",
+        genes: { leap: 85, anchor: 35, endurance: 72, regret: 40 },
+      },
+    });
+    assert.equal(dil.status, 200);
+    assert.equal(dil.json.topicId, "pivot-to-ai");
+    assert.ok(dil.json.persona.openingReflection.includes("破局跃迁客"));
+
+    const st = await postJson(`${srv.baseUrl}/api/story`, {
+      topicId: "pivot-to-ai",
+      userOpeningLine: "传统行业干了五年工资见顶，想零基础转行做大模型开发",
+      gender: "she",
+      personalityProfile: {
+        archetypeName: "破局跃迁客",
+        genes: { leap: 85, anchor: 35, endurance: 72, regret: 40 },
+      },
+    });
+    assert.equal(st.status, 200);
+    assert.ok(st.json.story.fiveYearForecast, "Expected fiveYearForecast on story");
+    assert.equal(st.json.story.fiveYearForecast.goCurve.length, 4);
+    assert.equal(st.json.story.pages.length, 4);
+    assert.equal(st.json.story.pages[3].realitySlice.kind, "memo");
+    assert.ok(st.json.story.pages[3].realitySlice.body.includes("她"));
+    assert.ok(st.json.story.pages[0].clashVoices.highVoteSurvivor);
+    assert.ok(st.json.story.pages[0].clashVoices.silentWhisper);
+
+    // Verify hardened judge catches fear-mongering phrases ("这辈子完了", "唯一的出路")
+    const judgeRes = await postJson(`${srv.baseUrl}/api/judge`, {
+      topicId: "pivot-to-ai",
+      draftStory: {
+        pages: [
+          {
+            pageIndex: 0,
+            title: "这辈子完了",
+            narrative: "不转行AI就是彻底废了，这是唯一的出路！",
+            kanshanComment: "只有傻子才留守原行业。",
+            citedEventIds: ["pivot-to-ai-ev-01"],
+            choices: [
+              { id: "c1", label: "转行", stance: "go", stampDelta: { savings: 0, passion: 5, timeline: 0, fallback: 0 } },
+              { id: "c2", label: "留守", stance: "stay", stampDelta: { savings: 5, passion: 0, timeline: 0, fallback: 0 } },
+            ],
+          },
+        ],
+      },
+    });
+    assert.equal(judgeRes.status, 200);
+    assert.equal(judgeRes.json.judge.passed, false);
+    assert.equal(judgeRes.json.judge.autoHealed, true);
+    assert.ok(!judgeRes.json.story.pages[0].title.includes("这辈子完了"));
+  } finally {
+    await srv.close();
+  }
+});
+
+test("12. Cross-Pack Live Search (/api/search/live) & Ledger Gene/Tier Aliases", async () => {
+  const app = createAppServer({ env: {}, rootDir: ROOT_DIR });
+  const srv = await listenEphemeral(app.server);
+
+  try {
+    const searchRes = await getJson(
+      `${srv.baseUrl}/api/search/live?q=${encodeURIComponent("30岁被催婚要不要独身")}&limit=6`,
+    );
+    assert.equal(searchRes.status, 200);
+    assert.equal(searchRes.json.ok, true);
+    assert.equal(searchRes.json.matchedTopicId, "marriage-vs-single");
+    assert.ok(searchRes.json.totalIndexedEvents >= 500, "Should index 500+ verified events across 8 packs");
+    assert.equal(searchRes.json.results.length, 6);
+
+    // Verify OpenAI-style messages[] alias on /api/parallel-self/chat + tier/gene/limit on /api/ledger
+    const chatAlias = await postJson(`${srv.baseUrl}/api/parallel-self/chat`, {
+      topicId: "love-vs-career",
+      chosenStance: "stay",
+      gender: "she",
+      userOpeningLine: "要不要放弃一线工作去男朋友的城市？",
+      messages: [{ role: "user", content: "去异地之后找工作顺利吗？" }],
+    });
+    assert.equal(chatAlias.status, 200);
+    assert.equal(chatAlias.json.parallelStance, "go");
+    assert.ok(chatAlias.json.reply.length >= 20);
+
+    const ledgerAlias = await getJson(
+      `${srv.baseUrl}/api/ledger/bigtech-to-phd?tier=whisper&gene=regret&limit=5`,
+    );
+    assert.equal(ledgerAlias.status, 200);
+    assert.ok(ledgerAlias.json.events.length <= 5 && ledgerAlias.json.events.length >= 1);
+    for (const ev of ledgerAlias.json.events) {
+      assert.ok(ev.votes <= 20);
+      assert.ok(ev.geneAffinity.includes("regret"));
+    }
+  } finally {
+    await srv.close();
+  }
+});
+
+test("13. Peer Choice Telemetry (/api/telemetry/choice & /api/telemetry/:topicId)", async () => {
+  const app = createAppServer({ env: {}, rootDir: ROOT_DIR });
+  const srv = await listenEphemeral(app.server);
+
+  try {
+    const before = await getJson(`${srv.baseUrl}/api/telemetry/startup-vs-stable`);
+    assert.equal(before.status, 200);
+    assert.equal(before.json.pages.length, 4);
+    const prevGo = before.json.pages[1].goCount;
+
+    const after = await postJson(`${srv.baseUrl}/api/telemetry/choice`, {
+      topicId: "startup-vs-stable",
+      pageIndex: 1,
+      stance: "go",
+    });
+    assert.equal(after.status, 200);
+    assert.equal(after.json.currentPage.goCount, prevGo + 1);
+    assert.equal(after.json.currentPage.goPct + after.json.currentPage.stayPct, 100);
+  } finally {
+    await srv.close();
+  }
 });

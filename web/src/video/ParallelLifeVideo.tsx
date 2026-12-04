@@ -169,6 +169,8 @@ const OpeningSentenceBeat: React.FC<{ replay: ReplayPayload; s: number }> = ({
   );
 };
 
+const YEAR_PHASE_TITLES = ["第 1 年 · 抉择", "第 2 年 · 磨合", "第 3 年 · 深水", "第 4 年 · 破晓"] as const;
+
 const ChosenSceneActBeat: React.FC<{
   card: ReplayPayload["cards"][number];
   index: number;
@@ -211,10 +213,10 @@ const ChosenSceneActBeat: React.FC<{
               color: INK,
             }}
           >
-            第 0{index + 1} 幕 · {card.stage}
+            {YEAR_PHASE_TITLES[index] || `第 ${index + 1} 年`} · {card.stage}
           </span>
           <span style={{ fontFamily: SANS, fontSize: 12 * s, color: MUTED }}>
-            亲历分支印记
+            五年平行轨迹
           </span>
         </div>
 
@@ -359,7 +361,8 @@ const ClosingKeepsakeBeat: React.FC<{ replay: ReplayPayload; s: number }> = ({
 
             <div style={{ padding: `${20 * s}px ${24 * s}px 0` }}>
               <div style={{ fontFamily: SANS, fontSize: 12 * s, color: "#8C5D12", fontWeight: 700 }}>
-                平行人生手账终章 · {replay.endingTitle}
+                第 5 年 · 平行终章 · {replay.endingTitle}
+                {replay.archetypeName ? ` · ${replay.archetypeName}` : ""}
               </div>
 
               <div
@@ -443,7 +446,7 @@ const ClosingKeepsakeBeat: React.FC<{ replay: ReplayPayload; s: number }> = ({
                 fontWeight: 700,
               }}
             >
-              平行印记
+              {replay.endingBadgeTitle || "平行印记"}
             </div>
           </div>
         </div>

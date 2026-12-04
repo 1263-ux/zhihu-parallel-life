@@ -1,40 +1,40 @@
 {
   "topicId": "bigtech-to-phd",
   "title": "大厂裸辞读博 · 声音光谱",
-  "honestDisclaimer": "基于知乎开放检索收集的 47 篇真实问答与文章（经逐字子串门禁核验提取 88 条亲历切面），按点赞排成声音光谱，不代表全量人群统计比例。",
-  "methodologyNote": "基于知乎开放检索收集的 47 篇真实问答与文章（经逐字子串门禁核验提取 88 条亲历切面），按点赞排成声音光谱，不代表全量人群统计比例。",
-  "corpusCount": 47,
-  "totalEvents": 88,
+  "honestDisclaimer": "基于知乎开放检索收集的 303 篇真实问答与文章（经逐字子串门禁核验提取 109 条亲历切面），按点赞排成声音光谱，不代表全量人群统计比例。",
+  "methodologyNote": "基于知乎开放检索收集的 303 篇真实问答与文章（经逐字子串门禁核验提取 109 条亲历切面），按点赞排成声音光谱，不代表全量人群统计比例。",
+  "corpusCount": 303,
+  "totalEvents": 109,
   "minVotes": 0,
-  "medianVotes": 98,
+  "medianVotes": 74,
   "p90Votes": 596,
   "maxVotes": 1460,
   "whisperThreshold": 15,
-  "whisperCount": 22,
-  "whisperRatio": 0.25,
-  "survivorCount": 42,
-  "highVoteCount": 61,
+  "whisperCount": 35,
+  "whisperRatio": 0.321,
+  "survivorCount": 8,
+  "highVoteCount": 68,
   "stanceCounts": {
-    "go": 23,
-    "stay": 48,
-    "mixed": 17
+    "go": 33,
+    "stay": 55,
+    "mixed": 21
   },
   "stanceBreakdown": {
-    "go": 23,
-    "stay": 48,
-    "mixed": 17
+    "go": 33,
+    "stay": 55,
+    "mixed": 21
   },
   "stanceRatios": {
-    "go": 0.261,
-    "stay": 0.545,
+    "go": 0.303,
+    "stay": 0.505,
     "mixed": 0.193
   },
-  "kanshanCommentary": "在这 88 条逐字核验的真实声音里，最高赞达到 1460 赞，点赞中位数为 98 赞，其中 22 条（约 25%）来自 15 赞以下的安静角落。高赞回答往往凝结了破局者的表达，而几赞的低语里藏着日常琐碎、折损与真实的体温。",
-  "kanshanInsight": "在这 88 条逐字核验的真实声音里，最高赞达到 1460 赞，点赞中位数为 98 赞，其中 22 条（约 25%）来自 15 赞以下的安静角落。高赞回答往往凝结了破局者的表达，而几赞的低语里藏着日常琐碎、折损与真实的体温。",
+  "kanshanCommentary": "在这 109 条逐字核验的真实声音里，最高赞达到 1460 赞，点赞中位数为 74 赞，其中 35 条（约 32%）来自 15 赞以下的安静角落。高赞回答往往凝结了破局者的表达，而几赞的低语里藏着日常琐碎、折损与真实的体温。",
+  "kanshanInsight": "在这 109 条逐字核验的真实声音里，最高赞达到 1460 赞，点赞中位数为 74 赞，其中 35 条（约 32%）来自 15 赞以下的安静角落。高赞回答往往凝结了破局者的表达，而几赞的低语里藏着日常琐碎、折损与真实的体温。",
   "kanshanCommentaryMeta": {
     "principle": "只评判证据，不评判选择",
-    "headline": "最高 1460 赞的光亮与 22 条低赞低语",
-    "observation": "在这 88 条逐字核验的真实声音里，最高赞达到 1460 赞，点赞中位数为 98 赞，其中 22 条（约 25%）来自 15 赞以下的安静角落。高赞回答往往凝结了破局者的表达，而几赞的低语里藏着日常琐碎、折损与真实的体温。",
+    "headline": "最高 1460 赞的光亮与 35 条低赞低语",
+    "observation": "在这 109 条逐字核验的真实声音里，最高赞达到 1460 赞，点赞中位数为 74 赞，其中 35 条（约 32%）来自 15 赞以下的安静角落。高赞回答往往凝结了破局者的表达，而几赞的低语里藏着日常琐碎、折损与真实的体温。",
     "closingNote": "把两端的声音都听见，再去写你自己的那一页，就已经赢过了盲从。"
   },
   "highVoteSurvivors": [
@@ -51,7 +51,51 @@
       "sentiment": "negative",
       "kind": "experience",
       "title": "实验小失误反复崩溃",
-      "quote": "做了一下午PCR发现忘加模板了。配了两升缓冲液发现pH调反了。"
+      "quote": "做了一下午PCR发现忘加模板了。配了两升缓冲液发现pH调反了。",
+      "yearBucket": "y3",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ]
+    },
+    {
+      "eventId": "bigtech-to-phd-ev-61",
+      "contentId": "4908061895658303364",
+      "sourceUrl": "https://www.zhihu.com/question/2038718154193556233/answer/2038955707295328195",
+      "questionTitle": "你在实验室哭过吗?",
+      "authorName": "渐明",
+      "authorBadge": "中国农业大学 农学博士",
+      "votes": 1460,
+      "stage": "第2-3年",
+      "stance": "stay",
+      "sentiment": "negative",
+      "kind": "experience",
+      "title": "状态迟钝不想出门",
+      "quote": "朋友叫你出去吃饭你不太想动，周末也不想出门，觉得哪都不想去，但待在实验室又干不下去。",
+      "yearBucket": "y3",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ]
+    },
+    {
+      "eventId": "bigtech-to-phd-ev-62",
+      "contentId": "4908061895658303364",
+      "sourceUrl": "https://www.zhihu.com/question/2038718154193556233/answer/2038955707295328195",
+      "questionTitle": "你在实验室哭过吗?",
+      "authorName": "渐明",
+      "authorBadge": "中国农业大学 农学博士",
+      "votes": 1460,
+      "stage": "之后",
+      "stance": "mixed",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "带师弟听其诉苦",
+      "quote": "他说到后面语速越来越慢，最后端着酒杯愣了一会，说了句师兄我其实挺怕毕不了业的。",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "endurance"
+      ]
     },
     {
       "eventId": "bigtech-to-phd-ev-01",
@@ -66,7 +110,70 @@
       "sentiment": "neutral",
       "kind": "experience",
       "title": "对读博心存顾虑",
-      "quote": "当时外界对读博这个事情一片唱衰之声，并且我个人之前在硕士组里的一些经历让我对读研读博这个事情有较强的PTSD。"
+      "quote": "当时外界对读博这个事情一片唱衰之声，并且我个人之前在硕士组里的一些经历让我对读研读博这个事情有较强的PTSD。",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "endurance"
+      ]
+    },
+    {
+      "eventId": "bigtech-to-phd-ev-02",
+      "contentId": "5409347997263638620",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/2068755571583489681",
+      "questionTitle": "放弃AI Infra大厂Offer转算法博一年,我的经历与思考",
+      "authorName": "MisakiQAQ",
+      "authorBadge": "中国科学技术大学 电子信息博士在读",
+      "votes": 813,
+      "stage": "决定前",
+      "stance": "stay",
+      "sentiment": "negative",
+      "kind": "opinion",
+      "title": "不愿把青春丢进大厂",
+      "quote": "我总觉得这个时间点去大厂可能上限确实有点低，而且也并不想把宝贵的时间就直接丢进去。",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ]
+    },
+    {
+      "eventId": "bigtech-to-phd-ev-03",
+      "contentId": "5409347997263638620",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/2068755571583489681",
+      "questionTitle": "放弃AI Infra大厂Offer转算法博一年,我的经历与思考",
+      "authorName": "MisakiQAQ",
+      "authorBadge": "中国科学技术大学 电子信息博士在读",
+      "votes": 813,
+      "stage": "决定前",
+      "stance": "mixed",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "放弃先攒钱再读博",
+      "quote": "所以我一开始甚至想的是先去大厂上一段时间班再去读博",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "endurance"
+      ]
+    },
+    {
+      "eventId": "bigtech-to-phd-ev-04",
+      "contentId": "5409347997263638620",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/2068755571583489681",
+      "questionTitle": "放弃AI Infra大厂Offer转算法博一年,我的经历与思考",
+      "authorName": "MisakiQAQ",
+      "authorBadge": "中国科学技术大学 电子信息博士在读",
+      "votes": 813,
+      "stage": "决定前",
+      "stance": "go",
+      "sentiment": "positive",
+      "kind": "opinion",
+      "title": "定下读博铁律",
+      "quote": "这个博士我需要读的相对开心一点，如果真给自己搞抑郁了我需要可以随时quit或者转硕毕业的权力。",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "leap",
+        "endurance"
+      ]
     },
     {
       "eventId": "bigtech-to-phd-ev-56",
@@ -81,7 +188,12 @@
       "sentiment": "negative",
       "kind": "experience",
       "title": "在职备考四个月",
-      "quote": "备考的日子是无比规律也无比辛苦的，白天上班晚上学习的日子坚持了四个月。"
+      "quote": "备考的日子是无比规律也无比辛苦的，白天上班晚上学习的日子坚持了四个月。",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "endurance",
+        "regret"
+      ]
     }
   ],
   "quietWhispers": [
@@ -98,52 +210,148 @@
       "sentiment": "neutral",
       "kind": "opinion",
       "title": "科研与上班痛苦对比",
-      "quote": "很多人以为读博是逃离上班，最后发现是换了一种更没有保障的苦。"
+      "quote": "很多人以为读博是逃离上班，最后发现是换了一种更没有保障的苦。",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "anchor"
+      ]
     },
     {
-      "eventId": "bigtech-to-phd-ev-13",
-      "contentId": "-1788035926579741939",
-      "sourceUrl": "https://zhuanlan.zhihu.com/p/677210969",
-      "questionTitle": "大厂员工裸辞出国读博,签证被卡蜗居自习室",
-      "authorName": "搜狐新闻",
-      "authorBadge": "已认证机构号",
-      "votes": 1,
-      "stage": "决定前",
-      "stance": "go",
-      "sentiment": "positive",
-      "kind": "experience",
-      "title": "厌倦螺丝钉式开发",
-      "quote": "我想要做深一点，提升技术，参与一些新产品技术的研发和使用，就跟领导提了辞职，我说我要去读博。"
-    },
-    {
-      "eventId": "bigtech-to-phd-ev-21",
-      "contentId": "2489433663460604142",
-      "sourceUrl": "https://www.zhihu.com/question/1913013291644621296/answer/2066570374075175514",
-      "questionTitle": "想辞掉工作去读博值得吗?",
-      "authorName": "珞珞伊森",
-      "authorBadge": "上海大学 工程管理硕士",
-      "votes": 1,
+      "eventId": "bigtech-to-phd-ev-30",
+      "contentId": "-5265739100188632746",
+      "sourceUrl": "https://www.zhihu.com/question/12630264351/answer/2107123807806808332",
+      "questionTitle": "普通人工作后辞职去读博是否值得?",
+      "authorName": "墨非",
+      "authorBadge": "观察，分享，体悟。",
+      "votes": 0,
       "stage": "决定前",
       "stance": "stay",
-      "sentiment": "negative",
-      "kind": "experience",
-      "title": "算账少百万收入",
-      "quote": "为了读博，我的代价是未来4到5年我少了一百多万的收入"
+      "sentiment": "neutral",
+      "kind": "opinion",
+      "title": "经济兜底与延期风险",
+      "quote": "国内博士补助只够基础温饱，很难攒钱；如果延期到 5–6 年，机会成本会被进一步放大。",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "anchor"
+      ]
     },
     {
-      "eventId": "bigtech-to-phd-ev-16",
-      "contentId": "8511440649068931082",
-      "sourceUrl": "https://www.zhihu.com/question/306419493/answer/2110644414767013982",
-      "questionTitle": "有谁有硕士毕业后,出去工作几年,再回去读博士的经验?",
-      "authorName": "投必得论文编译",
-      "authorBadge": "已认证机构号",
-      "votes": 2,
+      "eventId": "bigtech-to-phd-ev-31",
+      "contentId": "-5265739100188632746",
+      "sourceUrl": "https://www.zhihu.com/question/12630264351/answer/2107123807806808332",
+      "questionTitle": "普通人工作后辞职去读博是否值得?",
+      "authorName": "墨非",
+      "authorBadge": "观察，分享，体悟。",
+      "votes": 0,
+      "stage": "决定前",
+      "stance": "stay",
+      "sentiment": "neutral",
+      "kind": "opinion",
+      "title": "先锁定导师再辞职",
+      "quote": "不要先辞职，再漫无目的地套磁申请。最优路线：拿到录取 offer 再离职。",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "anchor"
+      ]
+    },
+    {
+      "eventId": "bigtech-to-phd-ev-32",
+      "contentId": "-5265739100188632746",
+      "sourceUrl": "https://www.zhihu.com/question/12630264351/answer/2107123807806808332",
+      "questionTitle": "普通人工作后辞职去读博是否值得?",
+      "authorName": "墨非",
+      "authorBadge": "观察，分享，体悟。",
+      "votes": 0,
       "stage": "决定前",
       "stance": "stay",
       "sentiment": "negative",
       "kind": "opinion",
-      "title": "高职院校发展受限",
-      "quote": "大学和大学是不太一样的，专科高职院校不同于我们眼中平常的本科大学，规章制度不健全、没有正常的升迁渠道"
+      "title": "失败预案与退学代价",
+      "quote": "万一读一半发现不适合，退学之后，空窗 + 博士肄业，回到就业市场，不一定比你一直上班的同龄人有优势。",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ]
+    },
+    {
+      "eventId": "bigtech-to-phd-ev-94",
+      "contentId": "-6937432195065079634",
+      "sourceUrl": "https://www.zhihu.com/question/2098088031228006535/answer/2102386005697470651",
+      "questionTitle": "31岁化工方向辞职读博值得吗? - 知乎",
+      "authorName": "博壹PhD",
+      "authorBadge": "知乎亲历答主",
+      "votes": 0,
+      "stage": "第2-3年",
+      "stance": "go",
+      "sentiment": "negative",
+      "kind": "experience",
+      "title": "我见过读博第三年因为…",
+      "quote": "我见过读博第三年因为经济压力退学的，问题不在学术能力上。",
+      "yearBucket": "y3",
+      "geneAffinity": [
+        "leap",
+        "regret"
+      ]
+    },
+    {
+      "eventId": "bigtech-to-phd-ev-98",
+      "contentId": "3179043631169931393",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/2028274357894430956",
+      "questionTitle": "我,博士退学了 - 知乎",
+      "authorName": "经天纬地体育学术",
+      "authorBadge": "知乎亲历答主",
+      "votes": 0,
+      "stage": "之后",
+      "stance": "go",
+      "sentiment": "positive",
+      "kind": "experience",
+      "title": "博士一年级我除了上课…",
+      "quote": "博士一年级，我除了上课，主要还参加了博士师门的课题调研，并撰写了调研报告和政策咨询要报，那一年也算过都轻松自由。",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "leap",
+        "endurance"
+      ]
+    },
+    {
+      "eventId": "bigtech-to-phd-ev-103",
+      "contentId": "-1958712602996717499",
+      "sourceUrl": "https://www.zhihu.com/question/643102396/answer/3390045038",
+      "questionTitle": "想读博家里人不支持怎么办? - 知乎",
+      "authorName": "幽默虫虫",
+      "authorBadge": "愿所有科研人有一个健康的身体，也注意保持身体健康。",
+      "votes": 0,
+      "stage": "毕业/结局",
+      "stance": "stay",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "站在我的角度上题主要…",
+      "quote": "站在我的角度上，题主要考虑的问题可能有：家庭需求，个人追求，现实条件，未来风险这几个方面。",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "leap",
+        "anchor"
+      ]
+    },
+    {
+      "eventId": "bigtech-to-phd-ev-108",
+      "contentId": "-1130592816757206135",
+      "sourceUrl": "https://www.zhihu.com/question/2058276638677275387/answer/2100710039250124962",
+      "questionTitle": "30岁,我决定从体制内裸辞去读博——是勇敢还是幼稚? - 知乎",
+      "authorName": "杨建国",
+      "authorBadge": "大连理工大学 材料物理与化学博士",
+      "votes": 0,
+      "stage": "第2-3年",
+      "stance": "mixed",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "咱就先不说幼不幼稚了…",
+      "quote": "咱就先不说幼不幼稚了，以下你能接受五条以上，我都劝你去读！",
+      "yearBucket": "y3",
+      "geneAffinity": [
+        "endurance"
+      ]
     }
   ],
   "points": [
@@ -156,6 +364,11 @@
       "votes": 1460,
       "stance": "stay",
       "stage": "第2-3年",
+      "yearBucket": "y3",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
       "sourceUrl": "https://www.zhihu.com/question/2038718154193556233/answer/2038955707295328195",
       "tier": "survivor"
     },
@@ -168,6 +381,11 @@
       "votes": 1460,
       "stance": "stay",
       "stage": "第2-3年",
+      "yearBucket": "y3",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
       "sourceUrl": "https://www.zhihu.com/question/2038718154193556233/answer/2038955707295328195",
       "tier": "survivor"
     },
@@ -180,6 +398,10 @@
       "votes": 1460,
       "stance": "mixed",
       "stage": "之后",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "endurance"
+      ],
       "sourceUrl": "https://www.zhihu.com/question/2038718154193556233/answer/2038955707295328195",
       "tier": "survivor"
     },
@@ -192,6 +414,10 @@
       "votes": 813,
       "stance": "mixed",
       "stage": "决定前",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "endurance"
+      ],
       "sourceUrl": "https://zhuanlan.zhihu.com/p/2068755571583489681",
       "tier": "survivor"
     },
@@ -204,6 +430,11 @@
       "votes": 813,
       "stance": "stay",
       "stage": "决定前",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
       "sourceUrl": "https://zhuanlan.zhihu.com/p/2068755571583489681",
       "tier": "survivor"
     },
@@ -216,6 +447,10 @@
       "votes": 813,
       "stance": "mixed",
       "stage": "决定前",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "endurance"
+      ],
       "sourceUrl": "https://zhuanlan.zhihu.com/p/2068755571583489681",
       "tier": "survivor"
     },
@@ -228,6 +463,11 @@
       "votes": 813,
       "stance": "go",
       "stage": "决定前",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "leap",
+        "endurance"
+      ],
       "sourceUrl": "https://zhuanlan.zhihu.com/p/2068755571583489681",
       "tier": "survivor"
     },
@@ -240,6 +480,11 @@
       "votes": 596,
       "stance": "mixed",
       "stage": "决定前",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "endurance",
+        "regret"
+      ],
       "sourceUrl": "https://www.zhihu.com/question/42069587/answer/147937848",
       "tier": "survivor"
     },
@@ -252,6 +497,11 @@
       "votes": 596,
       "stance": "mixed",
       "stage": "决定前",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "endurance",
+        "regret"
+      ],
       "sourceUrl": "https://www.zhihu.com/question/42069587/answer/147937848",
       "tier": "survivor"
     },
@@ -264,6 +514,11 @@
       "votes": 596,
       "stance": "go",
       "stage": "决定前",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "leap",
+        "endurance"
+      ],
       "sourceUrl": "https://www.zhihu.com/question/42069587/answer/147937848",
       "tier": "survivor"
     },
@@ -276,6 +531,10 @@
       "votes": 596,
       "stance": "mixed",
       "stage": "第2-3年",
+      "yearBucket": "y3",
+      "geneAffinity": [
+        "endurance"
+      ],
       "sourceUrl": "https://www.zhihu.com/question/42069587/answer/147937848",
       "tier": "survivor"
     },
@@ -288,6 +547,10 @@
       "votes": 357,
       "stance": "mixed",
       "stage": "决定前",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "endurance"
+      ],
       "sourceUrl": "https://www.zhihu.com/question/559157484/answer/2014887237913978210",
       "tier": "survivor"
     },
@@ -300,6 +563,10 @@
       "votes": 357,
       "stance": "mixed",
       "stage": "决定前",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "endurance"
+      ],
       "sourceUrl": "https://www.zhihu.com/question/559157484/answer/2014887237913978210",
       "tier": "survivor"
     },
@@ -312,6 +579,10 @@
       "votes": 357,
       "stance": "mixed",
       "stage": "之后",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "endurance"
+      ],
       "sourceUrl": "https://www.zhihu.com/question/559157484/answer/2014887237913978210",
       "tier": "survivor"
     },
@@ -324,6 +595,10 @@
       "votes": 297,
       "stance": "mixed",
       "stage": "决定前",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "endurance"
+      ],
       "sourceUrl": "https://www.zhihu.com/question/620386887/answer/4598756463",
       "tier": "survivor"
     },
@@ -336,6 +611,11 @@
       "votes": 297,
       "stance": "mixed",
       "stage": "决定前",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "anchor",
+        "endurance"
+      ],
       "sourceUrl": "https://www.zhihu.com/question/620386887/answer/4598756463",
       "tier": "survivor"
     },
@@ -348,6 +628,10 @@
       "votes": 297,
       "stance": "stay",
       "stage": "决定前",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "anchor"
+      ],
       "sourceUrl": "https://www.zhihu.com/question/620386887/answer/4598756463",
       "tier": "survivor"
     },
@@ -360,6 +644,11 @@
       "votes": 297,
       "stance": "go",
       "stage": "决定前",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "leap",
+        "endurance"
+      ],
       "sourceUrl": "https://www.zhihu.com/question/620386887/answer/4598756463",
       "tier": "survivor"
     },
@@ -372,6 +661,10 @@
       "votes": 234,
       "stance": "mixed",
       "stage": "决定前",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "endurance"
+      ],
       "sourceUrl": "https://www.zhihu.com/question/1923535725007213724/answer/2083839875699234443",
       "tier": "survivor"
     },
@@ -384,6 +677,11 @@
       "votes": 234,
       "stance": "go",
       "stage": "决定前",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "leap",
+        "endurance"
+      ],
       "sourceUrl": "https://www.zhihu.com/question/1923535725007213724/answer/2083839875699234443",
       "tier": "survivor"
     },
@@ -396,6 +694,11 @@
       "votes": 234,
       "stance": "go",
       "stage": "决定前",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "leap",
+        "endurance"
+      ],
       "sourceUrl": "https://www.zhihu.com/question/1923535725007213724/answer/2083839875699234443",
       "tier": "survivor"
     },
@@ -408,6 +711,11 @@
       "votes": 234,
       "stance": "stay",
       "stage": "第1年",
+      "yearBucket": "y1",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
       "sourceUrl": "https://www.zhihu.com/question/1923535725007213724/answer/2083839875699234443",
       "tier": "survivor"
     },
@@ -420,6 +728,11 @@
       "votes": 197,
       "stance": "stay",
       "stage": "决定前",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
       "sourceUrl": "https://www.zhihu.com/question/2051983462756775289/answer/2063640879512949023",
       "tier": "survivor"
     },
@@ -432,6 +745,11 @@
       "votes": 197,
       "stance": "stay",
       "stage": "决定前",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
       "sourceUrl": "https://www.zhihu.com/question/2051983462756775289/answer/2063640879512949023",
       "tier": "survivor"
     },
@@ -444,6 +762,12 @@
       "votes": 197,
       "stance": "stay",
       "stage": "决定前",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "anchor",
+        "endurance",
+        "regret"
+      ],
       "sourceUrl": "https://www.zhihu.com/question/2051983462756775289/answer/2063640879512949023",
       "tier": "survivor"
     },
@@ -456,7 +780,28 @@
       "votes": 197,
       "stance": "stay",
       "stage": "之后",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
       "sourceUrl": "https://www.zhihu.com/question/2051983462756775289/answer/2063640879512949023",
+      "tier": "survivor"
+    },
+    {
+      "eventId": "bigtech-to-phd-ev-90",
+      "title": "没读博之前我觉得写论…",
+      "quote": "没读博之前我觉得写论文很容易，完全不理解那些6.7年不毕业发不出小论文的同学是咋整成这样的。",
+      "authorName": "嘟嘟娇",
+      "authorBadge": "知乎亲历答主",
+      "votes": 180,
+      "stance": "go",
+      "stage": "毕业/结局",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "leap"
+      ],
+      "sourceUrl": "https://www.zhihu.com/question/519580191/answer/2371841566",
       "tier": "survivor"
     },
     {
@@ -464,10 +809,15 @@
       "title": "放弃硕博连读去工作",
       "quote": "当时硕博连读的机会敞开报名，但也没招满",
       "authorName": "老胡聊Java",
-      "authorBadge": "公众号：老胡聊Java，就讲Java学习面试涨薪那些事",
+      "authorBadge": "知乎亲历答主",
       "votes": 170,
       "stance": "stay",
       "stage": "决定前",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
       "sourceUrl": "https://zhuanlan.zhihu.com/p/659293292",
       "tier": "survivor"
     },
@@ -476,10 +826,15 @@
       "title": "读博收入远低于工作",
       "quote": "到了30都已经月薪3w了，相比读博期间，每个月补助外带导师给的钱，能有5k已经不错了",
       "authorName": "老胡聊Java",
-      "authorBadge": "公众号：老胡聊Java，就讲Java学习面试涨薪那些事",
+      "authorBadge": "知乎亲历答主",
       "votes": 170,
       "stance": "stay",
       "stage": "决定前",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
       "sourceUrl": "https://zhuanlan.zhihu.com/p/659293292",
       "tier": "survivor"
     },
@@ -488,10 +843,15 @@
       "title": "读博低薪且996写论文",
       "quote": "拿个5，6w的年薪，（读博时补助加导师项目津贴一个月能有5k的情况不算少），而且还真是996般写论文",
       "authorName": "老胡聊Java",
-      "authorBadge": "公众号：老胡聊Java，就讲Java学习面试涨薪那些事",
+      "authorBadge": "知乎亲历答主",
       "votes": 170,
       "stance": "stay",
       "stage": "第2-3年",
+      "yearBucket": "y3",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
       "sourceUrl": "https://zhuanlan.zhihu.com/p/659293292",
       "tier": "survivor"
     },
@@ -500,10 +860,15 @@
       "title": "读博后进中小厂无优势",
       "quote": "一方面年纪大了，另一方面中小厂都是做开发工作，找个博士生一般无法体现出优势",
       "authorName": "老胡聊Java",
-      "authorBadge": "公众号：老胡聊Java，就讲Java学习面试涨薪那些事",
+      "authorBadge": "知乎亲历答主",
       "votes": 170,
       "stance": "stay",
       "stage": "之后",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
       "sourceUrl": "https://zhuanlan.zhihu.com/p/659293292",
       "tier": "survivor"
     },
@@ -516,6 +881,11 @@
       "votes": 121,
       "stance": "go",
       "stage": "决定前",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "leap",
+        "regret"
+      ],
       "sourceUrl": "https://www.zhihu.com/question/1517709950/answer/1970795866731291998",
       "tier": "survivor"
     },
@@ -528,6 +898,11 @@
       "votes": 121,
       "stance": "go",
       "stage": "毕业/结局",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "leap",
+        "endurance"
+      ],
       "sourceUrl": "https://www.zhihu.com/question/1517709950/answer/1970795866731291998",
       "tier": "survivor"
     },
@@ -540,6 +915,11 @@
       "votes": 121,
       "stance": "go",
       "stage": "之后",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "leap",
+        "endurance"
+      ],
       "sourceUrl": "https://www.zhihu.com/question/1517709950/answer/1970795866731291998",
       "tier": "survivor"
     },
@@ -552,6 +932,10 @@
       "votes": 121,
       "stance": "mixed",
       "stage": "之后",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "endurance"
+      ],
       "sourceUrl": "https://www.zhihu.com/question/1517709950/answer/1970795866731291998",
       "tier": "survivor"
     },
@@ -564,6 +948,12 @@
       "votes": 117,
       "stance": "go",
       "stage": "决定前",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "leap",
+        "anchor",
+        "endurance"
+      ],
       "sourceUrl": "https://www.zhihu.com/question/6900766853/answer/56245030526",
       "tier": "survivor"
     },
@@ -576,6 +966,11 @@
       "votes": 117,
       "stance": "stay",
       "stage": "决定前",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
       "sourceUrl": "https://www.zhihu.com/question/6900766853/answer/56245030526",
       "tier": "survivor"
     },
@@ -588,6 +983,11 @@
       "votes": 117,
       "stance": "go",
       "stage": "第1年",
+      "yearBucket": "y1",
+      "geneAffinity": [
+        "leap",
+        "endurance"
+      ],
       "sourceUrl": "https://www.zhihu.com/question/6900766853/answer/56245030526",
       "tier": "survivor"
     },
@@ -600,7 +1000,28 @@
       "votes": 117,
       "stance": "go",
       "stage": "毕业/结局",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "leap",
+        "endurance"
+      ],
       "sourceUrl": "https://www.zhihu.com/question/6900766853/answer/56245030526",
+      "tier": "survivor"
+    },
+    {
+      "eventId": "bigtech-to-phd-ev-89",
+      "title": "读博意味着你将错过你…",
+      "quote": "读博意味着你将错过你孩子几乎所有的幼儿园段甚至一年级阶段。",
+      "authorName": "ABChemD",
+      "authorBadge": "新南威尔士大学 化学博士",
+      "votes": 117,
+      "stance": "go",
+      "stage": "决定前",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "leap"
+      ],
+      "sourceUrl": "https://www.zhihu.com/question/639506686/answer/3364764434",
       "tier": "survivor"
     },
     {
@@ -612,6 +1033,11 @@
       "votes": 116,
       "stance": "stay",
       "stage": "第1年",
+      "yearBucket": "y1",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
       "sourceUrl": "https://zhuanlan.zhihu.com/p/706084855",
       "tier": "survivor"
     },
@@ -624,6 +1050,11 @@
       "votes": 116,
       "stance": "stay",
       "stage": "决定前",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
       "sourceUrl": "https://zhuanlan.zhihu.com/p/706084855",
       "tier": "survivor"
     },
@@ -636,6 +1067,11 @@
       "votes": 116,
       "stance": "go",
       "stage": "第1年",
+      "yearBucket": "y1",
+      "geneAffinity": [
+        "leap",
+        "endurance"
+      ],
       "sourceUrl": "https://zhuanlan.zhihu.com/p/706084855",
       "tier": "survivor"
     },
@@ -648,6 +1084,10 @@
       "votes": 116,
       "stance": "mixed",
       "stage": "第1年",
+      "yearBucket": "y1",
+      "geneAffinity": [
+        "endurance"
+      ],
       "sourceUrl": "https://zhuanlan.zhihu.com/p/706084855",
       "tier": "survivor"
     },
@@ -660,8 +1100,12 @@
       "votes": 98,
       "stance": "stay",
       "stage": "决定前",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "anchor"
+      ],
       "sourceUrl": "https://zhuanlan.zhihu.com/p/11203159956",
-      "tier": "mid"
+      "tier": "survivor"
     },
     {
       "eventId": "bigtech-to-phd-ev-64",
@@ -672,8 +1116,13 @@
       "votes": 98,
       "stance": "stay",
       "stage": "决定前",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "anchor",
+        "endurance"
+      ],
       "sourceUrl": "https://zhuanlan.zhihu.com/p/11203159956",
-      "tier": "mid"
+      "tier": "survivor"
     },
     {
       "eventId": "bigtech-to-phd-ev-65",
@@ -684,8 +1133,13 @@
       "votes": 98,
       "stance": "stay",
       "stage": "之后",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
       "sourceUrl": "https://zhuanlan.zhihu.com/p/11203159956",
-      "tier": "mid"
+      "tier": "survivor"
     },
     {
       "eventId": "bigtech-to-phd-ev-66",
@@ -696,8 +1150,29 @@
       "votes": 98,
       "stance": "stay",
       "stage": "之后",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
       "sourceUrl": "https://zhuanlan.zhihu.com/p/11203159956",
-      "tier": "mid"
+      "tier": "survivor"
+    },
+    {
+      "eventId": "bigtech-to-phd-ev-93",
+      "title": "2024年博士招生人…",
+      "quote": "2024年，博士招生人数已达到17.11万人，在读博士生规模达到67.63万人。",
+      "authorName": "硕博自救研究社",
+      "authorBadge": "知乎亲历答主",
+      "votes": 89,
+      "stance": "go",
+      "stage": "毕业/结局",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "leap"
+      ],
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/2047328036287145595",
+      "tier": "survivor"
     },
     {
       "eventId": "bigtech-to-phd-ev-44",
@@ -708,8 +1183,13 @@
       "votes": 74,
       "stance": "stay",
       "stage": "第1年",
+      "yearBucket": "y1",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
       "sourceUrl": "https://www.zhihu.com/question/1905208808910885005/answer/2047665089575129760",
-      "tier": "mid"
+      "tier": "survivor"
     },
     {
       "eventId": "bigtech-to-phd-ev-45",
@@ -720,8 +1200,13 @@
       "votes": 74,
       "stance": "stay",
       "stage": "第1年",
+      "yearBucket": "y1",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
       "sourceUrl": "https://www.zhihu.com/question/1905208808910885005/answer/2047665089575129760",
-      "tier": "mid"
+      "tier": "survivor"
     },
     {
       "eventId": "bigtech-to-phd-ev-46",
@@ -732,8 +1217,12 @@
       "votes": 74,
       "stance": "mixed",
       "stage": "第1年",
+      "yearBucket": "y1",
+      "geneAffinity": [
+        "endurance"
+      ],
       "sourceUrl": "https://www.zhihu.com/question/1905208808910885005/answer/2047665089575129760",
-      "tier": "mid"
+      "tier": "survivor"
     },
     {
       "eventId": "bigtech-to-phd-ev-47",
@@ -744,8 +1233,13 @@
       "votes": 74,
       "stance": "go",
       "stage": "第1年",
+      "yearBucket": "y1",
+      "geneAffinity": [
+        "leap",
+        "endurance"
+      ],
       "sourceUrl": "https://www.zhihu.com/question/1905208808910885005/answer/2047665089575129760",
-      "tier": "mid"
+      "tier": "survivor"
     },
     {
       "eventId": "bigtech-to-phd-ev-85",
@@ -756,8 +1250,13 @@
       "votes": 74,
       "stance": "go",
       "stage": "决定前",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "leap",
+        "endurance"
+      ],
       "sourceUrl": "https://www.zhihu.com/question/1908533576145835530/answer/1908833899313890770",
-      "tier": "mid"
+      "tier": "survivor"
     },
     {
       "eventId": "bigtech-to-phd-ev-86",
@@ -768,8 +1267,12 @@
       "votes": 74,
       "stance": "mixed",
       "stage": "决定前",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "endurance"
+      ],
       "sourceUrl": "https://www.zhihu.com/question/1908533576145835530/answer/1908833899313890770",
-      "tier": "mid"
+      "tier": "survivor"
     },
     {
       "eventId": "bigtech-to-phd-ev-87",
@@ -780,8 +1283,13 @@
       "votes": 74,
       "stance": "go",
       "stage": "毕业/结局",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "leap",
+        "endurance"
+      ],
       "sourceUrl": "https://www.zhihu.com/question/1908533576145835530/answer/1908833899313890770",
-      "tier": "mid"
+      "tier": "survivor"
     },
     {
       "eventId": "bigtech-to-phd-ev-88",
@@ -792,8 +1300,13 @@
       "votes": 74,
       "stance": "go",
       "stage": "之后",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "leap",
+        "endurance"
+      ],
       "sourceUrl": "https://www.zhihu.com/question/1908533576145835530/answer/1908833899313890770",
-      "tier": "mid"
+      "tier": "survivor"
     },
     {
       "eventId": "bigtech-to-phd-ev-40",
@@ -804,8 +1317,13 @@
       "votes": 71,
       "stance": "stay",
       "stage": "第1年",
+      "yearBucket": "y1",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
       "sourceUrl": "https://www.zhihu.com/question/465337784/answer/1924417298019616029",
-      "tier": "mid"
+      "tier": "survivor"
     },
     {
       "eventId": "bigtech-to-phd-ev-41",
@@ -816,8 +1334,13 @@
       "votes": 71,
       "stance": "stay",
       "stage": "第2-3年",
+      "yearBucket": "y3",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
       "sourceUrl": "https://www.zhihu.com/question/465337784/answer/1924417298019616029",
-      "tier": "mid"
+      "tier": "survivor"
     },
     {
       "eventId": "bigtech-to-phd-ev-42",
@@ -828,8 +1351,12 @@
       "votes": 71,
       "stance": "mixed",
       "stage": "毕业/结局",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "endurance"
+      ],
       "sourceUrl": "https://www.zhihu.com/question/465337784/answer/1924417298019616029",
-      "tier": "mid"
+      "tier": "survivor"
     },
     {
       "eventId": "bigtech-to-phd-ev-43",
@@ -840,8 +1367,13 @@
       "votes": 71,
       "stance": "stay",
       "stage": "毕业/结局",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
       "sourceUrl": "https://www.zhihu.com/question/465337784/answer/1924417298019616029",
-      "tier": "mid"
+      "tier": "survivor"
     },
     {
       "eventId": "bigtech-to-phd-ev-71",
@@ -852,8 +1384,13 @@
       "votes": 66,
       "stance": "stay",
       "stage": "之后",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
       "sourceUrl": "https://www.zhihu.com/question/13651466989/answer/1996846226906300525",
-      "tier": "mid"
+      "tier": "survivor"
     },
     {
       "eventId": "bigtech-to-phd-ev-72",
@@ -864,8 +1401,13 @@
       "votes": 66,
       "stance": "stay",
       "stage": "之后",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
       "sourceUrl": "https://www.zhihu.com/question/13651466989/answer/1996846226906300525",
-      "tier": "mid"
+      "tier": "survivor"
     },
     {
       "eventId": "bigtech-to-phd-ev-73",
@@ -876,8 +1418,79 @@
       "votes": 66,
       "stance": "stay",
       "stage": "决定前",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
       "sourceUrl": "https://www.zhihu.com/question/13651466989/answer/1996846226906300525",
-      "tier": "mid"
+      "tier": "survivor"
+    },
+    {
+      "eventId": "bigtech-to-phd-ev-91",
+      "title": "熟悉我的朋友可能知道…",
+      "quote": "熟悉我的朋友可能知道，我最开始就是抱着“读博很酷”“就想读博”的想法，在还没有了解读博毕业条件的情况下就选择了读博。",
+      "authorName": "可爱小胖",
+      "authorBadge": "知势榜教育校园领域影响力榜上榜答主",
+      "votes": 65,
+      "stance": "go",
+      "stage": "毕业/结局",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "leap"
+      ],
+      "sourceUrl": "https://www.zhihu.com/question/1960269695706986360/answer/1961540171754352805",
+      "tier": "survivor"
+    },
+    {
+      "eventId": "bigtech-to-phd-ev-100",
+      "title": "我延毕了一年半那段时…",
+      "quote": "我延毕了一年半，那段时间除了改论文，基本上都在精神内耗。",
+      "authorName": "更云笔记",
+      "authorBadge": "精神到处文章老，学问深时意气平",
+      "votes": 65,
+      "stance": "stay",
+      "stage": "之后",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
+      "sourceUrl": "https://www.zhihu.com/question/603430637/answer/3087422724",
+      "tier": "survivor"
+    },
+    {
+      "eventId": "bigtech-to-phd-ev-92",
+      "title": "同龄人本科毕业进厂干…",
+      "quote": "同龄人本科毕业进厂干五年，已经带团队了；你博士毕业进厂，从零开始，当实习生的大哥。",
+      "authorName": "数学人生",
+      "authorBadge": "数学等 4 个话题下的优秀答主",
+      "votes": 62,
+      "stance": "go",
+      "stage": "毕业/结局",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "leap",
+        "endurance"
+      ],
+      "sourceUrl": "https://www.zhihu.com/question/1973348158500262591/answer/2097966570714706953",
+      "tier": "survivor"
+    },
+    {
+      "eventId": "bigtech-to-phd-ev-99",
+      "title": "大厂首先是工作时间比…",
+      "quote": "大厂首先是工作时间比较严格，即使有些单位说没有上下班打卡，意思是晚几分钟没问题，半天不在工位这种情况肯定是要报备的。",
+      "authorName": "王强",
+      "authorBadge": "西安交通大学 控制科学与工程博士",
+      "votes": 54,
+      "stance": "stay",
+      "stage": "第2-3年",
+      "yearBucket": "y3",
+      "geneAffinity": [
+        "anchor"
+      ],
+      "sourceUrl": "https://www.zhihu.com/question/1891133431297053300/answer/1908139508714676932",
+      "tier": "survivor"
     },
     {
       "eventId": "bigtech-to-phd-ev-18",
@@ -888,6 +1501,11 @@
       "votes": 35,
       "stance": "stay",
       "stage": "决定前",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
       "sourceUrl": "https://www.zhihu.com/question/2059919374962648097/answer/2062965958818402413",
       "tier": "mid"
     },
@@ -900,6 +1518,11 @@
       "votes": 35,
       "stance": "stay",
       "stage": "之后",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
       "sourceUrl": "https://www.zhihu.com/question/2059919374962648097/answer/2062965958818402413",
       "tier": "mid"
     },
@@ -912,7 +1535,28 @@
       "votes": 35,
       "stance": "stay",
       "stage": "决定前",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
       "sourceUrl": "https://www.zhihu.com/question/2059919374962648097/answer/2062965958818402413",
+      "tier": "mid"
+    },
+    {
+      "eventId": "bigtech-to-phd-ev-109",
+      "title": "首先是高昂的机会成本…",
+      "quote": "首先是高昂的机会成本与微薄的现实收入：攻读博士意味着5-6年甚至更长时间，你主要依靠远低于市场水平的津贴生活。",
+      "authorName": "花生哥聊升学规划",
+      "authorBadge": "北京大学 管理学硕士",
+      "votes": 35,
+      "stance": "mixed",
+      "stage": "毕业/结局",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "endurance"
+      ],
+      "sourceUrl": "https://www.zhihu.com/question/1973348158500262591/answer/1974504818577002708",
       "tier": "mid"
     },
     {
@@ -924,6 +1568,11 @@
       "votes": 18,
       "stance": "go",
       "stage": "决定前",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "leap",
+        "endurance"
+      ],
       "sourceUrl": "https://zhuanlan.zhihu.com/p/2042454296730547284",
       "tier": "mid"
     },
@@ -936,8 +1585,79 @@
       "votes": 18,
       "stance": "go",
       "stage": "决定前",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "leap",
+        "endurance"
+      ],
       "sourceUrl": "https://zhuanlan.zhihu.com/p/2042454296730547284",
       "tier": "mid"
+    },
+    {
+      "eventId": "bigtech-to-phd-ev-13",
+      "title": "不建议本人硕士毕业后大…",
+      "quote": "不建议，本人硕士毕业后大厂打工，然后觉得乏味和想自我追求一下读了博士。",
+      "authorName": "三流接枝匠",
+      "authorBadge": "努力但不太成功的青椒",
+      "votes": 14,
+      "stance": "go",
+      "stage": "决定前",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "leap",
+        "endurance"
+      ],
+      "sourceUrl": "https://www.zhihu.com/question/1952466286517937285/answer/1958460033059782789",
+      "tier": "whisper"
+    },
+    {
+      "eventId": "bigtech-to-phd-ev-107",
+      "title": "题主24岁毕业到现在…",
+      "quote": "题主24岁毕业到现在30岁，工作成就不小，也打下了较好的经济基础。",
+      "authorName": "Urvin",
+      "authorBadge": "知势榜教育校园领域影响力榜上榜答主",
+      "votes": 14,
+      "stance": "mixed",
+      "stage": "毕业/结局",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "endurance"
+      ],
+      "sourceUrl": "https://www.zhihu.com/question/2003058190032581425/answer/2003418757171795197",
+      "tier": "whisper"
+    },
+    {
+      "eventId": "bigtech-to-phd-ev-102",
+      "title": "据说在我去之前没有一…",
+      "quote": "据说，在我去之前没有一个博士是四年准时毕业的，最长的一个师姐读了8年，延毕最短的也要5年。",
+      "authorName": "夏庆",
+      "authorBadge": "教育是桨，科普是帆，遨游在科学的海洋。",
+      "votes": 13,
+      "stance": "stay",
+      "stage": "毕业/结局",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "anchor",
+        "endurance"
+      ],
+      "sourceUrl": "https://www.zhihu.com/question/1960269695706986360/answer/1972321391626940673",
+      "tier": "whisper"
+    },
+    {
+      "eventId": "bigtech-to-phd-ev-96",
+      "title": "36岁全职读博不是晚…",
+      "quote": "36岁全职读博，不是”晚不晚”的问题，是”值不值”和”能不能”的问题。",
+      "authorName": "旺仔牛奶",
+      "authorBadge": "知乎亲历答主",
+      "votes": 8,
+      "stance": "go",
+      "stage": "决定前",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "leap"
+      ],
+      "sourceUrl": "https://www.zhihu.com/question/1907813475104850424/answer/1973696915821568470",
+      "tier": "whisper"
     },
     {
       "eventId": "bigtech-to-phd-ev-14",
@@ -948,7 +1668,62 @@
       "votes": 7,
       "stance": "stay",
       "stage": "第2-3年",
+      "yearBucket": "y3",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
       "sourceUrl": "https://www.zhihu.com/question/2058638849778177605/answer/2093466048041313029",
+      "tier": "whisper"
+    },
+    {
+      "eventId": "bigtech-to-phd-ev-16",
+      "title": "17年前的研究生还是很…",
+      "quote": "17年前的研究生还是很精贵的，公司期望值也很高，这里可能大家说别人潜力大，我当年也是这样认同的，所以我也很努力啊。",
+      "authorName": "天悟命知",
+      "authorBadge": "裁人的人最终自裁，该读书的时候没读书，在不该读书的年纪苦读的人",
+      "votes": 7,
+      "stance": "stay",
+      "stage": "决定前",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
+      "sourceUrl": "https://www.zhihu.com/question/2058638849778177605/answer/2093466048041313029",
+      "tier": "whisper"
+    },
+    {
+      "eventId": "bigtech-to-phd-ev-101",
+      "title": "正常博士是四年毕业我…",
+      "quote": "正常博士是四年毕业，我延毕了两次，两次之后，我实在是没有办法了。",
+      "authorName": "人物",
+      "authorBadge": "知势榜心理学领域影响力榜上榜答主",
+      "votes": 7,
+      "stance": "stay",
+      "stage": "毕业/结局",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "anchor",
+        "endurance"
+      ],
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/707188782",
+      "tier": "whisper"
+    },
+    {
+      "eventId": "bigtech-to-phd-ev-97",
+      "title": "得搞清楚一件事35岁…",
+      "quote": "得搞清楚一件事：35岁以上读博，本质上是一种消费行为，不是投资。",
+      "authorName": "数学人生",
+      "authorBadge": "数学等 4 个话题下的优秀答主",
+      "votes": 6,
+      "stance": "go",
+      "stage": "毕业/结局",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "leap"
+      ],
+      "sourceUrl": "https://www.zhihu.com/question/1939043909025113239/answer/2070777436975928517",
       "tier": "whisper"
     },
     {
@@ -960,7 +1735,80 @@
       "votes": 5,
       "stance": "stay",
       "stage": "决定前",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "anchor",
+        "endurance",
+        "regret"
+      ],
       "sourceUrl": "https://www.zhihu.com/question/28215769/answer/2068355830206953031",
+      "tier": "whisper"
+    },
+    {
+      "eventId": "bigtech-to-phd-ev-104",
+      "title": "如果是对相关领域的热…",
+      "quote": "如果是对相关领域的热爱想继续深造，我觉得这种初心是很宝贵的，特别是进入社会工作之后还能有这种想法，没有被现实淹没。",
+      "authorName": "夜.愿",
+      "authorBadge": "知乎亲历答主",
+      "votes": 5,
+      "stance": "stay",
+      "stage": "之后",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "anchor"
+      ],
+      "sourceUrl": "https://www.zhihu.com/question/438149167/answer/1664328517",
+      "tier": "whisper"
+    },
+    {
+      "eventId": "bigtech-to-phd-ev-105",
+      "title": "如果你同学硕士毕业进…",
+      "quote": "如果你同学硕士毕业进大厂，五年后年薪可能已经是你几倍。",
+      "authorName": "伍先生",
+      "authorBadge": "知乎亲历答主",
+      "votes": 5,
+      "stance": "stay",
+      "stage": "毕业/结局",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "anchor",
+        "endurance"
+      ],
+      "sourceUrl": "https://www.zhihu.com/question/2041995750461133984/answer/2042162841168384284",
+      "tier": "whisper"
+    },
+    {
+      "eventId": "bigtech-to-phd-ev-106",
+      "title": "我认识一个学姐港硕毕…",
+      "quote": "我认识一个学姐，港硕毕业工作了两年，就是因为反复撞上同一个现象，才把研究问题一点点收窄、定下来，最后上岸了NYU。",
+      "authorName": "三分春色风雨随",
+      "authorBadge": "三分春色寄情人，满园花开富贵来",
+      "votes": 5,
+      "stance": "mixed",
+      "stage": "第2-3年",
+      "yearBucket": "y3",
+      "geneAffinity": [
+        "endurance"
+      ],
+      "sourceUrl": "https://www.zhihu.com/question/2092212732141617746/answer/2111536211110127434",
+      "tier": "whisper"
+    },
+    {
+      "eventId": "bigtech-to-phd-ev-17",
+      "title": "4.**导师选择和学校…",
+      "quote": "4. **导师选择和学校声誉**：如果一步走错，跟了不对的导师，选了天坑专业，学校名气不大，很可能，四年到五年的读博时光就付诸流水了。",
+      "authorName": "体制内老博士",
+      "authorBadge": "北京邮电大学 网络空间安全博士",
+      "votes": 4,
+      "stance": "stay",
+      "stage": "决定前",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "anchor",
+        "endurance",
+        "regret"
+      ],
+      "sourceUrl": "https://www.zhihu.com/question/652333337/answer/3467592347",
       "tier": "whisper"
     },
     {
@@ -972,6 +1820,11 @@
       "votes": 4,
       "stance": "stay",
       "stage": "决定前",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
       "sourceUrl": "https://www.zhihu.com/question/306419493/answer/2060448400538067797",
       "tier": "whisper"
     },
@@ -984,6 +1837,11 @@
       "votes": 4,
       "stance": "go",
       "stage": "第1年",
+      "yearBucket": "y1",
+      "geneAffinity": [
+        "leap",
+        "endurance"
+      ],
       "sourceUrl": "https://www.zhihu.com/question/306419493/answer/2060448400538067797",
       "tier": "whisper"
     },
@@ -996,6 +1854,12 @@
       "votes": 4,
       "stance": "stay",
       "stage": "第2-3年",
+      "yearBucket": "y3",
+      "geneAffinity": [
+        "anchor",
+        "endurance",
+        "regret"
+      ],
       "sourceUrl": "https://www.zhihu.com/question/652333337/answer/3467592347",
       "tier": "whisper"
     },
@@ -1008,6 +1872,11 @@
       "votes": 4,
       "stance": "go",
       "stage": "决定前",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "leap",
+        "regret"
+      ],
       "sourceUrl": "https://www.zhihu.com/question/2058638849778177605/answer/2098697136485540712",
       "tier": "whisper"
     },
@@ -1020,6 +1889,11 @@
       "votes": 4,
       "stance": "stay",
       "stage": "毕业/结局",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
       "sourceUrl": "https://www.zhihu.com/question/2058638849778177605/answer/2098697136485540712",
       "tier": "whisper"
     },
@@ -1032,6 +1906,11 @@
       "votes": 4,
       "stance": "stay",
       "stage": "之后",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
       "sourceUrl": "https://www.zhihu.com/question/2058638849778177605/answer/2098697136485540712",
       "tier": "whisper"
     },
@@ -1044,6 +1923,11 @@
       "votes": 4,
       "stance": "stay",
       "stage": "之后",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
       "sourceUrl": "https://www.zhihu.com/question/2058638849778177605/answer/2098697136485540712",
       "tier": "whisper"
     },
@@ -1056,31 +1940,12 @@
       "votes": 3,
       "stance": "go",
       "stage": "决定前",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "leap",
+        "endurance"
+      ],
       "sourceUrl": "https://zhuanlan.zhihu.com/p/2016315744741262596",
-      "tier": "whisper"
-    },
-    {
-      "eventId": "bigtech-to-phd-ev-16",
-      "title": "高职院校发展受限",
-      "quote": "大学和大学是不太一样的，专科高职院校不同于我们眼中平常的本科大学，规章制度不健全、没有正常的升迁渠道",
-      "authorName": "投必得论文编译",
-      "authorBadge": "已认证机构号",
-      "votes": 2,
-      "stance": "stay",
-      "stage": "决定前",
-      "sourceUrl": "https://www.zhihu.com/question/306419493/answer/2110644414767013982",
-      "tier": "whisper"
-    },
-    {
-      "eventId": "bigtech-to-phd-ev-17",
-      "title": "离职读博断薪断社保",
-      "quote": "在我未来四五年的博士生涯中，没有工资、没有社保、没有公积金，将完全依靠我的妻子来支撑一家老小的开支。",
-      "authorName": "投必得论文编译",
-      "authorBadge": "已认证机构号",
-      "votes": 2,
-      "stance": "stay",
-      "stage": "决定前",
-      "sourceUrl": "https://www.zhihu.com/question/306419493/answer/2110644414767013982",
       "tier": "whisper"
     },
     {
@@ -1092,6 +1957,11 @@
       "votes": 2,
       "stance": "stay",
       "stage": "决定前",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
       "sourceUrl": "https://zhuanlan.zhihu.com/p/2094024509997184796",
       "tier": "whisper"
     },
@@ -1104,6 +1974,11 @@
       "votes": 2,
       "stance": "stay",
       "stage": "第1年",
+      "yearBucket": "y1",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
       "sourceUrl": "https://zhuanlan.zhihu.com/p/2094024509997184796",
       "tier": "whisper"
     },
@@ -1116,19 +1991,12 @@
       "votes": 2,
       "stance": "go",
       "stage": "之后",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "leap",
+        "endurance"
+      ],
       "sourceUrl": "https://zhuanlan.zhihu.com/p/2094024509997184796",
-      "tier": "whisper"
-    },
-    {
-      "eventId": "bigtech-to-phd-ev-13",
-      "title": "厌倦螺丝钉式开发",
-      "quote": "我想要做深一点，提升技术，参与一些新产品技术的研发和使用，就跟领导提了辞职，我说我要去读博。",
-      "authorName": "搜狐新闻",
-      "authorBadge": "已认证机构号",
-      "votes": 1,
-      "stance": "go",
-      "stage": "决定前",
-      "sourceUrl": "https://zhuanlan.zhihu.com/p/677210969",
       "tier": "whisper"
     },
     {
@@ -1140,6 +2008,11 @@
       "votes": 1,
       "stance": "stay",
       "stage": "决定前",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
       "sourceUrl": "https://www.zhihu.com/question/1913013291644621296/answer/2066570374075175514",
       "tier": "whisper"
     },
@@ -1152,7 +2025,29 @@
       "votes": 1,
       "stance": "stay",
       "stage": "决定前",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
       "sourceUrl": "https://www.zhihu.com/question/1913013291644621296/answer/2066570374075175514",
+      "tier": "whisper"
+    },
+    {
+      "eventId": "bigtech-to-phd-ev-95",
+      "title": "博士补助每月通常三五…",
+      "quote": "博士补助每月通常三五千元，勉强只够一个人生活，但房贷、车贷、孩子的学费和老人的医疗支出不会因为你在读博就暂停。",
+      "authorName": "真爱和自由",
+      "authorBadge": "知乎亲历答主",
+      "votes": 1,
+      "stance": "go",
+      "stage": "第2-3年",
+      "yearBucket": "y3",
+      "geneAffinity": [
+        "leap",
+        "anchor"
+      ],
+      "sourceUrl": "https://www.zhihu.com/question/2107891438742672423/answer/2108127084489066300",
       "tier": "whisper"
     },
     {
@@ -1164,6 +2059,10 @@
       "votes": 0,
       "stance": "stay",
       "stage": "决定前",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "anchor"
+      ],
       "sourceUrl": "https://www.zhihu.com/question/12630264351/answer/2107123807806808332",
       "tier": "whisper"
     },
@@ -1176,6 +2075,10 @@
       "votes": 0,
       "stance": "stay",
       "stage": "决定前",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "anchor"
+      ],
       "sourceUrl": "https://www.zhihu.com/question/12630264351/answer/2107123807806808332",
       "tier": "whisper"
     },
@@ -1188,6 +2091,10 @@
       "votes": 0,
       "stance": "stay",
       "stage": "决定前",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "anchor"
+      ],
       "sourceUrl": "https://www.zhihu.com/question/12630264351/answer/2107123807806808332",
       "tier": "whisper"
     },
@@ -1200,7 +2107,79 @@
       "votes": 0,
       "stance": "stay",
       "stage": "决定前",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
       "sourceUrl": "https://www.zhihu.com/question/12630264351/answer/2107123807806808332",
+      "tier": "whisper"
+    },
+    {
+      "eventId": "bigtech-to-phd-ev-94",
+      "title": "我见过读博第三年因为…",
+      "quote": "我见过读博第三年因为经济压力退学的，问题不在学术能力上。",
+      "authorName": "博壹PhD",
+      "authorBadge": "知乎亲历答主",
+      "votes": 0,
+      "stance": "go",
+      "stage": "第2-3年",
+      "yearBucket": "y3",
+      "geneAffinity": [
+        "leap",
+        "regret"
+      ],
+      "sourceUrl": "https://www.zhihu.com/question/2098088031228006535/answer/2102386005697470651",
+      "tier": "whisper"
+    },
+    {
+      "eventId": "bigtech-to-phd-ev-98",
+      "title": "博士一年级我除了上课…",
+      "quote": "博士一年级，我除了上课，主要还参加了博士师门的课题调研，并撰写了调研报告和政策咨询要报，那一年也算过都轻松自由。",
+      "authorName": "经天纬地体育学术",
+      "authorBadge": "知乎亲历答主",
+      "votes": 0,
+      "stance": "go",
+      "stage": "之后",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "leap",
+        "endurance"
+      ],
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/2028274357894430956",
+      "tier": "whisper"
+    },
+    {
+      "eventId": "bigtech-to-phd-ev-103",
+      "title": "站在我的角度上题主要…",
+      "quote": "站在我的角度上，题主要考虑的问题可能有：家庭需求，个人追求，现实条件，未来风险这几个方面。",
+      "authorName": "幽默虫虫",
+      "authorBadge": "愿所有科研人有一个健康的身体，也注意保持身体健康。",
+      "votes": 0,
+      "stance": "stay",
+      "stage": "毕业/结局",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "leap",
+        "anchor"
+      ],
+      "sourceUrl": "https://www.zhihu.com/question/643102396/answer/3390045038",
+      "tier": "whisper"
+    },
+    {
+      "eventId": "bigtech-to-phd-ev-108",
+      "title": "咱就先不说幼不幼稚了…",
+      "quote": "咱就先不说幼不幼稚了，以下你能接受五条以上，我都劝你去读！",
+      "authorName": "杨建国",
+      "authorBadge": "大连理工大学 材料物理与化学博士",
+      "votes": 0,
+      "stance": "mixed",
+      "stage": "第2-3年",
+      "yearBucket": "y3",
+      "geneAffinity": [
+        "endurance"
+      ],
+      "sourceUrl": "https://www.zhihu.com/question/2058276638677275387/answer/2100710039250124962",
       "tier": "whisper"
     }
   ],
@@ -1219,8 +2198,12 @@
       "kind": "opinion",
       "title": "科研与上班痛苦对比",
       "quote": "很多人以为读博是逃离上班，最后发现是换了一种更没有保障的苦。",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "anchor"
+      ],
       "rank": 1,
-      "percentile": 0,
+      "percentile": 0.009,
       "band": "whisper"
     },
     {
@@ -1237,8 +2220,12 @@
       "kind": "opinion",
       "title": "经济兜底与延期风险",
       "quote": "国内博士补助只够基础温饱，很难攒钱；如果延期到 5–6 年，机会成本会被进一步放大。",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "anchor"
+      ],
       "rank": 2,
-      "percentile": 0.011,
+      "percentile": 0.018,
       "band": "whisper"
     },
     {
@@ -1255,8 +2242,12 @@
       "kind": "opinion",
       "title": "先锁定导师再辞职",
       "quote": "不要先辞职，再漫无目的地套磁申请。最优路线：拿到录取 offer 再离职。",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "anchor"
+      ],
       "rank": 3,
-      "percentile": 0.023,
+      "percentile": 0.028,
       "band": "whisper"
     },
     {
@@ -1273,26 +2264,104 @@
       "kind": "opinion",
       "title": "失败预案与退学代价",
       "quote": "万一读一半发现不适合，退学之后，空窗 + 博士肄业，回到就业市场，不一定比你一直上班的同龄人有优势。",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
       "rank": 4,
-      "percentile": 0.034,
+      "percentile": 0.037,
       "band": "whisper"
     },
     {
-      "eventId": "bigtech-to-phd-ev-13",
-      "contentId": "-1788035926579741939",
-      "sourceUrl": "https://zhuanlan.zhihu.com/p/677210969",
-      "questionTitle": "大厂员工裸辞出国读博,签证被卡蜗居自习室",
-      "authorName": "搜狐新闻",
-      "authorBadge": "已认证机构号",
-      "votes": 1,
-      "stage": "决定前",
+      "eventId": "bigtech-to-phd-ev-94",
+      "contentId": "-6937432195065079634",
+      "sourceUrl": "https://www.zhihu.com/question/2098088031228006535/answer/2102386005697470651",
+      "questionTitle": "31岁化工方向辞职读博值得吗? - 知乎",
+      "authorName": "博壹PhD",
+      "authorBadge": "知乎亲历答主",
+      "votes": 0,
+      "stage": "第2-3年",
+      "stance": "go",
+      "sentiment": "negative",
+      "kind": "experience",
+      "title": "我见过读博第三年因为…",
+      "quote": "我见过读博第三年因为经济压力退学的，问题不在学术能力上。",
+      "yearBucket": "y3",
+      "geneAffinity": [
+        "leap",
+        "regret"
+      ],
+      "rank": 5,
+      "percentile": 0.046,
+      "band": "whisper"
+    },
+    {
+      "eventId": "bigtech-to-phd-ev-98",
+      "contentId": "3179043631169931393",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/2028274357894430956",
+      "questionTitle": "我,博士退学了 - 知乎",
+      "authorName": "经天纬地体育学术",
+      "authorBadge": "知乎亲历答主",
+      "votes": 0,
+      "stage": "之后",
       "stance": "go",
       "sentiment": "positive",
       "kind": "experience",
-      "title": "厌倦螺丝钉式开发",
-      "quote": "我想要做深一点，提升技术，参与一些新产品技术的研发和使用，就跟领导提了辞职，我说我要去读博。",
-      "rank": 5,
-      "percentile": 0.046,
+      "title": "博士一年级我除了上课…",
+      "quote": "博士一年级，我除了上课，主要还参加了博士师门的课题调研，并撰写了调研报告和政策咨询要报，那一年也算过都轻松自由。",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "leap",
+        "endurance"
+      ],
+      "rank": 6,
+      "percentile": 0.055,
+      "band": "whisper"
+    },
+    {
+      "eventId": "bigtech-to-phd-ev-103",
+      "contentId": "-1958712602996717499",
+      "sourceUrl": "https://www.zhihu.com/question/643102396/answer/3390045038",
+      "questionTitle": "想读博家里人不支持怎么办? - 知乎",
+      "authorName": "幽默虫虫",
+      "authorBadge": "愿所有科研人有一个健康的身体，也注意保持身体健康。",
+      "votes": 0,
+      "stage": "毕业/结局",
+      "stance": "stay",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "站在我的角度上题主要…",
+      "quote": "站在我的角度上，题主要考虑的问题可能有：家庭需求，个人追求，现实条件，未来风险这几个方面。",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "leap",
+        "anchor"
+      ],
+      "rank": 7,
+      "percentile": 0.064,
+      "band": "whisper"
+    },
+    {
+      "eventId": "bigtech-to-phd-ev-108",
+      "contentId": "-1130592816757206135",
+      "sourceUrl": "https://www.zhihu.com/question/2058276638677275387/answer/2100710039250124962",
+      "questionTitle": "30岁,我决定从体制内裸辞去读博——是勇敢还是幼稚? - 知乎",
+      "authorName": "杨建国",
+      "authorBadge": "大连理工大学 材料物理与化学博士",
+      "votes": 0,
+      "stage": "第2-3年",
+      "stance": "mixed",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "咱就先不说幼不幼稚了…",
+      "quote": "咱就先不说幼不幼稚了，以下你能接受五条以上，我都劝你去读！",
+      "yearBucket": "y3",
+      "geneAffinity": [
+        "endurance"
+      ],
+      "rank": 8,
+      "percentile": 0.073,
       "band": "whisper"
     },
     {
@@ -1309,8 +2378,13 @@
       "kind": "experience",
       "title": "算账少百万收入",
       "quote": "为了读博，我的代价是未来4到5年我少了一百多万的收入",
-      "rank": 6,
-      "percentile": 0.057,
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
+      "rank": 9,
+      "percentile": 0.083,
       "band": "whisper"
     },
     {
@@ -1327,44 +2401,36 @@
       "kind": "experience",
       "title": "博士月入仅数千",
       "quote": "月均总计约3400元。年收入在4-5万之间",
-      "rank": 7,
-      "percentile": 0.069,
-      "band": "whisper"
-    },
-    {
-      "eventId": "bigtech-to-phd-ev-16",
-      "contentId": "8511440649068931082",
-      "sourceUrl": "https://www.zhihu.com/question/306419493/answer/2110644414767013982",
-      "questionTitle": "有谁有硕士毕业后,出去工作几年,再回去读博士的经验?",
-      "authorName": "投必得论文编译",
-      "authorBadge": "已认证机构号",
-      "votes": 2,
-      "stage": "决定前",
-      "stance": "stay",
-      "sentiment": "negative",
-      "kind": "opinion",
-      "title": "高职院校发展受限",
-      "quote": "大学和大学是不太一样的，专科高职院校不同于我们眼中平常的本科大学，规章制度不健全、没有正常的升迁渠道",
-      "rank": 8,
-      "percentile": 0.08,
-      "band": "whisper"
-    },
-    {
-      "eventId": "bigtech-to-phd-ev-17",
-      "contentId": "8511440649068931082",
-      "sourceUrl": "https://www.zhihu.com/question/306419493/answer/2110644414767013982",
-      "questionTitle": "有谁有硕士毕业后,出去工作几年,再回去读博士的经验?",
-      "authorName": "投必得论文编译",
-      "authorBadge": "已认证机构号",
-      "votes": 2,
-      "stage": "决定前",
-      "stance": "stay",
-      "sentiment": "negative",
-      "kind": "experience",
-      "title": "离职读博断薪断社保",
-      "quote": "在我未来四五年的博士生涯中，没有工资、没有社保、没有公积金，将完全依靠我的妻子来支撑一家老小的开支。",
-      "rank": 9,
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
+      "rank": 10,
       "percentile": 0.092,
+      "band": "whisper"
+    },
+    {
+      "eventId": "bigtech-to-phd-ev-95",
+      "contentId": "-7396439690994967112",
+      "sourceUrl": "https://www.zhihu.com/question/2107891438742672423/answer/2108127084489066300",
+      "questionTitle": "人到中年再去读博,面临的最大的困难是什么? - 知乎",
+      "authorName": "真爱和自由",
+      "authorBadge": "知乎亲历答主",
+      "votes": 1,
+      "stage": "第2-3年",
+      "stance": "go",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "博士补助每月通常三五…",
+      "quote": "博士补助每月通常三五千元，勉强只够一个人生活，但房贷、车贷、孩子的学费和老人的医疗支出不会因为你在读博就暂停。",
+      "yearBucket": "y3",
+      "geneAffinity": [
+        "leap",
+        "anchor"
+      ],
+      "rank": 11,
+      "percentile": 0.101,
       "band": "whisper"
     },
     {
@@ -1381,8 +2447,13 @@
       "kind": "experience",
       "title": "编外辅导员低薪困境",
       "quote": "我是一名不带编的同工同酬大学辅导员，管理和待遇全都是参照带编的，到手工资一个月大概8k-10k。",
-      "rank": 10,
-      "percentile": 0.103,
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
+      "rank": 12,
+      "percentile": 0.11,
       "band": "whisper"
     },
     {
@@ -1399,8 +2470,13 @@
       "kind": "experience",
       "title": "课程博士被批延毕",
       "quote": "结果每个月开组会的时候，都被博导劈头盖脸骂一顿，最后还因为我的自以为是耽误了宝贵的毕业时间（延毕是要交半个学期学费的）。",
-      "rank": 11,
-      "percentile": 0.115,
+      "yearBucket": "y1",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
+      "rank": 13,
+      "percentile": 0.119,
       "band": "whisper"
     },
     {
@@ -1417,8 +2493,13 @@
       "kind": "experience",
       "title": "留职政策助力读博",
       "quote": "我当时还是吃到了政策的福利，带着这个福利就去了。",
-      "rank": 12,
-      "percentile": 0.126,
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "leap",
+        "endurance"
+      ],
+      "rank": 14,
+      "percentile": 0.128,
       "band": "whisper"
     },
     {
@@ -1435,8 +2516,37 @@
       "kind": "experience",
       "title": "央企裸辞读博",
       "quote": "央企一线技术岗工作过几年，虽然没有找到什么人生方向，但是至少知道什么是自己不想要的生活",
-      "rank": 13,
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "leap",
+        "endurance"
+      ],
+      "rank": 15,
       "percentile": 0.138,
+      "band": "whisper"
+    },
+    {
+      "eventId": "bigtech-to-phd-ev-17",
+      "contentId": "4748412871866671239",
+      "sourceUrl": "https://www.zhihu.com/question/652333337/answer/3467592347",
+      "questionTitle": "大家会放弃大厂月薪两万多的工作去读博吗? - 知乎",
+      "authorName": "体制内老博士",
+      "authorBadge": "北京邮电大学 网络空间安全博士",
+      "votes": 4,
+      "stage": "决定前",
+      "stance": "stay",
+      "sentiment": "negative",
+      "kind": "experience",
+      "title": "4.**导师选择和学校…",
+      "quote": "4. **导师选择和学校声誉**：如果一步走错，跟了不对的导师，选了天坑专业，学校名气不大，很可能，四年到五年的读博时光就付诸流水了。",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "anchor",
+        "endurance",
+        "regret"
+      ],
+      "rank": 16,
+      "percentile": 0.147,
       "band": "whisper"
     },
     {
@@ -1453,8 +2563,13 @@
       "kind": "opinion",
       "title": "职场困境催生读博念头",
       "quote": "薪资天花板肉眼可见、晋升卡在学历门槛、重复的机械工作消耗热情、想转行却没有核心筹码。",
-      "rank": 14,
-      "percentile": 0.149,
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
+      "rank": 17,
+      "percentile": 0.156,
       "band": "whisper"
     },
     {
@@ -1471,8 +2586,13 @@
       "kind": "opinion",
       "title": "职场人读博内驱力更强",
       "quote": "经历过职场毒打的成年人，清楚自己想要什么，能扛得住科研压力、坐得住冷板凳，极少出现摆烂、退学的情况。",
-      "rank": 15,
-      "percentile": 0.161,
+      "yearBucket": "y1",
+      "geneAffinity": [
+        "leap",
+        "endurance"
+      ],
+      "rank": 18,
+      "percentile": 0.165,
       "band": "whisper"
     },
     {
@@ -1489,8 +2609,14 @@
       "kind": "opinion",
       "title": "错导师天坑专业风险",
       "quote": "如果一步走错，跟了不对的导师，选了天坑专业，学校名气不大，很可能，四年到五年的读博时光就付诸流水了。",
-      "rank": 16,
-      "percentile": 0.172,
+      "yearBucket": "y3",
+      "geneAffinity": [
+        "anchor",
+        "endurance",
+        "regret"
+      ],
+      "rank": 19,
+      "percentile": 0.174,
       "band": "whisper"
     },
     {
@@ -1507,8 +2633,13 @@
       "kind": "experience",
       "title": "31岁辞职读博求稳定",
       "quote": "常年夜班迭代，身体扛不住，一心想逃离互联网，辞职去985读计算机博士",
-      "rank": 17,
-      "percentile": 0.184,
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "leap",
+        "regret"
+      ],
+      "rank": 20,
+      "percentile": 0.183,
       "band": "whisper"
     },
     {
@@ -1525,8 +2656,13 @@
       "kind": "experience",
       "title": "延毕一年半36岁毕业",
       "quote": "他本来预估4年毕业，结果课题踩坑、实验反复，延了一年半，36岁才拿到学位。",
-      "rank": 18,
-      "percentile": 0.195,
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
+      "rank": 21,
+      "percentile": 0.193,
       "band": "whisper"
     },
     {
@@ -1543,8 +2679,13 @@
       "kind": "experience",
       "title": "超龄失本科教职",
       "quote": "他成果中等，年龄超线，公办本科教职很难拿到，最后只能去一所偏远地市的高职",
-      "rank": 19,
-      "percentile": 0.207,
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
+      "rank": 22,
+      "percentile": 0.202,
       "band": "whisper"
     },
     {
@@ -1561,8 +2702,13 @@
       "kind": "experience",
       "title": "收入锐减学术幻想落空",
       "quote": "稳定确实稳定，不用赶大促、不用凌晨救火，但是收入直接砍到原来的三分之一",
-      "rank": 20,
-      "percentile": 0.218,
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
+      "rank": 23,
+      "percentile": 0.211,
       "band": "whisper"
     },
     {
@@ -1579,8 +2725,103 @@
       "kind": "experience",
       "title": "不愿加班绩效偏低",
       "quote": "有些时候，因为我不愿意长期加班，绩效甚至还不如部分校招员工。",
-      "rank": 21,
-      "percentile": 0.23,
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "anchor",
+        "endurance",
+        "regret"
+      ],
+      "rank": 24,
+      "percentile": 0.22,
+      "band": "whisper"
+    },
+    {
+      "eventId": "bigtech-to-phd-ev-104",
+      "contentId": "-7736202376747277972",
+      "sourceUrl": "https://www.zhihu.com/question/438149167/answer/1664328517",
+      "questionTitle": "本人30,目前市区中学在编教师,想辞职读博,家里反对,我该不该坚持。? - 知乎",
+      "authorName": "夜.愿",
+      "authorBadge": "知乎亲历答主",
+      "votes": 5,
+      "stage": "之后",
+      "stance": "stay",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "如果是对相关领域的热…",
+      "quote": "如果是对相关领域的热爱想继续深造，我觉得这种初心是很宝贵的，特别是进入社会工作之后还能有这种想法，没有被现实淹没。",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "anchor"
+      ],
+      "rank": 25,
+      "percentile": 0.229,
+      "band": "whisper"
+    },
+    {
+      "eventId": "bigtech-to-phd-ev-105",
+      "contentId": "8978474992949889857",
+      "sourceUrl": "https://www.zhihu.com/question/2041995750461133984/answer/2042162841168384284",
+      "questionTitle": "在当前就业环境下,读博士是否值得?需要考虑哪些因素? - 知乎",
+      "authorName": "伍先生",
+      "authorBadge": "知乎亲历答主",
+      "votes": 5,
+      "stage": "毕业/结局",
+      "stance": "stay",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "如果你同学硕士毕业进…",
+      "quote": "如果你同学硕士毕业进大厂，五年后年薪可能已经是你几倍。",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "anchor",
+        "endurance"
+      ],
+      "rank": 26,
+      "percentile": 0.239,
+      "band": "whisper"
+    },
+    {
+      "eventId": "bigtech-to-phd-ev-106",
+      "contentId": "5700046933363990415",
+      "sourceUrl": "https://www.zhihu.com/question/2092212732141617746/answer/2111536211110127434",
+      "questionTitle": "工作几年再申请海外博士,优势和劣势分别是什么? - 知乎",
+      "authorName": "三分春色风雨随",
+      "authorBadge": "三分春色寄情人，满园花开富贵来",
+      "votes": 5,
+      "stage": "第2-3年",
+      "stance": "mixed",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "我认识一个学姐港硕毕…",
+      "quote": "我认识一个学姐，港硕毕业工作了两年，就是因为反复撞上同一个现象，才把研究问题一点点收窄、定下来，最后上岸了NYU。",
+      "yearBucket": "y3",
+      "geneAffinity": [
+        "endurance"
+      ],
+      "rank": 27,
+      "percentile": 0.248,
+      "band": "whisper"
+    },
+    {
+      "eventId": "bigtech-to-phd-ev-97",
+      "contentId": "-7348098034531567646",
+      "sourceUrl": "https://www.zhihu.com/question/1939043909025113239/answer/2070777436975928517",
+      "questionTitle": "大龄读博的意义大不大? - 知乎",
+      "authorName": "数学人生",
+      "authorBadge": "数学等 4 个话题下的优秀答主",
+      "votes": 6,
+      "stage": "毕业/结局",
+      "stance": "go",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "得搞清楚一件事35岁…",
+      "quote": "得搞清楚一件事：35岁以上读博，本质上是一种消费行为，不是投资。",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "leap"
+      ],
+      "rank": 28,
+      "percentile": 0.257,
       "band": "whisper"
     },
     {
@@ -1597,8 +2838,149 @@
       "kind": "opinion",
       "title": "高学历干部辞职背锅",
       "quote": "很多当年上去的高学历干部辞职或者背锅。",
-      "rank": 22,
-      "percentile": 0.241,
+      "yearBucket": "y3",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
+      "rank": 29,
+      "percentile": 0.266,
+      "band": "whisper"
+    },
+    {
+      "eventId": "bigtech-to-phd-ev-16",
+      "contentId": "5022330552104537803",
+      "sourceUrl": "https://www.zhihu.com/question/2058638849778177605/answer/2093466048041313029",
+      "questionTitle": "三十岁辞去高薪读博,如何评估得失? - 知乎",
+      "authorName": "天悟命知",
+      "authorBadge": "裁人的人最终自裁，该读书的时候没读书，在不该读书的年纪苦读的人",
+      "votes": 7,
+      "stage": "决定前",
+      "stance": "stay",
+      "sentiment": "negative",
+      "kind": "opinion",
+      "title": "17年前的研究生还是很…",
+      "quote": "17年前的研究生还是很精贵的，公司期望值也很高，这里可能大家说别人潜力大，我当年也是这样认同的，所以我也很努力啊。",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
+      "rank": 30,
+      "percentile": 0.275,
+      "band": "whisper"
+    },
+    {
+      "eventId": "bigtech-to-phd-ev-101",
+      "contentId": "-5578262755061667793",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/707188782",
+      "questionTitle": "那些选择退学的博士生们 - 知乎",
+      "authorName": "人物",
+      "authorBadge": "知势榜心理学领域影响力榜上榜答主",
+      "votes": 7,
+      "stage": "毕业/结局",
+      "stance": "stay",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "正常博士是四年毕业我…",
+      "quote": "正常博士是四年毕业，我延毕了两次，两次之后，我实在是没有办法了。",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "anchor",
+        "endurance"
+      ],
+      "rank": 31,
+      "percentile": 0.284,
+      "band": "whisper"
+    },
+    {
+      "eventId": "bigtech-to-phd-ev-96",
+      "contentId": "4859876735555529965",
+      "sourceUrl": "https://www.zhihu.com/question/1907813475104850424/answer/1973696915821568470",
+      "questionTitle": "本人男,已经36岁了,再去读博晚吗? - 知乎",
+      "authorName": "旺仔牛奶",
+      "authorBadge": "知乎亲历答主",
+      "votes": 8,
+      "stage": "决定前",
+      "stance": "go",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "36岁全职读博不是晚…",
+      "quote": "36岁全职读博，不是”晚不晚”的问题，是”值不值”和”能不能”的问题。",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "leap"
+      ],
+      "rank": 32,
+      "percentile": 0.294,
+      "band": "whisper"
+    },
+    {
+      "eventId": "bigtech-to-phd-ev-102",
+      "contentId": "-1117281837002186499",
+      "sourceUrl": "https://www.zhihu.com/question/1960269695706986360/answer/1972321391626940673",
+      "questionTitle": "博士期间有退学念头的你当时是怎么想的,后面是怎么做的? - 知乎",
+      "authorName": "夏庆",
+      "authorBadge": "教育是桨，科普是帆，遨游在科学的海洋。",
+      "votes": 13,
+      "stage": "毕业/结局",
+      "stance": "stay",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "据说在我去之前没有一…",
+      "quote": "据说，在我去之前没有一个博士是四年准时毕业的，最长的一个师姐读了8年，延毕最短的也要5年。",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "anchor",
+        "endurance"
+      ],
+      "rank": 33,
+      "percentile": 0.303,
+      "band": "whisper"
+    },
+    {
+      "eventId": "bigtech-to-phd-ev-13",
+      "contentId": "-8909803721863696110",
+      "sourceUrl": "https://www.zhihu.com/question/1952466286517937285/answer/1958460033059782789",
+      "questionTitle": "我应该辞职读博吗? - 知乎",
+      "authorName": "三流接枝匠",
+      "authorBadge": "努力但不太成功的青椒",
+      "votes": 14,
+      "stage": "决定前",
+      "stance": "go",
+      "sentiment": "positive",
+      "kind": "experience",
+      "title": "不建议本人硕士毕业后大…",
+      "quote": "不建议，本人硕士毕业后大厂打工，然后觉得乏味和想自我追求一下读了博士。",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "leap",
+        "endurance"
+      ],
+      "rank": 34,
+      "percentile": 0.312,
+      "band": "whisper"
+    },
+    {
+      "eventId": "bigtech-to-phd-ev-107",
+      "contentId": "4437990714545022700",
+      "sourceUrl": "https://www.zhihu.com/question/2003058190032581425/answer/2003418757171795197",
+      "questionTitle": "30岁,该辞职脱产读博吗? - 知乎",
+      "authorName": "Urvin",
+      "authorBadge": "知势榜教育校园领域影响力榜上榜答主",
+      "votes": 14,
+      "stage": "毕业/结局",
+      "stance": "mixed",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "题主24岁毕业到现在…",
+      "quote": "题主24岁毕业到现在30岁，工作成就不小，也打下了较好的经济基础。",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "endurance"
+      ],
+      "rank": 35,
+      "percentile": 0.321,
       "band": "whisper"
     },
     {
@@ -1615,9 +2997,14 @@
       "kind": "opinion",
       "title": "读博拉开同龄差距",
       "quote": "与其在公司卷存量，不如用3-4年时间",
-      "rank": 23,
-      "percentile": 0.253,
-      "band": "mid"
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "leap",
+        "endurance"
+      ],
+      "rank": 36,
+      "percentile": 0.33,
+      "band": "middle"
     },
     {
       "eventId": "bigtech-to-phd-ev-35",
@@ -1633,9 +3020,14 @@
       "kind": "opinion",
       "title": "成果归属差异",
       "quote": "读博发的文章，是自己名字。",
-      "rank": 24,
-      "percentile": 0.264,
-      "band": "mid"
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "leap",
+        "endurance"
+      ],
+      "rank": 37,
+      "percentile": 0.339,
+      "band": "middle"
     },
     {
       "eventId": "bigtech-to-phd-ev-18",
@@ -1651,9 +3043,14 @@
       "kind": "opinion",
       "title": "辞职读博职业断层",
       "quote": "毕业再找工作，社招嫌你没相关工作经验，校招嫌你年龄大",
-      "rank": 25,
-      "percentile": 0.276,
-      "band": "mid"
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
+      "rank": 38,
+      "percentile": 0.349,
+      "band": "middle"
     },
     {
       "eventId": "bigtech-to-phd-ev-19",
@@ -1669,9 +3066,14 @@
       "kind": "opinion",
       "title": "代价高收益低",
       "quote": "付出的代价比预想的大，得到的收益比预想的少",
-      "rank": 26,
-      "percentile": 0.287,
-      "band": "mid"
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
+      "rank": 39,
+      "percentile": 0.358,
+      "band": "middle"
     },
     {
       "eventId": "bigtech-to-phd-ev-20",
@@ -1687,9 +3089,126 @@
       "kind": "opinion",
       "title": "设定辞职读博三门槛",
       "quote": "缺任何一条，都不如老老实实工作。",
-      "rank": 27,
-      "percentile": 0.299,
-      "band": "mid"
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
+      "rank": 40,
+      "percentile": 0.367,
+      "band": "middle"
+    },
+    {
+      "eventId": "bigtech-to-phd-ev-109",
+      "contentId": "2962638879501856734",
+      "sourceUrl": "https://www.zhihu.com/question/1973348158500262591/answer/1974504818577002708",
+      "questionTitle": "为什么现在越来越多的人开始劝退读博? - 知乎",
+      "authorName": "花生哥聊升学规划",
+      "authorBadge": "北京大学 管理学硕士",
+      "votes": 35,
+      "stage": "毕业/结局",
+      "stance": "mixed",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "首先是高昂的机会成本…",
+      "quote": "首先是高昂的机会成本与微薄的现实收入：攻读博士意味着5-6年甚至更长时间，你主要依靠远低于市场水平的津贴生活。",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "endurance"
+      ],
+      "rank": 41,
+      "percentile": 0.376,
+      "band": "middle"
+    },
+    {
+      "eventId": "bigtech-to-phd-ev-99",
+      "contentId": "-7993583644088995218",
+      "sourceUrl": "https://www.zhihu.com/question/1891133431297053300/answer/1908139508714676932",
+      "questionTitle": "女博士毕业出路是进高校还是去大厂的科研岗? - 知乎",
+      "authorName": "王强",
+      "authorBadge": "西安交通大学 控制科学与工程博士",
+      "votes": 54,
+      "stage": "第2-3年",
+      "stance": "stay",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "大厂首先是工作时间比…",
+      "quote": "大厂首先是工作时间比较严格，即使有些单位说没有上下班打卡，意思是晚几分钟没问题，半天不在工位这种情况肯定是要报备的。",
+      "yearBucket": "y3",
+      "geneAffinity": [
+        "anchor"
+      ],
+      "rank": 42,
+      "percentile": 0.385,
+      "band": "survivor"
+    },
+    {
+      "eventId": "bigtech-to-phd-ev-92",
+      "contentId": "8844070874511528794",
+      "sourceUrl": "https://www.zhihu.com/question/1973348158500262591/answer/2097966570714706953",
+      "questionTitle": "为什么现在越来越多的人开始劝退读博? - 知乎",
+      "authorName": "数学人生",
+      "authorBadge": "数学等 4 个话题下的优秀答主",
+      "votes": 62,
+      "stage": "毕业/结局",
+      "stance": "go",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "同龄人本科毕业进厂干…",
+      "quote": "同龄人本科毕业进厂干五年，已经带团队了；你博士毕业进厂，从零开始，当实习生的大哥。",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "leap",
+        "endurance"
+      ],
+      "rank": 43,
+      "percentile": 0.394,
+      "band": "survivor"
+    },
+    {
+      "eventId": "bigtech-to-phd-ev-91",
+      "contentId": "4863212383043902778",
+      "sourceUrl": "https://www.zhihu.com/question/1960269695706986360/answer/1961540171754352805",
+      "questionTitle": "博士期间有退学念头的你当时是怎么想的,后面是怎么做的? - 知乎",
+      "authorName": "可爱小胖",
+      "authorBadge": "知势榜教育校园领域影响力榜上榜答主",
+      "votes": 65,
+      "stage": "毕业/结局",
+      "stance": "go",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "熟悉我的朋友可能知道…",
+      "quote": "熟悉我的朋友可能知道，我最开始就是抱着“读博很酷”“就想读博”的想法，在还没有了解读博毕业条件的情况下就选择了读博。",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "leap"
+      ],
+      "rank": 44,
+      "percentile": 0.404,
+      "band": "survivor"
+    },
+    {
+      "eventId": "bigtech-to-phd-ev-100",
+      "contentId": "-3600872743487077533",
+      "sourceUrl": "https://www.zhihu.com/question/603430637/answer/3087422724",
+      "questionTitle": "博士第五年 我该怎么办? - 知乎",
+      "authorName": "更云笔记",
+      "authorBadge": "精神到处文章老，学问深时意气平",
+      "votes": 65,
+      "stage": "之后",
+      "stance": "stay",
+      "sentiment": "negative",
+      "kind": "experience",
+      "title": "我延毕了一年半那段时…",
+      "quote": "我延毕了一年半，那段时间除了改论文，基本上都在精神内耗。",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
+      "rank": 45,
+      "percentile": 0.413,
+      "band": "survivor"
     },
     {
       "eventId": "bigtech-to-phd-ev-71",
@@ -1705,8 +3224,13 @@
       "kind": "experience",
       "title": "top2博士秋招仅两offer",
       "quote": "top2计算机视觉方向博士，2025秋招海投，最终只有2个offer，薪资也小于60W。",
-      "rank": 28,
-      "percentile": 0.31,
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
+      "rank": 46,
+      "percentile": 0.422,
       "band": "survivor"
     },
     {
@@ -1723,8 +3247,13 @@
       "kind": "experience",
       "title": "土木博士回国转行厨师",
       "quote": "两年前海归回国工作的土木博士，现在又回来了，国内工作不好干，现在来欧洲当厨师了。",
-      "rank": 29,
-      "percentile": 0.322,
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
+      "rank": 47,
+      "percentile": 0.431,
       "band": "survivor"
     },
     {
@@ -1741,8 +3270,13 @@
       "kind": "opinion",
       "title": "互联网缩招裁撤人才计划",
       "quote": "现在好了，互联网不但缩招还裁员，人才计划基本都是大模型相关，其他研究方向hc少得可怜",
-      "rank": 30,
-      "percentile": 0.333,
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
+      "rank": 48,
+      "percentile": 0.44,
       "band": "survivor"
     },
     {
@@ -1759,8 +3293,13 @@
       "kind": "experience",
       "title": "导师跳槽被迫想退学",
       "quote": "我却在一边不断尝试换课题，一边投简历找工作，想着赔偿学校奖学金，放弃读博，继续去工业界工作。",
-      "rank": 31,
-      "percentile": 0.345,
+      "yearBucket": "y1",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
+      "rank": 49,
+      "percentile": 0.45,
       "band": "survivor"
     },
     {
@@ -1777,8 +3316,13 @@
       "kind": "experience",
       "title": "论文连拒陷自我怀疑",
       "quote": "第二篇论文被所有可以想到的期刊拒稿，在之后的一年时间里，被拒被拒被拒成为生活的全部",
-      "rank": 32,
-      "percentile": 0.356,
+      "yearBucket": "y3",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
+      "rank": 50,
+      "percentile": 0.459,
       "band": "survivor"
     },
     {
@@ -1795,8 +3339,12 @@
       "kind": "experience",
       "title": "三年毕业获最佳论文",
       "quote": "导师全力支持我提前提交thesis，安排答辩，在第三年末顺利毕业，并且拿到学院当年best thesis",
-      "rank": 33,
-      "percentile": 0.368,
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "endurance"
+      ],
+      "rank": 51,
+      "percentile": 0.468,
       "band": "survivor"
     },
     {
@@ -1813,8 +3361,13 @@
       "kind": "experience",
       "title": "提前毕业求职无回音",
       "quote": "毕业就面临失业，因为提前毕业，好多论文还没有正式发表，找工作遇到了巨大的障碍",
-      "rank": 34,
-      "percentile": 0.379,
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
+      "rank": 52,
+      "percentile": 0.477,
       "band": "survivor"
     },
     {
@@ -1831,8 +3384,13 @@
       "kind": "experience",
       "title": "首年空转无成果",
       "quote": "坐在实验室从早坐到晚，看文献看到眼睛发酸，做PPT改到凌晨三点，一天下来腰酸背痛，回头一看什么成果都没有。",
-      "rank": 35,
-      "percentile": 0.391,
+      "yearBucket": "y1",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
+      "rank": 53,
+      "percentile": 0.486,
       "band": "survivor"
     },
     {
@@ -1849,8 +3407,13 @@
       "kind": "experience",
       "title": "完美方案被现实击碎",
       "quote": "我花了一个半月构思的东西，在现实面前不堪一击。",
-      "rank": 36,
-      "percentile": 0.402,
+      "yearBucket": "y1",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
+      "rank": 54,
+      "percentile": 0.495,
       "band": "survivor"
     },
     {
@@ -1867,8 +3430,12 @@
       "kind": "experience",
       "title": "师兄点醒先动手",
       "quote": "科研里最浪费时间的，不是做错实验，而是不敢开始做实验。",
-      "rank": 37,
-      "percentile": 0.414,
+      "yearBucket": "y1",
+      "geneAffinity": [
+        "endurance"
+      ],
+      "rank": 55,
+      "percentile": 0.505,
       "band": "survivor"
     },
     {
@@ -1885,8 +3452,13 @@
       "kind": "experience",
       "title": "打下手摸透设备",
       "quote": "帮他们看台架，采集颗粒物，处理数据，在这个过程中，我慢慢摸透了课题组每台设备的脾气",
-      "rank": 38,
-      "percentile": 0.425,
+      "yearBucket": "y1",
+      "geneAffinity": [
+        "leap",
+        "endurance"
+      ],
+      "rank": 56,
+      "percentile": 0.514,
       "band": "survivor"
     },
     {
@@ -1903,8 +3475,13 @@
       "kind": "opinion",
       "title": "大厂博士本科职级差",
       "quote": "一般来说，在大厂里博士和本科会至少差2-3个职级",
-      "rank": 39,
-      "percentile": 0.437,
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "leap",
+        "endurance"
+      ],
+      "rank": 57,
+      "percentile": 0.523,
       "band": "survivor"
     },
     {
@@ -1921,8 +3498,12 @@
       "kind": "opinion",
       "title": "读博四年对比升职",
       "quote": "香港读博一般是4年毕业，你继续工作4年，能升3个职级吗？",
-      "rank": 40,
-      "percentile": 0.448,
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "endurance"
+      ],
+      "rank": 58,
+      "percentile": 0.532,
       "band": "survivor"
     },
     {
@@ -1939,8 +3520,13 @@
       "kind": "opinion",
       "title": "博士求职看成果上限高",
       "quote": "博士毕业后求职主要看成果，成果好的话可以谈的上限会高很多",
-      "rank": 41,
-      "percentile": 0.46,
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "leap",
+        "endurance"
+      ],
+      "rank": 59,
+      "percentile": 0.541,
       "band": "survivor"
     },
     {
@@ -1957,8 +3543,35 @@
       "kind": "opinion",
       "title": "成果好薪资可观",
       "quote": "博士毕业并且成果好，你会发现工作后20万是小钱",
-      "rank": 42,
-      "percentile": 0.471,
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "leap",
+        "endurance"
+      ],
+      "rank": 60,
+      "percentile": 0.55,
+      "band": "survivor"
+    },
+    {
+      "eventId": "bigtech-to-phd-ev-93",
+      "contentId": "1180947129355895975",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/2047328036287145595",
+      "questionTitle": "博士进高校:未来十年,高校大洗牌——看清高校这6个趋势 - 知乎",
+      "authorName": "硕博自救研究社",
+      "authorBadge": "知乎亲历答主",
+      "votes": 89,
+      "stage": "毕业/结局",
+      "stance": "go",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "2024年博士招生人…",
+      "quote": "2024年，博士招生人数已达到17.11万人，在读博士生规模达到67.63万人。",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "leap"
+      ],
+      "rank": 61,
+      "percentile": 0.56,
       "band": "survivor"
     },
     {
@@ -1975,8 +3588,12 @@
       "kind": "opinion",
       "title": "博士在大厂发展顺",
       "quote": "早就升了两级，比我高一级，在业务团队，负责一个产品，每年都有强论文产出，且业务产出也很多，活得很好",
-      "rank": 43,
-      "percentile": 0.483,
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "anchor"
+      ],
+      "rank": 62,
+      "percentile": 0.569,
       "band": "survivor"
     },
     {
@@ -1993,8 +3610,13 @@
       "kind": "experience",
       "title": "离职返司仍受重用",
       "quote": "破格重回我司，工资相比离职时涨薪30%，持续带之前的团队",
-      "rank": 44,
-      "percentile": 0.494,
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "anchor",
+        "endurance"
+      ],
+      "rank": 63,
+      "percentile": 0.578,
       "band": "survivor"
     },
     {
@@ -2011,8 +3633,13 @@
       "kind": "experience",
       "title": "近四十无业务转高校",
       "quote": "由于快40岁，没有业务背景，也可能是个人选择，最后去了高校当老师了",
-      "rank": 45,
-      "percentile": 0.506,
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
+      "rank": 64,
+      "percentile": 0.587,
       "band": "survivor"
     },
     {
@@ -2029,8 +3656,13 @@
       "kind": "experience",
       "title": "绩效普通升职无望",
       "quote": "一年半没有产出，绩效普通，无法升职，然后遇到公司变动，持续流转",
-      "rank": 46,
-      "percentile": 0.517,
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
+      "rank": 65,
+      "percentile": 0.596,
       "band": "survivor"
     },
     {
@@ -2047,8 +3679,13 @@
       "kind": "experience",
       "title": "读一年体会压力大",
       "quote": "这一年真的改变很大，也终于理解为什么大家说读博压力大了。",
-      "rank": 47,
-      "percentile": 0.529,
+      "yearBucket": "y1",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
+      "rank": 66,
+      "percentile": 0.606,
       "band": "survivor"
     },
     {
@@ -2065,8 +3702,13 @@
       "kind": "experience",
       "title": "硕士严格作息近崩溃",
       "quote": "其实那个时期作息上压力很大，本科一路玩过来的我很不适应，心理防线一度快要崩溃",
-      "rank": 48,
-      "percentile": 0.54,
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
+      "rank": 67,
+      "percentile": 0.615,
       "band": "survivor"
     },
     {
@@ -2083,8 +3725,13 @@
       "kind": "experience",
       "title": "放养后反自觉加班",
       "quote": "实际上因为有硕士的习惯，或许也是科研压力确实不小的原因，现在总是要接近11点才走",
-      "rank": 49,
-      "percentile": 0.552,
+      "yearBucket": "y1",
+      "geneAffinity": [
+        "leap",
+        "endurance"
+      ],
+      "rank": 68,
+      "percentile": 0.624,
       "band": "survivor"
     },
     {
@@ -2101,8 +3748,12 @@
       "kind": "experience",
       "title": "博士工资少但做实验上头",
       "quote": "现在做实验真的上头（因此博士那点工资根本不够我造，每个月都是穷光蛋，勉强能够做到月光，倒也不用父母给钱了）",
-      "rank": 50,
-      "percentile": 0.563,
+      "yearBucket": "y1",
+      "geneAffinity": [
+        "endurance"
+      ],
+      "rank": 69,
+      "percentile": 0.633,
       "band": "survivor"
     },
     {
@@ -2119,8 +3770,14 @@
       "kind": "experience",
       "title": "缴违约金辞央企读博",
       "quote": "28周岁时缴纳8000违约金，辞掉央企编制工作去\"Top3\"攻读博士。",
-      "rank": 51,
-      "percentile": 0.575,
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "leap",
+        "anchor",
+        "endurance"
+      ],
+      "rank": 70,
+      "percentile": 0.642,
       "band": "survivor"
     },
     {
@@ -2137,8 +3794,13 @@
       "kind": "experience",
       "title": "研究所画饼想深造",
       "quote": "第一年打卡工资8W，单位画的大饼实在消化不动，工作内容不怎么是自己喜欢的，也有继续深造的想法。",
-      "rank": 52,
-      "percentile": 0.586,
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
+      "rank": 71,
+      "percentile": 0.651,
       "band": "survivor"
     },
     {
@@ -2155,8 +3817,13 @@
       "kind": "experience",
       "title": "联系导师备考上岸",
       "quote": "就果断出击，2018年3月找学校，联系导师，然后提交审核材料，准备考试和面试。",
-      "rank": 53,
-      "percentile": 0.598,
+      "yearBucket": "y1",
+      "geneAffinity": [
+        "leap",
+        "endurance"
+      ],
+      "rank": 72,
+      "percentile": 0.661,
       "band": "survivor"
     },
     {
@@ -2173,8 +3840,35 @@
       "kind": "experience",
       "title": "四年苦读顺利毕业",
       "quote": "就这样连续干了四年，拿了国奖，拿了校奖，拿了优秀毕业生，2022年7月顺利毕业。",
-      "rank": 54,
-      "percentile": 0.609,
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "leap",
+        "endurance"
+      ],
+      "rank": 73,
+      "percentile": 0.67,
+      "band": "survivor"
+    },
+    {
+      "eventId": "bigtech-to-phd-ev-89",
+      "contentId": "-183488157978955341",
+      "sourceUrl": "https://www.zhihu.com/question/639506686/answer/3364764434",
+      "questionTitle": "大龄30,要不要辞职去海外读博? - 知乎",
+      "authorName": "ABChemD",
+      "authorBadge": "新南威尔士大学 化学博士",
+      "votes": 117,
+      "stage": "决定前",
+      "stance": "go",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "读博意味着你将错过你…",
+      "quote": "读博意味着你将错过你孩子几乎所有的幼儿园段甚至一年级阶段。",
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "leap"
+      ],
+      "rank": 74,
+      "percentile": 0.679,
       "band": "survivor"
     },
     {
@@ -2191,8 +3885,13 @@
       "kind": "experience",
       "title": "硕士上班脑力劳动落差",
       "quote": "这样付出的脑力劳动跟1w块的工资形成了心理落差，所以辞职读博了。",
-      "rank": 55,
-      "percentile": 0.621,
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "leap",
+        "regret"
+      ],
+      "rank": 75,
+      "percentile": 0.688,
       "band": "survivor"
     },
     {
@@ -2209,8 +3908,13 @@
       "kind": "experience",
       "title": "毕业教书后又做博后",
       "quote": "毕业后发现随便找个学校教书不要太轻松，正想继续干下去又有熟人介绍出去做一站博后，补贴加工资一年几十w，心动了就去了。",
-      "rank": 56,
-      "percentile": 0.632,
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "leap",
+        "endurance"
+      ],
+      "rank": 76,
+      "percentile": 0.697,
       "band": "survivor"
     },
     {
@@ -2227,8 +3931,13 @@
       "kind": "experience",
       "title": "读博后脑力劳动减工资涨",
       "quote": "我现在基本不上班，动脑子就是写论文，付出的脑力体力劳动远不如以前在药企但是工资翻了三倍多。",
-      "rank": 57,
-      "percentile": 0.644,
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "leap",
+        "endurance"
+      ],
+      "rank": 77,
+      "percentile": 0.706,
       "band": "survivor"
     },
     {
@@ -2245,8 +3954,12 @@
       "kind": "opinion",
       "title": "秋招见本科生起薪低",
       "quote": "我看到我这个大学的本科生工资，在深圳，也是只有4000-5000起，跟我14年大学毕业在山东都没有差特别多",
-      "rank": 58,
-      "percentile": 0.655,
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "endurance"
+      ],
+      "rank": 78,
+      "percentile": 0.716,
       "band": "survivor"
     },
     {
@@ -2255,7 +3968,7 @@
       "sourceUrl": "https://zhuanlan.zhihu.com/p/659293292",
       "questionTitle": "就说说计算机博士的发展情况和薪资水平",
       "authorName": "老胡聊Java",
-      "authorBadge": "公众号：老胡聊Java，就讲Java学习面试涨薪那些事",
+      "authorBadge": "知乎亲历答主",
       "votes": 170,
       "stage": "决定前",
       "stance": "stay",
@@ -2263,8 +3976,13 @@
       "kind": "experience",
       "title": "放弃硕博连读去工作",
       "quote": "当时硕博连读的机会敞开报名，但也没招满",
-      "rank": 59,
-      "percentile": 0.667,
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
+      "rank": 79,
+      "percentile": 0.725,
       "band": "survivor"
     },
     {
@@ -2273,7 +3991,7 @@
       "sourceUrl": "https://zhuanlan.zhihu.com/p/659293292",
       "questionTitle": "就说说计算机博士的发展情况和薪资水平",
       "authorName": "老胡聊Java",
-      "authorBadge": "公众号：老胡聊Java，就讲Java学习面试涨薪那些事",
+      "authorBadge": "知乎亲历答主",
       "votes": 170,
       "stage": "决定前",
       "stance": "stay",
@@ -2281,8 +3999,13 @@
       "kind": "opinion",
       "title": "读博收入远低于工作",
       "quote": "到了30都已经月薪3w了，相比读博期间，每个月补助外带导师给的钱，能有5k已经不错了",
-      "rank": 60,
-      "percentile": 0.678,
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
+      "rank": 80,
+      "percentile": 0.734,
       "band": "survivor"
     },
     {
@@ -2291,7 +4014,7 @@
       "sourceUrl": "https://zhuanlan.zhihu.com/p/659293292",
       "questionTitle": "就说说计算机博士的发展情况和薪资水平",
       "authorName": "老胡聊Java",
-      "authorBadge": "公众号：老胡聊Java，就讲Java学习面试涨薪那些事",
+      "authorBadge": "知乎亲历答主",
       "votes": 170,
       "stage": "第2-3年",
       "stance": "stay",
@@ -2299,8 +4022,13 @@
       "kind": "opinion",
       "title": "读博低薪且996写论文",
       "quote": "拿个5，6w的年薪，（读博时补助加导师项目津贴一个月能有5k的情况不算少），而且还真是996般写论文",
-      "rank": 61,
-      "percentile": 0.69,
+      "yearBucket": "y3",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
+      "rank": 81,
+      "percentile": 0.743,
       "band": "survivor"
     },
     {
@@ -2309,7 +4037,7 @@
       "sourceUrl": "https://zhuanlan.zhihu.com/p/659293292",
       "questionTitle": "就说说计算机博士的发展情况和薪资水平",
       "authorName": "老胡聊Java",
-      "authorBadge": "公众号：老胡聊Java，就讲Java学习面试涨薪那些事",
+      "authorBadge": "知乎亲历答主",
       "votes": 170,
       "stage": "之后",
       "stance": "stay",
@@ -2317,8 +4045,35 @@
       "kind": "opinion",
       "title": "读博后进中小厂无优势",
       "quote": "一方面年纪大了，另一方面中小厂都是做开发工作，找个博士生一般无法体现出优势",
-      "rank": 62,
-      "percentile": 0.701,
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
+      "rank": 82,
+      "percentile": 0.752,
+      "band": "survivor"
+    },
+    {
+      "eventId": "bigtech-to-phd-ev-90",
+      "contentId": "829733565374171526",
+      "sourceUrl": "https://www.zhihu.com/question/519580191/answer/2371841566",
+      "questionTitle": "36岁的我,还准备考博,读出来41岁,这个决定有意义么? - 知乎",
+      "authorName": "嘟嘟娇",
+      "authorBadge": "知乎亲历答主",
+      "votes": 180,
+      "stage": "毕业/结局",
+      "stance": "go",
+      "sentiment": "neutral",
+      "kind": "experience",
+      "title": "没读博之前我觉得写论…",
+      "quote": "没读博之前我觉得写论文很容易，完全不理解那些6.7年不毕业发不出小论文的同学是咋整成这样的。",
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "leap"
+      ],
+      "rank": 83,
+      "percentile": 0.761,
       "band": "survivor"
     },
     {
@@ -2335,8 +4090,13 @@
       "kind": "opinion",
       "title": "35岁年龄红线",
       "quote": "公务员选调、二本以上高校教职、国企校招，基本都卡35岁。",
-      "rank": 63,
-      "percentile": 0.713,
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
+      "rank": 84,
+      "percentile": 0.771,
       "band": "survivor"
     },
     {
@@ -2353,8 +4113,13 @@
       "kind": "opinion",
       "title": "职业断层尴尬",
       "quote": "毕业再找工作，社招嫌你没相关工作经验，校招嫌你年龄大，高不成低不就，处境非常尴尬。",
-      "rank": 64,
-      "percentile": 0.724,
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
+      "rank": 85,
+      "percentile": 0.78,
       "band": "survivor"
     },
     {
@@ -2371,8 +4136,14 @@
       "kind": "opinion",
       "title": "机会成本高昂",
       "quote": "四五年时间，你可能已经升职加薪、攒了人脉、买了房子。辞职读博，这些全部清零。",
-      "rank": 65,
-      "percentile": 0.736,
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "anchor",
+        "endurance",
+        "regret"
+      ],
+      "rank": 86,
+      "percentile": 0.789,
       "band": "survivor"
     },
     {
@@ -2389,8 +4160,13 @@
       "kind": "opinion",
       "title": "代价大于收益",
       "quote": "绝大多数辞职读博的人，最后都会发现：付出的代价比预想的大，得到的收益比预想的少。",
-      "rank": 66,
-      "percentile": 0.747,
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
+      "rank": 87,
+      "percentile": 0.798,
       "band": "survivor"
     },
     {
@@ -2407,8 +4183,12 @@
       "kind": "experience",
       "title": "本科实验室做工具人",
       "quote": "多数是换换参数，换换模型，然后把图贴到word里，记下参数，形同工具人。",
-      "rank": 67,
-      "percentile": 0.759,
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "endurance"
+      ],
+      "rank": 88,
+      "percentile": 0.807,
       "band": "survivor"
     },
     {
@@ -2425,8 +4205,13 @@
       "kind": "experience",
       "title": "请假受阻仍爬泰山",
       "quote": "黄金周想出去玩，给他请个假，他不想我出去玩，说什么责任，什么耽误时间担责之类的……",
-      "rank": 68,
-      "percentile": 0.77,
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "leap",
+        "endurance"
+      ],
+      "rank": 89,
+      "percentile": 0.817,
       "band": "survivor"
     },
     {
@@ -2443,8 +4228,13 @@
       "kind": "experience",
       "title": "觉得实验室生活快乐",
       "quote": "当时觉得实验室生活真好，开心又快乐。",
-      "rank": 69,
-      "percentile": 0.782,
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "leap",
+        "endurance"
+      ],
+      "rank": 90,
+      "percentile": 0.826,
       "band": "survivor"
     },
     {
@@ -2461,8 +4251,13 @@
       "kind": "experience",
       "title": "读博时间节点要命",
       "quote": "发现各种时间节点都很要命，",
-      "rank": 70,
-      "percentile": 0.793,
+      "yearBucket": "y1",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
+      "rank": 91,
+      "percentile": 0.835,
       "band": "survivor"
     },
     {
@@ -2479,8 +4274,12 @@
       "kind": "experience",
       "title": "转述博士去向与年薪",
       "quote": "一位进了阿里，年薪100万-150万，据说不封顶。",
-      "rank": 71,
-      "percentile": 0.805,
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "endurance"
+      ],
+      "rank": 92,
+      "percentile": 0.844,
       "band": "survivor"
     },
     {
@@ -2497,8 +4296,13 @@
       "kind": "experience",
       "title": "转述稳定研究所去向",
       "quote": "一位回老家研究所工作，年薪不到50万，但工作稳定。",
-      "rank": 72,
-      "percentile": 0.816,
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "anchor",
+        "endurance"
+      ],
+      "rank": 93,
+      "percentile": 0.853,
       "band": "survivor"
     },
     {
@@ -2515,8 +4319,12 @@
       "kind": "opinion",
       "title": "混口饭吃硕士够用",
       "quote": "如果你只想过那种普普通通的程序员生活，那硕士学位就够你在代码堆里混口饭吃了。",
-      "rank": 73,
-      "percentile": 0.828,
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "anchor"
+      ],
+      "rank": 94,
+      "percentile": 0.862,
       "band": "survivor"
     },
     {
@@ -2533,8 +4341,13 @@
       "kind": "opinion",
       "title": "博士打造技术堡垒",
       "quote": "你要是读博，那就是在给自己打造一个坚不可摧的技术堡垒。",
-      "rank": 74,
-      "percentile": 0.839,
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "leap",
+        "endurance"
+      ],
+      "rank": 95,
+      "percentile": 0.872,
       "band": "survivor"
     },
     {
@@ -2551,8 +4364,12 @@
       "kind": "experience",
       "title": "投递多家大厂与科研岗",
       "quote": "道通，120w，已拒",
-      "rank": 75,
-      "percentile": 0.851,
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "endurance"
+      ],
+      "rank": 96,
+      "percentile": 0.881,
       "band": "survivor"
     },
     {
@@ -2569,8 +4386,12 @@
       "kind": "experience",
       "title": "接受机器人公司offer",
       "quote": "广东某机器人，100（总包+期权），有师弟在里面据说可965（反正我习惯性996），已接",
-      "rank": 76,
-      "percentile": 0.862,
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "endurance"
+      ],
+      "rank": 97,
+      "percentile": 0.89,
       "band": "survivor"
     },
     {
@@ -2587,8 +4408,12 @@
       "kind": "experience",
       "title": "博后与教职多路并行",
       "quote": "某科研机构，博后60w（后来条件提高到助研+一个博士名额",
-      "rank": 77,
-      "percentile": 0.874,
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "endurance"
+      ],
+      "rank": 98,
+      "percentile": 0.899,
       "band": "survivor"
     },
     {
@@ -2605,8 +4430,13 @@
       "kind": "experience",
       "title": "在职备考四个月",
       "quote": "备考的日子是无比规律也无比辛苦的，白天上班晚上学习的日子坚持了四个月。",
-      "rank": 78,
-      "percentile": 0.885,
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "endurance",
+        "regret"
+      ],
+      "rank": 99,
+      "percentile": 0.908,
       "band": "survivor"
     },
     {
@@ -2623,8 +4453,13 @@
       "kind": "experience",
       "title": "调岗出差打乱申请",
       "quote": "新的城市新的岗位，我需要频繁出差，这打乱了我的留学计划。",
-      "rank": 79,
-      "percentile": 0.897,
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "endurance",
+        "regret"
+      ],
+      "rank": 100,
+      "percentile": 0.917,
       "band": "survivor"
     },
     {
@@ -2641,8 +4476,13 @@
       "kind": "experience",
       "title": "元宵节获全奖offer",
       "quote": "过了个不安的春节后，在元宵节那天拿到了梦寐以求的西海岸某公立前十学校的全奖offer。",
-      "rank": 80,
-      "percentile": 0.908,
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "leap",
+        "endurance"
+      ],
+      "rank": 101,
+      "percentile": 0.927,
       "band": "survivor"
     },
     {
@@ -2659,8 +4499,12 @@
       "kind": "experience",
       "title": "导师少指导自己摸索",
       "quote": "导师虽然很聪明很厉害但是超忙，在很少的指导下自己研究摸索有时非常痛苦。",
-      "rank": 81,
-      "percentile": 0.92,
+      "yearBucket": "y3",
+      "geneAffinity": [
+        "endurance"
+      ],
+      "rank": 102,
+      "percentile": 0.936,
       "band": "survivor"
     },
     {
@@ -2677,8 +4521,12 @@
       "kind": "experience",
       "title": "对读博心存顾虑",
       "quote": "当时外界对读博这个事情一片唱衰之声，并且我个人之前在硕士组里的一些经历让我对读研读博这个事情有较强的PTSD。",
-      "rank": 82,
-      "percentile": 0.931,
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "endurance"
+      ],
+      "rank": 103,
+      "percentile": 0.945,
       "band": "survivor"
     },
     {
@@ -2695,8 +4543,13 @@
       "kind": "opinion",
       "title": "不愿把青春丢进大厂",
       "quote": "我总觉得这个时间点去大厂可能上限确实有点低，而且也并不想把宝贵的时间就直接丢进去。",
-      "rank": 83,
-      "percentile": 0.943,
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
+      "rank": 104,
+      "percentile": 0.954,
       "band": "survivor"
     },
     {
@@ -2713,8 +4566,12 @@
       "kind": "experience",
       "title": "放弃先攒钱再读博",
       "quote": "所以我一开始甚至想的是先去大厂上一段时间班再去读博",
-      "rank": 84,
-      "percentile": 0.954,
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "endurance"
+      ],
+      "rank": 105,
+      "percentile": 0.963,
       "band": "survivor"
     },
     {
@@ -2731,8 +4588,13 @@
       "kind": "opinion",
       "title": "定下读博铁律",
       "quote": "这个博士我需要读的相对开心一点，如果真给自己搞抑郁了我需要可以随时quit或者转硕毕业的权力。",
-      "rank": 85,
-      "percentile": 0.966,
+      "yearBucket": "y0",
+      "geneAffinity": [
+        "leap",
+        "endurance"
+      ],
+      "rank": 106,
+      "percentile": 0.972,
       "band": "survivor"
     },
     {
@@ -2749,8 +4611,13 @@
       "kind": "experience",
       "title": "实验小失误反复崩溃",
       "quote": "做了一下午PCR发现忘加模板了。配了两升缓冲液发现pH调反了。",
-      "rank": 86,
-      "percentile": 0.977,
+      "yearBucket": "y3",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
+      "rank": 107,
+      "percentile": 0.982,
       "band": "survivor"
     },
     {
@@ -2767,8 +4634,13 @@
       "kind": "experience",
       "title": "状态迟钝不想出门",
       "quote": "朋友叫你出去吃饭你不太想动，周末也不想出门，觉得哪都不想去，但待在实验室又干不下去。",
-      "rank": 87,
-      "percentile": 0.989,
+      "yearBucket": "y3",
+      "geneAffinity": [
+        "anchor",
+        "regret"
+      ],
+      "rank": 108,
+      "percentile": 0.991,
       "band": "survivor"
     },
     {
@@ -2785,7 +4657,11 @@
       "kind": "experience",
       "title": "带师弟听其诉苦",
       "quote": "他说到后面语速越来越慢，最后端着酒杯愣了一会，说了句师兄我其实挺怕毕不了业的。",
-      "rank": 88,
+      "yearBucket": "y5",
+      "geneAffinity": [
+        "endurance"
+      ],
+      "rank": 109,
       "percentile": 1,
       "band": "survivor"
     }

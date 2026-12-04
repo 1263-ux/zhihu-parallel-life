@@ -102,7 +102,16 @@ if (
   }
   const store = new TopicStore({ rootDir });
   const summaries = store.listTopics();
-  const playableIds = ["bigtech-to-phd", "tier1-vs-hometown", "civil-service-vs-private"];
+  const playableIds = [
+    "bigtech-to-phd",
+    "tier1-vs-hometown",
+    "civil-service-vs-private",
+    "pivot-to-ai",
+    "study-abroad-vs-domestic",
+    "love-vs-career",
+    "startup-vs-stable",
+    "marriage-vs-single",
+  ];
   const indexOut = [];
 
   for (const summary of summaries) {
