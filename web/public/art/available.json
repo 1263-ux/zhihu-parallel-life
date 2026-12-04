@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-04T04:43:13.526Z",
+  "syncedAt": "2026-12-04T04:53:06.499Z",
   "artFiles": [
     "bgm-warm-sketchbook.wav",
     "campus-dusk.jpg",
@@ -70,7 +70,9 @@
     "train-sunset.jpg",
     "train-sunset.strokes.json",
     "train-sunset.v6.jpg",
-    "train-sunset.wash.jpg"
+    "train-sunset.wash.jpg",
+    "v6",
+    "v7"
   ],
   "flowFiles": [
     "cover-ginkgo.mp4",

@@ -44,6 +44,8 @@ interface StorySpreadProps {
   useAltCharacter: boolean;
   onChoose: (choice: StoryChoice) => void;
   onDrawManualCard: () => void;
+  onOpenParallelChat?: () => void;
+  onOpenForecast?: () => void;
   onRewindToAct: (targetActIndex: number) => void;
   onRecordFlip: (eventIds: string[]) => void;
 }
@@ -66,6 +68,8 @@ export const StorySpread: React.FC<StorySpreadProps> = ({
   useAltCharacter,
   onChoose,
   onDrawManualCard,
+  onOpenParallelChat,
+  onOpenForecast,
   onRewindToAct,
   onRecordFlip,
 }) => {
@@ -270,6 +274,50 @@ export const StorySpread: React.FC<StorySpreadProps> = ({
                 }}
               >
                 🃏 抽奇遇盲盒（余 {remainingFateCards}）
+              </button>
+            )}
+
+            {onOpenParallelChat && (
+              <button
+                type="button"
+                data-testid="open-parallel-chat-btn"
+                onClick={onOpenParallelChat}
+                style={{
+                  appearance: "none",
+                  border: "1px solid #6E8CA0",
+                  background: "rgba(238, 245, 250, 0.92)",
+                  color: "#2C485E",
+                  borderRadius: 999,
+                  padding: "3px 11px",
+                  fontSize: 11.5,
+                  fontFamily: "var(--font-serif)",
+                  fontWeight: 700,
+                  cursor: "pointer",
+                }}
+              >
+                💬 连线3年后平行自己
+              </button>
+            )}
+
+            {onOpenForecast && (
+              <button
+                type="button"
+                data-testid="open-forecast-btn"
+                onClick={onOpenForecast}
+                style={{
+                  appearance: "none",
+                  border: "1px solid #CBBCA6",
+                  background: "#FFFDF8",
+                  color: "#5C4D3E",
+                  borderRadius: 999,
+                  padding: "3px 10px",
+                  fontSize: 11.5,
+                  fontFamily: "var(--font-serif)",
+                  fontWeight: 600,
+                  cursor: "pointer",
+                }}
+              >
+                📊 5年预测曲线
               </button>
             )}
           </div>

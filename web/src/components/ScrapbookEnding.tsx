@@ -44,6 +44,9 @@ interface ScrapbookEndingProps {
   character: CompanionCharacterConfig;
   useAltCharacter: boolean;
   onOpenVideoStudio: () => void;
+  onOpenParallelChat?: () => void;
+  onOpenLedger?: () => void;
+  onExportV7Poster?: () => void;
   onRestart: () => void;
 }
 
@@ -61,6 +64,9 @@ export const ScrapbookEnding: React.FC<ScrapbookEndingProps> = ({
   character,
   useAltCharacter,
   onOpenVideoStudio,
+  onOpenParallelChat,
+  onOpenLedger,
+  onExportV7Poster,
   onRestart,
 }) => {
   const [flippedMap, setFlippedMap] = useState<Record<number, boolean>>({});
@@ -171,6 +177,52 @@ export const ScrapbookEnding: React.FC<ScrapbookEndingProps> = ({
           >
             ↺ 翻开新的一册
           </button>
+
+          {onOpenParallelChat && (
+            <button
+              type="button"
+              onClick={onOpenParallelChat}
+              className="ghost-pill-btn"
+              data-testid="ending-parallel-chat-btn"
+              style={{
+                borderColor: "#6E8CA0",
+                background: "#EEF4F8",
+                color: "#2C485E",
+                fontWeight: 700,
+              }}
+            >
+              💬 连线 3 年后平行宇宙的自己
+            </button>
+          )}
+
+          {onExportV7Poster && (
+            <button
+              type="button"
+              onClick={onExportV7Poster}
+              className="ghost-pill-btn"
+              data-testid="export-v7-poster-btn"
+              style={{
+                borderColor: "#C88D32",
+                background: "#FDF5E4",
+                color: "#7C4D0E",
+                fontWeight: 700,
+              }}
+            >
+              🖼️ 导出 9:16 电影级人格海报
+            </button>
+          )}
+
+          {onOpenLedger && (
+            <button
+              type="button"
+              onClick={onOpenLedger}
+              className="ghost-pill-btn"
+              data-testid="ending-ledger-btn"
+            >
+              📚 知乎真实人生账本馆
+            </button>
+          )}
+
           <button
             type="button"
             onClick={onOpenVideoStudio}

@@ -3,6 +3,23 @@ import { FateEncounterModal } from "./components/FateEncounterModal";
 import { OpeningSpread } from "./components/OpeningSpread";
 import { ScrapbookEnding } from "./components/ScrapbookEnding";
 import { StorySpread } from "./components/StorySpread";
+import { SurvivorBetCard } from "./components/SurvivorBetCard";
+import { CodexDrawer } from "./components/v7/CodexDrawer";
+import {
+  loadCodex,
+  recordArchetypeUnlock,
+  recordEndingRun,
+  type ParallelCodexState,
+} from "./components/v7/codexStore";
+import { LedgerHallView } from "./components/v7/LedgerHallView";
+import { ParallelSelfChatModal } from "./components/v7/ParallelSelfChatModal";
+import {
+  buildFiveYearForecast,
+  DECISION_ARCHETYPES,
+  type PersonalityProfile,
+} from "./components/v7/personalityEngine";
+import { PersonalityQuizStage } from "./components/v7/PersonalityQuizStage";
+import { exportCinemaPosterPng } from "./components/v7/posterExporter";
 import { getActiveCharacter } from "./config/character";
 import { FALLBACK_PACKS, FALLBACK_TOPICS_LIST } from "./data/fallbackPacks";
 import {
@@ -15,6 +32,8 @@ import {
 } from "./lib/api";
 import {
   ensureArtInventory,
+  type ProtagonistGender,
+  resolveHeroSplitImage,
   resolvePaperTextureFile,
   toCanonicalSceneTag,
 } from "./lib/artRegistry";
@@ -54,7 +73,20 @@ import type {
 import { VideoStudioCore, VideoStudioModal } from "./video/VideoStudioModal";
 import { decodeReplayHash } from "./video/shareCodec";
 
-type ActPhase = "opening" | "story" | "ending" | "replay-theater";
+type ActPhase =
+  | "opening"
+  | "quiz"
+  | "bet"
+  | "story"
+  | "ending"
+  | "ledger"
+  | "replay-theater";
+
+const DEFAULT_PROFILE: PersonalityProfile = {
+  genes: { leap: 64, anchor: 58, endurance: 62, regret: 60 },
+  archetype: DECISION_ARCHETYPES[0],
+  answers: [],
+};
 
 function clampStamp(n: number): number {
   return Math.max(8, Math.min(98, Math.round(n)));
@@ -202,6 +234,18 @@ export const App: React.FC = () => {
   const [closingReflection, setClosingReflection] = useState<string>("");
   const [studioOpen, setStudioOpen] = useState(false);
 
+  // v7 Expansion Modules State (Gender, Personality Quiz, 5-Year Forecast, Parallel-Self Chat, Ledger Hall, Archetype Codex)
+  const [gender, setGender] = useState<ProtagonistGender>("she");
+  const [profile, setProfile] = useState<PersonalityProfile>(DEFAULT_PROFILE);
+  const [v7Codex, setV7Codex] = useState<ParallelCodexState>(() => loadCodex());
+  const [chatModalOpen, setChatModalOpen] = useState(false);
+  const [codexDrawerOpen, setCodexDrawerOpen] = useState(false);
+  const [ledgerReturnAct, setLedgerReturnAct] = useState<ActPhase>("opening");
+
+  const handleToggleGender = useCallback(() => {
+    setGender((prev) => (prev === "she" ? "he" : "she"));
+  }, []);
+
   // Sync art/stroke inventory, topics list, and optional auth status on mount
   useEffect(() => {
     void ensureArtInventory().then(() => {
@@ -237,12 +281,13 @@ export const App: React.FC = () => {
       );
     }
     setStudioOpen(false);
+    setChatModalOpen(false);
     setTheaterReplay(null);
     setAct("opening");
   }, []);
 
   const handleStartJourney = useCallback(
-    async (rawOpeningLine: string, preferredTopicId?: string) => {
+    async (rawOpeningLine: string, preferredTopicId?: string, goToBet = false) => {
       setIsStarting(true);
       try {
         const dilemmaRes = await analyzeDilemma(rawOpeningLine, preferredTopicId);
@@ -285,12 +330,21 @@ export const App: React.FC = () => {
         setFateCardEcho(null);
         setSurvivedBlackSwan(false);
         setUsedTimeRewind(false);
-        setAct("story");
+        setAct(goToBet ? "bet" : "story");
       } finally {
         setIsStarting(false);
       }
     },
     [],
+  );
+
+  const handleQuizCompleteAndLaunch = useCallback(
+    (measuredProfile: PersonalityProfile, dilemmaText: string, topicId?: string) => {
+      setProfile(measuredProfile);
+      setV7Codex(recordArchetypeUnlock(measuredProfile.archetype.id));
+      void handleStartJourney(dilemmaText, topicId, true);
+    },
+    [handleStartJourney],
   );
 
   const handleRecordFlip = useCallback((ids: string[]) => {
@@ -391,6 +445,18 @@ export const App: React.FC = () => {
           latestCodex = unlockCodexEnding(activePack.topic.id, cid);
         }
         setUnlockedCodexIds(latestCodex);
+        setV7Codex(
+          recordEndingRun({
+            topicId: activePack.topic.id,
+            topicTitle: activePack.topic.title,
+            openingLine: userOpeningLine || activePack.topic.subtitle,
+            archetypeId: profile.archetype.id,
+            archetypeName: profile.archetype.name,
+            endingId: reached.id,
+            endingTitle: reached.title,
+            endingStance: reached.stance,
+          }),
+        );
 
         setClosingReflection(
           storyGraph.parallelEcho?.kanshanGentleLine ||
@@ -432,6 +498,7 @@ export const App: React.FC = () => {
       drawnFateCardIds,
       survivedBlackSwan,
       usedTimeRewind,
+      profile,
     ],
   );
 
@@ -562,160 +629,298 @@ export const App: React.FC = () => {
     history,
   ]);
 
+  const handleOpenLedger = useCallback(
+    (returnTo: ActPhase) => {
+      setLedgerReturnAct(returnTo);
+      setAct("ledger");
+    },
+    [],
+  );
+
+  const handleExportV7Poster = useCallback(() => {
+    const ev =
+      ending.citedEvents[0] ||
+      history[history.length - 1]?.primaryEvent ||
+      activePack.events[0];
+    const forecast = buildFiveYearForecast(activePack, profile.genes);
+    void exportCinemaPosterPng({
+      heroImageUrl: `./${resolveHeroSplitImage(gender)}`,
+      topicTitle: activePack.topic.title,
+      openingLine: userOpeningLine || activePack.topic.subtitle,
+      endingTitle: ending.title,
+      endingSummary: ending.subtitle || ending.narrative,
+      parallelInsight:
+        closingReflection ||
+        storyGraph.parallelEcho?.kanshanGentleLine ||
+        activePack.spectrum.kanshanInsight,
+      realQuote: ev?.quote || currentReplayPayload.closingQuote,
+      realQuoteMeta: ev
+        ? `@${ensureEventAuthorDisplay(ev)} · ${ev.votes} 赞同 · ${ev.stage}`
+        : "知乎真实亲历原话",
+      profile,
+      forecast,
+    });
+  }, [
+    ending,
+    history,
+    activePack,
+    profile,
+    gender,
+    userOpeningLine,
+    closingReflection,
+    storyGraph.parallelEcho,
+    currentReplayPayload.closingQuote,
+  ]);
+
+  const isFullBleedStage = act === "quiz" || act === "bet" || act === "ledger";
+  const latestChosenStance =
+    history[history.length - 1]?.stance ?? ending.stance ?? "go";
+
   return (
     <div className="storybook-root">
-      {paperTexUrl && (
+      {paperTexUrl && !isFullBleedStage && (
         <div
           className="paper-grain-layer"
           style={{ backgroundImage: `url(${paperTexUrl})` }}
         />
       )}
 
-      <div className="storybook-container">
-        {/* Global Top Bar — completely hidden on Act 0 Zero-Chrome Cover */}
-        {act !== "opening" && (
-          <header className="storybook-topbar">
-            <button
-              type="button"
-              onClick={handleResetToCover}
-              className="brand-pill"
-              data-testid="brand-home-btn"
-            >
-              <span className="brand-seal">平行</span>
-              <span>如果当初 · 知乎平行人生</span>
-            </button>
+      {/* Full-Bleed Expansion Stages (Quiz / 5-Year Forecast / Ledger Hall) */}
+      {act === "quiz" && (
+        <PersonalityQuizStage
+          topics={topics}
+          gender={gender}
+          isStarting={isStarting}
+          onCompleteAndLaunch={handleQuizCompleteAndLaunch}
+          onBackToPrologue={handleResetToCover}
+        />
+      )}
 
-            <div className="topbar-actions">
-              {act !== "replay-theater" && (
+      {act === "bet" && (
+        <SurvivorBetCard
+          pack={activePack}
+          userOpeningLine={userOpeningLine || activePack.topic.subtitle}
+          gender={gender}
+          profile={profile}
+          onEnterStory={() => setAct("story")}
+          onBack={() => setAct(history.length > 0 ? "story" : "opening")}
+        />
+      )}
+
+      {act === "ledger" && (
+        <LedgerHallView
+          topics={topics}
+          initialPack={activePack}
+          onBack={() => setAct(ledgerReturnAct)}
+          onPlayFromStory={(tid, txt) => void handleStartJourney(txt, tid)}
+        />
+      )}
+
+      {!isFullBleedStage && (
+        <div className="storybook-container">
+          {/* Global Top Bar — completely hidden on Act 0 Zero-Chrome Cover */}
+          {act !== "opening" && (
+            <header className="storybook-topbar">
+              <button
+                type="button"
+                onClick={handleResetToCover}
+                className="brand-pill"
+                data-testid="brand-home-btn"
+              >
+                <span className="brand-seal">平行</span>
+                <span>如果当初 · 知乎平行人生</span>
+              </button>
+
+              <div className="topbar-actions">
+                {act !== "replay-theater" && (
+                  <button
+                    type="button"
+                    onClick={handleResetToCover}
+                    className="ghost-pill-btn"
+                  >
+                    ← 回到扉页
+                  </button>
+                )}
+
                 <button
                   type="button"
-                  onClick={handleResetToCover}
+                  onClick={() => handleOpenLedger(act)}
                   className="ghost-pill-btn"
+                  data-testid="topbar-ledger-btn"
                 >
-                  ← 回到扉页
+                  📚 账本馆
                 </button>
-              )}
 
-              <button
-                type="button"
-                onClick={handleToggleSound}
-                className="ghost-pill-btn"
-                data-testid="topbar-sound-toggle"
-              >
-                {soundMutedState ? "🔇 音效已静" : "🔔 纸笔轻音"}
-              </button>
+                <button
+                  type="button"
+                  onClick={() => setCodexDrawerOpen(true)}
+                  className="ghost-pill-btn"
+                  data-testid="topbar-codex-btn"
+                >
+                  🗂️ 人格档案
+                </button>
 
-              <button
-                type="button"
-                onClick={() => setUseAltCharacter((v) => !v)}
-                className="ghost-pill-btn"
-                data-testid="character-ip-toggle"
-                title={character.ipNotice}
-              >
-                陪伴角色：{character.name}
-              </button>
+                <button
+                  type="button"
+                  onClick={handleToggleGender}
+                  className="ghost-pill-btn"
+                  data-testid="topbar-gender-toggle"
+                >
+                  👤 视角：{gender === "he" ? "他" : "她"}
+                </button>
+
+                <button
+                  type="button"
+                  onClick={handleToggleSound}
+                  className="ghost-pill-btn"
+                  data-testid="topbar-sound-toggle"
+                >
+                  {soundMutedState ? "🔇 音效已静" : "🔔 纸笔轻音"}
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setUseAltCharacter((v) => !v)}
+                  className="ghost-pill-btn"
+                  data-testid="character-ip-toggle"
+                  title={character.ipNotice}
+                >
+                  陪伴角色：{character.name}
+                </button>
+              </div>
+            </header>
+          )}
+
+          {/* Dedicated #replay=... Zero-Storage Theater View */}
+          {act === "replay-theater" && theaterReplay && (
+            <div
+              className="studio-modal-card ink-bloom-enter"
+              style={{
+                maxWidth: "100%",
+                maxHeight: "none",
+                boxShadow: "0 20px 52px rgba(59, 49, 40, 0.10)",
+              }}
+            >
+              <VideoStudioCore
+                replay={theaterReplay}
+                isStandaloneTheater
+                onStartOwnBook={handleResetToCover}
+              />
             </div>
-          </header>
-        )}
+          )}
 
-        {/* Dedicated #replay=... Zero-Storage Theater View */}
-        {act === "replay-theater" && theaterReplay && (
-          <div
-            className="studio-modal-card ink-bloom-enter"
-            style={{
-              maxWidth: "100%",
-              maxHeight: "none",
-              boxShadow: "0 20px 52px rgba(59, 49, 40, 0.10)",
-            }}
-          >
-            <VideoStudioCore
-              replay={theaterReplay}
-              isStandaloneTheater
-              onStartOwnBook={handleResetToCover}
+          {/* Act 0: Zero-Chrome Minimalist Opening Spread + Expansion Ribbon */}
+          {act === "opening" && (
+            <OpeningSpread
+              topics={topics}
+              selectedTopicId={selectedTopicId}
+              onSelectTopic={setSelectedTopicId}
+              onStartJourney={(text, prefId) => void handleStartJourney(text, prefId)}
+              isStarting={isStarting}
+              character={character}
+              onToggleCharacter={() => setUseAltCharacter((v) => !v)}
+              soundMuted={soundMutedState}
+              onToggleSound={handleToggleSound}
+              auth={auth}
+              gender={gender}
+              onToggleGender={handleToggleGender}
+              onOpenQuiz={() => setAct("quiz")}
+              onOpenLedger={() => handleOpenLedger("opening")}
+              onOpenCodexDrawer={() => setCodexDrawerOpen(true)}
             />
-          </div>
-        )}
+          )}
 
-        {/* Act 0: Zero-Chrome Minimalist Opening Spread */}
-        {act === "opening" && (
-          <OpeningSpread
-            topics={topics}
-            selectedTopicId={selectedTopicId}
-            onSelectTopic={setSelectedTopicId}
-            onStartJourney={(text, prefId) => void handleStartJourney(text, prefId)}
-            isStarting={isStarting}
-            character={character}
-            onToggleCharacter={() => setUseAltCharacter((v) => !v)}
-            soundMuted={soundMutedState}
-            onToggleSound={handleToggleSound}
-            auth={auth}
-          />
-        )}
+          {/* Act 1: Cold/Warm Dual-Screen Parallel Life + Draggable Fate Divider */}
+          {act === "story" && resolvedCurrentPage && (
+            <StorySpread
+              pack={activePack}
+              storyGraph={storyGraph}
+              topicTitle={activePack.topic.title}
+              userOpeningLine={userOpeningLine}
+              sourceNotice={sourceNotice}
+              page={resolvedCurrentPage}
+              activeSceneTag={activePageSceneTag}
+              totalPages={storyGraph.pages.length}
+              stamps={stamps}
+              lastDelta={lastDelta}
+              pulseTick={pulseTick}
+              history={history}
+              unlockedCodexIds={unlockedCodexIds}
+              remainingFateCards={remainingFateCards}
+              fateCardEcho={fateCardEcho}
+              character={character}
+              useAltCharacter={useAltCharacter}
+              onChoose={handleChoose}
+              onDrawManualCard={handleDrawManualFateCard}
+              onOpenParallelChat={() => setChatModalOpen(true)}
+              onOpenForecast={() => setAct("bet")}
+              onRewindToAct={handleRewindToAct}
+              onRecordFlip={handleRecordFlip}
+            />
+          )}
 
-        {/* Act 1: Cold/Warm Dual-Screen Parallel Life + Draggable Fate Divider */}
-        {act === "story" && resolvedCurrentPage && (
-          <StorySpread
-            pack={activePack}
-            storyGraph={storyGraph}
-            topicTitle={activePack.topic.title}
-            userOpeningLine={userOpeningLine}
-            sourceNotice={sourceNotice}
-            page={resolvedCurrentPage}
-            activeSceneTag={activePageSceneTag}
-            totalPages={storyGraph.pages.length}
-            stamps={stamps}
-            lastDelta={lastDelta}
-            pulseTick={pulseTick}
-            history={history}
-            unlockedCodexIds={unlockedCodexIds}
-            remainingFateCards={remainingFateCards}
-            fateCardEcho={fateCardEcho}
-            character={character}
-            useAltCharacter={useAltCharacter}
-            onChoose={handleChoose}
-            onDrawManualCard={handleDrawManualFateCard}
-            onRewindToAct={handleRewindToAct}
-            onRecordFlip={handleRecordFlip}
-          />
-        )}
+          {/* Reigns-Style Sudden Fate Tarot Card Overlay (⚡黑天鹅 / ✨命运奇遇 / 📮平行来信) */}
+          {activeBlackSwan && (
+            <FateEncounterModal
+              card={activeBlackSwan}
+              drawnCount={drawnFateCardIds.length}
+              onResolve={handleResolveBlackSwan}
+            />
+          )}
 
-        {/* Reigns-Style Sudden Fate Tarot Card Overlay (⚡黑天鹅 / ✨命运奇遇 / 📮平行来信) */}
-        {activeBlackSwan && (
-          <FateEncounterModal
-            card={activeBlackSwan}
-            drawnCount={drawnFateCardIds.length}
-            onResolve={handleResolveBlackSwan}
-          />
-        )}
+          {/* Act 2: Dual-World Same-Day Poster + 6-Ending Codex + Scrapbook */}
+          {act === "ending" && (
+            <ScrapbookEnding
+              pack={activePack}
+              storyGraph={storyGraph}
+              userOpeningLine={userOpeningLine}
+              ending={ending}
+              parallelEcho={storyGraph.parallelEcho}
+              stamps={stamps}
+              history={history}
+              unlockedCodexIds={unlockedCodexIds}
+              onRewindToAct={handleRewindToAct}
+              closingReflection={closingReflection}
+              character={character}
+              useAltCharacter={useAltCharacter}
+              onOpenVideoStudio={() => setStudioOpen(true)}
+              onOpenParallelChat={() => setChatModalOpen(true)}
+              onOpenLedger={() => handleOpenLedger("ending")}
+              onExportV7Poster={handleExportV7Poster}
+              onRestart={handleResetToCover}
+            />
+          )}
 
-        {/* Act 2: Dual-World Same-Day Poster + 6-Ending Codex + Scrapbook */}
-        {act === "ending" && (
-          <ScrapbookEnding
-            pack={activePack}
-            storyGraph={storyGraph}
-            userOpeningLine={userOpeningLine}
-            ending={ending}
-            parallelEcho={storyGraph.parallelEcho}
-            stamps={stamps}
-            history={history}
-            unlockedCodexIds={unlockedCodexIds}
-            onRewindToAct={handleRewindToAct}
-            closingReflection={closingReflection}
-            character={character}
-            useAltCharacter={useAltCharacter}
-            onOpenVideoStudio={() => setStudioOpen(true)}
-            onRestart={handleResetToCover}
-          />
-        )}
+          {/* Act 3: Musical Choice-Stitched 16s Short Film Modal */}
+          {studioOpen && (
+            <VideoStudioModal
+              replay={currentReplayPayload}
+              onClose={() => setStudioOpen(false)}
+            />
+          )}
+        </div>
+      )}
 
-        {/* Act 3: Musical Choice-Stitched 16s Short Film Modal */}
-        {studioOpen && (
-          <VideoStudioModal
-            replay={currentReplayPayload}
-            onClose={() => setStudioOpen(false)}
-          />
-        )}
-      </div>
+      {/* Module 4: Multi-Turn AI Chat with 3-Years-Later Parallel Self */}
+      {chatModalOpen && (
+        <ParallelSelfChatModal
+          pack={activePack}
+          gender={gender}
+          userOpeningLine={userOpeningLine || activePack.topic.subtitle}
+          chosenStance={latestChosenStance}
+          profile={profile}
+          onClose={() => setChatModalOpen(false)}
+        />
+      )}
+
+      {/* Module 6: 8-Archetype & Parallel Run Codex Drawer */}
+      {codexDrawerOpen && (
+        <CodexDrawer
+          codex={v7Codex}
+          onClose={() => setCodexDrawerOpen(false)}
+          onQuickLaunchTopic={(tid, prompt) => void handleStartJourney(prompt, tid)}
+        />
+      )}
     </div>
   );
 };

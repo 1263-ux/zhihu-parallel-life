@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import type { CompanionCharacterConfig } from "../config/character";
+import type { ProtagonistGender } from "../lib/artRegistry";
 import type { AuthMeResponse, TopicSummary } from "../types/domain";
 import { AliveSketchScene } from "./AliveSketchScene";
 
@@ -65,6 +66,11 @@ interface OpeningSpreadProps {
   soundMuted: boolean;
   onToggleSound: () => void;
   auth: AuthMeResponse;
+  gender?: ProtagonistGender;
+  onToggleGender?: () => void;
+  onOpenQuiz?: () => void;
+  onOpenLedger?: () => void;
+  onOpenCodexDrawer?: () => void;
 }
 
 export const OpeningSpread: React.FC<OpeningSpreadProps> = ({
@@ -78,6 +84,11 @@ export const OpeningSpread: React.FC<OpeningSpreadProps> = ({
   soundMuted,
   onToggleSound,
   auth,
+  gender = "she",
+  onToggleGender,
+  onOpenQuiz,
+  onOpenLedger,
+  onOpenCodexDrawer,
 }) => {
   const [lineInput, setLineInput] = useState("");
   const [colophonOpen, setColophonOpen] = useState(false);
@@ -213,6 +224,108 @@ export const OpeningSpread: React.FC<OpeningSpreadProps> = ({
             </button>
           </div>
         </form>
+
+        {/* Expansion Modules Ribbon: Quiz / Ledger Hall / Archetype Codex / Gender Switch */}
+        <div
+          data-testid="cover-expansion-ribbon"
+          style={{
+            marginTop: 14,
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            flexWrap: "wrap",
+            gap: 8,
+          }}
+        >
+          {onOpenQuiz && (
+            <button
+              type="button"
+              data-testid="open-quiz-btn"
+              onClick={onOpenQuiz}
+              style={{
+                appearance: "none",
+                border: "1px solid #C88D32",
+                background: "linear-gradient(135deg, #FFFDF8 0%, #FDF2DA 100%)",
+                color: "#7C4D0E",
+                borderRadius: 999,
+                padding: "5px 13px",
+                fontSize: 12,
+                fontFamily: "var(--font-serif)",
+                fontWeight: 700,
+                cursor: "pointer",
+                boxShadow: "0 2px 10px rgba(200, 141, 50, 0.14)",
+              }}
+            >
+              🧭 测测我的决策性格（5题快测 + 5年曲线）
+            </button>
+          )}
+
+          {onOpenLedger && (
+            <button
+              type="button"
+              data-testid="open-ledger-btn"
+              onClick={onOpenLedger}
+              style={{
+                appearance: "none",
+                border: "1px solid rgba(110, 140, 160, 0.55)",
+                background: "rgba(238, 245, 250, 0.90)",
+                color: "#2C485E",
+                borderRadius: 999,
+                padding: "5px 13px",
+                fontSize: 12,
+                fontFamily: "var(--font-serif)",
+                fontWeight: 700,
+                cursor: "pointer",
+              }}
+            >
+              📚 知乎真实人生账本馆（幸存者偏差对照墙）
+            </button>
+          )}
+
+          {onOpenCodexDrawer && (
+            <button
+              type="button"
+              data-testid="open-codex-drawer-btn"
+              onClick={onOpenCodexDrawer}
+              style={{
+                appearance: "none",
+                border: "1px solid #D6C7B0",
+                background: "#FFFDF8",
+                color: "#5C4D3E",
+                borderRadius: 999,
+                padding: "5px 12px",
+                fontSize: 12,
+                fontFamily: "var(--font-serif)",
+                fontWeight: 600,
+                cursor: "pointer",
+              }}
+            >
+              🗂️ 平行人格档案馆
+            </button>
+          )}
+
+          {onToggleGender && (
+            <button
+              type="button"
+              data-testid="gender-toggle-btn"
+              onClick={onToggleGender}
+              style={{
+                appearance: "none",
+                border: "1px solid #D6C7B0",
+                background: "#FFFDF8",
+                color: "#5C4D3E",
+                borderRadius: 999,
+                padding: "5px 12px",
+                fontSize: 12,
+                fontFamily: "var(--font-serif)",
+                fontWeight: 600,
+                cursor: "pointer",
+              }}
+            >
+              👤 视角：{gender === "he" ? "他" : "她"}（点击切换）
+            </button>
+          )}
+        </div>
 
         {/* 8 Playable Topic Bookmark Whispers */}
         <div

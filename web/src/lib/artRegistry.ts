@@ -545,3 +545,69 @@ export function resolveFlowClipUrl(sceneTag?: string): string | null {
   const rel = resolveFlowClipPath(sceneTag);
   return rel ? `./${rel}` : null;
 }
+
+export type ProtagonistGender = "he" | "she";
+
+export function resolveHeroSplitImage(gender: ProtagonistGender = "she"): string {
+  return gender === "he" ? "art/v7/shinkai-hero-he.jpg" : "art/v7/shinkai-hero-she.jpg";
+}
+
+export function resolveDeskTheaterImage(variant: "chat" | "ledger"): string {
+  return variant === "chat"
+    ? "art/v7/desk-midnight-chat.jpg"
+    : "art/v7/desk-ledger-archive.jpg";
+}
+
+export function resolveV6SceneImage(
+  sceneTag?: string,
+  gender: ProtagonistGender = "she",
+): string {
+  const raw = (sceneTag || "").toLowerCase();
+  if (raw === "hero-split" || raw === "cover-ginkgo") {
+    return resolveHeroSplitImage(gender);
+  }
+  if (raw === "desk-chat") {
+    return "art/v7/desk-midnight-chat.jpg";
+  }
+  if (raw === "desk-ledger") {
+    return "art/v7/desk-ledger-archive.jpg";
+  }
+  if (raw === "hometown-evening") {
+    return "art/v6/hometown-evening.jpg";
+  }
+  const canonical = toCanonicalSceneTag(sceneTag);
+  switch (canonical) {
+    case "night-desk":
+      return gender === "he"
+        ? "art/v7/shinkai-stay-rain-he.jpg"
+        : "art/v7/shinkai-stay-rain-she.jpg";
+    case "lab-lamp":
+      return gender === "he"
+        ? "art/v7/shinkai-go-sunset-he.jpg"
+        : "art/v7/shinkai-go-sunset-she.jpg";
+    case "pack-box":
+      return "art/v6/pack-box.jpg";
+    case "rain-convenience":
+      return "art/v6/rain-convenience.jpg";
+    case "train-sunset":
+      return "art/v7/shinkai-train-dusk.jpg";
+    case "morning-window":
+      return "art/v6/ending-morning-desk.jpg";
+    default:
+      return resolveSceneWashFile(sceneTag);
+  }
+}
+
+export function getKanshanWatercolorSpritePosition(mood?: RoastMood): string {
+  switch (mood) {
+    case "eye-roll":
+      return "100% 0%";
+    case "sigh":
+      return "0% 100%";
+    case "soften":
+      return "100% 100%";
+    case "sip-tea":
+    default:
+      return "0% 0%";
+  }
+}
