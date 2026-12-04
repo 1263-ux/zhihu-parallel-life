@@ -453,6 +453,27 @@ export async function fetchAuthStatus(): Promise<AuthMeResponse> {
   }
 }
 
+export async function logoutZhihuAuth(): Promise<AuthMeResponse> {
+  try {
+    const res = await fetchJsonWithTimeout<{
+      enabled?: boolean;
+      ok?: boolean;
+      authenticated?: boolean;
+    }>(
+      "./api/auth/zhihu/logout",
+      { method: "POST" },
+      1800,
+    );
+    return {
+      enabled: Boolean(res?.enabled),
+      authenticated: false,
+      user: null,
+    };
+  } catch {
+    return fetchAuthStatus();
+  }
+}
+
 export interface ParallelSelfChatApiPayload {
   topicId: string;
   message?: string;
@@ -462,6 +483,7 @@ export interface ParallelSelfChatApiPayload {
   gender?: "he" | "she";
   userOpeningLine?: string;
   dilemmaText?: string;
+  choicesMade?: Array<{ stage: string; label: string; stance: Stance }>;
   history?: Array<{ role: "user" | "parallel-self"; text: string; citedEventIds?: string[] }>;
 }
 
@@ -484,7 +506,7 @@ export async function chatWithParallelSelfApi(
         method: "POST",
         body: JSON.stringify(payload),
       },
-      4500,
+      13000,
     );
   } catch {
     return null;

@@ -104,6 +104,7 @@ export const PersonalityQuizStage: React.FC<PersonalityQuizStageProps> = ({
   const [portraitFailed, setPortraitFailed] = useState(false);
   const [customDilemma, setCustomDilemma] = useState("");
   const [chosenTopicId, setChosenTopicId] = useState<string>("bigtech-to-phd");
+  const [ideaCopied, setIdeaCopied] = useState(false);
 
   const isRevealStep = stepIdx >= PERSONALITY_QUESTIONS.length && !isDeveloping;
   const currentQ = PERSONALITY_QUESTIONS[Math.min(stepIdx, PERSONALITY_QUESTIONS.length - 1)];
@@ -194,6 +195,49 @@ export const PersonalityQuizStage: React.FC<PersonalityQuizStageProps> = ({
       profile,
       portraitFailed ? `./${resolveV6SceneImage("hero-split", gender)}` : archetypePortraitSrc,
     );
+  };
+
+  const handleCopyZhihuIdea = async () => {
+    const expUrl =
+      typeof window !== "undefined"
+        ? `${window.location.origin}${window.location.pathname}`
+        : "";
+    const { archetype } = profile;
+    const text = [
+      `在《如果当初 · 知乎平行人生》测出了我的决策人格：【${archetype.name}】（${archetype.code} · 全网稀有度 ${archetype.rarityPct}%）`,
+      `互补狐「${archetype.complementName}」｜镜像狐「${archetype.mirrorName}」——测测你是哪一只？`,
+      `刘看山戳心原话：“${archetype.kanshanWhisper}”`,
+      "#知乎黑客松 #如果当初平行人生",
+      expUrl,
+    ]
+      .filter(Boolean)
+      .join("\n");
+
+    let copied = false;
+    try {
+      await navigator.clipboard.writeText(text);
+      copied = true;
+    } catch {
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        copied = document.execCommand("copy");
+        document.body.removeChild(ta);
+      } catch {
+        copied = false;
+      }
+    }
+
+    if (copied) {
+      setIdeaCopied(true);
+      window.setTimeout(() => setIdeaCopied(false), 2400);
+    } else {
+      window.prompt("复制以下知乎想法文案：", text);
+    }
   };
 
   return (
@@ -473,23 +517,45 @@ export const PersonalityQuizStage: React.FC<PersonalityQuizStageProps> = ({
                 </h1>
               </div>
 
-              <button
-                type="button"
-                data-testid="export-archetype-card-btn"
-                onClick={handleDownloadArchetypeCard}
-                className="cinema-ghost-link"
-                style={{
-                  display: "inline-flex",
-                  alignItems: "center",
-                  gap: 6,
-                  borderColor: "rgba(232, 190, 104, 0.55)",
-                  color: "#E8BE68",
-                  fontSize: 12,
-                }}
-              >
-                <IconDownload size={13} />
-                <span>保存 3:4 专属人格卡</span>
-              </button>
+              <div style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center" }}>
+                <button
+                  type="button"
+                  data-testid="export-archetype-card-btn"
+                  onClick={handleDownloadArchetypeCard}
+                  className="cinema-ghost-link"
+                  style={{
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: 6,
+                    borderColor: "rgba(232, 190, 104, 0.55)",
+                    color: "#E8BE68",
+                    fontSize: 12,
+                  }}
+                >
+                  <IconDownload size={13} />
+                  <span>保存 3:4 专属人格卡</span>
+                </button>
+
+                <button
+                  type="button"
+                  data-testid="copy-quiz-idea-btn"
+                  onClick={() => void handleCopyZhihuIdea()}
+                  className="cinema-ghost-link"
+                  style={{
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: 6,
+                    borderColor: ideaCopied
+                      ? "rgba(143, 227, 168, 0.78)"
+                      : "rgba(232, 190, 104, 0.38)",
+                    background: ideaCopied ? "rgba(75, 122, 84, 0.25)" : undefined,
+                    color: ideaCopied ? "#A8F0BE" : "#EADBC2",
+                    fontSize: 12,
+                  }}
+                >
+                  <span>{ideaCopied ? "✓ 已复制想法文案" : "复制知乎想法文案"}</span>
+                </button>
+              </div>
             </div>
 
             <p className="cinema-lead-copy" style={{ margin: "0 0 12px" }}>

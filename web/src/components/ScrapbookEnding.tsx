@@ -12,6 +12,12 @@ import {
   getDualWorldEndingSummary,
   getParallelActBundle,
 } from "../lib/parallelWorlds";
+import {
+  ENDING_MOOD_OPTIONS,
+  type EndingMoodOption,
+  formatRealityActionForClipboard,
+  getRealityAction,
+} from "../lib/realityActions";
 import { ensureEventAuthorDisplay } from "../lib/v5Enricher";
 import type {
   ChoiceRecord,
@@ -46,6 +52,70 @@ const WASHI_COLORS = [
   "rgba(216, 152, 132, 0.58)",
   "rgba(154, 180, 156, 0.62)",
 ];
+
+const MORNING_CHECKLIST_STORAGE_KEY = "zhpl_morning_checklist_v1";
+const ENDING_MOOD_STORAGE_KEY = "zhpl_ending_mood_v1";
+
+function loadMorningChecklistIds(): string[] {
+  try {
+    const raw = window.localStorage.getItem(MORNING_CHECKLIST_STORAGE_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed.filter((x): x is string => typeof x === "string") : [];
+  } catch {
+    return [];
+  }
+}
+
+function saveMorningChecklistIds(ids: string[]): void {
+  try {
+    window.localStorage.setItem(MORNING_CHECKLIST_STORAGE_KEY, JSON.stringify(ids));
+  } catch {
+    // ignore storage errors
+  }
+}
+
+function loadEndingMoodMap(): Record<string, EndingMoodOption> {
+  try {
+    const raw = window.localStorage.getItem(ENDING_MOOD_STORAGE_KEY);
+    if (!raw) return {};
+    const parsed = JSON.parse(raw);
+    return parsed && typeof parsed === "object" ? (parsed as Record<string, EndingMoodOption>) : {};
+  } catch {
+    return {};
+  }
+}
+
+function saveEndingMoodForTopic(topicId: string, mood: EndingMoodOption): void {
+  try {
+    const prev = loadEndingMoodMap();
+    prev[topicId] = mood;
+    window.localStorage.setItem(ENDING_MOOD_STORAGE_KEY, JSON.stringify(prev));
+  } catch {
+    // ignore storage errors
+  }
+}
+
+async function copyTextSafe(text: string): Promise<boolean> {
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch {
+    try {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      const ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+      return ok;
+    } catch {
+      return false;
+    }
+  }
+}
 
 interface ScrapbookEndingProps {
   pack: TopicPack;
@@ -97,6 +167,15 @@ export const ScrapbookEnding: React.FC<ScrapbookEndingProps> = ({
   const [codexOpen, setCodexOpen] = useState(false);
   const [spectrumOpen, setSpectrumOpen] = useState(false);
   const [shareCopied, setShareCopied] = useState(false);
+  const [ideaCopied, setIdeaCopied] = useState(false);
+  const [actionCopied, setActionCopied] = useState(false);
+  const [savedChecklistIds, setSavedChecklistIds] = useState<string[]>(() =>
+    loadMorningChecklistIds(),
+  );
+  const [selectedMood, setSelectedMood] = useState<EndingMoodOption | null>(
+    () => loadEndingMoodMap()[pack.topic.id] ?? null,
+  );
+  const [selectedSpectrumEventId, setSelectedSpectrumEventId] = useState<string | null>(null);
   const [posterState, setPosterState] = useState<"idle" | "saving" | "saved">("idle");
 
   useEffect(() => {
@@ -105,15 +184,61 @@ export const ScrapbookEnding: React.FC<ScrapbookEndingProps> = ({
     }
   }, []);
 
+  useEffect(() => {
+    setSelectedSpectrumEventId(null);
+    setSelectedMood(loadEndingMoodMap()[pack.topic.id] ?? null);
+  }, [pack.topic.id]);
+
   const handleCopyReplayLink = async () => {
     if (!replayPayload) return;
     const shareUrl = buildReplayShareUrl(replayPayload);
-    try {
-      await navigator.clipboard.writeText(shareUrl);
+    const ok = await copyTextSafe(shareUrl);
+    if (ok) {
       setShareCopied(true);
       window.setTimeout(() => setShareCopied(false), 2400);
-    } catch {
+    } else {
       window.prompt("复制以下平行时空回放链接分享给好友：", shareUrl);
+    }
+  };
+
+  const handleCopyZhihuIdea = async () => {
+    const expUrl =
+      typeof window !== "undefined"
+        ? `${window.location.origin}${window.location.pathname}`
+        : "";
+    const featuredEv =
+      ending.citedEvents[0] ||
+      history[history.length - 1]?.primaryEvent ||
+      pack.events[0];
+    const lines: string[] = [];
+    if (profile) {
+      const { archetype } = profile;
+      lines.push(
+        `在《如果当初 · 知乎平行人生》走完了「${pack.topic.title}」的 5 年推演，我的决策人格是【${archetype.name}】（${archetype.code} · 全网稀有度 ${archetype.rarityPct}%）`,
+      );
+      lines.push(
+        `互补狐「${archetype.complementName}」｜镜像狐「${archetype.mirrorName}」——你在哪一侧？`,
+      );
+    } else {
+      lines.push(
+        `在《如果当初 · 知乎平行人生》走完了「${pack.topic.title}」的 5 年推演 · ${ending.title}`,
+      );
+    }
+    if (featuredEv) {
+      lines.push(
+        `最戳心的一句知乎真话：“${featuredEv.quote}”（${ensureEventAuthorDisplay(featuredEv)} · ${featuredEv.votes}赞）`,
+      );
+    }
+    lines.push("#知乎黑客松 #如果当初平行人生");
+    if (expUrl) lines.push(expUrl);
+
+    const text = lines.join("\n");
+    const ok = await copyTextSafe(text);
+    if (ok) {
+      setIdeaCopied(true);
+      window.setTimeout(() => setIdeaCopied(false), 2400);
+    } else {
+      window.prompt("复制以下知乎想法文案：", text);
     }
   };
 
@@ -152,21 +277,125 @@ export const ScrapbookEnding: React.FC<ScrapbookEndingProps> = ({
     () => getParallelActBundle(pack, storyGraph, 3),
     [pack, storyGraph],
   );
-  const livedGoMore =
-    history.filter((h) => h.stance === "go").length >=
-    history.filter((h) => h.stance === "stay").length;
+  const goCount = history.filter((h) => h.stance === "go").length;
+  const stayCount = history.filter((h) => h.stance === "stay").length;
+  const livedGoMore = goCount >= stayCount;
+  const actionTendency =
+    goCount > stayCount
+      ? "go"
+      : stayCount > goCount
+        ? "stay"
+        : ending.stance === "stay"
+          ? "stay"
+          : "go";
+
+  const realityAction = useMemo(
+    () => getRealityAction(pack.topic.id, actionTendency),
+    [pack.topic.id, actionTendency],
+  );
+  const isRealityActionSaved = savedChecklistIds.includes(realityAction.id);
+
+  const handleToggleSaveRealityAction = () => {
+    setSavedChecklistIds((prev) => {
+      const exists = prev.includes(realityAction.id);
+      const next = exists
+        ? prev.filter((id) => id !== realityAction.id)
+        : [...prev, realityAction.id];
+      saveMorningChecklistIds(next);
+      return next;
+    });
+  };
+
+  const handleCopyRealityAction = async () => {
+    const text = formatRealityActionForClipboard(
+      realityAction,
+      pack.topic.title,
+      character.name,
+    );
+    const ok = await copyTextSafe(text);
+    if (ok) {
+      setActionCopied(true);
+      window.setTimeout(() => setActionCopied(false), 2400);
+    } else {
+      window.prompt("复制明早 15 分钟现实微行动：", text);
+    }
+  };
+
+  const handleSelectEndingMood = (mood: EndingMoodOption) => {
+    setSelectedMood(mood);
+    saveEndingMoodForTopic(pack.topic.id, mood);
+  };
+
+  const sortedSpectrumPoints = useMemo(() => {
+    const raw =
+      pack.spectrum.points.length > 0 ? pack.spectrum.points : pack.events;
+    return [...raw].sort((a, b) => b.votes - a.votes);
+  }, [pack.spectrum.points, pack.events]);
+
+  const silentMajorityStats = useMemo(() => {
+    const total = Math.max(sortedSpectrumPoints.length, 1);
+    const silentCount = sortedSpectrumPoints.filter((p) => p.votes <= 20).length;
+    const survivorCount = sortedSpectrumPoints.filter((p) => p.votes > 20).length;
+    return {
+      silentCount,
+      survivorCount,
+      total,
+      silentPct: Math.round((silentCount / total) * 100),
+    };
+  }, [sortedSpectrumPoints]);
 
   const displaySpectrumPoints = useMemo(() => {
-    const pts = pack.spectrum.points;
+    const pts = sortedSpectrumPoints;
     if (pts.length <= 18) return pts;
     const step = pts.length / 18;
-    return Array.from({ length: 18 }, (_, i) => pts[Math.min(pts.length - 1, Math.floor(i * step))]);
-  }, [pack.spectrum.points]);
+    const sampled = Array.from(
+      { length: 18 },
+      (_, i) => pts[Math.min(pts.length - 1, Math.floor(i * step))],
+    );
+    if (sampled.every((p) => p.votes > 20)) {
+      const silentAll = pts.filter((p) => p.votes <= 20);
+      if (silentAll.length > 0) {
+        sampled[sampled.length - 1] = silentAll[Math.floor(silentAll.length / 2)];
+      }
+    }
+    return sampled;
+  }, [sortedSpectrumPoints]);
+
+  const firstSilentIdx = useMemo(
+    () => displaySpectrumPoints.findIndex((p) => p.votes <= 20),
+    [displaySpectrumPoints],
+  );
+
+  const defaultSilentPoint = useMemo(() => {
+    const silentBars = displaySpectrumPoints.filter((p) => p.votes <= 20);
+    if (silentBars.length > 0) {
+      const substantive = silentBars.filter(
+        (p) => p.votes >= 1 && p.quote.trim().length >= 16,
+      );
+      const pool = substantive.length > 0 ? substantive : silentBars;
+      return pool[Math.floor(pool.length / 2)];
+    }
+    return (
+      displaySpectrumPoints[displaySpectrumPoints.length - 1] ??
+      sortedSpectrumPoints[0] ??
+      null
+    );
+  }, [displaySpectrumPoints, sortedSpectrumPoints]);
+
+  const selectedSpectrumPoint = useMemo(() => {
+    if (selectedSpectrumEventId) {
+      const hit = displaySpectrumPoints.find(
+        (p) => p.eventId === selectedSpectrumEventId,
+      );
+      if (hit) return hit;
+    }
+    return defaultSilentPoint;
+  }, [displaySpectrumPoints, selectedSpectrumEventId, defaultSilentPoint]);
 
   const maxLog = useMemo(() => {
-    const top = Math.max(...pack.spectrum.points.map((p) => p.votes), 10);
+    const top = Math.max(...sortedSpectrumPoints.map((p) => p.votes), 10);
     return Math.log10(top + 2);
-  }, [pack.spectrum.points]);
+  }, [sortedSpectrumPoints]);
 
   const handleAskMentor = async () => {
     const q = mentorQuestion.trim();
@@ -337,6 +566,24 @@ export const ScrapbookEnding: React.FC<ScrapbookEndingProps> = ({
               <span>{shareCopied ? "✓ 已复制回放链接" : "复制回放链接"}</span>
             </button>
           )}
+
+          <button
+            type="button"
+            onClick={() => void handleCopyZhihuIdea()}
+            className="ghost-pill-btn"
+            data-testid="copy-ending-idea-btn"
+            style={{
+              borderColor: ideaCopied ? "#4B7A54" : "#DFC58E",
+              background: ideaCopied ? "#EDF7EF" : "#FFFDF8",
+              color: ideaCopied ? "#2E5936" : "#7C4D0E",
+              fontWeight: 600,
+              display: "inline-flex",
+              alignItems: "center",
+              gap: 5,
+            }}
+          >
+            <span>{ideaCopied ? "✓ 已复制想法文案" : "复制知乎想法文案"}</span>
+          </button>
 
           <button
             type="button"
@@ -1118,6 +1365,223 @@ export const ScrapbookEnding: React.FC<ScrapbookEndingProps> = ({
                   )}
               </div>
             </div>
+
+            {/* R1: Tomorrow-Morning 15-Min Reality Micro-Action Sticky Note */}
+            <div
+              data-testid="reality-action-sticky"
+              style={{
+                position: "relative",
+                padding: "16px 18px 15px",
+                borderRadius: "14px 4px 16px 14px",
+                background: "linear-gradient(155deg, #FFFDF7 0%, #FDF4DE 100%)",
+                border: "1.5px dashed #D7B472",
+                boxShadow: "0 8px 20px rgba(59, 49, 40, 0.06)",
+                overflow: "hidden",
+              }}
+            >
+              {/* Torn / Folded Top-Right Sticky Corner */}
+              <div
+                aria-hidden="true"
+                style={{
+                  position: "absolute",
+                  top: 0,
+                  right: 0,
+                  width: 24,
+                  height: 24,
+                  pointerEvents: "none",
+                  background:
+                    "linear-gradient(225deg, #FAF6EE 48%, #E4CA96 50%, #F7E8C5 100%)",
+                  boxShadow: "-2px 2px 5px rgba(59, 49, 40, 0.12)",
+                  borderBottomLeftRadius: 5,
+                }}
+              />
+
+              <div
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  flexWrap: "wrap",
+                  gap: 7,
+                  paddingRight: 22,
+                  marginBottom: 8,
+                }}
+              >
+                <span
+                  style={{
+                    fontSize: 11,
+                    fontWeight: 700,
+                    padding: "2px 9px",
+                    borderRadius: 999,
+                    background: "#3B3128",
+                    color: "#FAF6EE",
+                    fontFamily: "var(--font-serif)",
+                  }}
+                >
+                  明早 15 分钟现实微行动签
+                </span>
+                <span
+                  style={{
+                    fontSize: 11,
+                    fontWeight: 700,
+                    padding: "2px 9px",
+                    borderRadius: 999,
+                    background:
+                      actionTendency === "go"
+                        ? "rgba(217, 164, 65, 0.22)"
+                        : "rgba(110, 140, 160, 0.20)",
+                    color: actionTendency === "go" ? "#8A5612" : "#2C485E",
+                    fontFamily: "var(--font-serif)",
+                  }}
+                >
+                  {realityAction.tendencyLabel}
+                </span>
+                <span style={{ fontSize: 11, color: "#8E7E6E" }}>
+                  {realityAction.durationHint}
+                </span>
+              </div>
+
+              <div
+                style={{
+                  fontFamily: "var(--font-serif)",
+                  fontWeight: 700,
+                  fontSize: 15.5,
+                  lineHeight: 1.45,
+                  color: "#3B3128",
+                  marginBottom: 8,
+                }}
+              >
+                {realityAction.title}
+              </div>
+
+              <ol
+                style={{
+                  margin: "0 0 10px",
+                  paddingLeft: 18,
+                  display: "flex",
+                  flexDirection: "column",
+                  gap: 5,
+                  fontSize: 12.8,
+                  lineHeight: 1.6,
+                  color: "#4B3D30",
+                  fontFamily: "var(--font-serif)",
+                }}
+              >
+                {realityAction.steps.map((step, sIdx) => (
+                  <li key={sIdx}>{step}</li>
+                ))}
+              </ol>
+
+              <div
+                style={{
+                  padding: "8px 10px",
+                  borderRadius: 9,
+                  background: "rgba(255, 253, 248, 0.78)",
+                  border: "1px solid #EAD8B1",
+                  fontSize: 12,
+                  lineHeight: 1.55,
+                  color: "#5C4D3E",
+                  marginBottom: 11,
+                  display: "flex",
+                  flexDirection: "column",
+                  gap: 4,
+                }}
+              >
+                <div>
+                  <strong style={{ color: "#7C4D0E" }}>为什么有效：</strong>
+                  <span>{realityAction.whyItWorks}</span>
+                </div>
+                <div>
+                  <strong style={{ color: "#2C485E" }}>{character.name}轻叮嘱：</strong>
+                  <span>{realityAction.kanshanTip}</span>
+                </div>
+              </div>
+
+              <div
+                style={{
+                  display: "flex",
+                  gap: 8,
+                  flexWrap: "wrap",
+                  alignItems: "center",
+                  marginBottom: 12,
+                }}
+              >
+                <button
+                  type="button"
+                  data-testid="reality-action-save-btn"
+                  onClick={handleToggleSaveRealityAction}
+                  className="ghost-pill-btn"
+                  style={{
+                    borderColor: isRealityActionSaved ? "#4B7A54" : "#C88D32",
+                    background: isRealityActionSaved ? "#EDF7EF" : "#FFFDF8",
+                    color: isRealityActionSaved ? "#2E5936" : "#7C4D0E",
+                    fontWeight: 700,
+                    fontSize: 12,
+                    padding: "5px 12px",
+                  }}
+                >
+                  {isRealityActionSaved ? "✓ 已收进明早清单" : "收进明早清单 ✓"}
+                </button>
+
+                <button
+                  type="button"
+                  data-testid="reality-action-copy-btn"
+                  onClick={() => void handleCopyRealityAction()}
+                  className="ghost-pill-btn"
+                  style={{
+                    borderColor: actionCopied ? "#4B7A54" : "#D8CCB6",
+                    background: actionCopied ? "#EDF7EF" : "#FFFDF8",
+                    color: actionCopied ? "#2E5936" : "#5C4D3E",
+                    fontWeight: 600,
+                    fontSize: 12,
+                    padding: "5px 12px",
+                  }}
+                >
+                  {actionCopied ? "✓ 已复制这一步" : "复制这一步"}
+                </button>
+              </div>
+
+              <div
+                style={{
+                  borderTop: "1px dashed #E2D1AE",
+                  paddingTop: 10,
+                  display: "flex",
+                  alignItems: "center",
+                  flexWrap: "wrap",
+                  gap: 7,
+                }}
+              >
+                <span style={{ fontSize: 11.5, color: "#7B6B5B", fontFamily: "var(--font-serif)" }}>
+                  合上这页手账前，此刻心里：
+                </span>
+                {ENDING_MOOD_OPTIONS.map((mood, mIdx) => {
+                  const active = selectedMood === mood;
+                  return (
+                    <button
+                      key={mood}
+                      type="button"
+                      data-testid={`ending-mood-btn-${mIdx}`}
+                      aria-pressed={active}
+                      onClick={() => handleSelectEndingMood(mood)}
+                      style={{
+                        appearance: "none",
+                        border: active ? "1px solid #C88D32" : "1px solid #DFD1B5",
+                        background: active ? "#3B3128" : "rgba(255, 253, 248, 0.85)",
+                        color: active ? "#FAF6EE" : "#5C4D3E",
+                        borderRadius: 999,
+                        padding: "3px 10px",
+                        fontSize: 11.5,
+                        fontFamily: "var(--font-serif)",
+                        fontWeight: active ? 700 : 500,
+                        cursor: "pointer",
+                        transition: "all 0.16s ease",
+                      }}
+                    >
+                      {mood}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
           </div>
 
           <div style={{ marginTop: 14, display: "flex", flexDirection: "column", gap: 10 }}>
@@ -1194,47 +1658,267 @@ export const ScrapbookEnding: React.FC<ScrapbookEndingProps> = ({
 
           <div
             style={{
-              height: 115,
-              display: "flex",
-              alignItems: "flex-end",
-              gap: 6,
-              padding: "10px 8px 6px",
+              padding: "14px 14px 10px",
               background: "#FAF6EE",
               borderRadius: 14,
               border: "1px solid var(--paper-border)",
-              marginBottom: 16,
+              marginBottom: 14,
             }}
           >
-            {displaySpectrumPoints.map((pt) => {
-              const ratio = Math.max(0.14, Math.log10(pt.votes + 2) / maxLog);
-              const barColor =
-                pt.stance === "go" ? "#D9A441" : pt.stance === "stay" ? "#6E8CA0" : "#7E9680";
-              return (
-                <div
-                  key={pt.eventId}
-                  title={`${pt.authorName} (${pt.votes}赞): ${pt.quote}`}
+            <div
+              style={{
+                display: "flex",
+                justifyContent: "space-between",
+                alignItems: "center",
+                flexWrap: "wrap",
+                gap: 8,
+                marginBottom: 10,
+                fontSize: 11.5,
+              }}
+            >
+              <span
+                data-testid="spectrum-zone-survivor"
+                style={{
+                  padding: "2px 9px",
+                  borderRadius: 999,
+                  background: "#FDF5E4",
+                  border: "1px solid #E5C98B",
+                  color: "#8A5612",
+                  fontWeight: 700,
+                }}
+              >
+                ← 高赞幸存者区（&gt;20 赞 · {silentMajorityStats.survivorCount} 条）
+              </span>
+              <span
+                data-testid="spectrum-zone-silent"
+                style={{
+                  padding: "2px 9px",
+                  borderRadius: 999,
+                  background: "#EEF4F8",
+                  border: "1px solid #BED2DF",
+                  color: "#2C485E",
+                  fontWeight: 700,
+                }}
+              >
+                ≤20 赞沉默大多数区（占本议题 {silentMajorityStats.silentPct}% · {silentMajorityStats.silentCount} 条）→
+              </span>
+            </div>
+
+            <div
+              style={{
+                height: 128,
+                display: "flex",
+                alignItems: "flex-end",
+                gap: 5,
+                padding: "4px 4px 6px",
+                borderBottom: "1.5px solid #D8CCB6",
+              }}
+            >
+              {displaySpectrumPoints.map((pt, idx) => {
+                const ratio = Math.max(0.14, Math.log10(pt.votes + 2) / maxLog);
+                const barColor =
+                  pt.stance === "go" ? "#D9A441" : pt.stance === "stay" ? "#6E8CA0" : "#7E9680";
+                const isSelected = selectedSpectrumPoint?.eventId === pt.eventId;
+                const showBoundary = firstSilentIdx > 0 && idx === firstSilentIdx;
+
+                return (
+                  <React.Fragment key={pt.eventId}>
+                    {showBoundary && (
+                      <div
+                        aria-hidden="true"
+                        title="高赞幸存者区 | ≤20 赞沉默大多数区分界"
+                        style={{
+                          width: 0,
+                          height: "92%",
+                          borderLeft: "1.5px dashed #B9A382",
+                          margin: "0 2px",
+                          alignSelf: "stretch",
+                        }}
+                      />
+                    )}
+                    <button
+                      type="button"
+                      data-testid={`spectrum-bar-${idx}`}
+                      aria-pressed={isSelected}
+                      onClick={() => setSelectedSpectrumEventId(pt.eventId)}
+                      title={`${pt.authorName} (${pt.votes}赞): ${pt.title}`}
+                      style={{
+                        flex: 1,
+                        minWidth: 14,
+                        height: "100%",
+                        background: "transparent",
+                        border: "none",
+                        padding: 0,
+                        cursor: "pointer",
+                        display: "flex",
+                        flexDirection: "column",
+                        justifyContent: "flex-end",
+                        alignItems: "center",
+                        gap: 3,
+                      }}
+                    >
+                      {isSelected && (
+                        <span
+                          style={{
+                            fontSize: 9,
+                            lineHeight: 1,
+                            color: "#8A5612",
+                            fontWeight: 700,
+                          }}
+                        >
+                          ▼
+                        </span>
+                      )}
+                      <div
+                        style={{
+                          width: "100%",
+                          maxWidth: 24,
+                          height: Math.round(ratio * 84),
+                          background: barColor,
+                          borderRadius: "6px 6px 2px 2px",
+                          opacity: isSelected ? 1 : 0.72,
+                          outline: isSelected ? "2px solid #3B3128" : "none",
+                          boxShadow: isSelected
+                            ? "0 0 0 3px rgba(217, 164, 65, 0.34)"
+                            : "none",
+                          transition: "all 0.16s ease",
+                        }}
+                      />
+                      <span
+                        style={{
+                          fontSize: 10,
+                          color: isSelected ? "#3B3128" : "#6D5E50",
+                          fontWeight: isSelected ? 700 : 400,
+                        }}
+                      >
+                        {pt.votes}
+                      </span>
+                    </button>
+                  </React.Fragment>
+                );
+              })}
+            </div>
+
+            <div
+              style={{
+                display: "flex",
+                justifyContent: "space-between",
+                alignItems: "center",
+                flexWrap: "wrap",
+                gap: 8,
+                marginTop: 8,
+                fontSize: 11.5,
+                color: "#6D5E50",
+              }}
+            >
+              <div style={{ display: "flex", gap: 12 }}>
+                <span>
+                  <i style={{ display: "inline-block", width: 9, height: 9, borderRadius: 3, background: "#D9A441", marginRight: 4 }} />
+                  出发 ({pack.spectrum.stanceCounts.go})
+                </span>
+                <span>
+                  <i style={{ display: "inline-block", width: 9, height: 9, borderRadius: 3, background: "#6E8CA0", marginRight: 4 }} />
+                  留守 ({pack.spectrum.stanceCounts.stay})
+                </span>
+                <span>
+                  <i style={{ display: "inline-block", width: 9, height: 9, borderRadius: 3, background: "#7E9680", marginRight: 4 }} />
+                  折中 ({pack.spectrum.stanceCounts.mixed})
+                </span>
+              </div>
+              <span>点击任意柱子直看对应知乎答主逐字原话</span>
+            </div>
+          </div>
+
+          {/* Instant Selected Verbatim Quote Card */}
+          {selectedSpectrumPoint && (
+            <div
+              data-testid="spectrum-selected-card"
+              style={{
+                padding: "13px 16px",
+                borderRadius: 14,
+                background: "#FFFDF8",
+                border: "1.5px solid #DFD3BC",
+                marginBottom: 16,
+              }}
+            >
+              <div
+                style={{
+                  display: "flex",
+                  justifyContent: "space-between",
+                  alignItems: "center",
+                  flexWrap: "wrap",
+                  gap: 8,
+                  marginBottom: 7,
+                }}
+              >
+                <div>
+                  <strong style={{ fontSize: 13.5, color: "#3B3128" }}>
+                    {selectedSpectrumPoint.authorName}
+                  </strong>
+                  {selectedSpectrumPoint.authorBadge && (
+                    <span style={{ fontSize: 11.5, color: "#8E7E6E" }}>
+                      {" "}· {selectedSpectrumPoint.authorBadge}
+                    </span>
+                  )}
+                </div>
+                <span
                   style={{
-                    flex: 1,
-                    display: "flex",
-                    flexDirection: "column",
-                    alignItems: "center",
-                    gap: 3,
+                    fontSize: 11.5,
+                    fontWeight: 700,
+                    padding: "2px 9px",
+                    borderRadius: 999,
+                    background:
+                      selectedSpectrumPoint.votes <= 20 ? "#EEF4F8" : "#FDF5E4",
+                    color:
+                      selectedSpectrumPoint.votes <= 20 ? "#2C485E" : "#8A5612",
                   }}
                 >
-                  <div
-                    style={{
-                      width: "100%",
-                      maxWidth: 24,
-                      height: Math.round(ratio * 84),
-                      background: barColor,
-                      borderRadius: "6px 6px 2px 2px",
-                    }}
-                  />
-                  <span style={{ fontSize: 10, color: "#6D5E50" }}>{pt.votes}</span>
-                </div>
-              );
-            })}
-          </div>
+                  {selectedSpectrumPoint.votes <= 20 ? "≤20 赞沉默大多数" : "高赞幸存者"} ·{" "}
+                  {selectedSpectrumPoint.votes} 赞 · {selectedSpectrumPoint.stage}
+                </span>
+              </div>
+              <div
+                style={{
+                  fontFamily: "var(--font-serif)",
+                  fontSize: 14,
+                  lineHeight: 1.65,
+                  color: "#3B3128",
+                  paddingLeft: 10,
+                  borderLeft: `3px solid ${
+                    selectedSpectrumPoint.stance === "go"
+                      ? "#D9A441"
+                      : selectedSpectrumPoint.stance === "stay"
+                        ? "#6E8CA0"
+                        : "#7E9680"
+                  }`,
+                  marginBottom: 9,
+                }}
+              >
+                “{selectedSpectrumPoint.quote}”
+              </div>
+              <div
+                style={{
+                  display: "flex",
+                  justifyContent: "space-between",
+                  alignItems: "center",
+                  flexWrap: "wrap",
+                  gap: 8,
+                  fontSize: 12,
+                }}
+              >
+                <span style={{ color: "#8E7E6E" }}>{selectedSpectrumPoint.title}</span>
+                <a
+                  href={selectedSpectrumPoint.sourceUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-testid="spectrum-zhihu-link"
+                  style={{ color: "#4A7298", fontWeight: 700, textDecoration: "none" }}
+                >
+                  查看知乎原回答 ↗
+                </a>
+              </div>
+            </div>
+          )}
 
           {/* Single-Turn Mentor Q&A */}
           <div style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center" }}>

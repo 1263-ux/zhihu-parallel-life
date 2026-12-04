@@ -661,26 +661,33 @@ export async function chatWithParallelSelf({
   const c1 = topCitations[1] || pack.events[1] || c0;
 
   const turnIdx = safeHistory.filter((t) => t?.role === "user").length;
-  const askMoney = /(钱|薪|收入|存款|房租|首付|账|补助)/.test(cleanMsg);
-  const askHard = /(崩溃|熬|难|焦虑|失眠|哭|压力)/.test(cleanMsg);
-  const askAdvice = /(劝|建议|回到今天|怎么选|冲还是留)/.test(cleanMsg);
+  const askMoney = /(钱|薪|收入|存款|房租|首付|账|补助|赚|穷|花销)/.test(cleanMsg);
+  const askHard = /(崩溃|熬|难|焦虑|失眠|哭|压力|累|顶不住|撑)/.test(cleanMsg);
+  const askAdvice = /(劝|建议|回到今天|怎么选|冲还是留|该不该|值不值得)/.test(cleanMsg);
+  const askRegret = /(后悔|遗憾|重来|回头看|值吗)/.test(cleanMsg);
+  const archHint = archetypeName ? `以咱们「${archetypeName}」这种什么都爱在心里算透的性子` : "以咱俩一样的脾气";
 
   let fallbackReply;
   if (askMoney) {
-    fallbackReply = `跟你说实账吧——作为${oppositeLabel}的你，这三年账面上的冷暖最诚实。我常想起知乎上 @${c0.authorName}（${c0.votes}赞）写的那句实话：「${c0.quote}」。钱的增速和心理安全感确实很难两全，但只要提前留好应急垫，日子比想象中抗造。`;
+    fallbackReply =
+      oppositeStance === "go"
+        ? `跟你说实账吧，不画大饼。刚转身出发那一年半，卡里数字缩水比我想象中刺眼，连请朋友吃饭都要先在心里盘算一遍。但熬过最紧的那段排异期后，焦虑反而从“怕没钱”变成了“我知道自己最坏也能兜底”。你现在手里只要留出六到十二个月的缓冲垫，日子比你今晚想象的抗造得多。`
+        : `账面数字确实比另一边安稳，每个月按时到账的时候心里是踏实的。只是夜深人静偶尔也会算另一笔账：拿一部分想象力换来的确定感，到底划不划算？我现在倒是想通了——安稳本身不是妥协，只要别把所有安全感都押在单一一份工资上，留下来一样能攒出自己的底气。`;
   } else if (askHard) {
-    fallbackReply = `最难熬的那几个凌晨我也怀疑过自己${archetypeName ? `（毕竟咱们都是「${archetypeName}」的底色）` : ""}。后来翻到知乎答主 @${c0.authorName}（${c0.votes}赞）记录的「${c0.quote}」，突然觉得不孤单了——熬过前两年的排异期后，呼吸真的会顺畅很多。`;
+    fallbackReply = `${archHint}，最难熬的其实不是忙到凌晨两点，而是忙完关灯那一刻突然怀疑“这条路是不是只有我在硬撑”。我真在工位或者出租屋里悄悄崩溃过几次，后来发现扛过去靠的不是打鸡血，而是把那句“这辈子会不会毁了”拆小，只管把明天早上能做成的一件小事做完。天亮以后，情绪其实会自己退潮一半。`;
   } else if (askAdvice) {
-    fallbackReply = `就算站在三年后，我也不会替你按头选哪一边。你看 @${c0.authorName}（${c0.votes}赞）经历了「${c0.quote}」，而 @${c1.authorName}（${c1.votes}赞）也走出了自己的节奏。不管你选留守还是出发，别替没走的那条路透支今晚的睡眠就够了。`;
+    fallbackReply = `就算站在三年后，我也不会替你按头选哪一边——因为我知道，但凡有人替你拍板，过两年遇到坑你一定会怪自己当时没主见。两条路前两年都要交一笔绕不开的现实学费，区别只在于你更愿意用哪一种辛苦去换哪一种自由。别替没走的路透支今晚的睡眠，明天先拿 15 分钟去问一个真实走过的人。`;
+  } else if (askRegret) {
+    fallbackReply = `说实话，前一年确实有过好几个瞬间想把时间倒回你现在坐着的这个晚上，尤其看到老同学晒另一边的高光时刻。可真走到第三年，滤镜早就褪干净了——原来所谓“完美选项”根本不存在，你只是在挑一套自己扛得住的烦恼。我现在不后悔，但也真心羡慕你此刻手里还握着全部可能性。`;
   } else {
     fallbackReply =
       turnIdx === 0
-        ? `收到你的信号啦。在《${pack.topic.title}》选了另一边的这三年，滤镜早褪干净了，但也没后悔。就像知乎亲历者 @${c0.authorName}（${c0.votes}赞）说的：「${c0.quote}」——换一套烦恼换一种自由，你那边呢？`
-        : `听懂你追问的点了。这边的日常就像 @${c0.authorName}（${c0.votes}赞）写的那样：「${c0.quote}」，加上 @${c1.authorName}（${c1.votes}赞）提到的「${c1.quote}」，没有满分爽文，但每一步都算数。`;
+        ? `刚刚窗外起风了，我顺手泡了杯热茶才坐下回你。在《${pack.topic.title}》选了另一边的这三年，其实既没有外人吹得那么爽，也没你现在翻来覆去想的那么可怕。真走下来才知道，人适应新生活的速度远比预演快。你现在最卡壳的，是钱、面子，还是怕以后回头看会不甘心？`
+        : `听出来你还是放不下那个最核心的顾虑。说句掏心窝的，${archHint}，咱们最容易犯的毛病就是把“选错一次”脑补成“彻底翻不了盘”。这三年我最大的变化，是慢慢接受了生活本来就不是单行道——真不合适还可以调头，只是得先诚实面对自己当下最承受不起失去什么。你呢，如果只保一样东西，你最不想丢的是什么？`;
   }
 
   const historyDigest = safeHistory
-    .map((t) => `${t?.role === "user" ? "当下的我" : "3年后的我"}: ${String(t?.text || "").slice(0, 90)}`)
+    .map((t) => `${t?.role === "user" ? "当下的我" : "3年后的我"}: ${String(t?.text || "").slice(0, 120)}`)
     .join("\n");
   const choiceDigest = Array.isArray(choicesMade)
     ? choicesMade.slice(0, 4).map((c, i) => `第${i + 1}年:${c?.label || c?.stance || ""}`).join("；")
@@ -688,28 +695,30 @@ export async function chatWithParallelSelf({
 
   const llmResp = await llmRouter.completeJson({
     task: "parallel-self-chat",
+    allowPlainText: true,
+    temperature: 0.72,
+    timeoutMs: 10500,
     cachePayload: {
       topicId: pack.topic.id,
       oppositeStance,
       turnIdx,
       cleanMsg,
-      historyDigest: historyDigest.slice(-180),
+      historyDigest: historyDigest.slice(-220),
     },
     messages: [
       {
         role: "system",
         content:
-          "你扮演「3年后在平行宇宙选择了另一条路的用户自己」，正在深夜和当下的自己温和连线。铁律：1.只能扮演用户未来的平行分身，引用下方知乎原话时必须明确以第三方引述（如“我常想起知乎答主提到的…”），严禁冒充真实知乎答主本人；2.绝不说教、绝不替用户做决定、绝不编造统计比例；3.紧扣前序对话上下文自然接话（80-145字）。严格只输出JSON: {\"reply\":\"回复正文\",\"citedEventIds\":[\"id1\",\"id2\"]}",
+          "你扮演「3年后在平行宇宙选择了另一条路的用户自己」，深夜在书桌边和当下的自己像老朋友一样平静聊天。\n核心要求：\n1. 极度真实、克制、有生活温度与日常细节（像真正活了三年的同一个人，了解彼此的脾气和隐秘顾虑），直接顺着当下的提问和前序对话自然往下聊，结尾轻轻反问一句拉住对话；\n2. 下方提供的真实经历切片仅供你吸收其中的现实颗粒度（收入落差、时间消耗、情绪转折等），严禁在回复正文里念出“知乎答主”“@某人”“XX赞”或生硬复读引文原文——前端会在气泡下方单独附上原文印证卡；\n3. 绝不冒充现实中的某位答主，绝不爹味说教，绝不替当下的自己拍板做决定，绝不编造“XX%的人后悔”类百分比；\n4. 严禁使用 Markdown 星号加粗(**)、标题(#)或项目列表；控制在 130–220 字以内，用 1–2 段自然口语完整说完，直接输出正文。",
       },
       {
         role: "user",
-        content: `议题：《${pack.topic.title}》\n平行分身立场：${oppositeLabel}（${oppositeStance}）${normGender ? ` · ${normGender === "she" ? "女性视角" : "男性视角"}` : ""}\n用户人格原型：${archetypeName || "探索者"}\n最初纠结：「${effectiveDilemma.slice(0, 100)}」\n${choiceDigest ? `已走轨迹：${choiceDigest}\n` : ""}${historyDigest ? `前序对话：\n${historyDigest}\n` : ""}当下的我最新追问：「${cleanMsg}」\n可引述的真实知乎切片：\n${JSON.stringify(
+        content: `议题：《${pack.topic.title}》\n我的平行身份：3年后${oppositeLabel}的自己（${oppositeStance}）${normGender ? ` · ${normGender === "she" ? "女性视角" : "男性视角"}` : ""}\n咱们共同的性格底色：${archetypeName || "清醒探索者"}\n当年最纠结的一句话：「${effectiveDilemma.slice(0, 120)}」\n${choiceDigest ? `当下的我在预演里走过的选择：${choiceDigest}\n` : ""}${historyDigest ? `刚才聊到的上下文：\n${historyDigest}\n` : ""}当下的我刚刚问你：「${cleanMsg}」\n\n【仅供吸收现实颗粒度的隐性参考切片，切勿在正文里念出用户名或赞数】：\n${JSON.stringify(
           topCitations.map((c) => ({
             eventId: c.eventId,
-            authorName: c.authorName,
-            votes: c.votes,
             stage: c.stage,
-            quote: c.quote,
+            stance: c.stance,
+            realityDetail: c.quote,
           })),
         )}`,
       },
@@ -717,7 +726,17 @@ export async function chatWithParallelSelf({
   });
 
   if (llmResp.ok && typeof llmResp.data?.reply === "string") {
-    const cand = llmResp.data.reply.trim();
+    let cand = llmResp.data.reply
+      .replace(/\*\*(.*?)\*\*/g, "$1")
+      .replace(/__(.*?)__/g, "$1")
+      .replace(/^\s*#{1,4}\s+/gm, "")
+      .replace(/\n{3,}/g, "\n\n")
+      .trim();
+    if (cand.length > 520) {
+      const cut = cand.slice(0, 520);
+      const lastPunct = Math.max(cut.lastIndexOf("。"), cut.lastIndexOf("？"), cut.lastIndexOf("！"));
+      cand = lastPunct >= 120 ? cut.slice(0, lastPunct + 1) : cut;
+    }
     if (cand.length >= 20 && checkTextTone(cand).ok) {
       const eventsById = new Map(pack.events.map((e) => [e.eventId, e]));
       const picked = Array.isArray(llmResp.data.citedEventIds)
@@ -727,7 +746,7 @@ export async function chatWithParallelSelf({
       return {
         topicId: pack.topic.id,
         parallelStance: oppositeStance,
-        reply: cand.slice(0, 280),
+        reply: cand,
         citations,
         citedEventIds: citations.map((c) => c.eventId),
         mode: "llm",

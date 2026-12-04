@@ -64,23 +64,16 @@ export const ParallelSelfChatModal: React.FC<ParallelSelfChatModalProps> = ({
   const pronoun = gender === "he" ? "他" : "她";
   const oppositeLabel =
     oppositeStance === "go" ? `当年转身出发的${pronoun}` : `当年选择留守的${pronoun}`;
-  const selfRoleTag = gender === "he" ? "男主平行线 · 另一个他" : "女主平行线 · 另一个她";
 
-  const [turns, setTurns] = useState<ChatTurn[]>(() => {
-    const openerEv =
-      pack.events.find((e) => e.stance === oppositeStance && e.votes <= 25) ||
-      pack.events.find((e) => e.stance === oppositeStance) ||
-      pack.events[0];
-    return [
-      {
-        id: "init-1",
-        role: "parallel-self",
-        timestamp: "3 年后 · 23:42",
-        text: `信号接通了。这里是 3 年后、在《${pack.topic.title}》岔路口选了另一边的「${selfRoleTag}」。看你带着「${profile.archetype.name}」的底色，真像当年的自己——关于“${userOpeningLine.slice(0, 26)}${userOpeningLine.length > 26 ? "…" : ""}”，你想先问哪一件实话？`,
-        citedEvents: openerEv ? [openerEv] : [],
-      },
-    ];
-  });
+  const [expandedEvidenceIds, setExpandedEvidenceIds] = useState<Record<string, boolean>>({});
+  const [turns, setTurns] = useState<ChatTurn[]>(() => [
+    {
+      id: "init-1",
+      role: "parallel-self",
+      timestamp: "3 年后 · 23:42",
+      text: `喂，接通了吗？这边刚下完一场雨，书桌上还亮着一盏小台灯。我是三年后在《${pack.topic.title}》那个夜晚选了另一条路的你——其实我记得你今晚反复念叨的那句“${userOpeningLine.slice(0, 28)}${userOpeningLine.length > 28 ? "…" : ""}”，也懂咱们「${profile.archetype.name}」的性子：嘴上说在算账，心里其实是在怕后悔。趁这会儿没人打扰，你想先问我什么？`,
+    },
+  ]);
 
   const [draft, setDraft] = useState("");
   const [sending, setSending] = useState(false);
@@ -115,17 +108,17 @@ export const ParallelSelfChatModal: React.FC<ParallelSelfChatModalProps> = ({
           turns.flatMap((t) => (t.citedEvents || []).map((ev) => ev.eventId)),
         ),
       );
-      const choicesSummary = history
-        .map((h) => `${h.stage}：${h.label}`)
-        .join("；");
 
       const res = await chatWithParallelSelfApi({
         topicId: pack.topic.id,
         gender,
         archetypeName: profile.archetype.name,
-        userOpeningLine: choicesSummary
-          ? `${userOpeningLine}（已走轨迹：${choicesSummary}）`
-          : userOpeningLine,
+        userOpeningLine,
+        choicesMade: history.map((h) => ({
+          stage: h.stage,
+          label: h.label,
+          stance: h.stance,
+        })),
         chosenStance,
         message: q,
         messages: nextTurns.map((t) => ({
@@ -159,18 +152,14 @@ export const ParallelSelfChatModal: React.FC<ParallelSelfChatModalProps> = ({
 
       const replyText =
         res?.reply ||
-        `站在 3 年后回头看，以咱们「${profile.archetype.name}」的性格，选${oppositeStance === "go" ? "出发" : "留守"}这条路既没有别人吹的那么完美，也没深夜想象的那么糟。${
-          cited[0]
-            ? `我翻出同路人的一句实话压在下面（${cited[0].votes}赞 · ${cited[0].stage}）：“${cited[0].quote.slice(0, 58)}${cited[0].quote.length > 58 ? "…" : ""}”——点击原答就能看到完整账本。`
-            : "每条路前两年都要付一笔现实学费，记得提前留足退路。"
-        }`;
+        `站在三年后回头看，以咱们「${profile.archetype.name}」的脾气，选${oppositeStance === "go" ? "出发" : "留守"}这条路既没有别人吹得那么完美，也没深夜躺在床上想的那么可怕。真走下来才知道，前两年确实要交一笔现实学费，但只要提前留足底牌，人比自己想象的抗造得多。你现在最担心的，到底是哪一块？`;
 
       setTurns((prev) => [
         ...prev,
         {
           id: `p-${Date.now()}`,
           role: "parallel-self",
-          timestamp: res?.mode === "llm" ? "3 年后 · 实时信号" : "3 年后 · 刚刚",
+          timestamp: res?.mode === "llm" ? "3 年后 · 深夜连线" : "3 年后 · 刚刚",
           text: replyText,
           citedEvents: cited,
         },
@@ -312,6 +301,7 @@ export const ParallelSelfChatModal: React.FC<ParallelSelfChatModalProps> = ({
                     fontSize: 14.5,
                     lineHeight: 1.72,
                     color: "#F6EFE4",
+                    whiteSpace: "pre-line",
                   }}
                 >
                   {turn.text}
@@ -319,29 +309,56 @@ export const ParallelSelfChatModal: React.FC<ParallelSelfChatModalProps> = ({
 
                 {turn.citedEvents && turn.citedEvents.length > 0 && (
                   <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
-                    {turn.citedEvents.map((ev) => (
-                      <a
-                        key={ev.eventId}
-                        href={ev.sourceUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        style={{
-                          textDecoration: "none",
-                          padding: "9px 13px",
-                          borderRadius: 10,
-                          background: "rgba(255, 250, 240, 0.06)",
-                          border: "1px solid rgba(232, 190, 104, 0.22)",
-                          color: "#DCD0BE",
-                          fontSize: 12,
-                          lineHeight: 1.55,
-                        }}
-                      >
-                        <div style={{ color: "#E8BE68", fontSize: 11, marginBottom: 3 }}>
-                          知乎实证锚点 · {ensureEventAuthorDisplay(ev)} · {ev.votes} 赞 · 原答 ↗
-                        </div>
-                        “{ev.quote}”
-                      </a>
-                    ))}
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setExpandedEvidenceIds((prev) => ({
+                          ...prev,
+                          [turn.id]: !prev[turn.id],
+                        }))
+                      }
+                      style={{
+                        alignSelf: "flex-start",
+                        appearance: "none",
+                        border: "1px solid rgba(232, 190, 104, 0.24)",
+                        background: "rgba(255, 250, 240, 0.05)",
+                        color: "#B9A993",
+                        borderRadius: 999,
+                        padding: "3px 11px",
+                        fontSize: 11,
+                        cursor: "pointer",
+                        fontFamily: "var(--font-serif)",
+                      }}
+                    >
+                      {expandedEvidenceIds[turn.id]
+                        ? "收起现实同路人印证 ▴"
+                        : `现实同路人印证（${turn.citedEvents.length} 条真实经历） ▾`}
+                    </button>
+
+                    {expandedEvidenceIds[turn.id] &&
+                      turn.citedEvents.map((ev) => (
+                        <a
+                          key={ev.eventId}
+                          href={ev.sourceUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          style={{
+                            textDecoration: "none",
+                            padding: "9px 13px",
+                            borderRadius: 10,
+                            background: "rgba(255, 250, 240, 0.06)",
+                            border: "1px solid rgba(232, 190, 104, 0.22)",
+                            color: "#DCD0BE",
+                            fontSize: 12,
+                            lineHeight: 1.55,
+                          }}
+                        >
+                          <div style={{ color: "#E8BE68", fontSize: 11, marginBottom: 3 }}>
+                            真实同路人 · {ensureEventAuthorDisplay(ev)} · {ev.votes} 赞 · 原答 ↗
+                          </div>
+                          “{ev.quote}”
+                        </a>
+                      ))}
                   </div>
                 )}
               </div>

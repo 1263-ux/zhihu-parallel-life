@@ -3,6 +3,7 @@ import { ProviderGuard } from "./rateLimiter.mjs";
 
 const DEFAULT_ZHIDA_URL = "https://developer.zhihu.com/v1/chat/completions";
 const HARD_SLA_CAP_MS = 4300; // Strictly < 4.5s budget so fallback responds well within 5s SLA
+const CHAT_SLA_CAP_MS = 11500; // Multi-turn live companion chat needs headroom for Zhida / LLM prose
 
 function resolveCompletionsUrl(baseUrl) {
   const trimmed = String(baseUrl || "").trim().replace(/\/+$/, "");
@@ -127,7 +128,7 @@ export class LlmRouter {
     };
   }
 
-  async _callSingleProvider({ kind, cfg, guard, messages, budgetMs }) {
+  async _callSingleProvider({ kind, cfg, guard, messages, budgetMs, temperature = 0.35 }) {
     const check = guard.canRequest();
     if (!check.allowed) {
       return { ok: false, provider: kind, reason: check.reason, status: 429 };
@@ -153,7 +154,7 @@ export class LlmRouter {
       bodyPayload = {
         model: cfg.model,
         messages: messages.map((m) => ({ role: m.role, content: String(m.content || "") })),
-        temperature: 0.35,
+        temperature,
         stream: false,
       };
     }
@@ -207,6 +208,8 @@ export class LlmRouter {
     allowZhida = true,
     skipCache = false,
     timeoutMs,
+    allowPlainText = false,
+    temperature = 0.35,
   }) {
     const totalStart = Date.now();
     const cacheKey = cachePayload !== undefined ? LruCache.hashKey(task, cachePayload) : null;
@@ -227,7 +230,11 @@ export class LlmRouter {
     }
 
     const cfg = this.getConfig();
-    const maxBudgetMs = Math.max(150, Math.min(HARD_SLA_CAP_MS, Number(timeoutMs) || cfg.timeoutMs));
+    const capMs = task === "parallel-self-chat" && !this.env.LLM_TIMEOUT_MS
+      ? CHAT_SLA_CAP_MS
+      : HARD_SLA_CAP_MS;
+    const requestedBudget = Number(timeoutMs) || cfg.timeoutMs;
+    const maxBudgetMs = Math.max(150, Math.min(capMs, this.env.LLM_TIMEOUT_MS ? Math.min(requestedBudget, cfg.timeoutMs) : requestedBudget));
     const errors = [];
 
     const candidates = [];
@@ -275,6 +282,7 @@ export class LlmRouter {
         guard: candidate.guard,
         messages,
         budgetMs: remaining,
+        temperature,
       });
 
       if (!resp.ok) {
@@ -282,7 +290,17 @@ export class LlmRouter {
         continue;
       }
 
-      const parsed = extractJsonObject(resp.content);
+      let parsed = extractJsonObject(resp.content);
+      if ((!parsed || typeof parsed !== "object") && allowPlainText) {
+        const plain = String(resp.content || "")
+          .replace(/^```(?:json|text|markdown)?\s*/im, "")
+          .replace(/```\s*$/im, "")
+          .replace(/^\s*["“]+|["”]+\s*$/g, "")
+          .trim();
+        if (plain.length >= 16) {
+          parsed = { reply: plain };
+        }
+      }
       if (!parsed || typeof parsed !== "object") {
         errors.push({ provider: candidate.kind, reason: "invalid_json" });
         continue;

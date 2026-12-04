@@ -69,6 +69,7 @@ interface OpeningSpreadProps {
   soundMuted: boolean;
   onToggleSound: () => void;
   auth: AuthMeResponse;
+  onLogoutZhihu?: () => void;
   gender?: ProtagonistGender;
   onToggleGender?: () => void;
   onSelectGender?: (next: ProtagonistGender) => void;
@@ -88,6 +89,7 @@ export const OpeningSpread: React.FC<OpeningSpreadProps> = ({
   soundMuted,
   onToggleSound,
   auth,
+  onLogoutZhihu,
   gender = "she",
   onToggleGender,
   onSelectGender,
@@ -146,6 +148,59 @@ export const OpeningSpread: React.FC<OpeningSpreadProps> = ({
       WHISPER_PROMPTS[0].text;
     onStartJourney(effective, trimmed ? undefined : activeTopic?.id);
   };
+
+  const zhihuAuthNode =
+    auth.enabled === true ? (
+      auth.authenticated && auth.user ? (
+        <span
+          data-testid="zhihu-auth-status"
+          style={{
+            display: "inline-flex",
+            alignItems: "center",
+            gap: 6,
+            fontFamily: "var(--font-serif)",
+            fontSize: 12,
+            color: "#5C4D3E",
+          }}
+        >
+          <span>知乎 · {auth.user.fullname}</span>
+          <span style={{ opacity: 0.45 }}>|</span>
+          <button
+            type="button"
+            data-testid="zhihu-logout-btn"
+            onClick={onLogoutZhihu}
+            style={{
+              appearance: "none",
+              border: "none",
+              background: "transparent",
+              padding: 0,
+              color: "#8A5612",
+              fontFamily: "var(--font-serif)",
+              fontSize: "inherit",
+              cursor: "pointer",
+              textDecoration: "underline",
+              textUnderlineOffset: 2,
+            }}
+          >
+            退出
+          </button>
+        </span>
+      ) : (
+        <a
+          href="./api/auth/zhihu/login"
+          data-testid="zhihu-login-link"
+          style={{
+            color: "#4A7298",
+            textDecoration: "none",
+            fontWeight: 600,
+            fontFamily: "var(--font-serif)",
+            fontSize: 12,
+          }}
+        >
+          知乎登录 ↗
+        </a>
+      )
+    ) : null;
 
   return (
     <div
@@ -601,7 +656,8 @@ export const OpeningSpread: React.FC<OpeningSpreadProps> = ({
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
-            gap: 16,
+            flexWrap: "wrap",
+            gap: 14,
           }}
         >
           <button
@@ -623,7 +679,7 @@ export const OpeningSpread: React.FC<OpeningSpreadProps> = ({
             }}
           >
             <IconSound size={13} muted={soundMuted} />
-            <span>{soundMuted ? "静音" : "轻音"}</span>
+            <span>{soundMuted ? "静音中 · 点击听雨夜与秋风" : "轻音已开 · 建议佩戴耳机"}</span>
           </button>
 
           <span style={{ color: "#D6C7B0", fontSize: 11 }}>·</span>
@@ -645,6 +701,13 @@ export const OpeningSpread: React.FC<OpeningSpreadProps> = ({
           >
             创作手记 · ⓘ
           </button>
+
+          {zhihuAuthNode && (
+            <>
+              <span style={{ color: "#D6C7B0", fontSize: 11 }}>·</span>
+              {zhihuAuthNode}
+            </>
+          )}
         </div>
       </div>
 
@@ -811,14 +874,7 @@ export const OpeningSpread: React.FC<OpeningSpreadProps> = ({
                 陪伴角色层：{character.name}（点击切换）
               </button>
 
-              {auth.enabled &&
-                (auth.authenticated && auth.user ? (
-                  <span>知乎已连接 · {auth.user.fullname}</span>
-                ) : (
-                  <a href="./api/auth/zhihu/login" style={{ color: "#4A7298" }}>
-                    知乎账号登录 ↗
-                  </a>
-                ))}
+              {zhihuAuthNode}
             </div>
           </div>
         </div>

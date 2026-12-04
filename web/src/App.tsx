@@ -36,6 +36,7 @@ import {
   fetchTopicsList,
   generateClosingReflection,
   generatePersonalizedStory,
+  logoutZhihuAuth,
 } from "./lib/api";
 import {
   ensureArtInventory,
@@ -317,6 +318,12 @@ export const App: React.FC = () => {
     setChatModalOpen(false);
     setTheaterReplay(null);
     setAct("opening");
+  }, []);
+
+  const handleLogoutZhihu = useCallback(async () => {
+    const next = await logoutZhihuAuth();
+    setAuth(next);
+    void fetchAuthStatus().then(setAuth);
   }, []);
 
   const handleStartJourney = useCallback(
@@ -911,6 +918,7 @@ export const App: React.FC = () => {
               soundMuted={soundMutedState}
               onToggleSound={handleToggleSound}
               auth={auth}
+              onLogoutZhihu={() => void handleLogoutZhihu()}
               gender={gender}
               onToggleGender={handleToggleGender}
               onSelectGender={handleSetGender}
