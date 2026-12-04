@@ -3,7 +3,6 @@ import type { BlackSwanSpec, FateCardKind } from "../lib/parallelWorlds";
 import { playCardStampSound } from "../lib/soundEngine";
 import { ensureEventAuthorDisplay } from "../lib/v5Enricher";
 import type { StampValues } from "../types/domain";
-import { AliveSketchScene } from "./AliveSketchScene";
 
 interface FateEncounterModalProps {
   card: BlackSwanSpec;
@@ -56,6 +55,14 @@ const THEME_BY_KIND: Record<
   },
 };
 
+const TAROT_FRONT_ART_BY_KIND: Record<FateCardKind, string> = {
+  crisis: "./art/tarot-crisis.v6.jpg",
+  windfall: "./art/tarot-windfall.v6.jpg",
+  echo_letter: "./art/tarot-echo.v6.jpg",
+};
+
+const TAROT_BACK_ART = "./art/tarot-back.v6.jpg";
+
 function formatDeltaChips(delta: StampValues): Array<{ label: string; val: number }> {
   return [
     { label: "底气", val: delta.savings },
@@ -75,10 +82,20 @@ export const FateEncounterModal: React.FC<FateEncounterModalProps> = ({
   const [isDragging, setIsDragging] = useState<boolean>(false);
   const [hoverIdx, setHoverIdx] = useState<0 | 1 | null>(null);
   const [flyOutDir, setFlyOutDir] = useState<"right" | "left" | null>(null);
+  const [isRevealed, setIsRevealed] = useState<boolean>(false);
 
   const startXRef = useRef<number>(0);
   const dragXRef = useRef<number>(0);
   const resolvingRef = useRef<boolean>(false);
+
+  // Brief tactile tarot card-back reveal flip (340ms suspense -> flip to painted front)
+  useEffect(() => {
+    setIsRevealed(false);
+    const timer = window.setTimeout(() => {
+      setIsRevealed(true);
+    }, 340);
+    return () => window.clearTimeout(timer);
+  }, [card.id]);
 
   const triggerResolve = useCallback(
     (idx: 0 | 1) => {
@@ -229,8 +246,41 @@ export const FateEncounterModal: React.FC<FateEncounterModalProps> = ({
           transformStyle: "preserve-3d",
           width: "100%",
           maxWidth: 468,
+          position: "relative",
         }}
       >
+        {/* Hand-Painted Watercolor Tarot Backside Overlay (briefly shown during 3D deal flip) */}
+        {!isRevealed && (
+          <div
+            onClick={() => setIsRevealed(true)}
+            style={{
+              position: "absolute",
+              inset: 0,
+              zIndex: 20,
+              borderRadius: "24px 26px 22px 24px",
+              overflow: "hidden",
+              border: `2px solid ${theme.borderOuter}`,
+              boxShadow: "0 24px 60px rgba(32, 24, 18, 0.36)",
+              background: "#FAF6EE",
+              cursor: "pointer",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+            }}
+          >
+            <img
+              src={TAROT_BACK_ART}
+              alt="命运塔罗牌背"
+              style={{
+                width: "100%",
+                height: "100%",
+                objectFit: "cover",
+                display: "block",
+              }}
+            />
+          </div>
+        )}
+
         {/* Physical Draggable Tarot Sketchbook Card */}
         <div
           data-testid="fate-tarot-card"
@@ -358,11 +408,11 @@ export const FateEncounterModal: React.FC<FateEncounterModalProps> = ({
             </span>
           </div>
 
-          {/* Live Animated Watercolor Tarot Window */}
+          {/* Hand-Painted Watercolor Tarot Illustration Window */}
           <div
             style={{
               position: "relative",
-              height: 148,
+              height: 176,
               borderRadius: "16px 16px 12px 12px",
               overflow: "hidden",
               border: `1px solid ${theme.borderOuter}`,
@@ -370,10 +420,26 @@ export const FateEncounterModal: React.FC<FateEncounterModalProps> = ({
               background: "#FAF6EE",
             }}
           >
-            <AliveSketchScene
-              sceneTag={card.sceneTag}
-              borderless
-              height={148}
+            <img
+              src={TAROT_FRONT_ART_BY_KIND[card.kind]}
+              alt={card.badgeLabel}
+              style={{
+                width: "100%",
+                height: "100%",
+                objectFit: "cover",
+                objectPosition: "50% 42%",
+                display: "block",
+                mixBlendMode: "multiply",
+              }}
+            />
+            <div
+              style={{
+                position: "absolute",
+                inset: 0,
+                pointerEvents: "none",
+                background:
+                  "linear-gradient(180deg, rgba(250,246,238,0.08) 0%, rgba(250,246,238,0) 58%, rgba(250,246,238,0.52) 100%)",
+              }}
             />
 
             {/* Live Stamp Delta Preview Bar inside bottom of vignette */}

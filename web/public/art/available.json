@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-04T04:53:06.499Z",
+  "syncedAt": "2026-12-04T05:36:45.930Z",
   "artFiles": [
     "bgm-warm-sketchbook.wav",
     "campus-dusk.jpg",
@@ -67,12 +67,14 @@
     "t1h-a1-stay.v6.jpg",
     "t1h-a2-go.v6.jpg",
     "t1h-a3-go.v6.jpg",
+    "tarot-back.v6.jpg",
+    "tarot-crisis.v6.jpg",
+    "tarot-echo.v6.jpg",
+    "tarot-windfall.v6.jpg",
     "train-sunset.jpg",
     "train-sunset.strokes.json",
     "train-sunset.v6.jpg",
-    "train-sunset.wash.jpg",
-    "v6",
-    "v7"
+    "train-sunset.wash.jpg"
   ],
   "flowFiles": [
     "cover-ginkgo.mp4",

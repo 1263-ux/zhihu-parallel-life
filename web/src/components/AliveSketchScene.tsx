@@ -362,9 +362,9 @@ const SingleWatercolorLayer: React.FC<{
   }, [flowVideoSrc]);
 
   const eased = easeOutCubic(bloomProgress);
-  const maskStopInner = Math.round(eased * 72);
-  const maskStopOuter = Math.round(22 + eased * 77);
-  // Permanent feathered vignette edge (72% -> 99%) eliminates any rectangular edge on cream paper!
+  const maskStopInner = Math.round(eased * 66);
+  const maskStopOuter = Math.round(22 + eased * 76);
+  // Permanent feathered vignette edge (66% -> 98%) eliminates any rectangular edge on cream paper!
   const bloomMask = `radial-gradient(ellipse 50% 49% at 50% 50%, rgba(0,0,0,1) ${maskStopInner}%, rgba(0,0,0,0) ${maskStopOuter}%)`;
 
   // When playing a genuine animated video clip, keep camera steady so the clip's own motion shines!

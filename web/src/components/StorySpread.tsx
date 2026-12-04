@@ -854,21 +854,62 @@ export const StorySpread: React.FC<StorySpreadProps> = ({
             justifyContent: "center",
           }}
         >
-          {/* Glowing Torn Watercolor Seam Line */}
-          <div
+          {/* Hand-Torn Watercolor Paper Seam with Dynamic Cool/Warm Glow */}
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 36 480"
+            preserveAspectRatio="none"
             style={{
               position: "absolute",
               top: 0,
               bottom: 0,
               left: "50%",
-              width: 3,
+              width: 36,
+              height: "100%",
               transform: "translateX(-50%)",
-              background:
-                "linear-gradient(180deg, rgba(255,253,248,0.95) 0%, #D9A441 48%, #6E8CA0 52%, rgba(255,253,248,0.95) 100%)",
-              boxShadow:
-                "0 0 14px rgba(59, 49, 40, 0.28), -2px 0 8px rgba(110, 140, 160, 0.35), 2px 0 8px rgba(217, 164, 65, 0.35)",
+              pointerEvents: "none",
+              filter:
+                splitPct > 56
+                  ? "drop-shadow(-4px 0 10px rgba(82, 122, 152, 0.45))"
+                  : splitPct < 44
+                    ? "drop-shadow(4px 0 10px rgba(217, 164, 65, 0.48))"
+                    : "drop-shadow(0 0 8px rgba(59, 49, 40, 0.22))",
+              transition: isDragging ? "none" : "filter 0.35s ease",
             }}
-          />
+          >
+            <defs>
+              <linearGradient id="tornSeamWash" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stopColor="rgba(110, 140, 160, 0)" />
+                <stop offset="36%" stopColor="rgba(110, 140, 160, 0.30)" />
+                <stop offset="50%" stopColor="rgba(255, 253, 248, 0.96)" />
+                <stop offset="64%" stopColor="rgba(217, 164, 65, 0.30)" />
+                <stop offset="100%" stopColor="rgba(217, 164, 65, 0)" />
+              </linearGradient>
+              <linearGradient id="tornCoreInk" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stopColor="rgba(255,253,248,0.9)" />
+                <stop offset="28%" stopColor="#6E8CA0" />
+                <stop offset="50%" stopColor="#FFFDF8" />
+                <stop offset="72%" stopColor="#D9A441" />
+                <stop offset="100%" stopColor="rgba(255,253,248,0.9)" />
+              </linearGradient>
+            </defs>
+            {/* Soft watercolor bleed aura */}
+            <rect x="0" y="0" width="36" height="480" fill="url(#tornSeamWash)" />
+            {/* Organic hand-torn cream deckle paper strip */}
+            <path
+              d="M15,0 L19,14 L15.5,32 L19.5,52 L16,74 L19,98 L15.5,120 L19.2,144 L15.8,168 L19.5,192 L16,216 L19,240 L15.5,264 L19.4,288 L16,312 L19.2,336 L15.6,360 L19.3,384 L15.8,408 L19,432 L15.5,456 L18.5,480 L21.5,480 L20.2,456 L22.2,432 L19.8,408 L22,384 L19.6,360 L22.1,336 L19.8,312 L22.2,288 L19.6,264 L22,240 L19.8,216 L22.2,192 L19.7,168 L22,144 L19.5,120 L22.1,98 L19.8,74 L22.2,52 L19.6,32 L22,14 L20.5,0 Z"
+              fill="#FFFDF8"
+              opacity="0.92"
+            />
+            {/* Delicate painted ink-gold deckle core */}
+            <path
+              d="M18,0 Q16.2,24 18.4,48 T17.6,96 T18.5,144 T17.4,192 T18.4,240 T17.5,288 T18.5,336 T17.6,384 T18.4,432 T18,480"
+              fill="none"
+              stroke="url(#tornCoreInk)"
+              strokeWidth="1.75"
+              strokeLinecap="round"
+            />
+          </svg>
 
           {/* Floating Hint Pill above Handle */}
           <div
