@@ -342,7 +342,7 @@ export const VoiceSpectrumEnding: React.FC<VoiceSpectrumEndingProps> = ({
             <div
               style={{
                 display: "grid",
-                gridTemplateColumns: "repeat(3, minmax(0, 1fr))",
+                gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 135px), 1fr))",
                 gap: 8,
                 marginBottom: 14,
               }}
@@ -410,16 +410,18 @@ export const VoiceSpectrumEnding: React.FC<VoiceSpectrumEndingProps> = ({
                 <span>很少被看见的真实低语（≤15赞）→</span>
               </div>
 
-              <div
-                style={{
-                  height: 150,
-                  display: "flex",
-                  alignItems: "flex-end",
-                  gap: 6,
-                  padding: "0 4px 6px",
-                  borderBottom: "1.5px solid #D8CCB6",
-                }}
-              >
+              <div className="mobile-scroll-row">
+                <div
+                  style={{
+                    height: 150,
+                    minWidth: 420,
+                    display: "flex",
+                    alignItems: "flex-end",
+                    gap: 6,
+                    padding: "0 4px 6px",
+                    borderBottom: "1.5px solid #D8CCB6",
+                  }}
+                >
                 {displayPoints.map((pt) => {
                   const ratio = Math.max(0.14, Math.log10(pt.votes + 2) / maxLog);
                   const barHeight = Math.round(ratio * 126);
@@ -476,6 +478,7 @@ export const VoiceSpectrumEnding: React.FC<VoiceSpectrumEndingProps> = ({
                     </button>
                   );
                 })}
+                </div>
               </div>
 
               <div
@@ -644,7 +647,7 @@ export const VoiceSpectrumEnding: React.FC<VoiceSpectrumEndingProps> = ({
         <div
           style={{
             display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))",
+            gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 240px), 1fr))",
             gap: 10,
             marginBottom: 16,
           }}
@@ -743,8 +746,8 @@ export const VoiceSpectrumEnding: React.FC<VoiceSpectrumEndingProps> = ({
             placeholder="追问一句你最担心的现实问题（如：30岁去读博，最坏的求职落差是什么？）"
             data-testid="mentor-question-input"
             style={{
-              flex: 1,
-              minWidth: 240,
+              flex: "1 1 200px",
+              minWidth: 0,
               padding: "11px 15px",
               borderRadius: 999,
               border: "1.5px solid #D8CCB6",

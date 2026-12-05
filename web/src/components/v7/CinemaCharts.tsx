@@ -36,7 +36,7 @@ export const GeneDiamondRadar: React.FC<{
       width={size + 90}
       height={size + 18}
       viewBox={`-45 -8 ${size + 90} ${size + 18}`}
-      style={{ display: "block", overflow: "visible" }}
+      style={{ display: "block", maxWidth: "100%", height: "auto", overflow: "visible" }}
     >
       {[0.35, 0.7, 1].map((s) => (
         <polygon
@@ -121,7 +121,7 @@ export const FiveYearForecastChart: React.FC<{
                 stroke="rgba(255, 248, 232, 0.1)"
                 strokeDasharray="3 4"
               />
-              <text x={padL - 8} y={y + 4} textAnchor="end" fill="#8C8072" fontSize={10}>
+              <text x={padL - 8} y={y + 4} textAnchor="end" fill="#8C8072" fontSize={11}>
                 {tick}
               </text>
             </g>
@@ -144,7 +144,7 @@ export const FiveYearForecastChart: React.FC<{
                 y={H - 10}
                 textAnchor="middle"
                 fill="#C8BCA9"
-                fontSize={11}
+                fontSize={12}
                 fontFamily="var(--font-serif)"
               >
                 {p.yearLabel}
@@ -166,7 +166,7 @@ export const FiveYearForecastChart: React.FC<{
           color: "#B4A796",
         }}
       >
-        <div style={{ display: "flex", gap: 16 }}>
+        <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
           <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
             <span style={{ width: 16, height: 2, background: "#E8BE68", display: "inline-block" }} />
             出发世界 · 自洽与跃迁走势

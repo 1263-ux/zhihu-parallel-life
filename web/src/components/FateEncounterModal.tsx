@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useRef, useState } from "react";
 import type { BlackSwanSpec, FateCardKind } from "../lib/parallelWorlds";
 import { playCardStampSound } from "../lib/soundEngine";
 import { ensureEventAuthorDisplay } from "../lib/v5Enricher";
+import { useIsMobile } from "../lib/useIsMobile";
 import type { StampValues } from "../types/domain";
 
 interface FateEncounterModalProps {
@@ -78,6 +79,8 @@ export const FateEncounterModal: React.FC<FateEncounterModalProps> = ({
   onResolve,
 }) => {
   const theme = THEME_BY_KIND[card.kind];
+  const isMobile = useIsMobile(560);
+  const isUltraNarrow = useIsMobile(355);
   const [dragX, setDragX] = useState<number>(0);
   const [isDragging, setIsDragging] = useState<boolean>(false);
   const [hoverIdx, setHoverIdx] = useState<0 | 1 | null>(null);
@@ -153,9 +156,10 @@ export const FateEncounterModal: React.FC<FateEncounterModalProps> = ({
     const onUp = () => {
       setIsDragging(false);
       const finalX = dragXRef.current;
-      if (finalX >= 68) {
+      const threshold = isMobile ? 50 : 68;
+      if (finalX >= threshold) {
         triggerResolve(0);
-      } else if (finalX <= -68) {
+      } else if (finalX <= -threshold) {
         triggerResolve(1);
       } else {
         dragXRef.current = 0;
@@ -170,7 +174,7 @@ export const FateEncounterModal: React.FC<FateEncounterModalProps> = ({
       window.removeEventListener("pointerup", onUp);
       window.removeEventListener("pointercancel", onUp);
     };
-  }, [isDragging, triggerResolve]);
+  }, [isDragging, isMobile, triggerResolve]);
 
   const activePreviewIdx: 0 | 1 | null =
     flyOutDir === "right"
@@ -288,11 +292,11 @@ export const FateEncounterModal: React.FC<FateEncounterModalProps> = ({
           style={{
             position: "relative",
             background: theme.cardBg,
-            borderRadius: "24px 26px 22px 24px",
+            borderRadius: isMobile ? "20px 22px 18px 20px" : "24px 26px 22px 24px",
             border: `2px solid ${theme.borderOuter}`,
             boxShadow:
               "0 4px 0 #f7efe0, 0 6px 0 #d5c6ae, 0 28px 68px rgba(32, 24, 18, 0.36)",
-            padding: "14px 16px 16px",
+            padding: isMobile ? "12px 12px 14px" : "14px 16px 16px",
             userSelect: "none",
             touchAction: "pan-y",
             cursor: isDragging ? "grabbing" : "grab",
@@ -413,11 +417,11 @@ export const FateEncounterModal: React.FC<FateEncounterModalProps> = ({
           <div
             style={{
               position: "relative",
-              height: 176,
+              height: "clamp(124px, 21dvh, 176px)",
               borderRadius: "16px 16px 12px 12px",
               overflow: "hidden",
               border: `1px solid ${theme.borderOuter}`,
-              marginBottom: 11,
+              marginBottom: isMobile ? 9 : 11,
               background: "#FAF6EE",
             }}
           >
@@ -481,9 +485,9 @@ export const FateEncounterModal: React.FC<FateEncounterModalProps> = ({
           {/* Title & Second-Person Story Beat */}
           <h3
             style={{
-              margin: "0 0 7px",
+              margin: "0 0 6px",
               fontFamily: "var(--font-serif)",
-              fontSize: 18.5,
+              fontSize: "clamp(16.5px, 4.4vw, 18.5px)",
               lineHeight: 1.38,
               color: "#332920",
             }}
@@ -493,10 +497,10 @@ export const FateEncounterModal: React.FC<FateEncounterModalProps> = ({
 
           <p
             style={{
-              margin: "0 0 10px",
+              margin: "0 0 9px",
               fontFamily: "var(--font-serif)",
-              fontSize: 13.5,
-              lineHeight: 1.65,
+              fontSize: isMobile ? 13 : 13.5,
+              lineHeight: 1.6,
               color: "#4D4034",
             }}
           >
@@ -506,14 +510,14 @@ export const FateEncounterModal: React.FC<FateEncounterModalProps> = ({
           {/* Verbatim Zhihu Quote Anchor */}
           <blockquote
             style={{
-              margin: "0 0 12px",
-              padding: "8px 12px",
+              margin: "0 0 10px",
+              padding: "8px 11px",
               borderRadius: 11,
               background: theme.quoteBg,
               borderLeft: `3px solid ${theme.accent}`,
               fontFamily: "var(--font-serif)",
-              fontSize: 12.5,
-              lineHeight: 1.54,
+              fontSize: isMobile ? 12 : 12.5,
+              lineHeight: 1.52,
               color: "#3B3128",
             }}
           >
@@ -526,6 +530,8 @@ export const FateEncounterModal: React.FC<FateEncounterModalProps> = ({
                 display: "flex",
                 justifyContent: "space-between",
                 alignItems: "center",
+                flexWrap: "wrap",
+                gap: 6,
                 fontSize: 11,
                 color: "#7E6E5E",
                 marginTop: 4,
@@ -538,7 +544,7 @@ export const FateEncounterModal: React.FC<FateEncounterModalProps> = ({
                 href={card.quote.sourceUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                style={{ color: theme.accent, textDecoration: "none", fontWeight: 700 }}
+                style={{ color: theme.accent, textDecoration: "none", fontWeight: 700, flexShrink: 0 }}
               >
                 原答 ↗
               </a>
@@ -562,8 +568,8 @@ export const FateEncounterModal: React.FC<FateEncounterModalProps> = ({
           <div
             style={{
               display: "grid",
-              gridTemplateColumns: "1fr 1fr",
-              gap: 9,
+              gridTemplateColumns: isUltraNarrow ? "1fr" : "1fr 1fr",
+              gap: isMobile ? 8 : 9,
             }}
           >
             {/* Left Swipe = Option 1 (稳守/兜底) */}

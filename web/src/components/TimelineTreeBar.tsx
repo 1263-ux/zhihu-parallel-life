@@ -1,6 +1,7 @@
 import React from "react";
 import type { ChoiceRecord } from "../types/domain";
 import { SIX_CODEX_ENDINGS } from "../lib/parallelWorlds";
+import { useIsMobile } from "../lib/useIsMobile";
 
 interface TimelineTreeBarProps {
   currentActIndex: number; // 0..3 during story, 4 on ending
@@ -24,6 +25,8 @@ export const TimelineTreeBar: React.FC<TimelineTreeBarProps> = ({
   unlockedCodexIds,
   onRewindToAct,
 }) => {
+  const isMobile = useIsMobile(768);
+
   return (
     <div
       data-testid="timeline-tree-bar"
@@ -31,35 +34,78 @@ export const TimelineTreeBar: React.FC<TimelineTreeBarProps> = ({
         background: "rgba(255, 253, 248, 0.90)",
         border: "1px solid var(--paper-border)",
         borderRadius: "16px 18px 16px 17px",
-        padding: "10px 18px",
+        padding: isMobile ? "10px 12px" : "10px 18px",
         display: "flex",
         alignItems: "center",
         justifyContent: "space-between",
-        gap: 14,
+        gap: isMobile ? 8 : 14,
         flexWrap: "wrap",
         boxShadow: "0 6px 20px rgba(59, 49, 40, 0.05)",
       }}
     >
+      {isMobile && (
+        <div
+          style={{
+            width: "100%",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+            gap: 8,
+          }}
+        >
+          <span
+            style={{
+              fontSize: 12,
+              fontFamily: "var(--font-serif)",
+              fontWeight: 700,
+              color: "#5C4D3E",
+            }}
+          >
+            🌿 时光树回溯（点已走年份可改选）
+          </span>
+          <span
+            style={{
+              fontSize: 11,
+              fontFamily: "var(--font-serif)",
+              color: "#7C5B2B",
+              background: "#FDF5E4",
+              border: "1px solid #E5C17B",
+              padding: "2px 9px",
+              borderRadius: 999,
+              fontWeight: 700,
+              whiteSpace: "nowrap",
+            }}
+          >
+            📜 图鉴 {unlockedCodexIds.length}/{SIX_CODEX_ENDINGS.length}
+          </span>
+        </div>
+      )}
+
       <div
+        className={isMobile ? "mobile-scroll-row" : undefined}
         style={{
           display: "flex",
           alignItems: "center",
           gap: 6,
-          flexWrap: "wrap",
+          flexWrap: isMobile ? "nowrap" : "wrap",
           flex: 1,
+          width: isMobile ? "100%" : undefined,
+          paddingBottom: isMobile ? 2 : 0,
         }}
       >
-        <span
-          style={{
-            fontSize: 12,
-            fontFamily: "var(--font-serif)",
-            fontWeight: 700,
-            color: "#5C4D3E",
-            marginRight: 4,
-          }}
-        >
-          🌿 时光树回溯：
-        </span>
+        {!isMobile && (
+          <span
+            style={{
+              fontSize: 12,
+              fontFamily: "var(--font-serif)",
+              fontWeight: 700,
+              color: "#5C4D3E",
+              marginRight: 4,
+            }}
+          >
+            🌿 时光树回溯：
+          </span>
+        )}
 
         {NODE_LABELS.map((label, idx) => {
           const rec = history[idx];
@@ -108,14 +154,16 @@ export const TimelineTreeBar: React.FC<TimelineTreeBarProps> = ({
                   background: pillBg,
                   color: pillColor,
                   borderRadius: 999,
-                  padding: "4px 12px",
-                  fontSize: 12,
+                  padding: isMobile ? "4px 10px" : "4px 12px",
+                  fontSize: isMobile ? 11.5 : 12,
                   fontFamily: "var(--font-serif)",
                   fontWeight: isCurrent || Boolean(rec) ? 700 : 500,
                   cursor: canRewind ? "pointer" : "default",
                   display: "inline-flex",
                   alignItems: "center",
-                  gap: 5,
+                  gap: 4,
+                  flexShrink: 0,
+                  whiteSpace: "nowrap",
                   transition: "transform 0.18s ease, box-shadow 0.18s ease",
                 }}
               >
@@ -134,28 +182,32 @@ export const TimelineTreeBar: React.FC<TimelineTreeBarProps> = ({
               </button>
 
               {idx < NODE_LABELS.length - 1 && (
-                <span style={{ color: "#CBBCA6", fontSize: 12 }}>──</span>
+                <span style={{ color: "#CBBCA6", fontSize: 11, flexShrink: 0 }}>
+                  {isMobile ? "─" : "──"}
+                </span>
               )}
             </React.Fragment>
           );
         })}
       </div>
 
-      <div
-        style={{
-          fontSize: 12,
-          fontFamily: "var(--font-serif)",
-          color: "#7C5B2B",
-          background: "#FDF5E4",
-          border: "1px solid #E5C17B",
-          padding: "4px 11px",
-          borderRadius: 999,
-          fontWeight: 700,
-        }}
-        title="点击已走过的年份节点可随时悔棋改命，点亮全部 6 枚平行结局印章"
-      >
-        📜 结局图鉴 {unlockedCodexIds.length} / {SIX_CODEX_ENDINGS.length}
-      </div>
+      {!isMobile && (
+        <div
+          style={{
+            fontSize: 12,
+            fontFamily: "var(--font-serif)",
+            color: "#7C5B2B",
+            background: "#FDF5E4",
+            border: "1px solid #E5C17B",
+            padding: "4px 11px",
+            borderRadius: 999,
+            fontWeight: 700,
+          }}
+          title="点击已走过的年份节点可随时悔棋改命，点亮全部 6 枚平行结局印章"
+        >
+          📜 结局图鉴 {unlockedCodexIds.length} / {SIX_CODEX_ENDINGS.length}
+        </div>
+      )}
     </div>
   );
 };

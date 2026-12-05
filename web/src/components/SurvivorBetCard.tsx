@@ -118,7 +118,7 @@ export const SurvivorBetCard: React.FC<SurvivorBetCardProps> = ({
             style={{
               margin: "10px 0 10px",
               fontFamily: "var(--font-serif)",
-              fontSize: 25,
+              fontSize: "clamp(20px, 5.2vw, 25px)",
               lineHeight: 1.38,
               color: "#FAF5EC",
             }}
@@ -135,10 +135,8 @@ export const SurvivorBetCard: React.FC<SurvivorBetCardProps> = ({
           <FiveYearForecastChart points={forecast} height={195} />
 
           <div
+            className="forecast-year-notes-grid"
             style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(4, minmax(0, 1fr))",
-              gap: 8,
               marginTop: 14,
               paddingTop: 12,
               borderTop: "1px solid rgba(216, 179, 106, 0.2)",

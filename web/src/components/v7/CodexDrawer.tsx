@@ -28,13 +28,13 @@ export const CodexDrawer: React.FC<CodexDrawerProps> = ({
         style={{
           width: "100%",
           maxWidth: 860,
-          maxHeight: "90vh",
+          maxHeight: "90dvh",
           overflowY: "auto",
           background: "#161513",
           color: "#F3ECE0",
           border: "1px solid rgba(216, 179, 106, 0.35)",
           borderRadius: 16,
-          padding: "26px 28px",
+          padding: "clamp(16px, 4vw, 26px)",
           boxShadow: "0 32px 80px rgba(0, 0, 0, 0.65)",
         }}
       >
@@ -42,41 +42,43 @@ export const CodexDrawer: React.FC<CodexDrawerProps> = ({
           style={{
             display: "flex",
             justifyContent: "space-between",
-            alignItems: "center",
-            paddingBottom: 16,
+            alignItems: "flex-start",
+            gap: 10,
+            paddingBottom: 14,
             borderBottom: "1px solid rgba(216, 179, 106, 0.2)",
           }}
         >
-          <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-            <IconArchive size={18} color="#E8BE68" />
-            <div>
+          <div style={{ display: "flex", alignItems: "flex-start", gap: 10, minWidth: 0 }}>
+            <div style={{ marginTop: 2, flexShrink: 0 }}>
+              <IconArchive size={18} color="#E8BE68" />
+            </div>
+            <div style={{ minWidth: 0 }}>
               <div className="cinema-kicker" style={{ color: "#E8BE68" }}>
                 PARALLEL LIFE CODEX · 平行人生档案馆
               </div>
-              <h2 style={{ margin: "3px 0 0", fontFamily: "var(--font-serif)", fontSize: 20 }}>
+              <h2 style={{ margin: "3px 0 0", fontFamily: "var(--font-serif)", fontSize: "clamp(16px, 4.4vw, 20px)", lineHeight: 1.38 }}>
                 已点亮 {codex.unlockedArchetypeIds.length} / {DECISION_ARCHETYPES.length} 种决策人格 ·{" "}
                 {codex.unlockedEndingKeys.length} 个平行结局
               </h2>
             </div>
           </div>
 
-          <button type="button" onClick={onClose} className="cinema-ghost-link">
+          <button
+            type="button"
+            onClick={onClose}
+            className="cinema-ghost-link"
+            style={{ flexShrink: 0, whiteSpace: "nowrap" }}
+          >
             关闭 ✕
           </button>
         </div>
 
         {/* 8 Archetypes Collection Grid */}
-        <div style={{ marginTop: 20 }}>
+        <div style={{ marginTop: 18 }}>
           <div className="cinema-kicker" style={{ marginBottom: 12 }}>
             八大人生决策原型图鉴
           </div>
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(auto-fill, minmax(185px, 1fr))",
-              gap: 12,
-            }}
-          >
+          <div className="codex-archetype-grid">
             {DECISION_ARCHETYPES.map((arc) => {
               const unlocked = codex.unlockedArchetypeIds.includes(arc.id);
               const portraitSrc = `./art/v7/archetypes/${arc.id}.jpg`;

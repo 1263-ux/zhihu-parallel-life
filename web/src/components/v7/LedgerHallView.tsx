@@ -6,6 +6,7 @@ import {
 } from "../../lib/api";
 import { resolveDeskTheaterImage } from "../../lib/artRegistry";
 import { ensureEventAuthorDisplay } from "../../lib/v5Enricher";
+import { useIsMobile } from "../../lib/useIsMobile";
 import type { Stance, TopicPack, TopicSummary } from "../../types/domain";
 import { IconCompass, IconQuoteHigh, IconQuoteSilent } from "./LineIcons";
 
@@ -40,6 +41,7 @@ export const LedgerHallView: React.FC<LedgerHallViewProps> = ({
   const [stanceFilter, setStanceFilter] = useState<"all" | Stance>("all");
   const [yearFilter, setYearFilter] = useState<"all" | "y0" | "y1" | "y3" | "y5">("all");
   const [searchQuery, setSearchQuery] = useState("");
+  const isMobile = useIsMobile(640);
 
   useEffect(() => {
     if (globalMode) return;
@@ -153,15 +155,30 @@ export const LedgerHallView: React.FC<LedgerHallViewProps> = ({
 
       {/* Top Cinema Letterbox Header */}
       <div className="cinema-overlay-top" style={{ borderBottom: "1px solid rgba(232,190,104,0.18)" }}>
-        <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
-          <button type="button" onClick={onBack} className="cinema-ghost-link">
+        <div style={{ display: "flex", alignItems: "flex-start", gap: isMobile ? 10 : 14, flexWrap: "wrap" }}>
+          <button
+            type="button"
+            onClick={onBack}
+            className="cinema-ghost-link"
+            style={{ flexShrink: 0, whiteSpace: "nowrap" }}
+          >
             ← 返回主舞台
           </button>
-          <div>
-            <div className="cinema-kicker" style={{ color: "#E8BE68" }}>
-              ZHIHU REAL LIFE LEDGER · 真实人生账本馆 · 幸存者偏差对照墙
+          <div style={{ minWidth: 0, flex: "1 1 220px" }}>
+            <div className="cinema-kicker" style={{ color: "#E8BE68", fontSize: isMobile ? 10 : 11 }}>
+              ZHIHU REAL LIFE LEDGER · 真实人生账本馆
             </div>
-            <div style={{ fontFamily: "var(--font-serif)", fontSize: 18, fontWeight: 700, marginTop: 2 }}>
+            <div
+              style={{
+                fontFamily: "var(--font-serif)",
+                fontSize: isMobile ? 15 : 18,
+                fontWeight: 700,
+                marginTop: 2,
+                lineHeight: 1.4,
+                color: "#FAF5EC",
+                textShadow: "0 2px 10px rgba(0, 0, 0, 0.6)",
+              }}
+            >
               每一条原话均经 100% 原文子串校验 · 点击任意案例可代入 TA 的处境推演
             </div>
           </div>
@@ -176,14 +193,24 @@ export const LedgerHallView: React.FC<LedgerHallViewProps> = ({
           width: "100%",
           maxWidth: 1180,
           margin: "0 auto",
-          padding: "22px 28px 56px",
+          padding: isMobile
+            ? "14px 12px calc(40px + env(safe-area-inset-bottom, 0px))"
+            : "22px 28px 56px",
           display: "flex",
           flexDirection: "column",
-          gap: 18,
+          gap: isMobile ? 12 : 18,
         }}
       >
         {/* Topic Tabs + Cross-8-Topic Global Search */}
-        <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+        <div
+          className={isMobile ? "mobile-scroll-row" : undefined}
+          style={{
+            display: "flex",
+            gap: 8,
+            flexWrap: isMobile ? "nowrap" : "wrap",
+            paddingBottom: isMobile ? 2 : 0,
+          }}
+        >
           <button
             type="button"
             data-testid="ledger-global-search-tab"
@@ -193,6 +220,8 @@ export const LedgerHallView: React.FC<LedgerHallViewProps> = ({
               display: "inline-flex",
               alignItems: "center",
               gap: 5,
+              flexShrink: 0,
+              whiteSpace: "nowrap",
               borderColor: globalMode ? "#E8BE68" : "rgba(232,190,104,0.42)",
               color: globalMode ? "#FAF5EC" : "#E8BE68",
             }}
@@ -210,6 +239,7 @@ export const LedgerHallView: React.FC<LedgerHallViewProps> = ({
                 setActiveTopicId(t.id);
               }}
               className={`cinema-ghost-link ${!globalMode && t.id === activeTopicId ? "is-active" : ""}`}
+              style={{ flexShrink: 0, whiteSpace: "nowrap" }}
             >
               《{t.title}》
             </button>
@@ -217,36 +247,30 @@ export const LedgerHallView: React.FC<LedgerHallViewProps> = ({
         </div>
 
         {/* Survivor Bias Metrics Bar */}
-        <div
-          style={{
-            display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(190px, 1fr))",
-            gap: 12,
-          }}
-        >
-          <div className="cinema-dark-panel" style={{ padding: "14px 16px" }}>
-            <div className="cinema-kicker">已核验真实原话</div>
-            <div style={{ fontFamily: "var(--font-serif)", fontSize: 26, color: "#FAF5EC", marginTop: 4 }}>
-              {stats.total} <span style={{ fontSize: 13, color: "#9D9182" }}>条逐字实证</span>
+        <div className="ledger-metrics-grid">
+          <div className="cinema-dark-panel" style={{ padding: isMobile ? "11px 12px" : "14px 16px" }}>
+            <div className="cinema-kicker" style={{ fontSize: isMobile ? 10 : 11 }}>已核验真实原话</div>
+            <div style={{ fontFamily: "var(--font-serif)", fontSize: isMobile ? 20 : 26, color: "#FAF5EC", marginTop: 4 }}>
+              {stats.total} <span style={{ fontSize: 12, color: "#9D9182" }}>条实证</span>
             </div>
           </div>
-          <div className="cinema-dark-panel" style={{ padding: "14px 16px" }}>
-            <div className="cinema-kicker">高赞 vs 中位数落差</div>
-            <div style={{ fontFamily: "var(--font-serif)", fontSize: 24, color: "#E8BE68", marginTop: 4 }}>
+          <div className="cinema-dark-panel" style={{ padding: isMobile ? "11px 12px" : "14px 16px" }}>
+            <div className="cinema-kicker" style={{ fontSize: isMobile ? 10 : 11 }}>高赞 vs 中位数落差</div>
+            <div style={{ fontFamily: "var(--font-serif)", fontSize: isMobile ? 19 : 24, color: "#E8BE68", marginTop: 4 }}>
               {pack.spectrum.maxVotes} 赞{" "}
-              <span style={{ fontSize: 13, color: "#9D9182" }}>vs 中位 {pack.spectrum.medianVotes} 赞</span>
+              <span style={{ fontSize: 12, color: "#9D9182" }}>vs 中位 {pack.spectrum.medianVotes} 赞</span>
             </div>
           </div>
-          <div className="cinema-dark-panel" style={{ padding: "14px 16px" }}>
-            <div className="cinema-kicker">沉默大多数（≤20 赞）</div>
-            <div style={{ fontFamily: "var(--font-serif)", fontSize: 24, color: "#94B8D4", marginTop: 4 }}>
+          <div className="cinema-dark-panel" style={{ padding: isMobile ? "11px 12px" : "14px 16px" }}>
+            <div className="cinema-kicker" style={{ fontSize: isMobile ? 10 : 11 }}>沉默大多数（≤20 赞）</div>
+            <div style={{ fontFamily: "var(--font-serif)", fontSize: isMobile ? 19 : 24, color: "#94B8D4", marginTop: 4 }}>
               {stats.whisperPct}%{" "}
-              <span style={{ fontSize: 13, color: "#9D9182" }}>({stats.whisperCnt} 条真实声音)</span>
+              <span style={{ fontSize: 12, color: "#9D9182" }}>({stats.whisperCnt} 条)</span>
             </div>
           </div>
-          <div className="cinema-dark-panel" style={{ padding: "14px 16px" }}>
-            <div className="cinema-kicker">立场真实分布</div>
-            <div style={{ fontFamily: "var(--font-serif)", fontSize: 22, color: "#FAF5EC", marginTop: 6 }}>
+          <div className="cinema-dark-panel" style={{ padding: isMobile ? "11px 12px" : "14px 16px" }}>
+            <div className="cinema-kicker" style={{ fontSize: isMobile ? 10 : 11 }}>立场真实分布</div>
+            <div style={{ fontFamily: "var(--font-serif)", fontSize: isMobile ? 17 : 22, color: "#FAF5EC", marginTop: 6 }}>
               出发 {stats.goPct}% · 留守 {stats.stayPct}%
             </div>
           </div>
@@ -256,16 +280,19 @@ export const LedgerHallView: React.FC<LedgerHallViewProps> = ({
         <div
           className="cinema-dark-panel"
           style={{
-            padding: "14px 18px",
+            padding: isMobile ? "12px 12px" : "14px 18px",
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
-            gap: 12,
+            gap: 10,
             flexWrap: "wrap",
           }}
         >
-          <div style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center" }}>
-            <div className="cinema-tab-bar">
+          <div style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center", width: isMobile ? "100%" : undefined }}>
+            <div
+              className={`cinema-tab-bar ${isMobile ? "mobile-scroll-row" : ""}`}
+              style={isMobile ? { flexWrap: "nowrap", maxWidth: "100%" } : undefined}
+            >
               {(
                 [
                   ["all", "全部赞数"],
@@ -278,13 +305,17 @@ export const LedgerHallView: React.FC<LedgerHallViewProps> = ({
                   type="button"
                   onClick={() => setVoteFilter(k)}
                   className={`cinema-tab-btn ${voteFilter === k ? "is-active" : ""}`}
+                  style={{ flexShrink: 0, whiteSpace: "nowrap", padding: isMobile ? "6px 12px" : undefined, fontSize: isMobile ? 12 : undefined }}
                 >
                   {label}
                 </button>
               ))}
             </div>
 
-            <div className="cinema-tab-bar">
+            <div
+              className={`cinema-tab-bar ${isMobile ? "mobile-scroll-row" : ""}`}
+              style={isMobile ? { flexWrap: "nowrap", maxWidth: "100%" } : undefined}
+            >
               {(
                 [
                   ["all", "全部立场"],
@@ -298,13 +329,17 @@ export const LedgerHallView: React.FC<LedgerHallViewProps> = ({
                   type="button"
                   onClick={() => setStanceFilter(k)}
                   className={`cinema-tab-btn ${stanceFilter === k ? "is-active" : ""}`}
+                  style={{ flexShrink: 0, whiteSpace: "nowrap", padding: isMobile ? "6px 12px" : undefined, fontSize: isMobile ? 12 : undefined }}
                 >
                   {label}
                 </button>
               ))}
             </div>
 
-            <div className="cinema-tab-bar">
+            <div
+              className={`cinema-tab-bar ${isMobile ? "mobile-scroll-row" : ""}`}
+              style={isMobile ? { flexWrap: "nowrap", maxWidth: "100%" } : undefined}
+            >
               {(
                 [
                   ["all", "全部年份"],
@@ -319,6 +354,7 @@ export const LedgerHallView: React.FC<LedgerHallViewProps> = ({
                   type="button"
                   onClick={() => setYearFilter(k)}
                   className={`cinema-tab-btn ${yearFilter === k ? "is-active" : ""}`}
+                  style={{ flexShrink: 0, whiteSpace: "nowrap", padding: isMobile ? "6px 12px" : undefined, fontSize: isMobile ? 12 : undefined }}
                 >
                   {label}
                 </button>
@@ -332,7 +368,7 @@ export const LedgerHallView: React.FC<LedgerHallViewProps> = ({
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="搜索关键词：薪资 / 延毕 / 房租 / 后悔…"
             className="cinema-line-input"
-            style={{ width: 260, fontSize: 13 }}
+            style={{ width: isMobile ? "100%" : 260, fontSize: 13 }}
           />
         </div>
 
@@ -373,8 +409,8 @@ export const LedgerHallView: React.FC<LedgerHallViewProps> = ({
           <div
             style={{
               display: "grid",
-              gridTemplateColumns: "repeat(auto-fill, minmax(320px, 1fr))",
-              gap: 14,
+              gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 300px), 1fr))",
+              gap: isMobile ? 11 : 14,
             }}
           >
             {filteredEvents.slice(0, 36).map((ev) => {

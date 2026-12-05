@@ -20,6 +20,7 @@ import {
   updateSplitSoundscape,
 } from "../lib/soundEngine";
 import { ensureEventAuthorDisplay } from "../lib/v5Enricher";
+import { useIsMobile } from "../lib/useIsMobile";
 import type {
   ChoiceRecord,
   StampValues,
@@ -98,14 +99,17 @@ export const StorySpread: React.FC<StorySpreadProps> = ({
   const [lockedSide, setLockedSide] = useState<"stay" | "go" | null>(null);
   const [peerStat, setPeerStat] = useState<PeerTelemetryPageStat | null>(null);
   const [sliceOpen, setSliceOpen] = useState<boolean>(false);
+  const isMobile = useIsMobile(768);
 
   const pronoun = gender === "he" ? "他" : "她";
   const stayGenderArt = `./${resolveTopicActImage(pack.topic.id, "stay", page.pageIndex, gender)}`;
   const goGenderArt = `./${resolveTopicActImage(pack.topic.id, "go", page.pageIndex, gender)}`;
 
   const stageRef = useRef<HTMLDivElement | null>(null);
+  const kanshanBubbleRef = useRef<HTMLDivElement | null>(null);
   const splitPctRef = useRef<number>(50);
   const userInteractedRef = useRef<boolean>(false);
+  const suppressNextPaneClickRef = useRef<boolean>(false);
 
   const bundle: ParallelActBundle = useMemo(
     () => getParallelActBundle(pack, storyGraph, page.pageIndex),
@@ -192,6 +196,55 @@ export const StorySpread: React.FC<StorySpreadProps> = ({
     updateSplitSoundscape(splitPctRef.current / 100);
   };
 
+  // Mobile full-stage horizontal swipe detection (preserves vertical page scroll & tap-to-lock)
+  const handleStagePointerDown = (e: React.PointerEvent) => {
+    if (!isMobile || e.pointerType === "mouse") return;
+    const target = e.target as HTMLElement | null;
+    if (
+      target?.closest('[data-testid="fate-divider-handle"]') ||
+      target?.closest("button") ||
+      target?.closest("a")
+    ) {
+      return;
+    }
+    const startX = e.clientX;
+    const startY = e.clientY;
+
+    const cleanup = () => {
+      window.removeEventListener("pointermove", onProbeMove);
+      window.removeEventListener("pointerup", cleanup);
+      window.removeEventListener("pointercancel", cleanup);
+    };
+
+    const onProbeMove = (ev: PointerEvent) => {
+      const dx = ev.clientX - startX;
+      const dy = ev.clientY - startY;
+      if (Math.abs(dy) > 14 && Math.abs(dy) > Math.abs(dx)) {
+        cleanup();
+        return;
+      }
+      if (Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy) * 1.15) {
+        cleanup();
+        suppressNextPaneClickRef.current = true;
+        userInteractedRef.current = true;
+        const rect = stageRef.current?.getBoundingClientRect();
+        if (rect && rect.width > 0) {
+          const rawPct = ((ev.clientX - rect.left) / rect.width) * 100;
+          const clamped = Math.max(18, Math.min(82, rawPct));
+          splitPctRef.current = clamped;
+          setSplitPct(clamped);
+        }
+        setLockedSide(null);
+        setIsDragging(true);
+        updateSplitSoundscape(splitPctRef.current / 100);
+      }
+    };
+
+    window.addEventListener("pointermove", onProbeMove);
+    window.addEventListener("pointerup", cleanup);
+    window.addEventListener("pointercancel", cleanup);
+  };
+
   useEffect(() => {
     if (!isDragging) return;
 
@@ -209,14 +262,19 @@ export const StorySpread: React.FC<StorySpreadProps> = ({
       setIsDragging(false);
       stopSplitSoundscape();
       const finalPct = splitPctRef.current;
-      if (finalPct >= 60) {
+      const stayThresh = isMobile ? 57 : 60;
+      const goThresh = isMobile ? 43 : 40;
+      if (finalPct >= stayThresh) {
         lockToSide("stay");
-      } else if (finalPct <= 40) {
+      } else if (finalPct <= goThresh) {
         lockToSide("go");
       } else {
         setSplitPct(50);
         splitPctRef.current = 50;
       }
+      window.setTimeout(() => {
+        suppressNextPaneClickRef.current = false;
+      }, 80);
     };
 
     window.addEventListener("pointermove", onMove);
@@ -227,7 +285,15 @@ export const StorySpread: React.FC<StorySpreadProps> = ({
       window.removeEventListener("pointerup", onUp);
       window.removeEventListener("pointercancel", onUp);
     };
-  }, [isDragging, lockToSide]);
+  }, [isDragging, isMobile, lockToSide]);
+
+  useEffect(() => {
+    if (!isMobile || !lockedSide) return;
+    const timer = window.setTimeout(() => {
+      kanshanBubbleRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }, 120);
+    return () => window.clearTimeout(timer);
+  }, [isMobile, lockedSide]);
 
   const lockedChoice: StoryChoice | null =
     lockedSide === "stay"
@@ -286,19 +352,27 @@ export const StorySpread: React.FC<StorySpreadProps> = ({
   const goMisted = lockedSide === "stay";
 
   const dividerHint = isDragging
-    ? splitPct >= 60
-      ? "← 松手确认：押注「留守的你」"
-      : splitPct <= 40
-        ? "松手确认：押注「出发的你」 →"
-        : "⇆ 继续向左或向右拉动分割线"
+    ? splitPct >= (isMobile ? 57 : 60)
+      ? isMobile
+        ? "← 松手押注留守"
+        : "← 松手确认：押注「留守的你」"
+      : splitPct <= (isMobile ? 43 : 40)
+        ? isMobile
+          ? "松手押注出发 →"
+          : "松手确认：押注「出发的你」 →"
+        : isMobile
+          ? "⇆ 继续左右滑动"
+          : "⇆ 继续向左或向右拉动分割线"
     : lockedSide
       ? "⇄ 可继续拖动改选"
-      : "⇆ 拖动命运分割线做抉择";
+      : isMobile
+        ? "⇆ 左右滑动裂缝或点下方卡片抉择"
+        : "⇆ 拖动命运分割线做抉择";
 
   return (
     <div
       className="ink-bloom-enter"
-      style={{ display: "flex", flexDirection: "column", gap: 12 }}
+      style={{ display: "flex", flexDirection: "column", gap: isMobile ? 10 : 12 }}
     >
       {/* 1. Top Header + 4 Stamps */}
       <div
@@ -306,10 +380,10 @@ export const StorySpread: React.FC<StorySpreadProps> = ({
           background: "rgba(255, 253, 248, 0.90)",
           border: "1px solid var(--paper-border)",
           borderRadius: "18px 20px 17px 19px",
-          padding: "11px 18px",
+          padding: isMobile ? "10px 12px" : "11px 18px",
           display: "flex",
           flexDirection: "column",
-          gap: 9,
+          gap: 8,
         }}
       >
         <div
@@ -317,31 +391,41 @@ export const StorySpread: React.FC<StorySpreadProps> = ({
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
-            gap: 10,
+            gap: 8,
             flexWrap: "wrap",
           }}
         >
-          <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
             <span
               data-testid="story-page-title"
               style={{
                 fontFamily: "var(--font-serif)",
                 fontWeight: 700,
-                fontSize: 16,
+                fontSize: isMobile ? 15 : 16,
                 color: "#3B3128",
               }}
             >
               《{topicTitle}》 · {bundle.yearLabel}
             </span>
-            <span style={{ fontSize: 12.5, color: "#8E7E6E", fontFamily: "var(--font-serif)" }}>
+            <span style={{ fontSize: 12, color: "#8E7E6E", fontFamily: "var(--font-serif)" }}>
               第 {page.pageIndex + 1} / {totalPages} 幕
             </span>
           </div>
 
-          <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
-            <span style={{ fontSize: 12, color: "#6D5E50" }}>
-              {sourceNotice || "冷暖双生时间线同步存活 · 拉动中间分割线听两界回声"}
-            </span>
+          <div
+            style={{
+              display: "flex",
+              alignItems: "center",
+              gap: isMobile ? 6 : 10,
+              flexWrap: "wrap",
+              width: isMobile ? "100%" : undefined,
+            }}
+          >
+            {(!isMobile || sourceNotice) && (
+              <span style={{ fontSize: 11.5, color: "#6D5E50", flexShrink: 0 }}>
+                {sourceNotice || "冷暖双生时间线同步存活 · 拉动中间分割线听两界回声"}
+              </span>
+            )}
 
             {remainingFateCards > 0 && (
               <button
@@ -354,7 +438,7 @@ export const StorySpread: React.FC<StorySpreadProps> = ({
                   background: "linear-gradient(135deg, #FFFDF8 0%, #FDF2DA 100%)",
                   color: "#8B5710",
                   borderRadius: 999,
-                  padding: "3px 11px",
+                  padding: "4px 11px",
                   fontSize: 11.5,
                   fontFamily: "var(--font-serif)",
                   fontWeight: 800,
@@ -363,6 +447,8 @@ export const StorySpread: React.FC<StorySpreadProps> = ({
                   display: "inline-flex",
                   alignItems: "center",
                   gap: 5,
+                  flexShrink: 0,
+                  whiteSpace: "nowrap",
                 }}
               >
                 <IconQuoteHigh size={12} />
@@ -381,7 +467,7 @@ export const StorySpread: React.FC<StorySpreadProps> = ({
                   background: "rgba(238, 245, 250, 0.92)",
                   color: "#2C485E",
                   borderRadius: 999,
-                  padding: "3px 11px",
+                  padding: "4px 11px",
                   fontSize: 11.5,
                   fontFamily: "var(--font-serif)",
                   fontWeight: 700,
@@ -389,6 +475,8 @@ export const StorySpread: React.FC<StorySpreadProps> = ({
                   display: "inline-flex",
                   alignItems: "center",
                   gap: 5,
+                  flexShrink: 0,
+                  whiteSpace: "nowrap",
                 }}
               >
                 <IconSliceKind kind="chat" size={12} />
@@ -407,7 +495,7 @@ export const StorySpread: React.FC<StorySpreadProps> = ({
                   background: "#FFFDF8",
                   color: "#5C4D3E",
                   borderRadius: 999,
-                  padding: "3px 10px",
+                  padding: "4px 10px",
                   fontSize: 11.5,
                   fontFamily: "var(--font-serif)",
                   fontWeight: 600,
@@ -415,6 +503,8 @@ export const StorySpread: React.FC<StorySpreadProps> = ({
                   display: "inline-flex",
                   alignItems: "center",
                   gap: 5,
+                  flexShrink: 0,
+                  whiteSpace: "nowrap",
                 }}
               >
                 <IconCompass size={12} />
@@ -433,7 +523,7 @@ export const StorySpread: React.FC<StorySpreadProps> = ({
                   background: sliceOpen ? "#FDF4DF" : "#FFFDF8",
                   color: "#6A4E27",
                   borderRadius: 999,
-                  padding: "3px 10px",
+                  padding: "4px 10px",
                   fontSize: 11.5,
                   fontFamily: "var(--font-serif)",
                   fontWeight: 600,
@@ -441,6 +531,8 @@ export const StorySpread: React.FC<StorySpreadProps> = ({
                   display: "inline-flex",
                   alignItems: "center",
                   gap: 5,
+                  flexShrink: 0,
+                  whiteSpace: "nowrap",
                 }}
               >
                 <IconSliceKind kind={page.realitySlice.kind} size={12} />
@@ -463,10 +555,11 @@ export const StorySpread: React.FC<StorySpreadProps> = ({
             data-testid="reality-slice-card"
             style={{
               display: "flex",
-              alignItems: "center",
+              alignItems: "flex-start",
               justifyContent: "space-between",
-              gap: 10,
-              padding: "7px 12px",
+              flexWrap: "wrap",
+              gap: 8,
+              padding: "8px 11px",
               borderRadius: 11,
               background: "rgba(255, 252, 244, 0.96)",
               border: "1px solid #DFCCA8",
@@ -475,7 +568,7 @@ export const StorySpread: React.FC<StorySpreadProps> = ({
               color: "#4A3B2C",
             }}
           >
-            <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+            <div style={{ display: "flex", alignItems: "center", flexWrap: "wrap", gap: 6, flex: 1, minWidth: 0 }}>
               <span
                 style={{
                   padding: "1px 8px",
@@ -490,7 +583,7 @@ export const StorySpread: React.FC<StorySpreadProps> = ({
               >
                 {page.realitySlice.sender} · {page.realitySlice.timestamp}
               </span>
-              <span>{page.realitySlice.body}</span>
+              <span style={{ lineHeight: 1.5 }}>{page.realitySlice.body}</span>
             </div>
             <button
               type="button"
@@ -502,6 +595,7 @@ export const StorySpread: React.FC<StorySpreadProps> = ({
                 color: "#8E7E6E",
                 fontSize: 11.5,
                 cursor: "pointer",
+                flexShrink: 0,
               }}
             >
               收起
@@ -515,7 +609,8 @@ export const StorySpread: React.FC<StorySpreadProps> = ({
             style={{
               display: "flex",
               alignItems: "center",
-              gap: 8,
+              flexWrap: "wrap",
+              gap: 6,
               padding: "6px 11px",
               borderRadius: 10,
               background: "rgba(253, 245, 228, 0.85)",
@@ -598,6 +693,7 @@ export const StorySpread: React.FC<StorySpreadProps> = ({
       {/* 3. HERO FATE SPLIT-SCREEN STAGE (Left Cold-Blue Stay vs Right Warm-Gold Go) */}
       <div
         ref={stageRef}
+        onPointerDown={handleStagePointerDown}
         className="fate-split-stage-box"
         data-testid="fate-split-stage"
         style={{
@@ -618,7 +714,13 @@ export const StorySpread: React.FC<StorySpreadProps> = ({
         {/* ================= LEFT PANE: COLD-BLUE RAIN WORLD (留守的你) ================= */}
         <div
           data-testid="split-pane-stay"
-          onClick={() => !isDragging && lockedSide !== "stay" && lockToSide("stay")}
+          onClick={() => {
+            if (suppressNextPaneClickRef.current) {
+              suppressNextPaneClickRef.current = false;
+              return;
+            }
+            if (!isDragging && lockedSide !== "stay") lockToSide("stay");
+          }}
           style={{
             position: "relative",
             width: `${splitPct}%`,
@@ -651,7 +753,9 @@ export const StorySpread: React.FC<StorySpreadProps> = ({
               pointerEvents: "none",
               background: stayMisted
                 ? "linear-gradient(180deg, rgba(216, 228, 238, 0.56) 0%, rgba(232, 240, 246, 0.76) 100%)"
-                : "linear-gradient(180deg, rgba(48, 78, 104, 0.12) 0%, rgba(250, 246, 238, 0.04) 45%, rgba(236, 243, 248, 0.92) 100%)",
+                : isMobile
+                  ? "linear-gradient(180deg, rgba(32, 54, 74, 0.22) 0%, rgba(250, 246, 238, 0.02) 55%, rgba(24, 38, 52, 0.46) 100%)"
+                  : "linear-gradient(180deg, rgba(48, 78, 104, 0.12) 0%, rgba(250, 246, 238, 0.04) 45%, rgba(236, 243, 248, 0.92) 100%)",
             }}
           />
 
@@ -659,9 +763,9 @@ export const StorySpread: React.FC<StorySpreadProps> = ({
           <div
             style={{
               position: "absolute",
-              top: 12,
-              left: 12,
-              right: 16,
+              top: isMobile ? 10 : 12,
+              left: isMobile ? 10 : 12,
+              right: isMobile ? 18 : 16,
               display: "flex",
               justifyContent: "space-between",
               alignItems: "center",
@@ -672,21 +776,29 @@ export const StorySpread: React.FC<StorySpreadProps> = ({
           >
             <span
               style={{
-                background: "rgba(255, 253, 248, 0.92)",
+                background: lockedSide === "stay" && isMobile ? "#35556C" : "rgba(255, 253, 248, 0.92)",
                 border: "1px solid rgba(110, 140, 160, 0.55)",
-                color: "#2C485E",
-                padding: "3px 10px",
+                color: lockedSide === "stay" && isMobile ? "#FFFDF8" : "#2C485E",
+                padding: isMobile ? "2px 9px" : "3px 10px",
                 borderRadius: 999,
-                fontSize: 11.5,
+                fontSize: isMobile ? 11 : 11.5,
                 fontFamily: "var(--font-serif)",
                 fontWeight: 700,
                 whiteSpace: "nowrap",
               }}
             >
-              {stayMisted ? `平行留守线 · 另一个${pronoun}` : `${bundle.staySide.badge} · ${pronoun}`}
+              {isMobile
+                ? lockedSide === "stay"
+                  ? `✓ 留守主线 · ${pronoun}`
+                  : stayMisted
+                    ? `平行留守`
+                    : `留守 · ${pronoun}`
+                : stayMisted
+                  ? `平行留守线 · 另一个${pronoun}`
+                  : `${bundle.staySide.badge} · ${pronoun}`}
             </span>
 
-            {!stayMisted && splitPct >= 38 && (
+            {!isMobile && !stayMisted && splitPct >= 38 && (
               <button
                 type="button"
                 data-testid="choice-btn-1"
@@ -713,113 +825,152 @@ export const StorySpread: React.FC<StorySpreadProps> = ({
             )}
           </div>
 
-          {/* Bottom-Left Choice + High/Low-Vote Showdown Card */}
-          {stayMisted ? (
-            <div
-              style={{
-                position: "absolute",
-                left: 12,
-                right: 12,
-                bottom: 14,
-                padding: "10px 12px",
-                borderRadius: 12,
-                background: "rgba(244, 248, 252, 0.88)",
-                border: "1px dashed rgba(110, 140, 160, 0.55)",
-                fontSize: 12,
-                lineHeight: 1.5,
-                color: "#3A5468",
-                fontFamily: "var(--font-serif)",
-                zIndex: 3,
-              }}
-            >
-              <div style={{ fontWeight: 700, marginBottom: 3 }}>
-                未选的另一个{pronoun}（留守）：
-              </div>
-              <div>{bundle.parallelTicker.stayBeat}</div>
-            </div>
-          ) : (
-            splitPct >= 34 && (
+          {/* Bottom-Left Choice + High/Low-Vote Showdown Card (Desktop inside pane; Mobile rendered in full-width deck below) */}
+          {!isMobile &&
+            (stayMisted ? (
               <div
-                className="split-choice-card"
                 style={{
                   position: "absolute",
-                  left: 16,
-                  right: 22,
+                  left: 12,
+                  right: 12,
                   bottom: 14,
-                  padding: "12px 14px",
-                  borderRadius: 15,
-                  background: "rgba(255, 253, 248, 0.93)",
-                  border: "1px solid rgba(110, 140, 160, 0.48)",
-                  boxShadow: "0 8px 24px rgba(44, 72, 94, 0.10)",
+                  padding: "10px 12px",
+                  borderRadius: 12,
+                  background: "rgba(244, 248, 252, 0.88)",
+                  border: "1px dashed rgba(110, 140, 160, 0.55)",
+                  fontSize: 12,
+                  lineHeight: 1.5,
+                  color: "#3A5468",
+                  fontFamily: "var(--font-serif)",
                   zIndex: 3,
-                  display: "flex",
-                  flexDirection: "column",
-                  gap: 6,
                 }}
               >
-                <div
-                  style={{
-                    fontFamily: "var(--font-serif)",
-                    fontWeight: 700,
-                    fontSize: 15,
-                    color: "#263B4D",
-                  }}
-                >
-                  {bundle.staySide.choice.label}
+                <div style={{ fontWeight: 700, marginBottom: 3 }}>
+                  未选的另一个{pronoun}（留守）：
                 </div>
-
-                {/* Verbatim Zhihu Showdown Quote (Left) */}
+                <div>{bundle.parallelTicker.stayBeat}</div>
+              </div>
+            ) : (
+              splitPct >= 34 && (
                 <div
-                  data-testid="showdown-quote-stay"
+                  className="split-choice-card"
                   style={{
-                    padding: "7px 10px",
-                    borderRadius: 10,
-                    background: "rgba(235, 243, 249, 0.72)",
-                    borderLeft: "3px solid #5B7C94",
-                    fontSize: 12.5,
-                    lineHeight: 1.52,
-                    color: "#2F3E4B",
+                    position: "absolute",
+                    left: 16,
+                    right: 22,
+                    bottom: 14,
+                    padding: "12px 14px",
+                    borderRadius: 15,
+                    background: "rgba(255, 253, 248, 0.93)",
+                    border: "1px solid rgba(110, 140, 160, 0.48)",
+                    boxShadow: "0 8px 24px rgba(44, 72, 94, 0.10)",
+                    zIndex: 3,
+                    display: "flex",
+                    flexDirection: "column",
+                    gap: 6,
                   }}
                 >
                   <div
                     style={{
-                      display: "flex",
-                      justifyContent: "space-between",
-                      gap: 6,
-                      fontSize: 11,
-                      marginBottom: 3,
-                      color: "#48687D",
+                      fontFamily: "var(--font-serif)",
                       fontWeight: 700,
+                      fontSize: 15,
+                      color: "#263B4D",
                     }}
                   >
-                    <span>
-                      {bundle.staySide.quoteRoleLabel} · @
-                      {ensureEventAuthorDisplay(bundle.staySide.quote)}
-                    </span>
-                    <a
-                      href={bundle.staySide.quote.sourceUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onClick={(e) => e.stopPropagation()}
-                      style={{ color: "#4A7298", textDecoration: "none" }}
-                    >
-                      原答 ↗
-                    </a>
+                    {bundle.staySide.choice.label}
                   </div>
-                  <div style={{ fontFamily: "var(--font-serif)" }}>
-                    “{bundle.staySide.quote.quote.slice(0, 62)}
-                    {bundle.staySide.quote.quote.length > 62 ? "…" : ""}”
+
+                  {/* Verbatim Zhihu Showdown Quote (Left) */}
+                  <div
+                    data-testid="showdown-quote-stay"
+                    style={{
+                      padding: "7px 10px",
+                      borderRadius: 10,
+                      background: "rgba(235, 243, 249, 0.72)",
+                      borderLeft: "3px solid #5B7C94",
+                      fontSize: 12.5,
+                      lineHeight: 1.52,
+                      color: "#2F3E4B",
+                    }}
+                  >
+                    <div
+                      style={{
+                        display: "flex",
+                        justifyContent: "space-between",
+                        gap: 6,
+                        fontSize: 11,
+                        marginBottom: 3,
+                        color: "#48687D",
+                        fontWeight: 700,
+                      }}
+                    >
+                      <span>
+                        {bundle.staySide.quoteRoleLabel} · @
+                        {ensureEventAuthorDisplay(bundle.staySide.quote)}
+                      </span>
+                      <a
+                        href={bundle.staySide.quote.sourceUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={(e) => e.stopPropagation()}
+                        style={{ color: "#4A7298", textDecoration: "none" }}
+                      >
+                        原答 ↗
+                      </a>
+                    </div>
+                    <div style={{ fontFamily: "var(--font-serif)" }}>
+                      “{bundle.staySide.quote.quote.slice(0, 62)}
+                      {bundle.staySide.quote.quote.length > 62 ? "…" : ""}”
+                    </div>
                   </div>
                 </div>
-              </div>
-            )
+              )
+            ))}
+
+          {isMobile && splitPct >= 34 && (
+            <div
+              style={{
+                position: "absolute",
+                left: 10,
+                right: 18,
+                bottom: 10,
+                zIndex: 3,
+                pointerEvents: "none",
+              }}
+            >
+              <span
+                style={{
+                  display: "inline-block",
+                  maxWidth: "100%",
+                  overflow: "hidden",
+                  textOverflow: "ellipsis",
+                  whiteSpace: "nowrap",
+                  fontSize: 11,
+                  fontFamily: "var(--font-serif)",
+                  color: "#FFFDF8",
+                  background: "rgba(28, 44, 60, 0.68)",
+                  backdropFilter: "blur(6px)",
+                  padding: "3px 8px",
+                  borderRadius: 8,
+                }}
+              >
+                {bundle.staySide.choice.label}
+              </span>
+            </div>
           )}
         </div>
 
         {/* ================= RIGHT PANE: WARM-GOLD GINKGO WORLD (出发的你) ================= */}
         <div
           data-testid="split-pane-go"
-          onClick={() => !isDragging && lockedSide !== "go" && lockToSide("go")}
+          onClick={() => {
+            if (suppressNextPaneClickRef.current) {
+              suppressNextPaneClickRef.current = false;
+              return;
+            }
+            if (!isDragging && lockedSide !== "go") lockToSide("go");
+          }}
           style={{
             position: "relative",
             width: `${100 - splitPct}%`,
@@ -852,7 +1003,9 @@ export const StorySpread: React.FC<StorySpreadProps> = ({
               pointerEvents: "none",
               background: goMisted
                 ? "linear-gradient(180deg, rgba(246, 236, 216, 0.58) 0%, rgba(250, 244, 232, 0.78) 100%)"
-                : "linear-gradient(180deg, rgba(217, 164, 65, 0.13) 0%, rgba(250, 246, 238, 0.04) 45%, rgba(253, 246, 232, 0.92) 100%)",
+                : isMobile
+                  ? "linear-gradient(180deg, rgba(92, 62, 18, 0.20) 0%, rgba(250, 246, 238, 0.02) 55%, rgba(56, 38, 16, 0.48) 100%)"
+                  : "linear-gradient(180deg, rgba(217, 164, 65, 0.13) 0%, rgba(250, 246, 238, 0.04) 45%, rgba(253, 246, 232, 0.92) 100%)",
             }}
           />
 
@@ -860,9 +1013,9 @@ export const StorySpread: React.FC<StorySpreadProps> = ({
           <div
             style={{
               position: "absolute",
-              top: 12,
-              left: 16,
-              right: 12,
+              top: isMobile ? 10 : 12,
+              left: isMobile ? 18 : 16,
+              right: isMobile ? 10 : 12,
               display: "flex",
               justifyContent: "space-between",
               alignItems: "center",
@@ -871,7 +1024,7 @@ export const StorySpread: React.FC<StorySpreadProps> = ({
               zIndex: 3,
             }}
           >
-            {!goMisted && 100 - splitPct >= 38 ? (
+            {!isMobile && !goMisted && 100 - splitPct >= 38 ? (
               <button
                 type="button"
                 data-testid="choice-btn-0"
@@ -901,121 +1054,164 @@ export const StorySpread: React.FC<StorySpreadProps> = ({
 
             <span
               style={{
-                background: "rgba(255, 253, 248, 0.92)",
+                background: lockedSide === "go" && isMobile ? "#B8791E" : "rgba(255, 253, 248, 0.92)",
                 border: "1px solid rgba(217, 164, 65, 0.65)",
-                color: "#7C4D0E",
-                padding: "3px 10px",
+                color: lockedSide === "go" && isMobile ? "#FFFDF8" : "#7C4D0E",
+                padding: isMobile ? "2px 9px" : "3px 10px",
                 borderRadius: 999,
-                fontSize: 11.5,
+                fontSize: isMobile ? 11 : 11.5,
                 fontFamily: "var(--font-serif)",
                 fontWeight: 700,
                 whiteSpace: "nowrap",
               }}
             >
-              {goMisted ? `平行出发线 · 另一个${pronoun}` : `${bundle.goSide.badge} · ${pronoun}`}
+              {isMobile
+                ? lockedSide === "go"
+                  ? `✓ 出发主线 · ${pronoun}`
+                  : goMisted
+                    ? `平行出发`
+                    : `出发 · ${pronoun}`
+                : goMisted
+                  ? `平行出发线 · 另一个${pronoun}`
+                  : `${bundle.goSide.badge} · ${pronoun}`}
             </span>
           </div>
 
-          {/* Bottom-Right Choice + High/Low-Vote Showdown Card */}
-          {goMisted ? (
-            <div
-              style={{
-                position: "absolute",
-                left: 12,
-                right: 12,
-                bottom: 14,
-                padding: "10px 12px",
-                borderRadius: 12,
-                background: "rgba(253, 248, 238, 0.88)",
-                border: "1px dashed rgba(217, 164, 65, 0.6)",
-                fontSize: 12,
-                lineHeight: 1.5,
-                color: "#78531E",
-                fontFamily: "var(--font-serif)",
-                zIndex: 3,
-              }}
-            >
-              <div style={{ fontWeight: 700, marginBottom: 3 }}>
-                未选的另一个{pronoun}（出发）：
-              </div>
-              <div>{bundle.parallelTicker.goBeat}</div>
-            </div>
-          ) : (
-            100 - splitPct >= 34 && (
+          {/* Bottom-Right Choice + High/Low-Vote Showdown Card (Desktop inside pane; Mobile rendered in full-width deck below) */}
+          {!isMobile &&
+            (goMisted ? (
               <div
-                className="split-choice-card"
                 style={{
                   position: "absolute",
-                  left: 22,
-                  right: 16,
+                  left: 12,
+                  right: 12,
                   bottom: 14,
-                  padding: "12px 14px",
-                  borderRadius: 15,
-                  background: "rgba(255, 253, 248, 0.93)",
-                  border: "1px solid rgba(217, 164, 65, 0.55)",
-                  boxShadow: "0 8px 24px rgba(156, 101, 20, 0.10)",
+                  padding: "10px 12px",
+                  borderRadius: 12,
+                  background: "rgba(253, 248, 238, 0.88)",
+                  border: "1px dashed rgba(217, 164, 65, 0.6)",
+                  fontSize: 12,
+                  lineHeight: 1.5,
+                  color: "#78531E",
+                  fontFamily: "var(--font-serif)",
                   zIndex: 3,
-                  display: "flex",
-                  flexDirection: "column",
-                  gap: 6,
                 }}
               >
-                <div
-                  style={{
-                    fontFamily: "var(--font-serif)",
-                    fontWeight: 700,
-                    fontSize: 15,
-                    color: "#3B2B18",
-                  }}
-                >
-                  {bundle.goSide.choice.label}
+                <div style={{ fontWeight: 700, marginBottom: 3 }}>
+                  未选的另一个{pronoun}（出发）：
                 </div>
-
-                {/* Verbatim Zhihu Showdown Quote (Right) */}
+                <div>{bundle.parallelTicker.goBeat}</div>
+              </div>
+            ) : (
+              100 - splitPct >= 34 && (
                 <div
-                  data-testid="showdown-quote-go"
+                  className="split-choice-card"
                   style={{
-                    padding: "7px 10px",
-                    borderRadius: 10,
-                    background: "rgba(253, 243, 221, 0.72)",
-                    borderLeft: "3px solid #D9A441",
-                    fontSize: 12.5,
-                    lineHeight: 1.52,
-                    color: "#3B3128",
+                    position: "absolute",
+                    left: 22,
+                    right: 16,
+                    bottom: 14,
+                    padding: "12px 14px",
+                    borderRadius: 15,
+                    background: "rgba(255, 253, 248, 0.93)",
+                    border: "1px solid rgba(217, 164, 65, 0.55)",
+                    boxShadow: "0 8px 24px rgba(156, 101, 20, 0.10)",
+                    zIndex: 3,
+                    display: "flex",
+                    flexDirection: "column",
+                    gap: 6,
                   }}
                 >
                   <div
                     style={{
-                      display: "flex",
-                      justifyContent: "space-between",
-                      gap: 6,
-                      fontSize: 11,
-                      marginBottom: 3,
-                      color: "#9C6514",
+                      fontFamily: "var(--font-serif)",
                       fontWeight: 700,
+                      fontSize: 15,
+                      color: "#3B2B18",
                     }}
                   >
-                    <span>
-                      {bundle.goSide.quoteRoleLabel} · @
-                      {ensureEventAuthorDisplay(bundle.goSide.quote)}
-                    </span>
-                    <a
-                      href={bundle.goSide.quote.sourceUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onClick={(e) => e.stopPropagation()}
-                      style={{ color: "#4A7298", textDecoration: "none" }}
-                    >
-                      原答 ↗
-                    </a>
+                    {bundle.goSide.choice.label}
                   </div>
-                  <div style={{ fontFamily: "var(--font-serif)" }}>
-                    “{bundle.goSide.quote.quote.slice(0, 62)}
-                    {bundle.goSide.quote.quote.length > 62 ? "…" : ""}”
+
+                  {/* Verbatim Zhihu Showdown Quote (Right) */}
+                  <div
+                    data-testid="showdown-quote-go"
+                    style={{
+                      padding: "7px 10px",
+                      borderRadius: 10,
+                      background: "rgba(253, 243, 221, 0.72)",
+                      borderLeft: "3px solid #D9A441",
+                      fontSize: 12.5,
+                      lineHeight: 1.52,
+                      color: "#3B3128",
+                    }}
+                  >
+                    <div
+                      style={{
+                        display: "flex",
+                        justifyContent: "space-between",
+                        gap: 6,
+                        fontSize: 11,
+                        marginBottom: 3,
+                        color: "#9C6514",
+                        fontWeight: 700,
+                      }}
+                    >
+                      <span>
+                        {bundle.goSide.quoteRoleLabel} · @
+                        {ensureEventAuthorDisplay(bundle.goSide.quote)}
+                      </span>
+                      <a
+                        href={bundle.goSide.quote.sourceUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={(e) => e.stopPropagation()}
+                        style={{ color: "#4A7298", textDecoration: "none" }}
+                      >
+                        原答 ↗
+                      </a>
+                    </div>
+                    <div style={{ fontFamily: "var(--font-serif)" }}>
+                      “{bundle.goSide.quote.quote.slice(0, 62)}
+                      {bundle.goSide.quote.quote.length > 62 ? "…" : ""}”
+                    </div>
                   </div>
                 </div>
-              </div>
-            )
+              )
+            ))}
+
+          {isMobile && 100 - splitPct >= 34 && (
+            <div
+              style={{
+                position: "absolute",
+                left: 18,
+                right: 10,
+                bottom: 10,
+                zIndex: 3,
+                display: "flex",
+                justifyContent: "flex-end",
+                pointerEvents: "none",
+              }}
+            >
+              <span
+                style={{
+                  display: "inline-block",
+                  maxWidth: "100%",
+                  overflow: "hidden",
+                  textOverflow: "ellipsis",
+                  whiteSpace: "nowrap",
+                  fontSize: 11,
+                  fontFamily: "var(--font-serif)",
+                  color: "#FFFDF8",
+                  background: "rgba(72, 48, 18, 0.68)",
+                  backdropFilter: "blur(6px)",
+                  padding: "3px 8px",
+                  borderRadius: 8,
+                }}
+              >
+                {bundle.goSide.choice.label}
+              </span>
+            </div>
           )}
         </div>
 
@@ -1038,7 +1234,7 @@ export const StorySpread: React.FC<StorySpreadProps> = ({
             top: 0,
             bottom: 0,
             left: `${splitPct}%`,
-            width: 48,
+            width: isMobile ? 60 : 48,
             transform: "translateX(-50%)",
             cursor: "ew-resize",
             touchAction: "none",
@@ -1113,13 +1309,13 @@ export const StorySpread: React.FC<StorySpreadProps> = ({
           <div
             style={{
               position: "absolute",
-              top: "34%",
+              top: isMobile ? "22%" : "34%",
               whiteSpace: "nowrap",
-              padding: "3px 10px",
+              padding: isMobile ? "2px 8px" : "3px 10px",
               borderRadius: 999,
               background: "rgba(59, 49, 40, 0.84)",
               color: "#FFFDF8",
-              fontSize: 11,
+              fontSize: isMobile ? 10.5 : 11,
               fontFamily: "var(--font-serif)",
               pointerEvents: "none",
               boxShadow: "0 4px 12px rgba(0,0,0,0.16)",
@@ -1131,8 +1327,8 @@ export const StorySpread: React.FC<StorySpreadProps> = ({
           {/* Tactile Dual-Tone Medallion Knob */}
           <div
             style={{
-              width: 46,
-              height: 46,
+              width: isMobile ? 42 : 46,
+              height: isMobile ? 42 : 46,
               borderRadius: "50%",
               background:
                 "linear-gradient(135deg, #6E8CA0 0%, #6E8CA0 49%, #D9A441 51%, #D9A441 100%)",
@@ -1153,36 +1349,332 @@ export const StorySpread: React.FC<StorySpreadProps> = ({
         </div>
       </div>
 
+      {/* 3B. MOBILE FULL-WIDTH DUAL-WORLD CHOICE & QUOTE DECK (prevents cramped 150px half-pane text overlap) */}
+      {isMobile && (
+        <div
+          data-testid="mobile-choice-deck"
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            gap: 9,
+          }}
+        >
+          {/* Mobile Stay Card */}
+          <div
+            onClick={() => lockToSide("stay")}
+            style={{
+              padding: "12px 13px",
+              borderRadius: 15,
+              background:
+                lockedSide === "stay"
+                  ? "linear-gradient(180deg, #F0F6FB 0%, #FFFDF8 100%)"
+                  : "rgba(255, 253, 248, 0.94)",
+              border:
+                lockedSide === "stay"
+                  ? "2px solid #4B6E87"
+                  : "1px solid rgba(110, 140, 160, 0.45)",
+              boxShadow:
+                lockedSide === "stay"
+                  ? "0 8px 22px rgba(44, 72, 94, 0.14)"
+                  : "0 4px 14px rgba(59, 49, 40, 0.05)",
+              opacity: stayMisted ? 0.86 : 1,
+              cursor: "pointer",
+              display: "flex",
+              flexDirection: "column",
+              gap: 7,
+              transition: "all 0.2s ease",
+            }}
+          >
+            <div
+              style={{
+                display: "flex",
+                justifyContent: "space-between",
+                alignItems: "center",
+                gap: 8,
+              }}
+            >
+              <span
+                style={{
+                  fontSize: 11.5,
+                  fontWeight: 700,
+                  color: "#2C485E",
+                  fontFamily: "var(--font-serif)",
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: 5,
+                }}
+              >
+                <span>
+                  {stayMisted
+                    ? `平行留守线 · 另一个${pronoun}`
+                    : `${bundle.staySide.badge} · ${pronoun}`}
+                </span>
+              </span>
+
+              <button
+                type="button"
+                data-testid="choice-btn-1"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  lockToSide("stay");
+                }}
+                style={{
+                  appearance: "none",
+                  border: "1px solid #5B7C94",
+                  background: lockedSide === "stay" ? "#35556C" : "#EEF4F8",
+                  color: lockedSide === "stay" ? "#FFFDF8" : "#2C485E",
+                  borderRadius: 999,
+                  padding: "3px 11px",
+                  fontSize: 11.5,
+                  fontFamily: "var(--font-serif)",
+                  fontWeight: 700,
+                  cursor: "pointer",
+                  whiteSpace: "nowrap",
+                }}
+              >
+                {lockedSide === "stay"
+                  ? "✓ 已押注留守"
+                  : stayMisted
+                    ? "改选留守"
+                    : "押注留守"}
+              </button>
+            </div>
+
+            <div
+              style={{
+                fontFamily: "var(--font-serif)",
+                fontWeight: 700,
+                fontSize: 15,
+                lineHeight: 1.42,
+                color: "#263B4D",
+              }}
+            >
+              {bundle.staySide.choice.label}
+            </div>
+
+            <div
+              data-testid="showdown-quote-stay"
+              style={{
+                padding: "8px 10px",
+                borderRadius: 10,
+                background: "rgba(235, 243, 249, 0.72)",
+                borderLeft: "3px solid #5B7C94",
+                fontSize: 12.5,
+                lineHeight: 1.55,
+                color: "#2F3E4B",
+              }}
+            >
+              <div
+                style={{
+                  display: "flex",
+                  justifyContent: "space-between",
+                  alignItems: "center",
+                  flexWrap: "wrap",
+                  gap: 6,
+                  fontSize: 11,
+                  marginBottom: 3,
+                  color: "#48687D",
+                  fontWeight: 700,
+                }}
+              >
+                <span>
+                  {bundle.staySide.quoteRoleLabel} · @
+                  {ensureEventAuthorDisplay(bundle.staySide.quote)}（
+                  {bundle.staySide.quote.votes}赞）
+                </span>
+                <a
+                  href={bundle.staySide.quote.sourceUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={(e) => e.stopPropagation()}
+                  style={{ color: "#4A7298", textDecoration: "none", flexShrink: 0 }}
+                >
+                  原答 ↗
+                </a>
+              </div>
+              <div style={{ fontFamily: "var(--font-serif)" }}>
+                “{bundle.staySide.quote.quote.slice(0, 88)}
+                {bundle.staySide.quote.quote.length > 88 ? "…" : ""}”
+              </div>
+            </div>
+          </div>
+
+          {/* Mobile Go Card */}
+          <div
+            onClick={() => lockToSide("go")}
+            style={{
+              padding: "12px 13px",
+              borderRadius: 15,
+              background:
+                lockedSide === "go"
+                  ? "linear-gradient(180deg, #FDF5E4 0%, #FFFDF8 100%)"
+                  : "rgba(255, 253, 248, 0.94)",
+              border:
+                lockedSide === "go"
+                  ? "2px solid #C88D32"
+                  : "1px solid rgba(217, 164, 65, 0.52)",
+              boxShadow:
+                lockedSide === "go"
+                  ? "0 8px 22px rgba(156, 101, 20, 0.15)"
+                  : "0 4px 14px rgba(59, 49, 40, 0.05)",
+              opacity: goMisted ? 0.86 : 1,
+              cursor: "pointer",
+              display: "flex",
+              flexDirection: "column",
+              gap: 7,
+              transition: "all 0.2s ease",
+            }}
+          >
+            <div
+              style={{
+                display: "flex",
+                justifyContent: "space-between",
+                alignItems: "center",
+                gap: 8,
+              }}
+            >
+              <span
+                style={{
+                  fontSize: 11.5,
+                  fontWeight: 700,
+                  color: "#8A5612",
+                  fontFamily: "var(--font-serif)",
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: 5,
+                }}
+              >
+                <span>
+                  {goMisted
+                    ? `平行出发线 · 另一个${pronoun}`
+                    : `${bundle.goSide.badge} · ${pronoun}`}
+                </span>
+              </span>
+
+              <button
+                type="button"
+                data-testid="choice-btn-0"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  lockToSide("go");
+                }}
+                style={{
+                  appearance: "none",
+                  border: "1px solid #C88D32",
+                  background: lockedSide === "go" ? "#B8791E" : "#FDF5E4",
+                  color: lockedSide === "go" ? "#FFFDF8" : "#7C4D0E",
+                  borderRadius: 999,
+                  padding: "3px 11px",
+                  fontSize: 11.5,
+                  fontFamily: "var(--font-serif)",
+                  fontWeight: 700,
+                  cursor: "pointer",
+                  whiteSpace: "nowrap",
+                }}
+              >
+                {lockedSide === "go"
+                  ? "✓ 已押注出发"
+                  : goMisted
+                    ? "改选出发"
+                    : "押注出发"}
+              </button>
+            </div>
+
+            <div
+              style={{
+                fontFamily: "var(--font-serif)",
+                fontWeight: 700,
+                fontSize: 15,
+                lineHeight: 1.42,
+                color: "#3B2B18",
+              }}
+            >
+              {bundle.goSide.choice.label}
+            </div>
+
+            <div
+              data-testid="showdown-quote-go"
+              style={{
+                padding: "8px 10px",
+                borderRadius: 10,
+                background: "rgba(253, 243, 221, 0.72)",
+                borderLeft: "3px solid #D9A441",
+                fontSize: 12.5,
+                lineHeight: 1.55,
+                color: "#3B3128",
+              }}
+            >
+              <div
+                style={{
+                  display: "flex",
+                  justifyContent: "space-between",
+                  alignItems: "center",
+                  flexWrap: "wrap",
+                  gap: 6,
+                  fontSize: 11,
+                  marginBottom: 3,
+                  color: "#9C6514",
+                  fontWeight: 700,
+                }}
+              >
+                <span>
+                  {bundle.goSide.quoteRoleLabel} · @
+                  {ensureEventAuthorDisplay(bundle.goSide.quote)}（
+                  {bundle.goSide.quote.votes}赞）
+                </span>
+                <a
+                  href={bundle.goSide.quote.sourceUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={(e) => e.stopPropagation()}
+                  style={{ color: "#4A7298", textDecoration: "none", flexShrink: 0 }}
+                >
+                  原答 ↗
+                </a>
+              </div>
+              <div style={{ fontFamily: "var(--font-serif)" }}>
+                “{bundle.goSide.quote.quote.slice(0, 88)}
+                {bundle.goSide.quote.quote.length > 88 ? "…" : ""}”
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* 4. Liu Kanshan Reaction + Next Year Confirmation Bar */}
       {lockedChoice && (
         <div
+          ref={kanshanBubbleRef}
           key={lockedChoice.id}
           className="kanshan-spring-bubble"
           data-testid="kanshan-roast-bubble"
           style={{
-            padding: "11px 16px",
+            padding: isMobile ? "12px 13px" : "11px 16px",
             borderRadius: "16px 18px 16px 14px",
             background: character.surfaceTint,
             border: `1.5px solid ${character.borderTint}`,
             boxShadow: "0 8px 22px rgba(59, 49, 40, 0.08)",
             display: "flex",
             alignItems: "center",
-            gap: 13,
+            gap: isMobile ? 10 : 13,
             flexWrap: "wrap",
           }}
         >
           {stickerRel && (
-            <div className="kanshan-watercolor-avatar">
+            <div
+              className="kanshan-watercolor-avatar"
+              style={isMobile ? { width: 44, height: 44 } : undefined}
+            >
               <img src={`./${stickerRel}`} alt={character.name} />
             </div>
           )}
 
           <div
             style={{
-              flex: 1,
-              minWidth: 220,
+              flex: "1 1 200px",
+              minWidth: 0,
               fontFamily: "var(--font-serif)",
-              fontSize: 14.5,
+              fontSize: isMobile ? 13.5 : 14.5,
               lineHeight: 1.55,
               color: "#3B3128",
             }}
@@ -1190,7 +1682,14 @@ export const StorySpread: React.FC<StorySpreadProps> = ({
             “{lockedChoice.kanshanRoast || page.kanshanComment}”
           </div>
 
-          <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
+          <div
+            style={{
+              display: "flex",
+              gap: 8,
+              alignItems: "center",
+              width: isMobile ? "100%" : undefined,
+            }}
+          >
             <button
               type="button"
               onClick={handleResetSplit}
@@ -1205,7 +1704,11 @@ export const StorySpread: React.FC<StorySpreadProps> = ({
               data-testid="roast-continue-btn"
               onClick={handleConfirmNextAct}
               className="amber-cta-btn"
-              style={{ padding: "8px 18px", fontSize: 13.5 }}
+              style={{
+                padding: isMobile ? "10px 16px" : "8px 18px",
+                fontSize: 13.5,
+                flex: isMobile ? 1 : undefined,
+              }}
             >
               {isLastPage ? "生成双世界结局海报 →" : "推进下一年 →"}
             </button>

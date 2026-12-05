@@ -19,6 +19,7 @@ import {
   getRealityAction,
 } from "../lib/realityActions";
 import { ensureEventAuthorDisplay } from "../lib/v5Enricher";
+import { useIsMobile } from "../lib/useIsMobile";
 import type {
   ChoiceRecord,
   MentorResponse,
@@ -177,6 +178,7 @@ export const ScrapbookEnding: React.FC<ScrapbookEndingProps> = ({
   );
   const [selectedSpectrumEventId, setSelectedSpectrumEventId] = useState<string | null>(null);
   const [posterState, setPosterState] = useState<"idle" | "saving" | "saved">("idle");
+  const isMobile = useIsMobile(640);
 
   useEffect(() => {
     if (typeof window !== "undefined" && window.scrollY > 120) {
@@ -419,7 +421,7 @@ export const ScrapbookEnding: React.FC<ScrapbookEndingProps> = ({
     <div
       className="ink-bloom-enter"
       data-testid="scrapbook-ending"
-      style={{ display: "flex", flexDirection: "column", gap: 18 }}
+      style={{ display: "flex", flexDirection: "column", gap: isMobile ? 14 : 18 }}
     >
       {/* Journal Cover Header: User's Opening Sentence + Primary Film CTA */}
       <div
@@ -427,31 +429,31 @@ export const ScrapbookEnding: React.FC<ScrapbookEndingProps> = ({
           background: "rgba(255, 253, 248, 0.94)",
           border: "1px solid var(--paper-border)",
           borderRadius: "20px 22px 19px 21px",
-          padding: "20px 24px",
+          padding: isMobile ? "15px 14px" : "20px 24px",
           display: "flex",
           alignItems: "center",
           justifyContent: "space-between",
-          gap: 16,
+          gap: isMobile ? 12 : 16,
           flexWrap: "wrap",
           boxShadow: "0 10px 28px rgba(59, 49, 40, 0.06)",
         }}
       >
-        <div style={{ maxWidth: 640 }}>
-          <div style={{ fontSize: 12, letterSpacing: 2.5, color: "#8E7E6E" }}>
+        <div style={{ maxWidth: 640, minWidth: 0 }}>
+          <div style={{ fontSize: 12, letterSpacing: isMobile ? 1.5 : 2.5, color: "#8E7E6E" }}>
             平行人生手账 · {ending.title}
           </div>
           <h1
             style={{
-              margin: "6px 0 4px",
+              margin: "6px 0 6px",
               fontFamily: "var(--font-serif)",
-              fontSize: 23,
+              fontSize: "clamp(18px, 5vw, 23px)",
               lineHeight: 1.38,
               color: "#3B3128",
             }}
           >
             “{userOpeningLine}”
           </h1>
-          <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap", fontSize: 12.5, color: "#6D5E50" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap", fontSize: 12, color: "#6D5E50" }}>
             {profile && (
               <span
                 data-testid="ending-archetype-pill"
@@ -486,13 +488,28 @@ export const ScrapbookEnding: React.FC<ScrapbookEndingProps> = ({
           </div>
         </div>
 
-        <div style={{ display: "flex", gap: 9, flexWrap: "wrap", alignItems: "center" }}>
+        <div
+          style={{
+            display: "flex",
+            gap: 8,
+            flexWrap: "wrap",
+            alignItems: "center",
+            width: isMobile ? "100%" : undefined,
+          }}
+        >
           <button
             type="button"
             onClick={onOpenVideoStudio}
             className="amber-cta-btn"
             data-testid="open-video-studio-btn"
-            style={{ display: "inline-flex", alignItems: "center", gap: 6 }}
+            style={{
+              display: "inline-flex",
+              alignItems: "center",
+              justifyContent: "center",
+              gap: 6,
+              flex: isMobile ? "1 1 100%" : undefined,
+              padding: isMobile ? "10px 18px" : undefined,
+            }}
           >
             <IconFilm size={14} />
             <span>放映 16 秒配乐短片</span>
@@ -511,7 +528,10 @@ export const ScrapbookEnding: React.FC<ScrapbookEndingProps> = ({
                 fontWeight: 700,
                 display: "inline-flex",
                 alignItems: "center",
+                justifyContent: "center",
                 gap: 6,
+                flex: isMobile ? "1 1 100%" : undefined,
+                padding: isMobile ? "8px 14px" : undefined,
               }}
             >
               <IconSliceKind kind="chat" size={13} />
@@ -611,7 +631,7 @@ export const ScrapbookEnding: React.FC<ScrapbookEndingProps> = ({
       >
         <div
           style={{
-            padding: "12px 20px",
+            padding: isMobile ? "11px 14px" : "12px 20px",
             borderBottom: "1px solid #EAE0CD",
             background:
               "linear-gradient(90deg, rgba(226,237,246,0.75) 0%, #FFFDF8 50%, rgba(253,243,221,0.75) 100%)",
@@ -619,20 +639,20 @@ export const ScrapbookEnding: React.FC<ScrapbookEndingProps> = ({
             justifyContent: "space-between",
             alignItems: "center",
             flexWrap: "wrap",
-            gap: 8,
+            gap: 6,
           }}
         >
           <span
             style={{
               fontFamily: "var(--font-serif)",
               fontWeight: 700,
-              fontSize: 15.5,
+              fontSize: isMobile ? 14.5 : 15.5,
               color: "#3B3128",
             }}
           >
             双世界 · 五年后同日对照海报
           </span>
-          <span style={{ fontSize: 12, color: "#6D5E50" }}>
+          <span style={{ fontSize: 11.5, color: "#6D5E50" }}>
             点击下方「时光树回溯」任意年份，即可穿越改拉向另一边
           </span>
         </div>
@@ -640,15 +660,15 @@ export const ScrapbookEnding: React.FC<ScrapbookEndingProps> = ({
         <div
           style={{
             display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(310px, 1fr))",
+            gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 300px), 1fr))",
           }}
         >
           {/* Left: Stay Year-5 World */}
           <div
+            className="dual-world-col-stay"
             style={{
-              padding: "18px 20px",
+              padding: isMobile ? "14px 14px" : "18px 20px",
               background: "linear-gradient(180deg, #EEF4F8 0%, #FFFDF8 100%)",
-              borderRight: "1px solid #E5DBC7",
               opacity: !livedGoMore ? 1 : 0.84,
             }}
           >
@@ -716,7 +736,7 @@ export const ScrapbookEnding: React.FC<ScrapbookEndingProps> = ({
           {/* Right: Go Year-5 World */}
           <div
             style={{
-              padding: "18px 20px",
+              padding: isMobile ? "14px 14px" : "18px 20px",
               background: "linear-gradient(180deg, #FDF5E4 0%, #FFFDF8 100%)",
               opacity: livedGoMore ? 1 : 0.84,
             }}
@@ -798,7 +818,7 @@ export const ScrapbookEnding: React.FC<ScrapbookEndingProps> = ({
           background: "rgba(255, 253, 248, 0.94)",
           border: "1px solid var(--paper-border)",
           borderRadius: "18px 20px 18px 19px",
-          padding: codexOpen ? "15px 20px" : "11px 18px",
+          padding: isMobile ? "11px 13px" : codexOpen ? "15px 20px" : "11px 18px",
         }}
       >
         <div
@@ -825,10 +845,12 @@ export const ScrapbookEnding: React.FC<ScrapbookEndingProps> = ({
             <IconArchive size={14} color="#8B5710" />
             <span>本议题多结局图鉴（已点亮 {unlockedCodexIds.length} / 6）</span>
           </span>
-          <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-            <span style={{ fontSize: 12, color: "#8E7E6E" }}>
-              点上方年份节点即可回溯改选
-            </span>
+          <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
+            {!isMobile && (
+              <span style={{ fontSize: 12, color: "#8E7E6E" }}>
+                点上方年份节点即可回溯改选
+              </span>
+            )}
             <button
               type="button"
               onClick={() => setCodexOpen((v) => !v)}
@@ -845,8 +867,10 @@ export const ScrapbookEnding: React.FC<ScrapbookEndingProps> = ({
             className="ink-bloom-enter"
             style={{
               display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(170px, 1fr))",
-              gap: 10,
+              gridTemplateColumns: isMobile
+                ? "repeat(2, minmax(0, 1fr))"
+                : "repeat(auto-fit, minmax(170px, 1fr))",
+              gap: isMobile ? 8 : 10,
             }}
           >
             {SIX_CODEX_ENDINGS.map((item) => {
@@ -915,25 +939,27 @@ export const ScrapbookEnding: React.FC<ScrapbookEndingProps> = ({
       {/* Double-Page Open Journal (`人生手账`) */}
       <div className="book-spread">
         {/* Left Journal Page: 4 Washi-Taped 3D Polaroid Cards */}
-        <div className="book-left-page" style={{ padding: "26px 24px" }}>
+        <div className="book-left-page">
           <div
             style={{
               display: "flex",
               justifyContent: "space-between",
               alignItems: "center",
+              flexWrap: "wrap",
+              gap: 6,
             }}
           >
             <span
               style={{
                 fontFamily: "var(--font-serif)",
                 fontWeight: 700,
-                fontSize: 16,
+                fontSize: isMobile ? 15 : 16,
                 color: "#3B3128",
               }}
             >
               你亲手选出的四幕人生切片
             </span>
-            <span style={{ fontSize: 12, color: "#8E7E6E" }}>
+            <span style={{ fontSize: 11.5, color: "#8E7E6E" }}>
               点按卡片 3D 翻面看真身
             </span>
           </div>
@@ -941,14 +967,14 @@ export const ScrapbookEnding: React.FC<ScrapbookEndingProps> = ({
           <div
             style={{
               display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(215px, 1fr))",
-              gap: 16,
+              gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 215px), 1fr))",
+              gap: isMobile ? 14 : 16,
             }}
           >
             {history.map((h, idx) => {
               const flipped = Boolean(flippedMap[idx]);
               const ev = h.primaryEvent;
-              const tilt = idx % 2 === 0 ? -1.1 : 1.1;
+              const tilt = (idx % 2 === 0 ? -1.1 : 1.1) * (isMobile ? 0.35 : 1);
 
               return (
                 <div
@@ -1183,6 +1209,7 @@ export const ScrapbookEnding: React.FC<ScrapbookEndingProps> = ({
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "space-between",
+                    flexWrap: "wrap",
                     gap: 10,
                   }}
                 >
@@ -1203,7 +1230,7 @@ export const ScrapbookEnding: React.FC<ScrapbookEndingProps> = ({
                       style={{
                         fontFamily: "var(--font-serif)",
                         fontWeight: 700,
-                        fontSize: 16.5,
+                        fontSize: isMobile ? 15.5 : 16.5,
                         color: "#3B3128",
                         marginTop: 5,
                       }}
@@ -1246,7 +1273,7 @@ export const ScrapbookEnding: React.FC<ScrapbookEndingProps> = ({
                     <div
                       style={{
                         display: "grid",
-                        gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))",
+                        gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 220px), 1fr))",
                         gap: 10,
                       }}
                     >
@@ -1594,7 +1621,11 @@ export const ScrapbookEnding: React.FC<ScrapbookEndingProps> = ({
               style={{ width: "100%", display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 7 }}
             >
               <IconFilm size={15} />
-              <span>放映我的 16 秒配乐平行短片（导出 MP4 & 分享链接）</span>
+              <span>
+                {isMobile
+                  ? "放映 16 秒配乐短片（导出 MP4 & 分享）"
+                  : "放映我的 16 秒配乐平行短片（导出 MP4 & 分享链接）"}
+              </span>
             </button>
 
             <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
@@ -1603,7 +1634,12 @@ export const ScrapbookEnding: React.FC<ScrapbookEndingProps> = ({
                 data-testid="spectrum-drawer-toggle"
                 onClick={() => setSpectrumOpen((v) => !v)}
                 className="ghost-pill-btn"
-                style={{ flex: 1, minWidth: 220, textAlign: "center" }}
+                style={{
+                  flex: "1 1 200px",
+                  minWidth: 0,
+                  textAlign: "center",
+                  whiteSpace: "normal",
+                }}
               >
                 {spectrumOpen
                   ? "收起「声音光谱 & 向真实语料追问」 ▴"
@@ -1616,7 +1652,13 @@ export const ScrapbookEnding: React.FC<ScrapbookEndingProps> = ({
                   onClick={onOpenLedger}
                   className="ghost-pill-btn"
                   data-testid="ending-ledger-btn"
-                  style={{ display: "inline-flex", alignItems: "center", gap: 5 }}
+                  style={{
+                    display: "inline-flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    gap: 5,
+                    flex: isMobile ? "1 1 100%" : undefined,
+                  }}
                 >
                   <IconArchive size={13} />
                   <span>逛真实账本馆</span>
@@ -1635,8 +1677,8 @@ export const ScrapbookEnding: React.FC<ScrapbookEndingProps> = ({
           style={{
             background: "var(--paper-card)",
             border: "1px solid var(--paper-border)",
-            borderRadius: 22,
-            padding: "22px 26px",
+            borderRadius: isMobile ? 18 : 22,
+            padding: isMobile ? "15px 13px" : "22px 26px",
           }}
         >
           <div
@@ -1649,7 +1691,7 @@ export const ScrapbookEnding: React.FC<ScrapbookEndingProps> = ({
               marginBottom: 10,
             }}
           >
-            <h3 style={{ margin: 0, fontFamily: "var(--font-serif)", fontSize: 18 }}>
+            <h3 style={{ margin: 0, fontFamily: "var(--font-serif)", fontSize: isMobile ? 16 : 18, lineHeight: 1.4 }}>
               声音光谱 · 高赞幸存故事（最高 {pack.spectrum.maxVotes} 赞）vs 沉默日常（中位数{" "}
               {pack.spectrum.medianVotes} 赞）
             </h3>
@@ -1660,7 +1702,7 @@ export const ScrapbookEnding: React.FC<ScrapbookEndingProps> = ({
 
           <div
             style={{
-              padding: "14px 14px 10px",
+              padding: isMobile ? "12px 10px 8px" : "14px 14px 10px",
               background: "#FAF6EE",
               borderRadius: 14,
               border: "1px solid var(--paper-border)",
@@ -1673,9 +1715,9 @@ export const ScrapbookEnding: React.FC<ScrapbookEndingProps> = ({
                 justifyContent: "space-between",
                 alignItems: "center",
                 flexWrap: "wrap",
-                gap: 8,
+                gap: 6,
                 marginBottom: 10,
-                fontSize: 11.5,
+                fontSize: 11,
               }}
             >
               <span
@@ -1702,20 +1744,22 @@ export const ScrapbookEnding: React.FC<ScrapbookEndingProps> = ({
                   fontWeight: 700,
                 }}
               >
-                ≤20 赞沉默大多数区（占本议题 {silentMajorityStats.silentPct}% · {silentMajorityStats.silentCount} 条）→
+                ≤20 赞沉默大多数区（占 {silentMajorityStats.silentPct}% · {silentMajorityStats.silentCount} 条）→
               </span>
             </div>
 
-            <div
-              style={{
-                height: 128,
-                display: "flex",
-                alignItems: "flex-end",
-                gap: 5,
-                padding: "4px 4px 6px",
-                borderBottom: "1.5px solid #D8CCB6",
-              }}
-            >
+            <div className={isMobile ? "mobile-scroll-row" : undefined}>
+              <div
+                style={{
+                  height: 128,
+                  minWidth: isMobile ? 432 : undefined,
+                  display: "flex",
+                  alignItems: "flex-end",
+                  gap: 5,
+                  padding: "4px 4px 6px",
+                  borderBottom: "1.5px solid #D8CCB6",
+                }}
+              >
               {displaySpectrumPoints.map((pt, idx) => {
                 const ratio = Math.max(0.14, Math.log10(pt.votes + 2) / maxLog);
                 const barColor =
@@ -1799,6 +1843,7 @@ export const ScrapbookEnding: React.FC<ScrapbookEndingProps> = ({
                   </React.Fragment>
                 );
               })}
+              </div>
             </div>
 
             <div
@@ -1813,7 +1858,7 @@ export const ScrapbookEnding: React.FC<ScrapbookEndingProps> = ({
                 color: "#6D5E50",
               }}
             >
-              <div style={{ display: "flex", gap: 12 }}>
+              <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
                 <span>
                   <i style={{ display: "inline-block", width: 9, height: 9, borderRadius: 3, background: "#D9A441", marginRight: 4 }} />
                   出发 ({pack.spectrum.stanceCounts.go})
@@ -1827,7 +1872,7 @@ export const ScrapbookEnding: React.FC<ScrapbookEndingProps> = ({
                   折中 ({pack.spectrum.stanceCounts.mixed})
                 </span>
               </div>
-              <span>点击任意柱子直看对应知乎答主逐字原话</span>
+              <span>{isMobile ? "左右滑动柱子 · 点按直看知乎答主原话" : "点击任意柱子直看对应知乎答主逐字原话"}</span>
             </div>
           </div>
 
@@ -1951,8 +1996,9 @@ export const ScrapbookEnding: React.FC<ScrapbookEndingProps> = ({
               placeholder="向已校验语料追问一句现实顾虑…"
               data-testid="mentor-question-input"
               style={{
-                flex: 1,
-                minWidth: 220,
+                flex: "1 1 200px",
+                minWidth: 0,
+                width: isMobile ? "100%" : undefined,
                 padding: "9px 14px",
                 borderRadius: 999,
                 border: "1px solid #D8CCB6",
@@ -1966,7 +2012,11 @@ export const ScrapbookEnding: React.FC<ScrapbookEndingProps> = ({
               disabled={mentorLoading}
               data-testid="mentor-ask-btn"
               className="ghost-pill-btn"
-              style={{ fontWeight: 700, color: "#3B3128" }}
+              style={{
+                fontWeight: 700,
+                color: "#3B3128",
+                width: isMobile ? "100%" : undefined,
+              }}
             >
               {mentorLoading ? "检索中…" : "检索原话回答"}
             </button>

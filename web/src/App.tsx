@@ -756,7 +756,7 @@ export const App: React.FC = () => {
     history[history.length - 1]?.stance ?? ending.stance ?? "go";
 
   return (
-    <div className="storybook-root">
+    <div className={`storybook-root ${isFullBleedStage ? "is-full-bleed" : ""}`}>
       {paperTexUrl && !isFullBleedStage && (
         <div
           className="paper-grain-layer"
@@ -817,7 +817,7 @@ export const App: React.FC = () => {
                   <button
                     type="button"
                     onClick={handleResetToCover}
-                    className="ghost-pill-btn"
+                    className="ghost-pill-btn topbar-home-dup"
                     style={{ display: "inline-flex", alignItems: "center", gap: 5 }}
                   >
                     <IconRewind size={13} />

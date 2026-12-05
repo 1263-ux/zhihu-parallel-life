@@ -6,6 +6,7 @@ import {
 } from "../../lib/artRegistry";
 import { playKanshanPopSound } from "../../lib/soundEngine";
 import { ensureEventAuthorDisplay } from "../../lib/v5Enricher";
+import { useIsMobile } from "../../lib/useIsMobile";
 import type { ChoiceRecord, Stance, TopicPack, VerifiedEvent } from "../../types/domain";
 import { KanshanPortrait } from "../KanshanPortrait";
 import type { PersonalityProfile } from "./personalityEngine";
@@ -64,6 +65,7 @@ export const ParallelSelfChatModal: React.FC<ParallelSelfChatModalProps> = ({
   const pronoun = gender === "he" ? "他" : "她";
   const oppositeLabel =
     oppositeStance === "go" ? `当年转身出发的${pronoun}` : `当年选择留守的${pronoun}`;
+  const isMobile = useIsMobile(640);
 
   const [expandedEvidenceIds, setExpandedEvidenceIds] = useState<Record<string, boolean>>({});
   const [turns, setTurns] = useState<ChatTurn[]>(() => [
@@ -172,7 +174,11 @@ export const ParallelSelfChatModal: React.FC<ParallelSelfChatModalProps> = ({
   return (
     <div
       className="studio-modal-backdrop"
-      style={{ background: "rgba(8, 9, 12, 0.82)", backdropFilter: "blur(12px)", padding: 14 }}
+      style={{
+        background: "rgba(8, 9, 12, 0.82)",
+        backdropFilter: "blur(12px)",
+        padding: isMobile ? 8 : 14,
+      }}
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
@@ -184,8 +190,8 @@ export const ParallelSelfChatModal: React.FC<ParallelSelfChatModalProps> = ({
           position: "relative",
           width: "100%",
           maxWidth: 920,
-          height: "min(88vh, 740px)",
-          borderRadius: 18,
+          height: isMobile ? "min(93dvh, 760px)" : "min(88vh, 740px)",
+          borderRadius: isMobile ? 16 : 18,
           overflow: "hidden",
           border: "1px solid rgba(232, 190, 104, 0.36)",
           boxShadow: "0 32px 90px rgba(0, 0, 0, 0.72)",
@@ -224,28 +230,45 @@ export const ParallelSelfChatModal: React.FC<ParallelSelfChatModalProps> = ({
           style={{
             position: "relative",
             zIndex: 2,
-            padding: "16px 22px",
+            padding: isMobile ? "12px 14px" : "16px 22px",
             borderBottom: "1px solid rgba(232, 190, 104, 0.22)",
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
-            gap: 12,
+            gap: 10,
           }}
         >
-          <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-            <KanshanPortrait mood="soften" size={44} />
-            <div>
-              <div className="cinema-kicker" style={{ color: "#E8BE68" }}>
-                PARALLEL TRANSMISSION · 跨时空书桌连线中
+          <div style={{ display: "flex", alignItems: "center", gap: isMobile ? 9 : 12, minWidth: 0 }}>
+            <KanshanPortrait mood="soften" size={isMobile ? 36 : 44} />
+            <div style={{ minWidth: 0 }}>
+              <div className="cinema-kicker" style={{ color: "#E8BE68", fontSize: isMobile ? 10 : 11 }}>
+                {isMobile ? "深夜跨时空连线中" : "PARALLEL TRANSMISSION · 跨时空书桌连线中"}
               </div>
-              <div style={{ fontFamily: "var(--font-serif)", fontSize: 17, fontWeight: 700, marginTop: 2 }}>
+              <div
+                style={{
+                  fontFamily: "var(--font-serif)",
+                  fontSize: isMobile ? 14.5 : 17,
+                  fontWeight: 700,
+                  marginTop: 2,
+                }}
+              >
                 3 年后的另一个{pronoun} · {oppositeLabel}
               </div>
             </div>
           </div>
 
-          <button type="button" onClick={onClose} className="cinema-ghost-link">
-            挂断连线 ✕
+          <button
+            type="button"
+            onClick={onClose}
+            className="cinema-ghost-link"
+            style={{
+              flexShrink: 0,
+              whiteSpace: "nowrap",
+              padding: isMobile ? "5px 10px" : undefined,
+              fontSize: isMobile ? 12 : undefined,
+            }}
+          >
+            {isMobile ? "挂断 ✕" : "挂断连线 ✕"}
           </button>
         </div>
 
@@ -257,10 +280,10 @@ export const ParallelSelfChatModal: React.FC<ParallelSelfChatModalProps> = ({
             zIndex: 2,
             flex: 1,
             overflowY: "auto",
-            padding: "20px 24px",
+            padding: isMobile ? "14px 13px" : "20px 24px",
             display: "flex",
             flexDirection: "column",
-            gap: 16,
+            gap: isMobile ? 13 : 16,
           }}
         >
           {turns.map((turn) => {
@@ -270,10 +293,10 @@ export const ParallelSelfChatModal: React.FC<ParallelSelfChatModalProps> = ({
                 key={turn.id}
                 style={{
                   alignSelf: isUser ? "flex-end" : "flex-start",
-                  maxWidth: "82%",
+                  maxWidth: isMobile ? "90%" : "82%",
                   display: "flex",
                   flexDirection: "column",
-                  gap: 8,
+                  gap: 7,
                 }}
               >
                 <div
@@ -288,7 +311,7 @@ export const ParallelSelfChatModal: React.FC<ParallelSelfChatModalProps> = ({
 
                 <div
                   style={{
-                    padding: "13px 17px",
+                    padding: isMobile ? "11px 13px" : "13px 17px",
                     borderRadius: isUser ? "16px 4px 16px 16px" : "4px 16px 16px 16px",
                     background: isUser
                       ? "rgba(110, 148, 178, 0.24)"
@@ -298,8 +321,8 @@ export const ParallelSelfChatModal: React.FC<ParallelSelfChatModalProps> = ({
                       ? "1px solid rgba(145, 186, 218, 0.4)"
                       : "1px solid rgba(232, 190, 104, 0.3)",
                     fontFamily: "var(--font-serif)",
-                    fontSize: 14.5,
-                    lineHeight: 1.72,
+                    fontSize: isMobile ? 14 : 14.5,
+                    lineHeight: 1.68,
                     color: "#F6EFE4",
                     whiteSpace: "pre-line",
                   }}
@@ -377,12 +400,23 @@ export const ParallelSelfChatModal: React.FC<ParallelSelfChatModalProps> = ({
           style={{
             position: "relative",
             zIndex: 2,
-            padding: "12px 22px 18px",
+            padding: isMobile
+              ? "9px 12px calc(12px + env(safe-area-inset-bottom, 0px))"
+              : "12px 22px 18px",
             borderTop: "1px solid rgba(232, 190, 104, 0.2)",
-            background: "rgba(12, 13, 17, 0.84)",
+            background: "rgba(12, 13, 17, 0.88)",
           }}
         >
-          <div style={{ display: "flex", gap: 7, flexWrap: "wrap", marginBottom: 10 }}>
+          <div
+            className={isMobile ? "mobile-scroll-row" : undefined}
+            style={{
+              display: "flex",
+              gap: 7,
+              flexWrap: isMobile ? "nowrap" : "wrap",
+              marginBottom: isMobile ? 8 : 10,
+              paddingBottom: isMobile ? 2 : 0,
+            }}
+          >
             {QUICK_QUESTIONS.map((q) => (
               <button
                 key={q}
@@ -390,7 +424,12 @@ export const ParallelSelfChatModal: React.FC<ParallelSelfChatModalProps> = ({
                 disabled={sending}
                 onClick={() => void handleSend(q)}
                 className="cinema-ghost-link"
-                style={{ fontSize: 11.5, padding: "5px 11px" }}
+                style={{
+                  fontSize: 11.5,
+                  padding: "5px 11px",
+                  flexShrink: 0,
+                  whiteSpace: isMobile ? "nowrap" : undefined,
+                }}
               >
                 {q}
               </button>
@@ -402,7 +441,7 @@ export const ParallelSelfChatModal: React.FC<ParallelSelfChatModalProps> = ({
               e.preventDefault();
               void handleSend();
             }}
-            style={{ display: "flex", gap: 10, alignItems: "center" }}
+            style={{ display: "flex", gap: 8, alignItems: "center" }}
           >
             <input
               type="text"
@@ -412,14 +451,20 @@ export const ParallelSelfChatModal: React.FC<ParallelSelfChatModalProps> = ({
               placeholder="向 3 年后选了另一条路的自己发一句追问…"
               disabled={sending}
               className="cinema-line-input"
-              style={{ flex: 1 }}
+              style={{ flex: 1, minWidth: 0 }}
             />
             <button
               type="submit"
               data-testid="parallel-chat-send"
               disabled={sending || !draft.trim()}
               className="cinema-gold-cta"
-              style={{ padding: "9px 20px", fontSize: 13 }}
+              style={{
+                padding: isMobile ? "9px 15px" : "9px 20px",
+                fontSize: 13,
+                width: "auto",
+                flexShrink: 0,
+                whiteSpace: "nowrap",
+              }}
             >
               发送 →
             </button>

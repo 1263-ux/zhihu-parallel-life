@@ -98,12 +98,12 @@ export const StampHeader: React.FC<StampHeaderProps> = ({
                     : meta.tintBorder,
             }}
           >
-            <div style={{ minWidth: 0 }}>
+            <div style={{ minWidth: 0, flex: 1 }}>
               <div
                 style={{
                   display: "flex",
                   alignItems: "center",
-                  gap: 5,
+                  gap: 4,
                   whiteSpace: "nowrap",
                 }}
               >
@@ -111,22 +111,24 @@ export const StampHeader: React.FC<StampHeaderProps> = ({
                   style={{
                     fontFamily: "var(--font-serif)",
                     fontWeight: 700,
-                    fontSize: 14,
+                    fontSize: 13.5,
                     color: "#3B3128",
                   }}
                 >
                   {meta.label}
                 </span>
-                <span style={{ fontSize: 11.5, color: "#6D5E50" }}>
+                <span style={{ fontSize: 11, color: "#6D5E50" }}>
                   · {describeTier(clamped)}
                 </span>
               </div>
               <div
                 style={{
-                  fontSize: 11,
+                  fontSize: 10.5,
                   color: "#8E7E6E",
                   marginTop: 2,
                   whiteSpace: "nowrap",
+                  overflow: "hidden",
+                  textOverflow: "ellipsis",
                 }}
               >
                 {meta.subtitle}

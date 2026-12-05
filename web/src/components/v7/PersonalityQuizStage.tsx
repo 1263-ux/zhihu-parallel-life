@@ -294,29 +294,31 @@ export const PersonalityQuizStage: React.FC<PersonalityQuizStageProps> = ({
             </div>
           )}
 
-          {PERSONALITY_QUESTIONS.map((q, idx) => (
-            <span
-              key={q.id}
-              style={{
-                width: idx === stepIdx ? 22 : 10,
-                height: 2,
-                background:
-                  idx < stepIdx
-                    ? "#E8BE68"
-                    : idx === stepIdx
-                      ? "#FAF5EC"
-                      : "rgba(255, 248, 232, 0.24)",
-                transition: "all 0.3s ease",
-              }}
-            />
-          ))}
-          <span className="cinema-kicker" style={{ marginLeft: 4 }}>
-            {isDeveloping
-              ? "DEVELOPING PROFILE"
-              : isRevealStep
-                ? "ARCHETYPE REVEALED"
-                : `0${stepIdx + 1} / 0${PERSONALITY_QUESTIONS.length}`}
-          </span>
+          <div style={{ display: "inline-flex", alignItems: "center", gap: 5 }}>
+            {PERSONALITY_QUESTIONS.map((q, idx) => (
+              <span
+                key={q.id}
+                style={{
+                  width: idx === stepIdx ? 18 : 8,
+                  height: 2,
+                  background:
+                    idx < stepIdx
+                      ? "#E8BE68"
+                      : idx === stepIdx
+                        ? "#FAF5EC"
+                        : "rgba(255, 248, 232, 0.24)",
+                  transition: "all 0.3s ease",
+                }}
+              />
+            ))}
+            <span className="cinema-kicker" style={{ marginLeft: 4 }}>
+              {isDeveloping
+                ? "DEVELOPING"
+                : isRevealStep
+                  ? "REVEALED"
+                  : `0${stepIdx + 1} / 0${PERSONALITY_QUESTIONS.length}`}
+            </span>
+          </div>
         </div>
       </div>
 
@@ -369,7 +371,8 @@ export const PersonalityQuizStage: React.FC<PersonalityQuizStageProps> = ({
                   display: "flex",
                   justifyContent: "space-between",
                   alignItems: "baseline",
-                  gap: 12,
+                  flexWrap: "wrap",
+                  gap: 10,
                 }}
               >
                 <span style={{ fontSize: 12.5, color: "#B8AA96" }}>
@@ -378,7 +381,7 @@ export const PersonalityQuizStage: React.FC<PersonalityQuizStageProps> = ({
                 <span
                   style={{
                     fontFamily: "var(--font-serif)",
-                    fontSize: 32,
+                    fontSize: "clamp(24px, 6.2vw, 32px)",
                     fontWeight: 700,
                     color: "#E8BE68",
                   }}
@@ -405,7 +408,7 @@ export const PersonalityQuizStage: React.FC<PersonalityQuizStageProps> = ({
                   width: "100%",
                   accentColor: "#E8BE68",
                   cursor: "pointer",
-                  height: 6,
+                  minHeight: 32,
                 }}
               />
 
@@ -590,8 +593,9 @@ export const PersonalityQuizStage: React.FC<PersonalityQuizStageProps> = ({
             <div
               style={{
                 display: "flex",
-                alignItems: "stretch",
-                gap: 18,
+                alignItems: "center",
+                justifyContent: "center",
+                gap: 16,
                 flexWrap: "wrap",
                 padding: "16px 0",
                 borderTop: "1px solid rgba(216, 179, 106, 0.24)",
@@ -601,8 +605,8 @@ export const PersonalityQuizStage: React.FC<PersonalityQuizStageProps> = ({
               {!portraitFailed && (
                 <div
                   style={{
-                    width: 156,
-                    height: 208,
+                    width: 144,
+                    height: 192,
                     borderRadius: 14,
                     overflow: "hidden",
                     border: "1.5px solid rgba(232, 190, 104, 0.52)",
@@ -625,11 +629,11 @@ export const PersonalityQuizStage: React.FC<PersonalityQuizStageProps> = ({
                 </div>
               )}
 
-              <div style={{ display: "flex", alignItems: "center", justifyContent: "center" }}>
-                <GeneDiamondRadar genes={profile.genes} size={172} />
+              <div style={{ display: "flex", alignItems: "center", justifyContent: "center", maxWidth: "100%" }}>
+                <GeneDiamondRadar genes={profile.genes} size={166} />
               </div>
 
-              <div style={{ flex: 1, minWidth: 200, display: "flex", flexDirection: "column", gap: 9 }}>
+              <div style={{ flex: "1 1 220px", minWidth: 0, display: "flex", flexDirection: "column", gap: 9 }}>
                 <p style={{ margin: 0, fontSize: 13.5, lineHeight: 1.7, color: "#DCD0BE", fontFamily: "var(--font-serif)" }}>
                   {profile.archetype.diagnosis}
                 </p>
@@ -705,19 +709,19 @@ export const PersonalityQuizStage: React.FC<PersonalityQuizStageProps> = ({
                         flexShrink: 0,
                       }}
                     />
-                    <div style={{ flex: 1, textAlign: "left" }}>
-                      <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-                        <span style={{ fontFamily: "var(--font-serif)", fontSize: 15, fontWeight: 700, color: "#FAF5EC" }}>
+                    <div style={{ flex: 1, minWidth: 0, textAlign: "left" }}>
+                      <div style={{ display: "flex", alignItems: "center", gap: 6, flexWrap: "wrap" }}>
+                        <span style={{ fontFamily: "var(--font-serif)", fontSize: 14.5, fontWeight: 700, color: "#FAF5EC" }}>
                           {card.title}
                         </span>
                         {isRec && (
-                          <span style={{ fontSize: 10.5, padding: "1px 7px", border: "1px solid #E8BE68", color: "#E8BE68", borderRadius: 999 }}>
+                          <span style={{ fontSize: 10.5, padding: "1px 7px", border: "1px solid #E8BE68", color: "#E8BE68", borderRadius: 999, whiteSpace: "nowrap" }}>
                             与你性格最契合
                           </span>
                         )}
                       </div>
-                      <div style={{ fontSize: 12, color: "#B8AB99", marginTop: 3 }}>
-                        {card.meta} · {card.prompt.slice(0, 18)}…
+                      <div style={{ fontSize: 12, color: "#B8AB99", marginTop: 3, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+                        {card.meta} · {card.prompt}
                       </div>
                     </div>
                   </button>

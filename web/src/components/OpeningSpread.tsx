@@ -7,6 +7,7 @@ import {
   type ProtagonistGender,
 } from "../lib/artRegistry";
 import { ensureEventAuthorDisplay } from "../lib/v5Enricher";
+import { useIsMobile } from "../lib/useIsMobile";
 import type { AuthMeResponse, TopicSummary } from "../types/domain";
 import { IconArchive, IconCompass, IconQuoteSilent, IconSound } from "./v7/LineIcons";
 
@@ -105,6 +106,7 @@ export const OpeningSpread: React.FC<OpeningSpreadProps> = ({
   const [liveEcho, setLiveEcho] = useState<LiveSearchResponse | null>(null);
   const [colophonOpen, setColophonOpen] = useState(false);
   const [hoverTopicId, setHoverTopicId] = useState<string | null>(null);
+  const isCompactMobile = useIsMobile(520);
 
   const heroPortraitSrc = `./${resolveHeroSplitImage(gender)}`;
   const isHoverPreview = Boolean(hoverTopicId);
@@ -210,13 +212,13 @@ export const OpeningSpread: React.FC<OpeningSpreadProps> = ({
       className="ink-bloom-enter"
       data-testid="zero-chrome-cover"
       style={{
-        minHeight: "calc(100vh - 64px)",
+        minHeight: "calc(100dvh - 52px)",
         display: "flex",
         flexDirection: "column",
         alignItems: "center",
         justifyContent: "center",
         position: "relative",
-        padding: "16px 16px 48px",
+        padding: isCompactMobile ? "8px 4px 28px" : "16px 16px 48px",
       }}
     >
       {/* Centered Single Cotton-Paper Title Page (Florence / Paper minimalist layout) */}
@@ -233,8 +235,8 @@ export const OpeningSpread: React.FC<OpeningSpreadProps> = ({
         <div
           style={{
             fontFamily: "var(--font-serif)",
-            fontSize: 13,
-            letterSpacing: 4,
+            fontSize: isCompactMobile ? 12 : 13,
+            letterSpacing: isCompactMobile ? 2.5 : 4,
             color: "#968676",
             marginBottom: 6,
           }}
@@ -248,9 +250,9 @@ export const OpeningSpread: React.FC<OpeningSpreadProps> = ({
             position: "relative",
             width: "100%",
             maxWidth: 560,
-            height: 295,
+            height: "clamp(192px, 50vw, 295px)",
             margin: "2px auto 12px",
-            borderRadius: 20,
+            borderRadius: isCompactMobile ? 16 : 20,
             overflow: "hidden",
             border: "1px solid rgba(214, 198, 174, 0.85)",
             boxShadow: "0 16px 38px rgba(59, 49, 40, 0.13)",
@@ -278,27 +280,32 @@ export const OpeningSpread: React.FC<OpeningSpreadProps> = ({
             style={{
               position: "absolute",
               inset: "auto 0 0 0",
-              padding: "26px 12px 10px",
-              background: "linear-gradient(180deg, rgba(16,18,24,0) 0%, rgba(16,18,24,0.62) 100%)",
+              padding: isCompactMobile ? "20px 10px 8px" : "26px 12px 10px",
+              background: "linear-gradient(180deg, rgba(16,18,24,0) 0%, rgba(16,18,24,0.68) 100%)",
               display: "flex",
               alignItems: "center",
               justifyContent: "space-between",
-              gap: 8,
+              flexWrap: "wrap",
+              gap: 6,
             }}
           >
             <span
               style={{
-                fontSize: 11.5,
-                color: "rgba(255, 250, 240, 0.92)",
+                fontSize: isCompactMobile ? 11 : 11.5,
+                color: "rgba(255, 250, 240, 0.94)",
                 fontFamily: "var(--font-serif)",
-                letterSpacing: 0.4,
+                letterSpacing: 0.3,
               }}
             >
               {isHoverPreview
-                ? "悬停预览议题实景"
-                : gender === "he"
-                  ? "男主视角 · 冷雨留守 ⇄ 暮色出发"
-                  : "女主视角 · 冷雨留守 ⇄ 暮色出发"}
+                ? "预览议题实景"
+                : isCompactMobile
+                  ? gender === "he"
+                    ? "男主 · 留守 ⇄ 出发"
+                    : "女主 · 留守 ⇄ 出发"
+                  : gender === "he"
+                    ? "男主视角 · 冷雨留守 ⇄ 暮色出发"
+                    : "女主视角 · 冷雨留守 ⇄ 暮色出发"}
             </span>
 
             <div
@@ -315,7 +322,7 @@ export const OpeningSpread: React.FC<OpeningSpreadProps> = ({
                 type="button"
                 className={`v6-gender-btn ${gender === "she" ? "is-active" : ""}`}
                 onClick={() => selectGender("she")}
-                style={{ padding: "3px 10px", fontSize: 11.5 }}
+                style={{ padding: isCompactMobile ? "3px 8px" : "3px 10px", fontSize: 11.5 }}
               >
                 女主 · 她
               </button>
@@ -323,7 +330,7 @@ export const OpeningSpread: React.FC<OpeningSpreadProps> = ({
                 type="button"
                 className={`v6-gender-btn ${gender === "he" ? "is-active" : ""}`}
                 onClick={() => selectGender("he")}
-                style={{ padding: "3px 10px", fontSize: 11.5 }}
+                style={{ padding: isCompactMobile ? "3px 8px" : "3px 10px", fontSize: 11.5 }}
               >
                 男主 · 他
               </button>
@@ -341,11 +348,11 @@ export const OpeningSpread: React.FC<OpeningSpreadProps> = ({
             style={{
               display: "block",
               fontFamily: "var(--font-serif)",
-              fontSize: 22,
+              fontSize: "clamp(18px, 4.8vw, 22px)",
               fontWeight: 600,
               color: "#3B3128",
               letterSpacing: 0.5,
-              marginBottom: 18,
+              marginBottom: isCompactMobile ? 12 : 18,
             }}
           >
             写下你此刻最想写的一句话
@@ -467,7 +474,7 @@ export const OpeningSpread: React.FC<OpeningSpreadProps> = ({
                 gap: 3,
               }}
             >
-              <div style={{ display: "flex", justifyContent: "space-between", gap: 8, fontSize: 11, color: "#8A5612" }}>
+              <div style={{ display: "flex", justifyContent: "space-between", flexWrap: "wrap", gap: 6, fontSize: 11, color: "#8A5612" }}>
                 <span>
                   实时共鸣 · 已对齐<strong>《{liveEcho.matchedTopicTitle}》</strong>（检索命中 {liveEcho.matchedCount} 条亲历原话）
                 </span>
@@ -582,7 +589,7 @@ export const OpeningSpread: React.FC<OpeningSpreadProps> = ({
             width: "100%",
             maxWidth: 640,
             display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(255px, 1fr))",
+            gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 255px), 1fr))",
             gap: 8,
           }}
         >
@@ -834,7 +841,8 @@ export const OpeningSpread: React.FC<OpeningSpreadProps> = ({
                       display: "flex",
                       justifyContent: "space-between",
                       alignItems: "center",
-                      gap: 8,
+                      flexWrap: "wrap",
+                      gap: 6,
                       padding: "7px 10px",
                       borderRadius: 9,
                       background: "#FFFDF8",

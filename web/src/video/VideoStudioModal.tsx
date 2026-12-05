@@ -6,6 +6,7 @@ import {
   renderStillOnWeb,
   type WebRendererContainer,
 } from "@remotion/web-renderer";
+import { useIsMobile } from "../lib/useIsMobile";
 import type { ReplayPayload } from "../types/domain";
 import {
   DURATION,
@@ -124,6 +125,7 @@ export const VideoStudioCore: React.FC<VideoStudioCoreProps> = ({
   onStartOwnBook,
   onClose,
 }) => {
+  const isMobile = useIsMobile(640);
   const videoProps: ParallelLifeProps = useMemo(() => ({ replay }), [replay]);
   const shareUrl = useMemo(() => buildReplayShareUrl(replay), [replay]);
 
@@ -408,7 +410,7 @@ export const VideoStudioCore: React.FC<VideoStudioCoreProps> = ({
             style={{
               margin: "6px 0 0",
               fontFamily: "var(--font-serif)",
-              fontSize: 22,
+              fontSize: "clamp(18px, 4.8vw, 22px)",
               color: "#3B3128",
             }}
           >
@@ -416,7 +418,7 @@ export const VideoStudioCore: React.FC<VideoStudioCoreProps> = ({
           </h2>
         </div>
 
-        <div style={{ display: "flex", gap: 10 }}>
+        <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
           {isStandaloneTheater && onStartOwnBook && (
             <button
               type="button"
@@ -444,8 +446,8 @@ export const VideoStudioCore: React.FC<VideoStudioCoreProps> = ({
       <div
         style={{
           display: "grid",
-          gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))",
-          gap: 24,
+          gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 260px), 1fr))",
+          gap: isMobile ? 16 : 24,
           alignItems: "start",
         }}
       >
@@ -460,11 +462,12 @@ export const VideoStudioCore: React.FC<VideoStudioCoreProps> = ({
         >
           <div
             style={{
-              borderRadius: 20,
+              borderRadius: isMobile ? 16 : 20,
               overflow: "hidden",
               border: "2px solid #DFD3BC",
               boxShadow: "0 18px 42px rgba(59, 49, 40, 0.18)",
               background: "#FAF6EE",
+              maxWidth: "100%",
             }}
           >
             <Player
@@ -474,7 +477,11 @@ export const VideoStudioCore: React.FC<VideoStudioCoreProps> = ({
               fps={FPS}
               compositionWidth={VIDEO_WIDTH}
               compositionHeight={VIDEO_HEIGHT}
-              style={{ width: 315, height: 560 }}
+              style={{
+                width: isMobile ? 225 : 315,
+                height: isMobile ? 400 : 560,
+                maxWidth: "100%",
+              }}
               controls
               loop
               autoPlay
@@ -486,11 +493,11 @@ export const VideoStudioCore: React.FC<VideoStudioCoreProps> = ({
         </div>
 
         {/* Right: 3-Way Delivery Cards */}
-        <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+        <div style={{ display: "flex", flexDirection: "column", gap: isMobile ? 12 : 14 }}>
           {/* Delivery 1 */}
           <div
             style={{
-              padding: "16px 18px",
+              padding: isMobile ? "14px 14px" : "16px 18px",
               borderRadius: 16,
               background: "#FFFDF8",
               border: "1.5px solid #E5C17B",
@@ -501,6 +508,8 @@ export const VideoStudioCore: React.FC<VideoStudioCoreProps> = ({
                 display: "flex",
                 justifyContent: "space-between",
                 alignItems: "center",
+                flexWrap: "wrap",
+                gap: 6,
                 marginBottom: 6,
               }}
             >
@@ -672,7 +681,7 @@ export const VideoStudioCore: React.FC<VideoStudioCoreProps> = ({
           {/* Delivery 3 */}
           <div
             style={{
-              padding: "16px 18px",
+              padding: isMobile ? "14px 14px" : "16px 18px",
               borderRadius: 16,
               background: "#FFFDF8",
               border: "1px solid var(--paper-border)",
@@ -683,6 +692,8 @@ export const VideoStudioCore: React.FC<VideoStudioCoreProps> = ({
                 display: "flex",
                 justifyContent: "space-between",
                 alignItems: "center",
+                flexWrap: "wrap",
+                gap: 6,
                 marginBottom: 6,
               }}
             >
