@@ -1,6 +1,6 @@
 import React, { useMemo } from "react";
 import { resolveHeroSplitImage, type ProtagonistGender } from "../lib/artRegistry";
-import { ensureEventAuthorDisplay } from "../lib/v5Enricher";
+import { ensureEventAuthorDisplay, stripOuterQuotes } from "../lib/v5Enricher";
 import type { TopicPack } from "../types/domain";
 import { KanshanPortrait } from "./KanshanPortrait";
 import { FiveYearForecastChart } from "./v7/CinemaCharts";
@@ -123,7 +123,7 @@ export const SurvivorBetCard: React.FC<SurvivorBetCardProps> = ({
               color: "#FAF5EC",
             }}
           >
-            “{userOpeningLine}”
+            “{stripOuterQuotes(userOpeningLine)}”
           </h1>
           <p className="cinema-lead-copy" style={{ fontSize: 13.5, margin: "0 0 18px" }}>
             以你刚测出的 <strong>{profile.archetype.name}</strong> 底色代入该议题：
@@ -177,7 +177,7 @@ export const SurvivorBetCard: React.FC<SurvivorBetCardProps> = ({
                 <span>{stats.survivor.votes} 赞</span>
               </div>
               <div style={{ fontFamily: "var(--font-serif)", fontSize: 13.5, lineHeight: 1.65, color: "#F4EDE1" }}>
-                “{stats.survivor.quote}”
+                “{stripOuterQuotes(stats.survivor.quote)}”
               </div>
             </div>
           )}
@@ -199,7 +199,7 @@ export const SurvivorBetCard: React.FC<SurvivorBetCardProps> = ({
                 <span>{stats.silent.votes} 赞</span>
               </div>
               <div style={{ fontFamily: "var(--font-serif)", fontSize: 13.5, lineHeight: 1.65, color: "#E9EEF2" }}>
-                “{stats.silent.quote}”
+                “{stripOuterQuotes(stats.silent.quote)}”
               </div>
             </div>
           )}

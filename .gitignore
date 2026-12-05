@@ -33,3 +33,8 @@ data/curated/.*cache*/
 media/.frames/
 media/.raw_omni/
 tmp/
+
+# video work files
+video/ref/
+video/out/
+video/raw/

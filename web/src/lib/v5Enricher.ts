@@ -885,3 +885,12 @@ export function ensureEventAuthorDisplay(ev: VerifiedEvent): string {
   if (!name) return "知乎用户";
   return name;
 }
+
+/** Strip redundant outer quotation marks so wrapping with `“...”` never produces `““`. */
+export function stripOuterQuotes(text: string): string {
+  return String(text || "")
+    .trim()
+    .replace(/^[“"「『]+/, "")
+    .replace(/[”"」』]+$/, "")
+    .trim();
+}
